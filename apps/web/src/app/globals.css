@@ -344,28 +344,17 @@ html {
 }
 
 .home-bento__juz {
-  grid-column: span 5;
+  grid-column: span 12;
   background: var(--tint);
 }
 
-.home-bento__juz a,
-.home-bento__sources a {
+.home-bento__juz a {
   display: inline-block;
   margin-top: 18px;
   color: var(--brand);
   font-size: 0.9rem;
   font-weight: 650;
   text-underline-offset: 4px;
-}
-
-.home-bento__sources {
-  grid-column: span 7;
-  background: var(--paper);
-}
-
-.home-bento__sources h2 {
-  color: var(--accent);
-  font-size: clamp(1.45rem, 2.4vw, 2rem);
 }
 
 .home-bento__personal {
@@ -1093,7 +1082,6 @@ html {
   .home-bento__reading,
   .home-bento__recitation,
   .home-bento__juz,
-  .home-bento__sources,
   .home-bento__personal {
     grid-column: 1;
   }

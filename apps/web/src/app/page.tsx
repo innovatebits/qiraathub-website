@@ -94,13 +94,6 @@ export default function HomePage() {
             </svg>
           </Link>
         </article>
-        <article className="home-bento__panel home-bento__sources">
-          <h2>Every resource deserves clear attribution.</h2>
-          <p>
-            The reader identifies its active content editions and links to their source catalogues. Optional
-            translations, study aids and recitations remain unavailable until their use is cleared.
-          </p>
-        </article>
         {features.accountProfile && hasEnabledAuthMethod(features) &&
         (features.bookmarks || features.notes || features.readingProgress || features.readerPreferences) ? (
           <article aria-labelledby="personalize-heading" className="home-bento__panel home-bento__personal">
