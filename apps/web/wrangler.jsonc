@@ -19,5 +19,6 @@
   ],
   "observability": {
     "enabled": true
-  }
+  },
+  "previews": {}
 }
