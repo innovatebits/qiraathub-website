@@ -287,7 +287,7 @@ QiraatHub is a learner-facing Quran reading and learning product, not a develope
 
 ## 11. Feature readiness and milestone release control
 
-Issue #94 is the mandatory operational gate for feature enablement. A feature is not production-ready merely because its code exists or its implementation issue is closed.
+Issue #94 is the mandatory operational gate for feature enablement. A feature is not production-ready merely because its code exists or its implementation issue is closed. The operational record and issue/PR templates are in [FEATURE_READINESS.md](FEATURE_READINESS.md).
 
 Use this lifecycle for every user-facing capability: **Not started → In progress → Implemented, not verified → Ready for release → Released**, with **Disabled/rolled back** and **Deprecated** as explicit states. Anything before Ready for release remains off in production.
 

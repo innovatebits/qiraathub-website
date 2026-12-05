@@ -45,6 +45,7 @@ If you changed anything under `supabase/`, also run `bunx supabase db reset`, `b
 ## Project rules to respect
 
 - **Feature flags** are build-time `NEXT_PUBLIC_*` variables read as static `process.env.X` expressions and declared in `apps/web/src/lib/features.ts`. Optional capabilities default **off**; setting a flag does not override resource rights checks or release readiness. Core reading and the legal pages are never flags.
+- **Feature readiness:** record every user-facing capability's lifecycle status, parent epic, target milestone, flag/default and evidence in `docs/FEATURE_READINESS.md` (or the linked readiness issue). Do not enable a capability because its implementation issue closed; it must be **Ready for release** and included in the authorizing release milestone.
 - **Privacy and security:** protect personal tables with row level security, keep `SECURITY DEFINER` functions at `set search_path = ''`, never commit secrets, and never put secrets in `NEXT_PUBLIC_*`. Do not add trackers or cookies without updating the Privacy and Cookies pages.
 - **Content rights:** availability of a dataset or audio file is not a licence. Do not add content without recording its source, attribution and licence status (see `docs/CONTENT_RIGHTS_REGISTER.md`).
 - **Product identity:** all user-facing product name, tagline, and canonical domain references must consume `siteConfig` / `siteDomain` from `apps/web/src/lib/site-config.ts` (`site-identity.ts`), never hardcoded literals (enforced by `brand-audit.test.ts`; see `docs/BRAND_IDENTITY_AND_RENAME_RUNBOOK.md`).

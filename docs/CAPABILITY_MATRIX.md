@@ -4,7 +4,7 @@
 **CI evidence:** GitHub Actions run [`47561677871`](https://github.com/innovatebits/qiraathub-website/actions/runs/47561677871) — success on `adba9cc` (typecheck, lint, unit tests, corpus validation, E2E, build, RLS/pgTAP)  
 **Related issues:** #73 (capability audit), #94 (feature readiness), #93 (MVP scope), #64 (master roadmap), #65 (Phase 0), #111 (documentation reconciliation)
 
-This document is the evidence-backed inventory of QiraatHub's implemented and planned capabilities. **Code presence, automated tests passing, content rights cleared, provider configured, owner-approved, and production-enabled are separate states.** See [docs/CONTENT_RIGHTS_REGISTER.md](CONTENT_RIGHTS_REGISTER.md) and [docs/feature-flags.md](feature-flags.md) for detailed rights and flag behavior.
+This document is the evidence-backed inventory of QiraatHub's implemented and planned capabilities. **Code presence, automated tests passing, content rights cleared, provider configured, owner-approved, and production-enabled are separate states.** See [docs/CONTENT_RIGHTS_REGISTER.md](CONTENT_RIGHTS_REGISTER.md) and [docs/feature-flags.md](feature-flags.md) for detailed rights and flag behavior. Production enablement decisions and lifecycle status are recorded in [FEATURE_READINESS.md](FEATURE_READINESS.md) under #94.
 
 > **Audit boundary:** This record was produced by inspecting the default branch, its tests, documentation and GitHub issues/milestones. No new legal rights evidence was obtained. Production Cloudflare/Supabase configuration, deployed feature values, analytics data and provider consoles were not accessed and remain unverified.
 
@@ -22,6 +22,21 @@ This document is the evidence-backed inventory of QiraatHub's implemented and pl
 | `Future exploration`                     | Discovery only; no delivery commitment.                                                                                                                           |
 
 The `Implemented & verified` label is never applied from README or roadmap prose alone. Unit, E2E, corpus, RLS or build evidence is cited per row; the shared CI run above is the current baseline for `main`.
+
+### Mapping to the #94 lifecycle
+
+This inventory records implementation and evidence state. It does **not** authorize production enablement. The operational lifecycle in [FEATURE_READINESS.md](FEATURE_READINESS.md) maps as follows:
+
+| Inventory status | #94 lifecycle | Release meaning |
+| --- | --- | --- |
+| `Implemented & verified` | Ready for release only when acceptance criteria, specialist gates, milestone association and linked evidence are complete; otherwise Implemented, not verified | Source-level confidence is not a release decision |
+| `Implemented; release clearance pending` | Implemented, not verified | Keep off until rights, provider, security and milestone evidence pass |
+| `Needs validation` | Implemented, not verified | Keep off until lifecycle/quality evidence passes |
+| `Planned` | Not started or In progress, depending on the issue | Hidden |
+| `Deferred` | Disabled / rolled back (product decision) or Not started | Off |
+| `Future exploration` | Not started | No delivery commitment |
+
+Every row's final column records the issue, parent epic and target milestone. A capability whose milestone association cannot be verified remains disabled.
 
 ---
 
@@ -259,7 +274,7 @@ No issue is proposed for closure or reopening in this audit unless the evidence 
 | Phase 6 — Operations and sustainability       | `#71` | Public sponsor/careers pages exist but off; operational processes not implemented                             | `#58`, `#59`, `#91`, `#36`, `#75`                                                                                                                                                    |
 | Future exploration — Qira'at                  | `#72` | No commitment                                                                                                 | Separate discovery/ADR only                                                                                                                                                          |
 
-**MVP release status:** scope is defined by `#93` and recorded in [MVP_SCOPE.md](MVP_SCOPE.md); readiness is governed by `#94`; the GitHub `MVP` milestone was reconciled on 2026-12-06 and contains the approved scope set. The guest Quran reader is the only broadly complete user-facing outcome; rights-cleared companion content and the beginner learning slice are not release-ready.
+**MVP release status:** scope is defined by `#93` and recorded in [MVP_SCOPE.md](MVP_SCOPE.md); readiness is governed by `#94` and recorded in [FEATURE_READINESS.md](FEATURE_READINESS.md); the GitHub `MVP` milestone was reconciled on 2026-12-06 and contains the approved scope set. The guest Quran reader is the only broadly complete user-facing outcome; rights-cleared companion content and the beginner learning slice are not release-ready.
 
 ---
 

@@ -6,7 +6,7 @@
 **Current-main audit:** [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) (#73)  
 **Milestone reconciled:** 2026-12-06 against `main` (`fc4be53`)
 
-This document is the authoritative, version-controlled record of the MVP scope. Issue #93 remains the GitHub scope parent; this file makes the approved scope reviewable in a pull request and protects it from documentation drift. Scope changes require an explicit product-owner decision and an update to both this file and #93.
+This document is the authoritative, version-controlled record of the MVP scope. Issue #93 remains the GitHub scope parent; this file makes the approved scope reviewable in a pull request and protects it from documentation drift. Scope changes require an explicit product-owner decision and an update to both this file and #93. The operational enablement record is [FEATURE_READINESS.md](FEATURE_READINESS.md).
 
 > **Release rule:** inclusion in the MVP milestone, closure of an implementation issue, or merged code is **not** permission to enable a feature. Only capabilities that reach **Ready for release** under #94, with rights/legal/educator evidence and passing release gates, may be enabled. Core guest Quran reading is protected and always available.
 
@@ -86,6 +86,50 @@ Milestone `MVP` contains the tickets below plus the governance tickets in sectio
 | [#82](https://github.com/innovatebits/qiraathub-website/issues/82) | Lesson authoring and educator approval workflow            | 3 / #68       | Learning hard gate                            | Not yet recorded                               |
 | [#83](https://github.com/innovatebits/qiraathub-website/issues/83) | MVP learning requirements and implementation breakdown     | 3 / #68       | Implementation gate                           | Not yet recorded                               |
 | [#85](https://github.com/innovatebits/qiraathub-website/issues/85) | Approved first beginner lesson/practice slice              | 3 / #68       | Only learning implementation selected for MVP | Blocked by #60–#62 and #82–#83; no code exists |
+
+### D. MVP-enabled feature set and explicitly disabled capabilities
+
+**Recorded against `main` on 2026-12-06.** No optional capability is currently **Ready for release** or **Released**. The release owner must not enable an optional flag until [FEATURE_READINESS.md](FEATURE_READINESS.md) records the evidence and #94 accepts the milestone review. This is the exact MVP enablement disposition at this revision.
+
+**Protected guest capabilities (never flag-gated):**
+
+| Capability | Routes | Why it is always available |
+| --- | --- | --- |
+| `quranReader`, `arabicText` | `/`, `/quran`, `/surah/[surahId]` | ADR-001 protected baseline; must work without an account, Supabase, email or CAPTCHA |
+| `surahNavigation` | `/quran`, `/surah/[surahId]` | Core reader navigation |
+| `juzNavigation` | `/juz` | Core reader navigation |
+| `legalPages` | `/privacy`, `/terms`, `/cookies`, `/disclaimer` | Protected public/legal baseline |
+| Branded error and recovery surfaces | `/_not-found`, route errors, `global-error` | Protected recovery baseline |
+
+Their own release evidence remains mandatory (#9, #13, #35, #40, #74, #78); "protected" means they cannot be hidden behind an optional flag, not that their evidence is waived.
+
+**Optional capabilities disabled in MVP pending release evidence:**
+
+| Capability group | Flags (all default `false`) | Enable only when |
+| --- | --- | --- |
+| Companion reading text | `translations`, `transliteration` | Exact edition rights/attribution and coverage pass (#9, #81, #17); otherwise Arabic only |
+| Search | `search` | Quality review and companion-rights gating pass (#14, #9) |
+| Recitation audio | `audio` | Provider and recording rights plus quality review pass (#9, #14) |
+| Offline/PWA caching | `offline` | Lifecycle QA and every non-audio caching right pass (#11, #79, #9) |
+| Reader layout and artwork | `mushafLayout`, `surahHeaders` | Reader audit passes (#78); artwork rights pass (#9). Header artwork remains post-MVP unless explicitly cleared |
+| Personal data | `bookmarks`, `notes`, `readingProgress`, `readerPreferences`, `accountProfile` | Auth/RLS and data-lifecycle evidence pass (#10, #88); at least one auth method is approved |
+| Account-enabled launch auth | `authEmailPassword`, `authPasswordReset`, `authEmailOtp`, `authMagicLink` | Each journey independently passes #94 plus email delivery (#102), abuse controls (#92) and hosted verification (#10). ADR-014 selects these methods; it does not enable them |
+| Selected public pages | `pageAbout`, `pageFaq`, `pageContact` | Content/config approval passes (#40); contact also needs Turnstile and rate limits (#92) |
+| Announcement banner | `announcementBanner` | A reviewed, current announcement exists and #94 accepts it |
+
+**Explicitly deferred beyond MVP:**
+
+| Capability group | Flags / issues | Reason |
+| --- | --- | --- |
+| Study material | `tafsir`, `wordByWord`; #80/#90 | Explicit #93 non-goal; rights pending (#9) |
+| Social OAuth | `authGoogle`, `authMicrosoft`, `authFacebook` | Not in the ADR-014 launch selection; separate approval required |
+| Post-MVP public pages | `pageSponsor`, `pageCareers`, `pageInternships`, `pageChangelog`; #58/#59 | Outside MVP scope |
+| Analytics | `analytics`; #106 | Not an MVP dependency; owner/privacy review required |
+| Session/device management | #101 | Phase 4; no invented session inventory or global-revocation claim |
+| Learning implementation | #85 | Blocked by #60–#62 and #82–#83 |
+| Page-accurate 604-page Mushaf | #12 | Explicitly deferred |
+
+`apps/web/src/lib/feature-readiness.test.ts` fails if this section or [FEATURE_READINESS.md](FEATURE_READINESS.md) loses a registered flag or the protected-capability boundary.
 
 ---
 

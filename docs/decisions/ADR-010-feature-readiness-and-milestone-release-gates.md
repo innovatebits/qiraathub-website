@@ -45,4 +45,5 @@ Closing an implementation issue is not equivalent to accepting a feature for pro
 - ADR-008 — Phase-based roadmap and issue governance.
 - ADR-009 — MVP-first release milestone and no developer-tools product scope.
 - Issues #20, #73, #74, #93 and #94.
+- [Feature readiness and enablement record](../FEATURE_READINESS.md).
 - docs/PRODUCT_ROADMAP.md
