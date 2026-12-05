@@ -1,40 +1,45 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T00:25:00",
+  "generatedAt": "2026-12-06T03:08:05+05:30",
   "title": "Design System: Qiraat Hub",
   "extensions": {
     "colorMeta": {
-      "brand": {"role": "primary", "displayName": "Ballpoint Blue", "canonical": "#234f67", "tonalRamp": ["#0C1C24", "#132B39", "#1A3B4D", "#234F67", "#4F7285", "#7B95A4", "#A7B9C2", "#DEE5E8"]},
-      "page": {"role": "neutral", "displayName": "Cool Page", "canonical": "#f4f6f5", "tonalRamp": ["#555656", "#868787", "#B7B8B8", "#F4F6F5", "#F6F8F7", "#F8FAF9", "#FBFBFB", "#FDFEFE"]},
-      "paper": {"role": "neutral", "displayName": "Inlay Paper", "canonical": "#fbfaf6", "tonalRamp": ["#585856", "#8A8A87", "#BCBCB8", "#FBFAF6", "#FCFBF8", "#FDFCFA", "#FDFDFB", "#FEFEFE"]},
-      "surface": {"role": "neutral", "displayName": "White Surface", "canonical": "#ffffff", "tonalRamp": ["#595959", "#8C8C8C", "#BFBFBF", "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF"]},
-      "ink": {"role": "neutral", "displayName": "Deep Ink", "canonical": "#1c2e37", "tonalRamp": ["#0A1013", "#0F191E", "#152229", "#1C2E37", "#49585F", "#778287", "#A4ABAF", "#DDE0E1"]},
-      "muted": {"role": "neutral", "displayName": "Graphite Muted", "canonical": "#596c74", "tonalRamp": ["#1F2629", "#313B40", "#435157", "#596C74", "#7A8990", "#9BA7AC", "#BDC4C7", "#E6E9EA"]},
-      "accent": {"role": "tertiary", "displayName": "Oxide Marker", "canonical": "#a94f3d", "tonalRamp": ["#3B1C15", "#5D2B22", "#7F3B2E", "#A94F3D", "#BA7264", "#CB958B", "#DDB9B1", "#F2E5E2"]},
+      "brand": {"role": "primary", "displayName": "Deep Forest", "canonical": "#123d32", "tonalRamp": ["#07150F", "#0B281F", "#0E3228", "#123D32", "#3E6658", "#6C8A7E", "#9FB2A8", "#DDE7E1"]},
+      "page": {"role": "neutral", "displayName": "Warm Page", "canonical": "#f5f2e8", "tonalRamp": ["#59574E", "#88846E", "#B6B19A", "#F5F2E8", "#F7F4EB", "#F9F7F1", "#FCFBF7", "#FEFDFB"]},
+      "paper": {"role": "neutral", "displayName": "Workbook Paper", "canonical": "#fbf8ef", "tonalRamp": ["#58564D", "#898575", "#BBB69F", "#FBF8EF", "#FCFAF2", "#FCFBF6", "#FDFCF9", "#FEFDFC"]},
+      "surface": {"role": "neutral", "displayName": "Warm Surface", "canonical": "#fffefa", "tonalRamp": ["#595952", "#898980", "#BBBBAF", "#FFFEFA", "#FFFDFB", "#FFFDFC", "#FFFFFD", "#FFFFFF"]},
+      "ink": {"role": "neutral", "displayName": "Forest Ink", "canonical": "#23332c", "tonalRamp": ["#0B100E", "#121C17", "#1B2821", "#23332C", "#516157", "#7D8982", "#AAB1AC", "#DFE3E0"]},
+      "muted": {"role": "neutral", "displayName": "Moss Muted", "canonical": "#53665b", "tonalRamp": ["#1B211E", "#304039", "#41534A", "#53665B", "#73867C", "#94A49C", "#B6C0BA", "#E5E9E7"]},
+      "accent": {"role": "secondary", "displayName": "Muted Gold", "canonical": "#81672f", "tonalRamp": ["#2E2511", "#4C3C1E", "#665229", "#81672F", "#9C8655", "#B7A57D", "#D2C7A7", "#F1EDE1"]},
       "danger": {"role": "tertiary", "displayName": "Deletion Red", "canonical": "#9a3329", "tonalRamp": ["#36120E", "#551C17", "#74261F", "#9A3329", "#AE5C54", "#C2857F", "#D7ADA9", "#F0E0DF"]},
-      "line": {"role": "neutral", "displayName": "Rule", "canonical": "#d6e0e3", "tonalRamp": ["#4B4E4F", "#767B7D", "#A0A8AA", "#D6E0E3", "#DEE6E9", "#E6ECEE", "#EFF3F4", "#F9FAFB"]},
-      "line-strong": {"role": "neutral", "displayName": "Strong Rule", "canonical": "#b7c8ce", "tonalRamp": ["#404648", "#656E71", "#89969A", "#B7C8CE", "#C5D3D8", "#D4DEE2", "#E2E9EB", "#F4F7F8"]},
-      "tint": {"role": "neutral", "displayName": "Blue Tint", "canonical": "#e8eef0", "tonalRamp": ["#515354", "#808384", "#AEB2B4", "#E8EEF0", "#EDF1F3", "#F1F5F6", "#F6F8F9", "#FCFCFD"]},
-      "selection": {"role": "neutral", "displayName": "Selection Mist", "canonical": "#c9dce5", "tonalRamp": ["#464D50", "#6F797E", "#97A5AC", "#C9DCE5", "#D4E3EA", "#DFEAEF", "#E9F1F5", "#F7FAFB"]},
-      "glass": {"role": "neutral", "displayName": "Sticky Header Glass", "canonical": "rgb(248 250 249 / 92%)", "tonalRamp": ["#575857", "#888A89", "#BABDBB", "#F8FAF9", "#F9FBFA", "#FBFCFC", "#FCFDFC", "#FEFEFE"]}
+      "line": {"role": "neutral", "displayName": "Paper Rule", "canonical": "#ded8c4", "tonalRamp": ["#55524A", "#858174", "#B5B09F", "#DED8C4", "#E4DFCD", "#EAE6DB", "#F2EFE7", "#FAF9F5"]},
+      "line-strong": {"role": "neutral", "displayName": "Strong Paper Rule", "canonical": "#b5aa88", "tonalRamp": ["#403D33", "#686248", "#8D8768", "#B5AA88", "#C3BA9D", "#D1CAB2", "#DFDAC7", "#F2EFE6"]},
+      "tint": {"role": "neutral", "displayName": "Sage Tint", "canonical": "#e8eee8", "tonalRamp": ["#4F534F", "#7E847F", "#ACB2AD", "#E8EEE8", "#EDF2EC", "#F2F5F1", "#F7F9F7", "#FCFDFB"]},
+      "selection": {"role": "neutral", "displayName": "Soft Selection", "canonical": "#d8dfcd", "tonalRamp": ["#50534C", "#7B806A", "#A7AE91", "#D8DFCD", "#DFE5D6", "#E7ECDF", "#EFF2EA", "#F7F9F5"]},
+      "gold": {"role": "secondary", "displayName": "Workbook Gold", "canonical": "#d9c27f", "tonalRamp": ["#4D4228", "#716139", "#97864F", "#D9C27F", "#E0CD96", "#E7D8AD", "#EFE4C5", "#F8F3E4"]},
+      "gold-hover": {"role": "secondary", "displayName": "Gold Highlight", "canonical": "#e8d69e", "tonalRamp": ["#58503A", "#81795A", "#AAA07A", "#E8D69E", "#ECDDAF", "#F0E5BF", "#F5EDCF", "#FAF7EA"]},
+      "glass": {"role": "neutral", "displayName": "Header Glass", "canonical": "rgb(251 248 239 / 92%)", "tonalRamp": ["#58564D", "#89866F", "#BBB8A5", "#FBF8EF", "#FCFAF3", "#FCFBF7", "#FDFCF9", "#FEFDFC"]}
     },
     "typographyMeta": {
-      "display": {"displayName": "Printed Display", "purpose": "Home statement and route-level headings."},
-      "body": {"displayName": "Working Text", "purpose": "Interface copy and long-form reading support."},
-      "arabic": {"displayName": "Arabic Reading", "purpose": "Verified Quran text with independent sizing and line-height."}
+      "display": {"displayName": "Workbook Display", "purpose": "The homepage promise and major route statements."},
+      "headline": {"displayName": "Section Headline", "purpose": "Route and section headings."},
+      "body": {"displayName": "Workbook Text", "purpose": "Interface copy, explanations, and compact metadata."},
+      "arabic": {"displayName": "Arabic Reading", "purpose": "Verified Quran text with independent font and size preferences."}
     },
     "shadows": [
-      {"name": "action-lift", "value": "0 5px 12px rgb(20 49 65 / 14%)", "purpose": "Resting primary action depth."},
-      {"name": "action-hover", "value": "0 7px 14px rgb(20 49 65 / 18%)", "purpose": "A small hover response for primary actions."},
-      {"name": "audio-pressed", "value": "inset 0 1px 3px rgb(28 54 68 / 14%)", "purpose": "Pressed state on actual audio controls."}
+      {"name": "workbook-lift", "value": "0 14px 32px rgb(18 61 50 / 10%)", "purpose": "Resting elevation for the home hero workbook panel."},
+      {"name": "primary-rest", "value": "0 5px 12px rgb(18 61 50 / 14%)", "purpose": "Standard primary action resting affordance."},
+      {"name": "primary-hover", "value": "0 7px 14px rgb(18 61 50 / 18%)", "purpose": "Modest primary action hover lift."},
+      {"name": "audio-pressed", "value": "inset 0 1px 3px rgb(28 54 68 / 14%)", "purpose": "Pressed state for native-style audio controls."}
     ],
     "motion": [
-      {"name": "control-state", "value": "140ms ease-out", "purpose": "Hover and press color/position transitions; content stays visible at rest."}
+      {"name": "control-state", "value": "140ms ease-out", "purpose": "Color, border, shadow, and 1px position transitions."}
     ],
     "breakpoints": [
       {"name": "mobile-stack", "value": "640px"},
       {"name": "navigation-inline", "value": "768px"},
-      {"name": "wide-index", "value": "1100px"}
+      {"name": "wide-index", "value": "1100px"},
+      {"name": "home-stack", "value": "900px"}
     ]
   },
   "components": [
@@ -42,83 +47,95 @@
       "name": "Primary Action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The main route or form submission action.",
-      "html": "<button class=ds-primary type=button>Read the Quran</button>",
-      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid var(--brand); border-radius: 10px; padding: 11px 18px; background: var(--brand); color: #ffffff; font: 650 0.9375rem 'Barlow Semi Condensed', Arial, sans-serif; box-shadow: 0 5px 12px rgb(20 49 65 / 14%); transition: background-color 140ms ease-out, box-shadow 140ms ease-out, transform 140ms ease-out; } .ds-primary:hover { background: #183e54; box-shadow: 0 7px 14px rgb(20 49 65 / 18%); transform: translateY(-1px); } .ds-primary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }"
+      "description": "The main guest reading or form submission action.",
+      "html": "<button class=\"ds-primary\" type=\"button\">Read the Quran</button>",
+      "css": ".ds-primary { display:inline-flex; align-items:center; justify-content:center; min-height:46px; border:1px solid var(--brand); border-radius:10px; padding:11px 18px; background:var(--brand); color:#fff; font:650 0.9375rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:none; box-shadow:0 5px 12px rgb(18 61 50 / 14%); transition:background-color 140ms ease-out,box-shadow 140ms ease-out,transform 140ms ease-out; } .ds-primary:hover { background:#0e342b; box-shadow:0 7px 14px rgb(18 61 50 / 18%); transform:translateY(-1px); } .ds-primary:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
+    },
+    {
+      "name": "Primary Action on Green",
+      "kind": "button",
+      "refersTo": "button-primary-on-green",
+      "description": "The guest CTA displayed inside the deep-green homepage panel.",
+      "html": "<button class=\"ds-primary-green\" type=\"button\">Read the Quran</button>",
+      "css": ".ds-primary-green { display:inline-flex; align-items:center; justify-content:center; min-height:46px; border:1px solid var(--paper); border-radius:10px; padding:11px 18px; background:var(--paper); color:var(--brand); font:650 0.9375rem 'Barlow Semi Condensed',Arial,sans-serif; box-shadow:0 5px 12px rgb(0 0 0 / 14%); transition:background-color 140ms ease-out,box-shadow 140ms ease-out; } .ds-primary-green:hover { background:#f0e8d2; box-shadow:0 7px 14px rgb(0 0 0 / 18%); } .ds-primary-green:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
     },
     {
       "name": "Secondary Action",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "A lower-emphasis action that preserves a clear boundary.",
-      "html": "<a class=ds-secondary href=/quran>Continue reading as guest</a>",
-      "css": ".ds-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; border: 1px solid var(--line-strong); border-radius: 9px; padding: 9px 14px; color: var(--brand); background: var(--surface); font: 600 0.875rem 'Barlow Semi Condensed', Arial, sans-serif; text-decoration: none; transition: background-color 140ms ease-out, border-color 140ms ease-out; } .ds-secondary:hover { border-color: var(--brand); background: var(--tint); } .ds-secondary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }"
+      "description": "A lower-emphasis reading or settings action.",
+      "html": "<a class=\"ds-secondary\" href=\"/quran\">Read the Quran</a>",
+      "css": ".ds-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:42px; border:1px solid var(--line-strong); border-radius:9px; padding:9px 14px; background:var(--surface); color:var(--brand); font:600 0.875rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:none; transition:background-color 140ms ease-out,border-color 140ms ease-out; } .ds-secondary:hover { border-color:var(--brand); background:var(--tint); } .ds-secondary:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
     },
     {
-      "name": "Destructive Action",
+      "name": "Workbook Learning Action",
       "kind": "button",
-      "refersTo": "button-danger",
-      "description": "A clearly differentiated, destructive account action.",
-      "html": "<button class=ds-danger type=button>Delete account</button>",
-      "css": ".ds-danger { min-height: 46px; border: 1px solid var(--danger); border-radius: 10px; padding: 11px 18px; background: var(--danger); color: #ffffff; font: 650 0.9375rem 'Barlow Semi Condensed', Arial, sans-serif; box-shadow: 0 5px 12px rgb(68 20 17 / 14%); transition: background-color 140ms ease-out, box-shadow 140ms ease-out, transform 140ms ease-out; } .ds-danger:hover { background: #7f291f; box-shadow: 0 7px 14px rgb(68 20 17 / 18%); transform: translateY(-1px); } .ds-danger:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }"
+      "refersTo": "button-learning",
+      "description": "Optional gold learning action, shown only when an approved destination exists.",
+      "html": "<a class=\"ds-learning\" href=\"#\">Start learning</a>",
+      "css": ".ds-learning { display:inline-flex; align-items:center; justify-content:center; min-height:44px; border:1px solid var(--gold); border-radius:0; padding:10px 16px; background:var(--gold); color:var(--ink); font:650 0.9375rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:none; transition:background-color 140ms ease-out,border-color 140ms ease-out; } .ds-learning:hover { border-color:var(--gold-hover); background:var(--gold-hover); } .ds-learning:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
     },
     {
       "name": "Sticky Navigation",
       "kind": "nav",
       "refersTo": "site-header",
-      "description": "Persistent app destinations that remain legible over scrolling content.",
-      "html": "<nav class=ds-nav aria-label='Main navigation'><a class=ds-nav-link aria-current=page href=/quran>Quran</a><a class=ds-nav-link href=/juz>Browse by Juz</a><a class=ds-nav-link href=/search>Search</a></nav>",
-      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } .ds-nav-link { border-radius: 8px; padding: 8px 11px; color: var(--muted); font: 400 0.875rem 'Barlow Semi Condensed', Arial, sans-serif; text-decoration: none; } .ds-nav-link:hover, .ds-nav-link[aria-current=page] { background: var(--tint); color: var(--brand); } .ds-nav-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }"
-    },
-    {
-      "name": "Search Field",
-      "kind": "input",
-      "refersTo": "search-input",
-      "description": "A readable text-search field with a visible keyboard focus state.",
-      "html": "<input class=ds-search type=search aria-label='Search Arabic or English text' placeholder='Search the Quran'>",
-      "css": ".ds-search { width: 100%; min-width: 0; min-height: 46px; border: 1px solid var(--line-strong); border-radius: 9px; padding: 10px 14px; background: var(--surface); color: var(--ink); font: 400 0.9375rem 'Barlow Semi Condensed', Arial, sans-serif; caret-color: var(--accent); } .ds-search::placeholder { color: var(--muted); opacity: 1; } .ds-search:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }"
+      "description": "Persistent warm-ivory navigation with deep-green destinations.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-nav-link\" href=\"/quran\">Quran</a><a class=\"ds-nav-link\" href=\"/juz\">Browse by Juz</a></nav>",
+      "css": ".ds-nav { display:flex; flex-wrap:wrap; gap:4px; padding:8px; background:var(--glass); backdrop-filter:blur(14px); } .ds-nav-link { border-radius:8px; padding:8px 11px; color:var(--muted); font:400 0.875rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:none; } .ds-nav-link:hover { background:var(--tint); color:var(--brand); } .ds-nav-link:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
     },
     {
       "name": "Surah Index Row",
       "kind": "custom",
       "refersTo": "surah-index-link",
-      "description": "A numbered, low-chrome index row that opens the existing reader route.",
-      "html": "<a class=ds-surah href=/surah/1><span class=ds-number>1</span><span><strong>Al-Fātiĥah</strong><small>7 ayahs</small></span></a>",
-      "css": ".ds-surah { display: flex; min-height: 68px; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); padding: 11px 10px; color: var(--ink); text-decoration: none; } .ds-surah:hover { background: var(--paper); } .ds-surah:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .ds-number { width: 34px; color: var(--accent); font-variant-numeric: tabular-nums; } .ds-surah strong, .ds-surah small { display: block; } .ds-surah strong { color: var(--brand); font-weight: 650; } .ds-surah small { margin-top: 3px; color: var(--muted); }"
+      "description": "A real, three-column Surah index row used in the homepage index.",
+      "html": "<a class=\"ds-surah\" href=\"/surah/1\"><span class=\"ds-number\">1</span><span class=\"ds-name\">Al-Fātiĥah</span><span class=\"ds-count\">7 ayahs</span></a>",
+      "css": ".ds-surah { display:grid; grid-template-columns:2rem minmax(0,1fr) auto; align-items:center; gap:12px; min-height:58px; border-bottom:1px solid var(--line); padding:8px 2px; color:var(--ink); text-decoration:none; } .ds-surah:hover .ds-name { color:var(--brand); text-decoration:underline; text-underline-offset:4px; } .ds-surah:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; } .ds-number { color:var(--accent); font-size:0.875rem; font-variant-numeric:tabular-nums; font-weight:700; } .ds-name { min-width:0; font-weight:650; } .ds-count { color:var(--muted); font-size:0.8125rem; font-variant-numeric:tabular-nums; white-space:nowrap; }"
     },
     {
-      "name": "Quick Recitation",
-      "kind": "custom",
-      "refersTo": "audio-player",
-      "description": "The selected ayah and existing recitation controls stay together.",
-      "html": "<section class=ds-player><div class=ds-player-heading><h2>Start with Al-Fātiĥah</h2><span>Ayah 1 of 7</span></div><progress aria-label='Selected ayah position' value=1 max=7></progress><button class=ds-player-button type=button>Next ayah</button></section>",
-      "css": ".ds-player { border: 1px solid var(--line-strong); border-radius: 14px; padding: 20px; background: var(--paper); color: var(--ink); } .ds-player-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; } .ds-player-heading h2 { margin: 0; color: var(--brand); font: 650 1.1rem 'Barlow Semi Condensed', Arial, sans-serif; } .ds-player-heading span { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; } .ds-player progress { display: block; width: 100%; height: 7px; border: 0; border-radius: 999px; background: var(--line); color: var(--accent); } .ds-player-button { min-height: 42px; border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 13px; background: var(--surface); color: var(--brand); box-shadow: 0 2px 0 rgb(28 54 68 / 12%); } .ds-player-button:active { box-shadow: inset 0 1px 3px rgb(28 54 68 / 14%); } .ds-player-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }"
+      "name": "Juz Workbook Card",
+      "kind": "card",
+      "refersTo": "juz-card",
+      "description": "A low-chrome ruled entry into the 30 Juz divisions.",
+      "html": "<article class=\"ds-juz\"><h3>Browse by Juz</h3><p>Choose one of the Quran's 30 reading divisions.</p><a href=\"/juz\">Explore the 30 Juz</a></article>",
+      "css": ".ds-juz { display:flex; min-height:190px; flex-direction:column; align-items:flex-start; width:min(100%,38rem); border:1px solid var(--line-strong); padding:30px; background:var(--tint); } .ds-juz h2 { margin:0; color:var(--brand); font:650 1.125rem 'Barlow Semi Condensed',Arial,sans-serif; } .ds-juz p { max-width:48ch; margin:10px 0 0; color:var(--muted); line-height:1.65; } .ds-juz a { margin-top:auto; min-height:40px; padding-top:14px; color:var(--brand); font:650 0.875rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:underline; text-underline-offset:4px; } .ds-juz a:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "A warm-surface text-search field with visible keyboard focus.",
+      "html": "<input class=\"ds-search\" type=\"search\" aria-label=\"Search Arabic or English text\" placeholder=\"Search the Quran\">",
+      "css": ".ds-search { width:100%; min-width:0; min-height:46px; border:1px solid var(--line-strong); border-radius:9px; padding:10px 14px; background:var(--surface); color:var(--ink); font:400 0.9375rem 'Barlow Semi Condensed',Arial,sans-serif; caret-color:var(--accent); } .ds-search::placeholder { color:var(--muted); opacity:1; } .ds-search:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Recitation Notes Reading Room",
-    "overview": "Qiraat Hub is a working Quran reader for a global audience and recurring daily use. Its visual voice borrows the clarity of a printed listening edition: blue ink establishes the working frame, fine rules organize source context, and one oxide marker identifies the ayah currently in focus. Arabic text remains the subject, not a decorative texture.\n\nThe requested visual idioms are applied by task inside one system: minimalism protects long-form Quran text; Bento grids organize discovery; Spatial UI groups recitation and source notes with their passage; skeuomorphic, neomorphic, and claymorphic depth belongs to real audio controls; glass and Liquid Glass are limited to functional sticky navigation; Brutalist and Maximalist contrast and density appear only in non-scripture discovery areas. No surface wears all ten styles at once.",
+    "northStar": "The Grounded Quran Workbook",
+    "overview": "Qiraat Hub presents Quran reading as an immediately usable, adult-facing workbook: warm ivory grounds, deep-green working columns, fine paper rules, and restrained muted-gold marks organize the page without turning scripture into decoration. The homepage is guest-first. The promise, public reading action, and real Surah index establish the task before account or learning features.\n\nThe Latin interface uses Barlow Semi Condensed with an attentive, printed-study rhythm. Arabic reading remains a separate high-legibility typographic system. The overall form is structured and open: ruled rows, restrained containers, and one strong green field on the first viewport. The user sees the same working vocabulary in navigation, indexes, recitation, source notes, and the reader.",
     "keyCharacteristics": [
-      "Cool, light reading grounds with ink-blue navigation and one warm active-state accent.",
-      "Self-hosted Barlow Semi Condensed for interface hierarchy; a dedicated Arabic-capable serif fallback for Quran text.",
-      "Structured, responsive indexes; contextual audio and rights information; no fabricated reading history."
+      "Warm ivory and paper surfaces with deep-green ink and muted-gold functional accents.",
+      "Guest-first reading action, followed by a real first-three-Surah index and Juz entry.",
+      "Ruled, low-chrome workbook structure; restrained radius and minimal elevation.",
+      "Independent Arabic typography preserved across the Quran reader."
     ],
     "rules": [
-      {"name": "The One Marker Rule", "body": "Red signals a real state or a concise source label; it does not color scripture for emphasis.", "section": "colors"},
-      {"name": "The Two-Script Rule", "body": "Latin interface type never determines the size or fallback of Arabic Quran text.", "section": "typography"},
-      {"name": "The Functional Glass Rule", "body": "Blur belongs only to a surface that stays over moving content; do not use it as page decoration.", "section": "elevation"}
+      {"name": "The Guest-First Color Rule", "body": "Deep green is the strong working field and primary navigation color; gold and muted-gold accents assist, never replace, the reading action or scripture.", "section": "colors"},
+      {"name": "The Two-Script Rule", "body": "Interface typography never sets the Arabic Quran face, size, or language direction.", "section": "typography"},
+      {"name": "The First-View Rule", "body": "The first viewport presents the guest reading promise and real first-three-Surah metadata without requiring account, learning, or browser state.", "section": "layout"},
+      {"name": "The Depth Is Functional Rule", "body": "Elevation communicates an action or contained control; it is not used to make paper areas look theatrical.", "section": "elevation"}
     ],
     "dos": [
-      "Do keep public reading, searching, browsing, and listening available without signing in.",
-      "Do keep source and rights notes close to the specific Quran edition or recitation.",
-      "Do use the visual idioms only where their affordance supports the task, within this one palette and component language.",
-      "Do keep the Arabic type stack and user-adjustable size independent from the Latin interface type."
+      "Do keep public reading, search, Surah browsing, Juz browsing, and listening available without an account.",
+      "Do give the deep-green guest-reading action the strongest immediate position on the homepage.",
+      "Do use data-backed Surah names, counts, and routes; keep Arabic scripture independent and source-reviewed.",
+      "Do keep the Arabic Naskh/Amiri fallback and comfortable or large reader size independent from Latin interface type.",
+      "Do use ruled rows and low-chrome panels to organize indexes and explanations."
     ],
     "donts": [
-      "Don't invent Quran text, progress, recent listening, resource rights, or available audio states.",
-      "Don't place account-bound personal actions ahead of public reading and recitation.",
-      "Don't mix all ten requested aesthetics on one surface or apply glass and tactile depth as decoration.",
-      "Don't use a generative or geometric approximation as Quran text or as a source illustration."
+      "Don't fabricate Surah text, Arabic decoration, listening progress, reading history, learning availability, or resource rights.",
+      "Don't place account-bound actions above guest reading or imply a learning journey is available when no approved destination exists.",
+      "Don't replace the deep-green and warm-ivory palette with the former cool blue-paper system.",
+      "Don't introduce hard offset shadows, glass page decoration, or decorative scripture-generated imagery.",
+      "Don't change Quran reader behavior or make the reader appearance control Arabic text selection."
     ]
   }
 }

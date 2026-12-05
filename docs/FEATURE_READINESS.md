@@ -123,6 +123,8 @@ These surfaces must not be hidden behind sign-in, email delivery, CAPTCHA or an 
 | Post-MVP public pages | `pageSponsor`, `pageCareers`, `pageInternships`, `pageChangelog` | Implemented, not verified | #71 | Post-MVP | Deferred — outside MVP (#93) |
 | Analytics | `analytics` | Implemented, not verified | #65 | Post-MVP | Deferred — #106 approval and privacy review; not an MVP dependency |
 
+**Homepage sections (#110):** The guest-first redesign has passed its local automated checks, but its lifecycle remains **Implemented, not verified** and all optional homepage flags remain disabled. Evidence is recorded in `apps/web/.impeccable/surfaces/src-app-page-tsx.md`: 40 unit-test files / 166 tests, lint, typecheck, 43 Playwright E2E tests, and the repository build passed. Native browser zoom and screen-reader acceptance remain pending because the Mac mini test helper was unavailable. Do not promote or enable homepage sections on this evidence alone; approved destinations, companion rights, account/profile readiness and the remaining accessibility acceptance are still required.
+
 The exact MVP-enabled/disabled split is repeated in [MVP_SCOPE.md](MVP_SCOPE.md#d-mvp-enabled-feature-set-and-explicitly-disabled-capabilities). Any change to this table requires an owner-approved readiness review and evidence in #94 and #74.
 
 ---

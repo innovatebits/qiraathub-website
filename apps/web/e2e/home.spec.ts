@@ -6,25 +6,71 @@ test("home page leads with guest Quran reading", async ({ page }) => {
   await expect(page).toHaveTitle(/Qiraat Hub/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Read the Quran without an account.",
+    "Read the Quran in Arabic without an account. Browse by Surah or Juz.",
   );
-  await expect(page.getByRole("heading", { name: "Begin your Quran journey" })).toBeVisible();
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+    "content",
+    "Read the Quran in Arabic without an account. Browse by Surah or Juz.",
+  );
+  const canonicalHref = await page.locator('link[rel="canonical"]').getAttribute("href");
+  expect(canonicalHref).not.toBeNull();
+  expect(new URL(canonicalHref ?? "", page.url()).pathname).toBe("/");
+  await expect(page.getByRole("heading", { name: "Read the Quran. Learn at your own pace." })).toBeVisible();
   await expect(page.getByText("No account required. Start reading immediately.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Read the Quran" })).toHaveAttribute("href", "/quran");
-  await expect(page.getByRole("heading", { name: "The Quran, ready when you are" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Choose a Surah" })).toBeVisible();
+  await expect(page.locator('a[href="/surah/1"]')).toBeVisible();
+  await expect(page.getByRole("link", { name: "Surah 1: Al-Fātiĥah 7 ayahs" })).toBeVisible();
   await expect(page.getByRole("link", { name: "All 114 surahs" })).toHaveAttribute("href", "/quran");
   await expect(page.getByRole("link", { name: "Explore the 30 Juz" })).toHaveAttribute("href", "/juz");
-  await expect(page.getByRole("link", { name: /Open the first surah/ })).toHaveAttribute("href", "/surah/1");
+  await expect(page.getByRole("heading", { name: "Explore the Quran" })).toBeVisible();
+
+  await page.getByRole("link", { name: "Read the Quran" }).click();
+  await expect(page).toHaveURL(/\/quran$/);
+  await expect(page.getByRole("heading", { name: "The Quran" })).toBeVisible();
+
+  await page.goto("/");
+  await page.locator('a[href="/surah/1"]').click();
+  await expect(page).toHaveURL(/\/surah\/1$/);
+  await expect(page.getByRole("heading", { name: "Al-Fātiĥah" })).toBeVisible();
+
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore the 30 Juz" }).click();
+  await expect(page).toHaveURL(/\/juz$/);
 });
 
 test("home page keeps optional sections hidden until their flags and dependencies are approved", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("link", { name: "Start learning" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Learn at your own pace" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Learn at your own pace", exact: true })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Arabic first. Meaning alongside." })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Keep your place, when you want to" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Continue reading" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Read first. Add only what is ready." })).toHaveCount(0);
+});
+
+test("home page reflows at narrow mobile width and keeps keyboard focus visible", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  await expect(page.getByRole("heading", { name: "Read the Quran. Learn at your own pace." })).toBeVisible();
+  const stackedIndex = await page.evaluate(() => {
+    const copy = document.querySelector(".home-hero__copy")?.getBoundingClientRect();
+    const index = document.querySelector(".home-hero__index")?.getBoundingClientRect();
+    return { copyBottom: copy?.bottom ?? 0, indexTop: index?.top ?? 0 };
+  });
+  expect(stackedIndex.indexTop).toBeGreaterThanOrEqual(stackedIndex.copyBottom);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
+
+  await page.keyboard.press("Tab");
+  const focusState = await page.evaluate(() => ({
+    href: document.activeElement?.getAttribute("href"),
+    outlineStyle: document.activeElement ? getComputedStyle(document.activeElement).outlineStyle : "none",
+  }));
+  expect(focusState.href).toBe("#main-content");
+  expect(focusState.outlineStyle).not.toBe("none");
 });
 
 test("home page hides recitation until its flag and rights are cleared", async ({ page }) => {

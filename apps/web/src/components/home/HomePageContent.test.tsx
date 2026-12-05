@@ -29,12 +29,13 @@ describe("HomePageContent", () => {
   it("keeps the guest reading entry points available when every optional flag is off", () => {
     const markup = render();
 
-    expect(markup).toContain("Begin your Quran journey");
+    expect(markup).toContain("Read the Quran. Learn at your own pace.");
     expect(markup).toContain("No account required. Start reading immediately.");
     expect(markup).toContain('href="/quran"');
     expect(markup).toContain('href="/surah/1"');
     expect(markup).toContain('href="/surah/2"');
     expect(markup).toContain('href="/surah/3"');
+    expect(markup).toContain("Surah 1:");
     expect(markup).toContain('href="/juz"');
     expect(markup).toContain("Al-Fātiĥah");
     expect(markup).toContain("All 114 surahs");
@@ -44,10 +45,9 @@ describe("HomePageContent", () => {
     const markup = render();
 
     expect(markup).not.toContain("Start learning");
-    expect(markup).not.toContain("Learn at your own pace");
     expect(markup).not.toContain("Arabic first. Meaning alongside.");
-    expect(markup).not.toContain("Keep your place");
-    expect(markup).not.toContain("Our approach");
+    expect(markup).not.toContain("Continue reading");
+    expect(markup).not.toContain("Read first. Add only what is ready.");
     expect(markup).not.toContain("Ayah recitation");
   });
 
@@ -60,11 +60,11 @@ describe("HomePageContent", () => {
   it("does not advertise learning until an approved destination exists", () => {
     const flagOnly = render({ homeLearningPaths: "true" });
     expect(flagOnly).not.toContain("Start learning");
-    expect(flagOnly).not.toContain("Learn at your own pace");
+    expect(flagOnly).not.toContain("Learning starting points");
 
     const withDestination = render({ homeLearningPaths: "true" }, learningEntry);
     expect(withDestination).toContain("Start learning");
-    expect(withDestination).toContain("Learn at your own pace");
+    expect(withDestination).toContain("Learning starting points");
     expect(withDestination).toContain("I am new to Arabic");
     expect(withDestination).toContain('href="/learn"');
   });
@@ -94,37 +94,20 @@ describe("HomePageContent", () => {
     expect(markup).not.toContain("<h3>Translation</h3>");
   });
 
-  it("gates the personalization prompt behind its flag and available account features", () => {
-    expect(
-      render({
-        homePersonalization: "true",
-        accountProfile: "true",
-        authEmailOtp: "true",
-        readerPreferences: "true",
-      }),
-    ).not.toContain("Keep your place");
-
-    expect(
-      render({
-        accountProfile: "true",
-        authEmailOtp: "true",
-        readingProgress: "true",
-      }),
-    ).not.toContain("Keep your place");
-
+  it("does not imply a saved position from enabled personalization flags alone", () => {
     const markup = render({
       homePersonalization: "true",
       accountProfile: "true",
       authEmailOtp: "true",
       readingProgress: "true",
     });
-    expect(markup).toContain("Keep your place, when you want to");
-    expect(markup).toContain('href="/sign-in"');
-    expect(markup).toContain("Continue as guest");
+    expect(markup).not.toContain("Continue reading");
+    expect(markup).not.toContain("reading position");
+    expect(markup).not.toContain('href="/sign-in"');
   });
 
   it("renders the approach section only when trust content is enabled", () => {
-    expect(render()).not.toContain("Read first. Add only what is ready.");
+    expect(render()).not.toContain("Guest reading stays open");
 
     const markup = render({ homeTrustContent: "true" });
     expect(markup).toContain("Read first. Add only what is ready.");
