@@ -36,7 +36,7 @@ Qira'at is future specialist exploration only. Reciter selection/audio playback 
 | Deferred | Explicitly not part of current release sequence |
 | Future exploration | Discovery only; no delivery commitment |
 
-The README and implementation roadmap describe substantial existing functionality. Do not assume that README statements alone prove implementation or release readiness. Issue #73 is the authoritative capability audit against current main.
+The README and implementation roadmap describe substantial existing functionality. Do not assume that README statements alone prove implementation or release readiness. Issue #73 is the authoritative capability audit against current main; its evidence record is [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
 
 ## 3. Release milestone and product phases
 
