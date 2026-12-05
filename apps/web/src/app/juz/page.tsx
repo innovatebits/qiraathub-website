@@ -6,7 +6,7 @@ import { getSurahIndex } from "@qiraathub/quran-data/reader";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Browse by Juz · Qiraat Hub",
+  title: "Browse by Juz",
   description: "Browse the Quran by its 30 Juz reading divisions and open any Juz in the public reader.",
 };
 

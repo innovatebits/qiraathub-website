@@ -1,6 +1,37 @@
 import { describe, expect, it } from "vitest";
+import manifest from "../app/manifest";
 import { buildFeatureFlags } from "./features";
-import { footerNav, primaryNav, resolveSiteUrl, siteConfig, visibleLinks } from "./site-config";
+import { defaultOpenGraph } from "./seo";
+import { buildContactEmail, footerNav, primaryNav, resolveSiteUrl, siteConfig, siteDomain, visibleLinks } from "./site-config";
+
+describe("site identity", () => {
+  it("exposes one typed identity model and derives the canonical domain", () => {
+    expect(siteConfig.name).toBeTruthy();
+    expect(siteConfig.shortName).toBeTruthy();
+    expect(siteConfig.compactName).toBeTruthy();
+    expect(siteConfig.tagline).toBe("Read and learn the Quran");
+    expect(siteDomain).toBe(new URL(siteConfig.defaultUrl).hostname);
+  });
+
+  it("derives purpose-specific contact emails from the canonical domain", () => {
+    expect(buildContactEmail("support")).toBe(`support@${siteDomain}`);
+    expect(buildContactEmail("privacy", "example.org")).toBe("privacy@example.org");
+    expect(() => buildContactEmail("")).toThrow();
+    expect(() => buildContactEmail("hello@example.org")).toThrow();
+  });
+
+  it("drives PWA manifest and Open Graph defaults from central config", () => {
+    const pwaManifest = manifest();
+    expect(pwaManifest.name).toBe(siteConfig.name);
+    expect(pwaManifest.short_name).toBe(siteConfig.shortName);
+    expect(pwaManifest.description).toBe(siteConfig.shortDescription);
+    expect(pwaManifest.id).toBe(siteConfig.appId);
+    expect(pwaManifest.lang).toBe(siteConfig.locale);
+
+    expect(defaultOpenGraph.siteName).toBe(siteConfig.name);
+    expect(defaultOpenGraph.locale).toBe(siteConfig.ogLocale);
+  });
+});
 
 describe("resolveSiteUrl", () => {
   it("falls back to the default for unset or invalid values", () => {

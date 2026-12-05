@@ -87,7 +87,7 @@ bun run db:test
 
 ## Public pages and flags
 
-Legal pages (`/privacy`, `/terms`, `/cookies`, `/disclaimer`) are always available. The other public pages are build-time flags that **default off** until you enable them: `NEXT_PUBLIC_FEATURE_PAGE_ABOUT`, `_FAQ`, `_CONTACT`, `_SPONSOR`, `_CAREERS`, `_INTERNSHIPS` and `_CHANGELOG`. A disabled page returns 404 and disappears from navigation and the sitemap. The central registry is `apps/web/src/lib/features.ts`; site identity and navigation are in `apps/web/src/lib/site-config.ts`; legal identity and contact addresses are in `apps/web/src/lib/legal-config.ts`.
+Legal pages (`/privacy`, `/terms`, `/cookies`, `/disclaimer`) are always available. The other public pages are build-time flags that **default off** until you enable them: `NEXT_PUBLIC_FEATURE_PAGE_ABOUT`, `_FAQ`, `_CONTACT`, `_SPONSOR`, `_CAREERS`, `_INTERNSHIPS` and `_CHANGELOG`. A disabled page returns 404 and disappears from navigation and the sitemap. The central registry is `apps/web/src/lib/features.ts`; product identity and navigation are centralized in `apps/web/src/lib/site-identity.ts` and `apps/web/src/lib/site-config.ts` (see [Brand identity & rename runbook](docs/BRAND_IDENTITY_AND_RENAME_RUNBOOK.md)); legal identity and derived contact addresses are in `apps/web/src/lib/legal-config.ts`.
 
 The contact form needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public build variable) and `TURNSTILE_SECRET_KEY` (a server-only Cloudflare Worker secret, never committed). Without the secret the form fails closed. Cloudflare Web Analytics runs only when its flag is on and a token is set.
 

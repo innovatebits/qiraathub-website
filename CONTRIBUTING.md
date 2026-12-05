@@ -47,6 +47,7 @@ If you changed anything under `supabase/`, also run `bunx supabase db reset`, `b
 - **Feature flags** are build-time `NEXT_PUBLIC_*` variables read as static `process.env.X` expressions and declared in `apps/web/src/lib/features.ts`. Optional capabilities default **off**; setting a flag does not override resource rights checks or release readiness. Core reading and the legal pages are never flags.
 - **Privacy and security:** protect personal tables with row level security, keep `SECURITY DEFINER` functions at `set search_path = ''`, never commit secrets, and never put secrets in `NEXT_PUBLIC_*`. Do not add trackers or cookies without updating the Privacy and Cookies pages.
 - **Content rights:** availability of a dataset or audio file is not a licence. Do not add content without recording its source, attribution and licence status (see `docs/CONTENT_RIGHTS_REGISTER.md`).
+- **Product identity:** all user-facing product name, tagline, and canonical domain references must consume `siteConfig` / `siteDomain` from `apps/web/src/lib/site-config.ts` (`site-identity.ts`), never hardcoded literals (enforced by `brand-audit.test.ts`; see `docs/BRAND_IDENTITY_AND_RENAME_RUNBOOK.md`).
 - **Copy and claims:** write user-facing text for readers, not developers. Do not add unverified claims about rights, compliance, pricing or features.
 - **Decisions:** significant choices are recorded as ADRs in `docs/decisions/README.md`.
 

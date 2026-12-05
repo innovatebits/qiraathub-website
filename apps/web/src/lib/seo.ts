@@ -11,7 +11,7 @@ export const noIndex: Metadata["robots"] = { index: false, follow: false };
 export const defaultOpenGraph: NonNullable<Metadata["openGraph"]> = {
   type: "website",
   siteName: siteConfig.name,
-  locale: "en_US",
+  locale: siteConfig.ogLocale,
   images: [{ url: siteConfig.ogImage.path, width: siteConfig.ogImage.width, height: siteConfig.ogImage.height, alt: siteConfig.name }],
 };
 
