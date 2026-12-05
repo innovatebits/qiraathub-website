@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { buildFeatureFlags } from "../../lib/features";
 import { getEnabledSocialAuthProviders, isSocialAuthProvider, socialAuthProviders } from "./providers";
 
 describe("social sign-in providers", () => {
@@ -10,12 +11,14 @@ describe("social sign-in providers", () => {
     ]);
   });
 
-  it("enables configured providers by default and rejects unknown identifiers", () => {
-    expect(getEnabledSocialAuthProviders().map(({ id }) => id)).toEqual(["google", "azure", "facebook"]);
-    expect(isSocialAuthProvider("google")).toBe(true);
-    expect(isSocialAuthProvider("azure")).toBe(true);
-    expect(isSocialAuthProvider("facebook")).toBe(true);
-    expect(isSocialAuthProvider("email")).toBe(false);
-    expect(isSocialAuthProvider("unknown")).toBe(false);
+  it("keeps social sign-in off by default and requires each provider flag explicitly", () => {
+    expect(getEnabledSocialAuthProviders()).toEqual([]);
+    const flags = buildFeatureFlags({ authGoogle: "true", authMicrosoft: "true" });
+    expect(getEnabledSocialAuthProviders(flags).map(({ id }) => id)).toEqual(["google", "azure"]);
+    expect(isSocialAuthProvider("google", flags)).toBe(true);
+    expect(isSocialAuthProvider("azure", flags)).toBe(true);
+    expect(isSocialAuthProvider("facebook", flags)).toBe(false);
+    expect(isSocialAuthProvider("email", flags)).toBe(false);
+    expect(isSocialAuthProvider("unknown", flags)).toBe(false);
   });
 });

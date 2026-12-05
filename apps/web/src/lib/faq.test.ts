@@ -12,8 +12,21 @@ describe("faq", () => {
     }
   });
 
-  it("shows every item when features are on", () => {
-    expect(getFaqItems(buildFeatureFlags({})).map((item) => item.id)).toEqual(faqItems.map((item) => item.id));
+  it("hides optional items by default and shows them only when their flags are enabled", () => {
+    expect(getFaqItems(buildFeatureFlags({})).map((item) => item.id)).toEqual([
+      "account-required",
+      "accuracy",
+      "rights",
+      "data",
+      "language",
+    ]);
+    const enabled = buildFeatureFlags({
+      accountProfile: "true",
+      offline: "true",
+      translations: "true",
+      audio: "true",
+    });
+    expect(getFaqItems(enabled).map((item) => item.id)).toEqual(faqItems.map((item) => item.id));
   });
 
   it("hides questions about disabled features", () => {

@@ -1,4 +1,4 @@
-import { isFeatureEnabled } from "../../lib/features";
+import { featureFlags, type FeatureFlags } from "../../lib/features";
 
 export const socialAuthProviders = [
   { id: "google", name: "Google", feature: "authGoogle" },
@@ -8,12 +8,15 @@ export const socialAuthProviders = [
 
 export type SocialAuthProvider = (typeof socialAuthProviders)[number]["id"];
 
-export function getEnabledSocialAuthProviders() {
-  return socialAuthProviders.filter(({ feature }) => isFeatureEnabled(feature));
+export function getEnabledSocialAuthProviders(flags: FeatureFlags = featureFlags) {
+  return socialAuthProviders.filter(({ feature }) => flags[feature]);
 }
 
-export function isSocialAuthProvider(value: string): value is SocialAuthProvider {
+export function isSocialAuthProvider(
+  value: string,
+  flags: FeatureFlags = featureFlags,
+): value is SocialAuthProvider {
   return socialAuthProviders.some(
-    (provider) => provider.id === value && isFeatureEnabled(provider.feature),
+    (provider) => provider.id === value && flags[provider.feature],
   );
 }

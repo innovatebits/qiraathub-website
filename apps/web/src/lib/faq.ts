@@ -1,4 +1,4 @@
-import { QURAN_AUDIO_RECITERS } from "@qiraathub/quran-data/audio";
+import { getStreamableQuranAudioReciters } from "@qiraathub/quran-data/audio";
 import { analyticsEnabled } from "./analytics-env";
 import { featureFlags, type FeatureFlag } from "./features";
 import { siteConfig } from "./site-config";
@@ -13,7 +13,9 @@ export type FaqItem = {
   link?: { href: string; label: string; requires?: readonly FeatureFlag[] };
 };
 
-const reciterNames = QURAN_AUDIO_RECITERS.map((reciter) => reciter.englishName).join(", ");
+const reciterNames = getStreamableQuranAudioReciters()
+  .map((reciter) => reciter.englishName)
+  .join(", ");
 
 /**
  * Answers describe current behaviour and must stay consistent with docs/product-scope.md,

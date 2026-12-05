@@ -14,6 +14,7 @@ import {
   QuranSurahMetadataSchema,
   QuranTafsirMetadataSchema,
   QuranWordByWordMetadataSchema,
+  isQuranContentDisplayPermitted,
   type QuranSource,
   type QuranTextResource,
 } from "./index";
@@ -141,7 +142,10 @@ export function getSurahIndex(): QuranSurahSummary[] {
   return corpus.surahs.map((surah) => getSurahSummary(surah.number)!);
 }
 
-export function getSurah(number: number): QuranReaderSurah | undefined {
+export function getSurah(
+  number: number,
+  options: { translations?: boolean; transliteration?: boolean } = {},
+): QuranReaderSurah | undefined {
   if (!Number.isInteger(number) || number < 1 || number > corpus.surahs.length) return undefined;
 
   const surah = corpus.surahs[number - 1];
@@ -150,6 +154,14 @@ export function getSurah(number: number): QuranReaderSurah | undefined {
 
   const translation = getResource(companions.translations, "saheeh-international");
   const transliteration = getResource(companions.transliterations, "english-transliteration-tajweed");
+  const showTranslation =
+    options.translations === true &&
+    translation !== undefined &&
+    isQuranContentDisplayPermitted(translation.source.rightsReview);
+  const showTransliteration =
+    options.transliteration === true &&
+    transliteration !== undefined &&
+    isQuranContentDisplayPermitted(transliteration.source.rightsReview);
 
   return {
     ...summary,
@@ -158,8 +170,8 @@ export function getSurah(number: number): QuranReaderSurah | undefined {
       return {
         number: ayah.number,
         textUthmani: ayah.textUthmani,
-        translation: translation?.verses[verseKey] ?? null,
-        transliteration: transliteration?.verses[verseKey] ?? null,
+        translation: showTranslation ? translation.verses[verseKey] ?? null : null,
+        transliteration: showTransliteration ? transliteration.verses[verseKey] ?? null : null,
       };
     }),
   };
@@ -246,9 +258,27 @@ function scoreSearchField(
   return queryTokens.every((token) => paddedValue.includes(` ${token} `)) ? 1 : 0;
 }
 
-export function searchQuran(query: string, limit = 50): QuranSearchResult[] {
+export function searchQuran(
+  query: string,
+  limit = 50,
+  options: { translations?: boolean; transliteration?: boolean } = {},
+): QuranSearchResult[] {
   const normalizedQuery = normalizeSearch(query);
   if (!normalizedQuery) return [];
+
+  const translation = getResource(companions.translations, "saheeh-international");
+  const transliteration = getResource(
+    companions.transliterations,
+    "english-transliteration-tajweed",
+  );
+  const searchTranslations =
+    options.translations === true &&
+    translation !== undefined &&
+    isQuranContentDisplayPermitted(translation.source.rightsReview);
+  const searchTransliteration =
+    options.transliteration === true &&
+    transliteration !== undefined &&
+    isQuranContentDisplayPermitted(transliteration.source.rightsReview);
 
   const safeLimit = Number.isFinite(limit) ? Math.min(Math.max(Math.floor(limit), 1), 100) : 50;
   const queryTokens = normalizedQuery.split(" ");
@@ -257,8 +287,12 @@ export function searchQuran(query: string, limit = 50): QuranSearchResult[] {
   for (const entry of searchIndex) {
     const score = Math.max(
       scoreSearchField(entry.searchableFields[0], normalizedQuery, queryTokens),
-      scoreSearchField(entry.searchableFields[1], normalizedQuery, queryTokens),
-      scoreSearchField(entry.searchableFields[2], normalizedQuery, queryTokens),
+      searchTranslations
+        ? scoreSearchField(entry.searchableFields[1], normalizedQuery, queryTokens)
+        : 0,
+      searchTransliteration
+        ? scoreSearchField(entry.searchableFields[2], normalizedQuery, queryTokens)
+        : 0,
     );
 
     if (score > 0) results.push({ entry, score });
@@ -269,7 +303,11 @@ export function searchQuran(query: string, limit = 50): QuranSearchResult[] {
       (left, right) => right.score - left.score || left.entry.position - right.entry.position,
     )
     .slice(0, safeLimit)
-    .map(({ entry }) => ({ ...entry.result }));
+    .map(({ entry }) => ({
+      ...entry.result,
+      translation: searchTranslations ? entry.result.translation : null,
+      transliteration: searchTransliteration ? entry.result.transliteration : null,
+    }));
 }
 
 export function getContentSources(): QuranContentSource[] {
@@ -335,10 +373,18 @@ export function getContentSources(): QuranContentSource[] {
   ]);
 }
 
-export function getAvailableTranslations() {
-  return companions.translations.map(({ id, name, locale }) => ({ id, name, locale }));
+export function getAvailableTranslations(featureEnabled = false) {
+  if (!featureEnabled) return [];
+
+  return companions.translations
+    .filter((resource) => isQuranContentDisplayPermitted(resource.source.rightsReview))
+    .map(({ id, name, locale }) => ({ id, name, locale }));
 }
 
-export function getAvailableTransliterations() {
-  return companions.transliterations.map(({ id, name, locale }) => ({ id, name, locale }));
+export function getAvailableTransliterations(featureEnabled = false) {
+  if (!featureEnabled) return [];
+
+  return companions.transliterations
+    .filter((resource) => isQuranContentDisplayPermitted(resource.source.rightsReview))
+    .map(({ id, name, locale }) => ({ id, name, locale }));
 }

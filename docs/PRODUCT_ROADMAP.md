@@ -358,8 +358,8 @@ The following cross-cutting work was added after the initial phase inventory. Gi
 
 ### Current source-audit caveats
 
-- The homepage still needs the learning-path, visitor-state and resource-discovery work tracked by #110; its current quick-recitation panel needs to honor audio availability/flag state.
-- The current feature registry defaults several optional content, personalization and authentication flags to true. #112 owns the full default/rights/provider audit; do not equate a default flag with release readiness.
+- The homepage still needs the learning-path, visitor-state and resource-discovery work tracked by #110. Its quick-recitation panel now appears only when audio is enabled and rights-cleared.
+- Optional capability flags default off; content display, study, audio and offline availability also enforce resource-specific rights. #112 documents the audit; do not equate an enabled flag with release readiness.
 - Owner-selected account-enabled launch methods are email/password, email OTP and magic link. Social OAuth providers require separate approval/configuration and are not implicitly part of MVP.
 - Browser permission and custom error requirements are tracked by #108/#109; issue creation is not proof of implementation.
 - The individual ADR files and status index are maintained under docs/decisions/. ADR-003, ADR-005 and ADR-006 remain Proposed pending their respective review/owner decisions.

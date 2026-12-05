@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "../../components/legal/LegalPage";
 import { analyticsEnabled } from "../../lib/analytics-env";
+import { getFeatureAvailability } from "../../lib/feature-availability";
 import { legalConfig } from "../../lib/legal-config";
 import { siteConfig } from "../../lib/site-config";
 
@@ -10,6 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
+  const features = getFeatureAvailability();
+  const socialSignInAvailable =
+    features.authGoogle || features.authMicrosoft || features.authFacebook;
+
   return (
     <LegalPage
       intro={`${siteConfig.name} is operated by ${legalConfig.entityName}. Reading the Quran does not require an account, and we collect only what is needed to run the service and the optional personal features you choose to use.`}
@@ -18,8 +23,9 @@ export default function PrivacyPage() {
       <LegalSection title="Reading as a guest">
         <p>
           You can read the Quran without signing in. Your reader preferences (such as layout, translation and font
-          size) are stored on your own device in your browser. They are not sent to us unless you sign in and choose
-          to sync them.
+          size) are stored on your own device in your browser. {features.readerPreferences
+            ? "They are not sent to us unless you sign in and choose to sync them."
+            : "Account syncing of reader preferences is currently disabled."}
         </p>
       </LegalSection>
 
@@ -30,8 +36,8 @@ export default function PrivacyPage() {
           <li>Personal reading data: bookmarks, reading progress and notes you write. Notes may be up to 10,000 characters.</li>
         </ul>
         <p>
-          This data is stored in our database and protected so that each signed-in user can access only their own
-          records.
+          These details apply only while the corresponding account features are enabled. Any account data that is
+          stored is protected so each signed-in user can access only their own records.
         </p>
       </LegalSection>
 
@@ -50,8 +56,9 @@ export default function PrivacyPage() {
 
       <LegalSection title="How we use it">
         <p>
-          We use this information to sign you in, show your saved items and resume position, and sync preferences
-          across your devices. We do not sell your personal data and we do not use it for advertising.
+          When account features are enabled, we use this information to sign you in, show your saved items and resume
+          position, and sync preferences across your devices. We do not sell your personal data and we do not use it
+          for advertising.
         </p>
       </LegalSection>
 
@@ -61,11 +68,15 @@ export default function PrivacyPage() {
           <li>Accounts and database: Supabase provides authentication and stores account data and contact messages.</li>
           <li>Bot protection: Cloudflare Turnstile is loaded only on the contact form.</li>
           <li>Support links: if we list donation or sponsorship pages, they are run by third parties under their own terms and privacy policies. We do not receive your payment details.</li>
-          <li>Social sign-in: if you choose Google, Microsoft or Facebook, that provider handles your sign-in under its own policy.</li>
+          {socialSignInAvailable ? (
+            <li>Social sign-in: if you choose an enabled social provider, that provider handles your sign-in under its own policy.</li>
+          ) : null}
+          {features.audio ? (
           <li>
             Recitation audio: when you play audio, your browser requests files from the audio provider
             (cdn.islamic.network), which can see your IP address and the file requested.
           </li>
+          ) : null}
         </ul>
         <p>
           {analyticsEnabled
@@ -76,8 +87,13 @@ export default function PrivacyPage() {
 
       <LegalSection title="Storage on your device">
         <p>
-          The site stores preferences, offline reading content and, if you are signed in, queued personal changes in
-          your browser. See the{" "}
+          The site stores reader preferences in your browser. {features.offline
+            ? "It also caches permitted public reading content for offline use. "
+            : "Offline page caching is currently disabled. "}
+          {features.bookmarks || features.notes || features.readingProgress
+            ? "When personal features are enabled, pending changes can also be queued in browser storage. "
+            : ""}
+          See the{" "}
           <a className="underline" href="/cookies">
             Cookies and storage notice
           </a>{" "}
@@ -87,9 +103,9 @@ export default function PrivacyPage() {
 
       <LegalSection title="Retention, access and deletion">
         <p>
-          Account data is kept until you delete your account. Contact messages are kept while needed to handle them.
-          [Retention period to be confirmed.] From the Account page you can download a copy of your profile,
-          bookmarks, notes and reading position, and permanently delete your account and that data. Deleting your
+          Account data is kept until you delete your account. Signed-in users can download a copy of their data and
+          permanently delete their account and that data from the Account page, regardless of optional profile
+          preferences. Contact messages are kept while needed to handle them. [Retention period to be confirmed.] Deleting your
           account cannot be undone. Contact messages are not linked to your account; to ask about one, contact{" "}
           {legalConfig.privacyEmail}.
         </p>

@@ -10,9 +10,9 @@ import { legalNav } from "./legal-config";
 export const siteConfig = {
   name: "Qiraat Hub",
   shortName: "Qiraat Hub",
-  tagline: "Read, Listen, Understand",
-  description: "A thoughtful, offline-ready space to read, listen to and learn the Quran.",
-  shortDescription: "Read, listen, understand and learn the Quran.",
+  tagline: "Read and learn",
+  description: "A thoughtful space to read and learn the Quran.",
+  shortDescription: "Read and learn the Quran.",
   defaultUrl: "https://qiraathub.app",
   locale: "en",
   ogImage: { path: "/og-image.png", width: 1200, height: 630 },

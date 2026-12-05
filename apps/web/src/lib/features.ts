@@ -37,32 +37,32 @@ export type ProtectedCapability = (typeof protectedCapabilities)[number];
 
 export function buildFeatureFlags(env: Record<string, string | undefined>) {
   return {
-    // Content and reader capabilities.
-    translations: parseFlag(env.translations, true),
-    mushafLayout: parseFlag(env.mushafLayout, true),
-    surahHeaders: parseFlag(env.surahHeaders, true),
-    transliteration: parseFlag(env.transliteration, true),
-    tafsir: parseFlag(env.tafsir, true),
-    wordByWord: parseFlag(env.wordByWord, true),
-    search: parseFlag(env.search, true),
-    audio: parseFlag(env.audio, true),
-    offline: parseFlag(env.offline, true),
+    // Optional capabilities stay off until their rights and release-readiness evidence is complete.
+    translations: parseFlag(env.translations, false),
+    mushafLayout: parseFlag(env.mushafLayout, false),
+    surahHeaders: parseFlag(env.surahHeaders, false),
+    transliteration: parseFlag(env.transliteration, false),
+    tafsir: parseFlag(env.tafsir, false),
+    wordByWord: parseFlag(env.wordByWord, false),
+    search: parseFlag(env.search, false),
+    audio: parseFlag(env.audio, false),
+    offline: parseFlag(env.offline, false),
 
     // Personalisation.
-    bookmarks: parseFlag(env.bookmarks, true),
-    notes: parseFlag(env.notes, true),
-    readingProgress: parseFlag(env.readingProgress, true),
-    readerPreferences: parseFlag(env.readerPreferences, true),
-    accountProfile: parseFlag(env.accountProfile, true),
+    bookmarks: parseFlag(env.bookmarks, false),
+    notes: parseFlag(env.notes, false),
+    readingProgress: parseFlag(env.readingProgress, false),
+    readerPreferences: parseFlag(env.readerPreferences, false),
+    accountProfile: parseFlag(env.accountProfile, false),
 
     // Authentication methods and providers.
-    authEmailPassword: parseFlag(env.authEmailPassword, true),
-    authPasswordReset: parseFlag(env.authPasswordReset, true),
-    authEmailOtp: parseFlag(env.authEmailOtp, true),
-    authMagicLink: parseFlag(env.authMagicLink, true),
-    authGoogle: parseFlag(env.authGoogle, true),
-    authMicrosoft: parseFlag(env.authMicrosoft, true),
-    authFacebook: parseFlag(env.authFacebook, true),
+    authEmailPassword: parseFlag(env.authEmailPassword, false),
+    authPasswordReset: parseFlag(env.authPasswordReset, false),
+    authEmailOtp: parseFlag(env.authEmailOtp, false),
+    authMagicLink: parseFlag(env.authMagicLink, false),
+    authGoogle: parseFlag(env.authGoogle, false),
+    authMicrosoft: parseFlag(env.authMicrosoft, false),
+    authFacebook: parseFlag(env.authFacebook, false),
 
     // Public site pages. Default OFF until each page ships, so navigation never links to a missing route.
     pageAbout: parseFlag(env.pageAbout, false),
@@ -114,6 +114,18 @@ export const featureFlags = buildFeatureFlags({
 });
 
 export type FeatureFlag = keyof typeof featureFlags;
+export type FeatureFlags = typeof featureFlags;
+
+export function hasEnabledAuthMethod(flags: FeatureFlags = featureFlags) {
+  return (
+    flags.authEmailPassword ||
+    flags.authEmailOtp ||
+    flags.authMagicLink ||
+    flags.authGoogle ||
+    flags.authMicrosoft ||
+    flags.authFacebook
+  );
+}
 
 export function isFeatureEnabled(feature: FeatureFlag) {
   return featureFlags[feature];

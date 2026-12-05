@@ -4,11 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featureFlags } from "@/lib/features";
 import { searchQuran } from "@qiraathub/quran-data/reader";
+import { getFeatureAvailability } from "@/lib/feature-availability";
 
 export const metadata: Metadata = {
   robots: noIndex,
   title: "Search the Quran",
-  description: "Search Quran Arabic text, Saheeh International translation, and transliteration.",
+  description: "Search the Quran in Arabic and any currently available companion resources.",
 };
 
 export default async function SearchPage({
@@ -17,9 +18,15 @@ export default async function SearchPage({
   searchParams: Promise<{ q?: string | string[] }>;
 }) {
   if (!featureFlags.search) notFound();
+  const features = getFeatureAvailability();
   const params = await searchParams;
   const query = typeof params.q === "string" ? params.q.trim() : "";
-  const results = query ? searchQuran(query) : [];
+  const results = query
+    ? searchQuran(query, 50, {
+        translations: features.translations,
+        transliteration: features.transliteration,
+      })
+    : [];
 
   return (
     <main id="main-content" className="mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8">
@@ -28,12 +35,13 @@ export default async function SearchPage({
           Search the Quran
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-          Search the selected Arabic text, Saheeh International translation, and English
-          transliteration. Results link directly to the ayah.
+          Search Arabic Quran text{features.translations ? ", translation" : ""}
+          {features.transliteration ? " and transliteration" : ""}. Results link directly to the ayah.
         </p>
         <form action="/search" className="reader-search" method="get" role="search">
           <label className="sr-only" htmlFor="search-query">
-            Search Arabic, translation, or transliteration
+            Search Arabic{features.translations ? ", translation" : ""}
+            {features.transliteration ? ", or transliteration" : ""}
           </label>
           <input
             className="reader-search__input"
@@ -69,12 +77,12 @@ export default async function SearchPage({
                     >
                       {result.textUthmani}
                     </p>
-                    {featureFlags.transliteration && result.transliteration ? (
+                    {features.transliteration && result.transliteration ? (
                       <p className="mt-3 text-sm text-[var(--brand)]" lang="en-Latn">
                         {result.transliteration}
                       </p>
                     ) : null}
-                    {featureFlags.translations && result.translation ? (
+                    {features.translations && result.translation ? (
                       <p className="mt-2 text-sm leading-6 text-[var(--ink)]">{result.translation}</p>
                     ) : null}
                     <Link

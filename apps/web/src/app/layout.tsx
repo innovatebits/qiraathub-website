@@ -50,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang={siteConfig.locale}>
       <body>
         <ReaderPreferencesProvider>
-          <PwaRegistrar />
+          <PwaRegistrar offlineRequested={featureFlags.offline} />
           {analyticsToken ? <Analytics token={analyticsToken} /> : null}
           <a
             className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--green)]"
