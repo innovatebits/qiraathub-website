@@ -5,7 +5,7 @@
 **Qira'at:** Future specialist exploration; not a launch pillar  
 **Roadmap owner:** Product owner
 
-This document is the product-level roadmap source of truth. GitHub issue #64 is the master index; MVP scope is tracked by #93; phase epics #65–#72 contain the longer-term workstreams and child tickets. Product scope remains in product-scope.md; this roadmap describes sequencing and delivery gates.
+This document is the product-level roadmap source of truth. GitHub issue #64 is the master index; MVP scope is tracked by #93 and recorded in [MVP_SCOPE.md](MVP_SCOPE.md); phase epics #65–#72 contain the longer-term workstreams and child tickets. Product scope remains in product-scope.md; this roadmap describes sequencing and delivery gates.
 
 ## 1. Product direction
 
@@ -40,26 +40,26 @@ The README and implementation roadmap describe substantial existing functionalit
 
 ## 3. Release milestone and product phases
 
-The first actual GitHub release milestone is **MVP**, defined in issue #93. MVP is a release slice drawn from the foundations, reader and beginner-learning workstreams—not a synonym for all of Phase 0 or Phase 1, and not the same thing as a phase epic. The selected child tickets should be associated with the repository's existing MVP milestone while retaining their phase parent links.
+The first actual GitHub release milestone is **MVP**, defined in issue #93 and recorded in [MVP_SCOPE.md](MVP_SCOPE.md). MVP is a release slice drawn from the foundations, reader and beginner-learning workstreams—not a synonym for all of Phase 0 or Phase 1, and not the same thing as a phase epic. The selected child tickets are associated with the repository's `MVP` milestone while retaining their phase parent links.
 
 The phase epics below are long-term workstreams, not separate release milestones. Phase numbering is a sequence, not a calendar promise. Do not create phase-specific GitHub Milestones unless the product owner later chooses that release model.
 
 ## MVP release milestone
 
-The repository's first GitHub release milestone is **MVP**. Its scope and release gate are defined by issue #93. The phase epics (#65–#71) remain the long-term product workstreams; they are not themselves the release milestone structure.
+The repository's first GitHub release milestone is **MVP**. Its scope and release gate are defined by issue #93 and recorded in [MVP_SCOPE.md](MVP_SCOPE.md). The phase epics (#65–#71) remain the long-term product workstreams; they are not themselves the release milestone structure.
 
 MVP draws a deliberately limited set of deliverables from:
 - Phase 0 foundations (#65): only the trust, security, accessibility and operational controls required for a safe first release.
 - Phase 1 reader (#66): essential guest-first Quran reading, navigation, selected translations, core search/audio and dependable PWA behavior.
 - Phase 3 learning (#68): a small, validated and educator-approved beginner learning slice.
 
-Phase 2 and Phase 4 capabilities enter MVP only when explicitly selected in #93; advanced study, synchronized progress and deeper extensions are not assumed. #73 is the required current-state audit before duplicate implementation tickets are created.
+Phase 2 and Phase 4 capabilities enter MVP only when explicitly selected in #93; advanced study, synchronized progress and deeper extensions are not assumed. #73 completed the required current-state audit in [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) before new implementation tickets are created.
 
 **MVP promise:** a visitor can read the Quran without signing in, and a beginner can start a small educator-reviewed Arabic foundation pathway and progress toward Quran reading. Existing readers can bypass learning onboarding.
 
 **MVP non-goals:** developer-facing tools or products (public APIs/SDKs, developer portal, API marketplace, developer console, sample developer apps), specialist Qira'at education, page-accurate 604-page Mushaf rendering, advanced Hifz/SM-2, AI recitation/Tajweed grading, broad LMS/classroom, social features and unrelated Islamic utilities.
 
-The MVP issue set is listed in #93. Place its selected child issues in the existing GitHub **MVP** milestone while retaining their phase parent links. Do not create a separate milestone for every phase unless the owner later requests that release model.
+The MVP issue set is listed in #93 and [MVP_SCOPE.md](MVP_SCOPE.md). Its selected child issues are placed in the GitHub `MVP` milestone while retaining their phase parent links. Do not create a separate milestone for every phase unless the owner later requests that release model.
 
 
 
@@ -266,14 +266,14 @@ Phases can overlap when dependencies allow, but downstream implementation ticket
 
 Use #64 as the master index, #93 as the MVP release-scope parent, and #65–#72 as phase epics. Add each child issue to its parent using GitHub issue relationships or explicit parent links. The existing **MVP** GitHub Milestone is the first release boundary; do not create phase-specific GitHub Milestones unless the product owner later asks for them. Assign only the selected MVP delivery tickets and release gates to MVP; keep long-running phase epics and future-phase work as workstream/parent issues. Use the GitHub Project for status, priority, owner, dependency and roadmap views.
 
-The MVP GitHub Milestone is the first release milestone. The exact ticket set is defined in #93, with feature-readiness gates in #94 and the central-branding prerequisite in #95. The current GitHub issue search shows the candidate tickets have no milestone assigned yet; the connected GitHub interface does not expose milestone listing, so the existing MVP milestone's numeric ID must be confirmed before assigning its tickets. Do not create a duplicate milestone or infer its ID. GitHub Project views remain a separate planning surface.
+The MVP GitHub Milestone is the first release milestone. On 2026-12-06 the existing milestone was verified, renamed from `Milestone 1 - MVP` to `MVP`, given no due date, and populated with the #93-selected tickets. The exact acceptance set and exclusions are recorded in [MVP_SCOPE.md](MVP_SCOPE.md); feature readiness remains governed by #94 and go-live by #74. Do not create a duplicate milestone or assign whole phase epics. GitHub Project views remain a separate planning surface.
 
 ## 9. Planning completion checklist
 
-- [ ] #73 verifies every existing capability on current main.
+- [x] #73 verified every existing capability on current main in [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
 - [ ] Every planned capability has a phase and issue.
 - [ ] Every issue has a parent, dependencies, acceptance criteria and test evidence.
-- [ ] Existing GitHub MVP milestone contains every selected MVP delivery ticket and release gate listed in #93, including #94 and #95; no duplicate MVP milestone is created.
+- [x] Existing GitHub `MVP` milestone contains the selected delivery tickets and release gates listed in #93 and [MVP_SCOPE.md](MVP_SCOPE.md), including #94, #111 and #112; no duplicate MVP milestone was created.
 - [ ] Future Qira'at remains uncommitted and outside MVP.
 - [ ] GitHub Project views show phase, status, priority, owner and dependencies.
 - [ ] Product scope, architecture, ADR index and README agree with this roadmap.
@@ -304,7 +304,7 @@ Before a feature is enabled:
 
 **Protected capability:** core guest Quran reading is always available and must not be hidden behind sign-in or an optional feature flag. Optional modules must be independently disableable without breaking the reader.
 
-Issue #73 must record each capability's implementation status, target milestone, parent epic, feature flag, dependencies and evidence. Issue #74 must include the final feature enablement review, go/no-go decision and rollback verification.
+Issue #73 recorded each capability's implementation status, target milestone, parent epic, feature flag, dependencies and evidence in [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md). Issue #74 must include the final feature enablement review, go/no-go decision and rollback verification.
 
 ## 12. Brand identity and future renameability
 
@@ -363,7 +363,7 @@ The following cross-cutting work was added after the initial phase inventory. Gi
 - Owner-selected account-enabled launch methods are email/password, email OTP and magic link. Social OAuth providers require separate approval/configuration and are not implicitly part of MVP.
 - Browser permission and custom error requirements are tracked by #108/#109; issue creation is not proof of implementation.
 - The individual ADR files and status index are maintained under docs/decisions/. ADR-003, ADR-005 and ADR-006 remain Proposed pending their respective review/owner decisions.
-- No open issue was found assigned to a GitHub MVP milestone during the 2026-12-05 audit. Verify the existing milestone resource/ID and explicitly approve the selected ticket set before assigning; do not infer milestone associations from phase labels.
+- The GitHub milestone was reconciled on 2026-12-06: it is named `MVP`, has no due date, and contains the #93-selected tickets listed in [MVP_SCOPE.md](MVP_SCOPE.md). Milestone membership still does not authorize enablement; see #94.
 
 
 ## Authentication decision record (2026-12-05)

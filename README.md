@@ -116,7 +116,7 @@ Signed-in users can download their data and permanently delete their account fro
 
 QUL resources are imported as versioned source data; QUL is not a runtime API dependency. Use the repository import scripts and validation command rather than editing generated indexes or canonical Quran text manually. Review each resource's attribution and licence independently before distribution.
 
-The first release target is **MVP**; its scope and exit criteria are in [#93](https://github.com/innovatebits/qiraathub-website/issues/93). The project roadmap defines which child tickets should be selected for that release; GitHub milestone associations must be verified and maintained separately. QiraatHub is not a developer-tools product. See [Product scope](docs/product-scope.md), [Complete product roadmap](docs/PRODUCT_ROADMAP.md), [Architecture](docs/architecture.md) and [Architecture decisions](docs/decisions/README.md) for product direction, delivery phases, implementation details and design constraints.
+The first release target is **MVP**; its scope, ticket set and exit criteria are recorded in [docs/MVP_SCOPE.md](docs/MVP_SCOPE.md) and tracked by [#93](https://github.com/innovatebits/qiraathub-website/issues/93). The project roadmap defines phase sequencing and gates; the GitHub `MVP` milestone contains the approved scope set. QiraatHub is not a developer-tools product. See [Product scope](docs/product-scope.md), [Complete product roadmap](docs/PRODUCT_ROADMAP.md), [Architecture](docs/architecture.md) and [Architecture decisions](docs/decisions/README.md) for product direction, delivery phases, implementation details and design constraints.
 
 ## Licence
 

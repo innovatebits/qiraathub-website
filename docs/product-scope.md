@@ -152,7 +152,7 @@ The complete phase-based product roadmap, capability inventory requirements, exi
 
 ## MVP release scope
 
-The first release milestone is **MVP**. Its specific ticket set and exit criteria are maintained in [issue #93](https://github.com/innovatebits/qiraathub-website/issues/93) and summarized in [docs/PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md). MVP is a deliberately small first usable release: guest-first Quran reading plus a limited, educator-reviewed beginner Arabic learning pathway. It draws only the release-critical parts of the foundation, reader and beginner-learning phases. It is not the full completion of those phases.
+The first release milestone is **MVP**. Its specific ticket set and exit criteria are maintained in [issue #93](https://github.com/innovatebits/qiraathub-website/issues/93), recorded in [docs/MVP_SCOPE.md](MVP_SCOPE.md) and summarized in [docs/PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md). MVP is a deliberately small first usable release: guest-first Quran reading plus a limited, educator-reviewed beginner Arabic learning pathway. It draws only the release-critical parts of the foundation, reader and beginner-learning phases. It is not the full completion of those phases.
 
 ## Explicit exclusion: developer tools
 
