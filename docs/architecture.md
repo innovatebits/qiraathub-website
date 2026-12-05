@@ -204,7 +204,7 @@ Never link a local workflow to a hosted project by default. Do not use remote da
 ## Current-main alignment notes (2026-12-05)
 
 - The current web package declares OpenNext for Cloudflare Workers and exposes build/preview/deploy scripts. ADR-003 remains Proposed pending a documented compatibility review and explicit acceptance; do not treat package presence as proof that the adapter decision is fully validated in production.
-- The central feature registry is implemented in `apps/web/src/lib/features.ts`; optional flags now default off, and rights-managed content checks its intended use. See `docs/feature-flags.md` and #112. Feature flags are availability controls, not authorization.
+- The central feature registry is implemented in `apps/web/src/lib/features.ts`; optional flags now default off, and rights-managed content checks its intended use. See `docs/feature-flags.md`, the [capability inventory](CAPABILITY_MATRIX.md) and #112. Feature flags are availability controls, not authorization.
 - The current root layout mounts `ReaderPreferencesProvider` globally. It synchronizes with Supabase only when the reader-preferences flag is enabled and Supabase is configured; guest reading is not gated on the result. Account-switch isolation remains tracked under #17/#88/#103.
 - The homepage currently has no learning-path discovery or homepage section flags. #110 owns the redesign; do not infer planned sections are implemented.
 - Current App Router error files include error.tsx and not-found.tsx. A separate global-error.tsx was not found in the inspected tree. #109 owns a current-state audit and any required recovery UX; existing files should be preserved and regression-tested rather than duplicated.
