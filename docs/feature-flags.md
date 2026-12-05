@@ -49,6 +49,10 @@ The requested account-enabled launch methods are email/password, email OTP and m
 | `NEXT_PUBLIC_FEATURE_PAGE_INTERNSHIPS`    | Internships page                    | Build-time page flag; off until page content and claims are approved.                                            |
 | `NEXT_PUBLIC_FEATURE_PAGE_CHANGELOG`      | Changelog page                      | Build-time page flag; off until the page is enabled.                                                             |
 | `NEXT_PUBLIC_FEATURE_ANNOUNCEMENT_BANNER` | Site-wide announcement banner       | Also requires a current announcement in `apps/web/src/lib/announcement-config.ts`.                               |
+| `NEXT_PUBLIC_FEATURE_HOME_LEARNING_PATHS` | Homepage learning section and action | Also requires an approved learning destination in `apps/web/src/lib/home-content.ts`; hidden while no reviewed journey exists (#61, #82, #85, #94). |
+| `NEXT_PUBLIC_FEATURE_HOME_RESOURCE_DISCOVERY` | Homepage translation/transliteration discovery | Also requires effective `translations` or `transliteration` availability, including reviewed rights. |
+| `NEXT_PUBLIC_FEATURE_HOME_PERSONALIZATION` | Homepage account prompt            | Also requires an enabled sign-in method, `accountProfile`, and at least one enabled account feature; guest reading is never gated. |
+| `NEXT_PUBLIC_FEATURE_HOME_TRUST_CONTENT`  | Homepage approach/trust section     | Copy must remain factual about what is currently available.                                                     |
 | `NEXT_PUBLIC_FEATURE_ANALYTICS`           | Cookieless Cloudflare Web Analytics | Also requires a valid public `NEXT_PUBLIC_CF_ANALYTICS_TOKEN`; privacy opt-outs remain honored.                  |
 
 Legal pages, the Arabic Quran reader, Arabic text, and surah/juz navigation are protected capabilities and are not feature flags. Disabling every optional flag must not remove guest access to the core reader.

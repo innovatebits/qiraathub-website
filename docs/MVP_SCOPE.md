@@ -116,6 +116,7 @@ Their own release evidence remains mandatory (#9, #13, #35, #40, #74, #78); "pro
 | Account-enabled launch auth | `authEmailPassword`, `authPasswordReset`, `authEmailOtp`, `authMagicLink` | Each journey independently passes #94 plus email delivery (#102), abuse controls (#92) and hosted verification (#10). ADR-014 selects these methods; it does not enable them |
 | Selected public pages | `pageAbout`, `pageFaq`, `pageContact` | Content/config approval passes (#40); contact also needs Turnstile and rate limits (#92) |
 | Announcement banner | `announcementBanner` | A reviewed, current announcement exists and #94 accepts it |
+| Homepage sections | `homeLearningPaths`, `homeResourceDiscovery`, `homePersonalization`, `homeTrustContent` | Learning has an approved destination (#61, #82, #85); resource discovery has cleared companion rights (#9, #81); personalization has an enabled auth method and account feature; trust copy is reviewed (#110, #94) |
 
 **Explicitly deferred beyond MVP:**
 

@@ -1,14 +1,30 @@
 import { expect, test } from "@playwright/test";
 
-test("home page presents the Qiraat Hub foundation", async ({ page }) => {
+test("home page leads with guest Quran reading", async ({ page }) => {
   await page.goto("/");
 
   await expect(page).toHaveTitle(/Qiraat Hub/);
-  await expect(page.getByRole("heading", { name: "Welcome to your Quran experience" })).toBeVisible();
-  await expect(page.getByText("Read and learn the Quran")).toBeVisible();
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Read the Quran without an account.",
+  );
+  await expect(page.getByRole("heading", { name: "Begin your Quran journey" })).toBeVisible();
   await expect(page.getByText("No account required. Start reading immediately.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Read the Quran" })).toHaveAttribute("href", "/quran");
-  await expect(page.getByText("Want to personalize your experience?")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "The Quran, ready when you are" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "All 114 surahs" })).toHaveAttribute("href", "/quran");
+  await expect(page.getByRole("link", { name: "Explore the 30 Juz" })).toHaveAttribute("href", "/juz");
+  await expect(page.getByRole("link", { name: /Open the first surah/ })).toHaveAttribute("href", "/surah/1");
+});
+
+test("home page keeps optional sections hidden until their flags and dependencies are approved", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.getByRole("link", { name: "Start learning" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Learn at your own pace" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Arabic first. Meaning alongside." })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Keep your place, when you want to" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Read first. Add only what is ready." })).toHaveCount(0);
 });
 
 test("home page hides recitation until its flag and rights are cleared", async ({ page }) => {

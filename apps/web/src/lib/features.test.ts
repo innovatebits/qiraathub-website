@@ -63,11 +63,16 @@ describe("feature flags", () => {
       "pageInternships",
       "pageChangelog",
       "announcementBanner",
+      "homeLearningPaths",
+      "homeResourceDiscovery",
+      "homePersonalization",
+      "homeTrustContent",
       "analytics",
     ] as const) {
       expect(flags[key]).toBe(false);
     }
     expect(buildFeatureFlags({ pageAbout: "true" }).pageAbout).toBe(true);
+    expect(buildFeatureFlags({ homeLearningPaths: "true" }).homeLearningPaths).toBe(true);
   });
 
   it("lets a flag be disabled independently", () => {

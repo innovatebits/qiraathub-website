@@ -36,6 +36,10 @@ const disabledFeatureFlags = Object.fromEntries(
     "PAGE_INTERNSHIPS",
     "PAGE_CHANGELOG",
     "ANNOUNCEMENT_BANNER",
+    "HOME_LEARNING_PATHS",
+    "HOME_RESOURCE_DISCOVERY",
+    "HOME_PERSONALIZATION",
+    "HOME_TRUST_CONTENT",
     "ANALYTICS",
   ].map((flag) => [`NEXT_PUBLIC_FEATURE_${flag}`, "false"]),
 );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AyahAudioPlayer } from "@/components/audio/AyahAudioPlayer";
+import { AyahAudioPlayer } from "../audio/AyahAudioPlayer";
 import type { QuranSurahSummary } from "@qiraathub/quran-data/reader";
 
 type HomeQuickRecitationProps = {

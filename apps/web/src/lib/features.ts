@@ -75,6 +75,13 @@ export function buildFeatureFlags(env: Record<string, string | undefined>) {
     // Site-wide announcement banner. Default OFF; also needs an announcement in announcement-config.ts.
     announcementBanner: parseFlag(env.announcementBanner, false),
 
+    // Optional homepage sections. OFF until the linked capability and destination are approved.
+    // Core reading, surah/juz navigation and quick recitation availability are never controlled here.
+    homeLearningPaths: parseFlag(env.homeLearningPaths, false),
+    homeResourceDiscovery: parseFlag(env.homeResourceDiscovery, false),
+    homePersonalization: parseFlag(env.homePersonalization, false),
+    homeTrustContent: parseFlag(env.homeTrustContent, false),
+
     // Cookieless analytics. Default OFF; also requires a valid public token.
     analytics: parseFlag(env.analytics, false),
   } as const;
@@ -110,6 +117,10 @@ export const featureFlags = buildFeatureFlags({
   pageInternships: process.env.NEXT_PUBLIC_FEATURE_PAGE_INTERNSHIPS,
   pageChangelog: process.env.NEXT_PUBLIC_FEATURE_PAGE_CHANGELOG,
   announcementBanner: process.env.NEXT_PUBLIC_FEATURE_ANNOUNCEMENT_BANNER,
+  homeLearningPaths: process.env.NEXT_PUBLIC_FEATURE_HOME_LEARNING_PATHS,
+  homeResourceDiscovery: process.env.NEXT_PUBLIC_FEATURE_HOME_RESOURCE_DISCOVERY,
+  homePersonalization: process.env.NEXT_PUBLIC_FEATURE_HOME_PERSONALIZATION,
+  homeTrustContent: process.env.NEXT_PUBLIC_FEATURE_HOME_TRUST_CONTENT,
   analytics: process.env.NEXT_PUBLIC_FEATURE_ANALYTICS,
 });
 
