@@ -6,16 +6,18 @@ import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { approvedHomeLearningEntry } from "@/lib/home-content";
 
+const homepageDescription =
+  getFeatureAvailability().homeLearningPaths && approvedHomeLearningEntry
+    ? "Read the Quran in Arabic without an account. Browse Surahs and Juz, or learn at your own pace."
+    : "Read the Quran in Arabic without an account. Browse by Surah or Juz.";
+
 export const metadata: Metadata = {
   title: siteConfig.name,
-  description:
-    getFeatureAvailability().homeLearningPaths && approvedHomeLearningEntry
-      ? "Read the Quran without an account and learn at your own pace."
-      : "Read the Quran without an account.",
+  description: homepageDescription,
   openGraph: {
     ...defaultOpenGraph,
     title: siteConfig.name,
-    description: siteConfig.shortDescription,
+    description: homepageDescription,
   },
 };
 
