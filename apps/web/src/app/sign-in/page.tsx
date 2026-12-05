@@ -11,12 +11,13 @@ import {
 } from "@/app/actions/auth";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { featureFlags } from "@/lib/features";
+import { siteConfig } from "@/lib/site-config";
 import { getEnabledSocialAuthProviders } from "./providers";
 
 export const metadata: Metadata = {
   robots: noIndex,
   title: "Sign in",
-  description: "Sign in to manage your Qiraat Hub profile and personal reading data.",
+  description: `Sign in to manage your ${siteConfig.name} profile and personal reading data.`,
 };
 
 const errorMessages: Record<string, string> = {

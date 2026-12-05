@@ -43,7 +43,7 @@ export default function HomePage() {
       <section className="home-intro">
         <div className="home-intro__copy">
           <h1>Welcome to your Quran experience</h1>
-          <p className="home-intro__motto">Read · Listen · Understand · Learn the Quran</p>
+          <p className="home-intro__motto">{siteConfig.tagline}</p>
           <p>
             No account required. Start reading immediately. Read, listen, and explore the Quran
             with a thoughtful, source-attributed experience. A quieter space for reflection.
@@ -60,7 +60,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-label="Explore Qiraat Hub" className="home-bento">
+      <section aria-label={`Explore ${siteConfig.name}`} className="home-bento">
         <article className="home-bento__panel home-bento__reading">
           <h2>Choose a surah</h2>
           <p>Open the reader or start with Al-Fātiĥah in the recitation panel.</p>
@@ -116,7 +116,7 @@ export default function HomePage() {
         </article>
       </section>
 
-      <section aria-label="Qiraat Hub foundations" className="home-principles" id="approach">
+      <section aria-label={`${siteConfig.name} foundations`} className="home-principles" id="approach">
         {foundations.map((item) => (
           <article key={item.title}>
             <h2>{item.title}</h2>

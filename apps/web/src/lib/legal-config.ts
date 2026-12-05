@@ -1,3 +1,5 @@
+import { buildContactEmail } from "./site-identity";
+
 /**
  * Legal identity used by the legal pages. Values marked as placeholders MUST be replaced by the owner
  * and the text reviewed by a qualified person before launch. Nothing here is invented.
@@ -5,13 +7,13 @@
 export const legalConfig = {
   entityName: "Md Moeen Ajaz Khan (individual operator)",
   /** Technical support and bug reports. */
-  supportEmail: "support@qiraathub.app",
+  supportEmail: buildContactEmail("support"),
   /** Privacy questions, data access and deletion requests. */
-  privacyEmail: "privacy@qiraathub.app",
+  privacyEmail: buildContactEmail("privacy"),
   /** General enquiries. */
-  generalEmail: "hello@qiraathub.app",
+  generalEmail: buildContactEmail("hello"),
   /** Careers, volunteering and internship applications. */
-  careersEmail: "careers@qiraathub.app",
+  careersEmail: buildContactEmail("careers"),
   jurisdiction: "India",
   /** ISO date of the last substantive change to any legal page. */
   lastUpdated: "2026-12-04",

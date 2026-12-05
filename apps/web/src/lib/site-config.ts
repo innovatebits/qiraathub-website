@@ -2,35 +2,9 @@ import { featureFlags, type FeatureFlag } from "./features";
 import { hasInternships, hasOpenings } from "./careers-config";
 import { hasChangelog } from "./changelog-config";
 import { legalNav } from "./legal-config";
+import { buildContactEmail, resolveSiteUrl, siteConfig, siteDomain, siteUrl } from "./site-identity";
 
-/**
- * Single source of truth for product identity and navigation.
- * Product identity is distinct from package/repository names and from the legal entity name.
- */
-export const siteConfig = {
-  name: "Qiraat Hub",
-  shortName: "Qiraat Hub",
-  tagline: "Read, Listen, Understand",
-  description: "A thoughtful, offline-ready space to read, listen to and learn the Quran.",
-  shortDescription: "Read, listen, understand and learn the Quran.",
-  defaultUrl: "https://qiraathub.app",
-  locale: "en",
-  ogImage: { path: "/og-image.png", width: 1200, height: 630 },
-} as const;
-
-/** Canonical site origin without a trailing slash. Falls back to the default for unset or invalid values. */
-export function resolveSiteUrl(value: string | undefined): string {
-  if (!value) return siteConfig.defaultUrl;
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:" && url.protocol !== "http:") return siteConfig.defaultUrl;
-    return url.origin;
-  } catch {
-    return siteConfig.defaultUrl;
-  }
-}
-
-export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_APP_URL);
+export { buildContactEmail, resolveSiteUrl, siteConfig, siteDomain, siteUrl };
 
 export type NavLink = {
   label: string;

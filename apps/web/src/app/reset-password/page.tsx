@@ -5,11 +5,12 @@ import { updatePasswordAction } from "@/app/actions/auth";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { featureFlags } from "@/lib/features";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   robots: noIndex,
   title: "Reset password",
-  description: "Choose a new password for your Qiraat Hub account.",
+  description: `Choose a new password for your ${siteConfig.name} account.`,
 };
 
 export default async function ResetPasswordPage({

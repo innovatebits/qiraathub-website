@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig } from "../lib/site-config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.name,
     short_name: siteConfig.shortName,
     description: siteConfig.shortDescription,
-    id: "/",
+    id: siteConfig.appId,
     start_url: "/",
     scope: "/",
     display: "standalone",

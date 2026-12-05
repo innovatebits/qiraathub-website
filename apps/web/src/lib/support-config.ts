@@ -1,3 +1,5 @@
+import { siteDomain } from "./site-identity";
+
 /**
  * Support/sponsor configuration. Version-controlled, no payment handling in the app (ADR-006).
  * Empty by default: nothing is shown until the owner supplies real, verified values.
@@ -21,7 +23,7 @@ export const supporters: readonly Supporter[] = [];
 export const costItems = [
   {
     item: "Domain name",
-    note: "Annual registration of qiraathub.app, paid by the project. Not covered by any free tier.",
+    note: `Annual registration of ${siteDomain}, paid by the project. Not covered by any free tier.`,
   },
   {
     item: "Hosting and delivery",
