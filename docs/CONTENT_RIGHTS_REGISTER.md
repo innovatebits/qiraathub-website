@@ -2,7 +2,7 @@
 
 **Status:** Working evidence tracker; this document does not establish or grant any rights.
 
-**Last checked against repository records:** 2026-12-05 (this check reviewed repository metadata only; no new primary rights evidence was obtained)
+**Last checked against repository records:** 2026-12-06 (this check reconciled repository content metadata and bundled visual assets only; no new primary rights evidence was obtained)
 
 Use this register to record evidence and decisions for each content edition or provider. Repository metadata, public availability, checksums, attribution embedded in an asset, and another project's license are not permission. `Unknown` and `review pending` mean **not cleared**. Do not infer permission for display, redistribution, offline storage, or commercial use from one another.
 
@@ -24,6 +24,17 @@ Every permission below remains unverified unless primary evidence and the requir
 | Audio — Mohamed Siddiq al-Minshawi (`ar.minshawi`) | AlQuran Cloud CDN; external streaming, 128 kbps catalogue entry — [`audio.ts`](../packages/quran-data/src/audio.ts) | [CDN documentation](https://alquran.cloud/cdn); provider origin `https://cdn.islamic.network` | `rightsStatus` is `unknown`. Recording and performer rights, attribution, stream/display, redistribution, offline/cache, and commercial permissions are not established for the recording set. | Verify provider terms and recording/performance permissions for this reciter and the specific recordings. |
 | Audio — Abdul Rahman Al-Sudais (`ar.sudais`) | AlQuran Cloud CDN; external streaming, 192 kbps catalogue entry — [`audio.ts`](../packages/quran-data/src/audio.ts) | [CDN documentation](https://alquran.cloud/cdn); provider origin `https://cdn.islamic.network` | `rightsStatus` is `unknown`. Recording and performer rights, attribution, stream/display, redistribution, offline/cache, and commercial permissions are not established for the recording set. | Verify provider terms and recording/performance permissions for this reciter and the specific recordings. |
 | Audio — Abdul Basit Abdul Samad (`ar.abdulbasit`) | AlQuran Cloud CDN; external streaming, 192 kbps catalogue entry — [`audio.ts`](../packages/quran-data/src/audio.ts) | [CDN documentation](https://alquran.cloud/cdn); provider origin `https://cdn.islamic.network` | `rightsStatus` is `unknown`. Recording and performer rights, attribution, stream/display, redistribution, offline/cache, and commercial permissions are not established for the recording set. | Verify provider terms and recording/performance permissions for this reciter and the specific recordings. |
+
+## Bundled visual assets
+
+These assets are separate from Quran-data source records and require their own provenance and licensing review before redistribution or cached delivery. The repository has no evidence establishing their creator, rightsholder, licence or attribution terms.
+
+| Resource | Repository path / delivery location | Rights and attribution status | Required follow-up |
+|---|---|---|---|
+| PWA icons | [`apps/web/public/icons/`](../apps/web/public/icons/) (`icon-192.png`, `icon-512.png`, `icon-512-maskable.png`, `icon.svg`) | Rights status is unknown. Public display and bundled/offline distribution permissions are not established. | Identify the creator and source of each icon, verify licence/permission for the exact exports, and record required attribution if applicable. |
+| Open Graph image | [`apps/web/public/og-image.png`](../apps/web/public/og-image.png), configured at [`apps/web/src/lib/site-config.ts`](../apps/web/src/lib/site-config.ts) | Rights status is unknown. Public display, redistribution and bundling permissions are not established. | Identify the creator/source, verify primary licence or written permission, and document attribution obligations. |
+| Barlow Semi Condensed font | [`apps/web/assets/fonts/`](../apps/web/assets/fonts/) (four 400/700 Latin/Latin-ext WOFF2 exports), loaded by [`apps/web/src/app/globals.css`](../apps/web/src/app/globals.css) | The bundled [`OFL.txt`](../apps/web/assets/fonts/OFL.txt) names Copyright 2017 The Barlow Project Authors and records SIL Open Font License 1.1. This is recorded evidence, not completed legal clearance or a human release decision. Embedding, redistribution, modification and commercial-use obligations must still be checked against the exact files and intended distribution. | Preserve the OFL notice with redistributions, confirm reserved font names and attribution requirements for any derivative format/build, and record the human review result. |
+| Surah header SVG collection | [`apps/web/public/surah-headers/`](../apps/web/public/surah-headers/) (113 SVG files for Surahs 2–114) | See the Surah header artwork entry above. Rights status remains unknown despite repository attribution text until the rightsholders confirm the licence and terms. | Verify the CC BY 4.0 claim and attribution text with the rightsholders; confirm public display, redistribution, offline/cache and commercial-use scope. |
 
 ## Current release-blocking observation (2026-12-05)
 
