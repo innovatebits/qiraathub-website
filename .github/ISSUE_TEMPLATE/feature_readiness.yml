@@ -1,0 +1,159 @@
+name: Feature readiness / release gate
+description: Track a user-facing capability through the #94 lifecycle and release gate
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for any user-facing capability that will need a production enablement decision.
+
+        A closed implementation issue, merged pull request or passing test is not permission to enable a feature. Optional capabilities stay off until they are **Ready for release** under #94 and assigned to the authorizing release milestone. See `docs/FEATURE_READINESS.md` and ADR-010.
+
+        Do not include secrets or personal data. For security problems, use private vulnerability reporting instead.
+
+  - type: input
+    id: capability
+    attributes:
+      label: Capability
+      description: The exact user-facing capability, not the implementation task.
+      placeholder: Beginner lesson practice, translation selector, offline reader
+    validations:
+      required: true
+
+  - type: dropdown
+    id: lifecycle
+    attributes:
+      label: Lifecycle status
+      description: Pick the current evidence-backed status. Do not select Ready for release before every gate passes.
+      options:
+        - Not started
+        - In progress
+        - Implemented, not verified
+        - Ready for release
+        - Released
+        - Disabled / rolled back
+        - Deprecated
+    validations:
+      required: true
+
+  - type: input
+    id: parent_phase_epic
+    attributes:
+      label: Parent phase epic
+      description: The workstream epic (#65–#72), or "Cross-cutting" with the coordinating epic.
+      placeholder: "#66 — Phase 1"
+    validations:
+      required: true
+
+  - type: input
+    id: target_milestone
+    attributes:
+      label: Target release milestone
+      description: The actual GitHub release milestone that authorizes production enablement, or "Prerequisite — not user-facing".
+      placeholder: MVP
+    validations:
+      required: true
+
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+      description: The person or role accountable for evidence, enablement and rollback.
+    validations:
+      required: true
+
+  - type: input
+    id: dependencies
+    attributes:
+      label: Prerequisites and dependencies
+      description: Linked issues that must be released or verified in the same milestone.
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Supported audience and exact scope
+      description: What is included, what is explicitly excluded, and which journeys are in scope.
+      placeholder: |
+        Audience:
+        Included:
+        Excluded:
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: Observable, testable criteria. Include honest error, empty, loading, offline and unavailable states.
+    validations:
+      required: true
+
+  - type: textarea
+    id: test_plan
+    attributes:
+      label: Test plan
+      description: Unit, route/server, integration, E2E, accessibility, security and rights checks as applicable.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link the implementation PR, CI run, E2E/accessibility/security artefacts and specialist reviews. Write "Pending" only when the issue is not yet Ready for release.
+    validations:
+      required: true
+
+  - type: input
+    id: feature_flag
+    attributes:
+      label: Feature flag
+      description: The exact `NEXT_PUBLIC_FEATURE_*` variable, or "None — protected capability".
+      placeholder: NEXT_PUBLIC_FEATURE_EXAMPLE
+    validations:
+      required: true
+
+  - type: dropdown
+    id: default_state
+    attributes:
+      label: Safe default
+      description: Optional capabilities must default off. Only protected core capabilities may be always on.
+      options:
+        - Off — required for optional capabilities
+        - On — protected core only
+        - Not applicable
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: specialist_gates
+    attributes:
+      label: Specialist gates that apply
+      description: Tick every gate that applies. Each is a hard release gate, not post-launch cleanup.
+      options:
+        - label: Content rights, provenance and attribution (#9)
+        - label: Canonical Quran corpus integrity (#13)
+        - label: Educator review (#61, #82)
+        - label: Learner privacy and child safeguarding (#77)
+        - label: Security, abuse controls and RLS (#10, #92)
+        - label: Accessibility (#35)
+        - label: Legal review (#40)
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Disable and rollback steps
+      description: How to turn the capability off safely, including rebuild/redeploy and any cache or data considerations.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Readiness confirmations
+      options:
+        - label: I understand that closing this issue or merging code does not authorize production enablement.
+        - label: I have identified the authorizing release milestone, or documented why this is a prerequisite rather than a user-facing feature.
+        - label: Disabling this capability will not remove guest Quran reading, Arabic text or surah/juz navigation.
+        - label: I will record the final enabled/disabled decision and evidence in #94 and #74 before release.

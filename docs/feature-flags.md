@@ -1,6 +1,8 @@
 # Optional feature flags and availability
 
-This inventory documents the build-time controls in `apps/web/src/lib/features.ts`. Every optional capability is **off by default**. A flag is only a request to expose a feature; it is not proof of readiness, a permission grant, or an authorization check. Resource rights checks remain mandatory even when a flag is explicitly enabled.
+This inventory documents the build-time controls in `apps/web/src/lib/features.ts`. Every optional capability is **off by default**. A flag is only a request to expose a feature; it is not proof of readiness, a permission grant, or an authorization check. Resource rights checks remain mandatory even when a flag is explicitly enabled. Production enablement requires a **Ready for release** record in [FEATURE_READINESS.md](FEATURE_READINESS.md) under #94 and inclusion in the authorizing release milestone.
+
+**Current state (2026-12-06):** no optional capability is Ready for release, so every optional value must remain `false`. The defaults below are the safe state; repository values are not evidence of deployed production configuration.
 
 ## Content and reader
 
@@ -61,4 +63,4 @@ Legal pages, the Arabic Quran reader, Arabic text, and surah/juz navigation are 
 
 Next.js Proxy runs before its public/static filesystem routes, but Cloudflare Workers serves matching static assets before the Worker by default. `apps/web/wrangler.jsonc` sets `assets.run_worker_first` only for Surah headers and `/_next/image`, so those requests pass through the rights-aware proxy without routing unrelated assets through the Worker. OpenNext requires both `html_handling` and `not_found_handling` to be `none` when these paths are Worker-first; `bun run cf:build` verifies the configuration. See the [Next.js Proxy documentation](https://nextjs.org/docs/app/api-reference/file-conventions/proxy) and [Cloudflare's `run_worker_first` documentation](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first), checked 2026-12-05.
 
-The source of truth is the feature registry plus the resource rights metadata in `packages/quran-data`. Review this inventory alongside the [capability matrix](CAPABILITY_MATRIX.md), [#73 capability audit](https://github.com/innovatebits/qiraathub-website/issues/73), [#94 feature readiness](https://github.com/innovatebits/qiraathub-website/issues/94), and the [content rights review](CONTENT_RIGHTS_REVIEW.md) before changing any deployment value.
+The source of truth is the feature registry plus the resource rights metadata in `packages/quran-data`. Review this inventory alongside the [capability matrix](CAPABILITY_MATRIX.md), [feature readiness record](FEATURE_READINESS.md), [#73 capability audit](https://github.com/innovatebits/qiraathub-website/issues/73), [#94 feature readiness](https://github.com/innovatebits/qiraathub-website/issues/94), and the [content rights review](CONTENT_RIGHTS_REVIEW.md) before changing any deployment value.

@@ -1,0 +1,208 @@
+# Feature Readiness and Enablement Gate
+
+**Gate owner:** [#94](https://github.com/innovatebits/qiraathub-website/issues/94)  
+**Decision record:** [ADR-010](decisions/ADR-010-feature-readiness-and-milestone-release-gates.md)  
+**MVP scope authority:** [#93](https://github.com/innovatebits/qiraathub-website/issues/93) and [MVP_SCOPE.md](MVP_SCOPE.md)  
+**Go-live authority:** [#74](https://github.com/innovatebits/qiraathub-website/issues/74)  
+**Capability inventory:** [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) (#73)  
+**Flag registry:** [feature-flags.md](feature-flags.md)
+
+This document is the operational record for the lifecycle, evidence and milestone rules in #94. It does not grant release permission by itself: a capability is enabled only when the release owner records the evidence below and the capability is included in the authorizing release milestone.
+
+> **Core rule:** a closed implementation issue, merged pull request, passing unit test or milestone association is **not** permission to enable a user-facing capability. Incomplete, experimental, unreviewed or later-phase capabilities stay **off**. Core guest Quran reading is protected and must remain available when every optional capability is disabled.
+
+---
+
+## 1. Lifecycle Status
+
+Every user-facing capability has exactly one current status:
+
+| Status | Meaning | Production state |
+| --- | --- | --- |
+| **Not started** | No implementation exists. | Hidden |
+| **In progress** | Implementation is partial; acceptance criteria or sub-flows are incomplete. | Hidden; non-production preview only at most |
+| **Implemented, not verified** | Code exists, but required tests, specialist reviews or evidence are incomplete. | Hidden |
+| **Ready for release** | All acceptance criteria and release gates pass; evidence is linked and the capability is assigned to the authorizing milestone. | Eligible to enable in that milestone only |
+| **Released** | Enabled in production for the declared audience and version. | Enabled |
+| **Disabled / rolled back** | Intentionally unavailable because of a defect, risk, missing dependency or product decision. | Off |
+| **Deprecated** | Removal is planned and has been communicated. | Off for new use |
+
+Status promotion requires evidence, not time or code presence. Moving a capability backwards (for example to **Disabled / rolled back**) is always allowed and never requires a new feature issue.
+
+**Protected capability exception:** the guest Quran reader, Arabic text and surah/juz navigation are never switched off and are not subject to the optional-enablement rule. They remain available by product definition (ADR-001). This does not mark them Ready for release: their own rights, corpus, accessibility and reader-audit evidence must pass before go-live (#74).
+
+---
+
+## 2. Required Record for Every Feature Issue
+
+Every user-facing feature issue must contain the fields below. The GitHub issue form [`.github/ISSUE_TEMPLATE/feature_readiness.yml`](../.github/ISSUE_TEMPLATE/feature_readiness.yml) captures them; existing issues can copy this block.
+
+```markdown
+## Feature readiness record
+
+- Capability:
+- Lifecycle status:
+- Parent phase epic:
+- Target release milestone:
+- Prerequisites / dependencies:
+- Owner:
+- Feature flag and safe default:
+- Supported audience and exact scope:
+- Acceptance criteria:
+- Test plan (unit / integration / E2E / accessibility):
+- Evidence links (PR, CI run, E2E, review):
+- Specialist gates (rights, educator, privacy/child safeguarding, security/RLS, legal, corpus):
+- Known limitations and unavailable states:
+- Disable / rollback steps:
+```
+
+Rules:
+
+1. **Parent phase epic** identifies the workstream (#65–#72). Phase membership is not release authorization.
+2. **Target release milestone** must be the actual GitHub milestone that authorizes production enablement, or the issue must be documented as a prerequisite rather than a user-facing feature.
+3. **Dependencies** must be released and compatible, or included and verified in the same milestone.
+4. **Owner** is a named person or role accountable for evidence and rollback.
+5. **Evidence** must link real PRs, CI runs, test artefacts and specialist reviews. "Tests pass" without a link is not evidence.
+6. **Feature flag and safe default** are mandatory for optional capabilities. Protected capabilities must say "none — protected" rather than inventing a flag.
+
+---
+
+## 3. Definition of Ready for Release
+
+A capability may move to **Ready for release** only when every applicable item is true and recorded:
+
+- [ ] Scope is explicit; no placeholder, dead-end or unimplemented sub-flow remains in the enabled journey.
+- [ ] Every acceptance criterion in the feature issue is met and reviewed.
+- [ ] Required unit, integration, route/server and E2E tests pass; regression tests cover the guest Quran reader.
+- [ ] Supported mobile and desktop browsers and responsive states are verified.
+- [ ] Accessibility checks pass for the capability's key journeys (WCAG 2.2 AA target).
+- [ ] Security, privacy, authorization and data-lifecycle checks pass where applicable.
+- [ ] Quran content/resource provenance and intended-use rights are documented where applicable (#9).
+- [ ] Learning content has documented qualified educator approval where applicable (#61, #82).
+- [ ] Loading, empty, error, offline and unavailable states are handled honestly.
+- [ ] Feature flags default safely and are tested in both enabled and disabled states at the applicable UI, route and server/data boundaries.
+- [ ] Dependencies are released, or included and verified in the same target milestone.
+- [ ] Documentation, support guidance, known limitations and rollback steps are updated.
+
+Specialist gates are hard gates, not parallel cleanup: rights (#9), corpus integrity (#13), child safeguarding and learner privacy (#77), educator approval (#61/#82), security/RLS (#10/#92) and legal review (#40) apply whenever the capability touches that area.
+
+---
+
+## 4. Current Enablement Decision
+
+**Recorded against `main` on 2026-12-06.** No optional capability is **Ready for release** or **Released** at this revision. The only production-intended capabilities are the protected guest reader surfaces below. This table records the safe current disposition; it does not claim that deployment values were inspected.
+
+### Protected capabilities (never flag-gated)
+
+| Capability | Routes | Lifecycle status | Release evidence still required |
+| --- | --- | --- | --- |
+| `quranReader`, `arabicText` | `/`, `/quran`, `/surah/[surahId]` | Implemented, not verified | Rights (#9), canonical corpus (#13), reader audit (#78), accessibility (#35) |
+| `surahNavigation` | `/quran`, `/surah/[surahId]` | Implemented, not verified | Surah metadata provenance (#9, #13) |
+| `juzNavigation` | `/juz` | Implemented, not verified | Juz metadata rights (#9), corpus validation (#13) |
+| `legalPages` | `/privacy`, `/terms`, `/cookies`, `/disclaimer` | Implemented, not verified | Qualified legal review (#40) |
+| Branded error and recovery surfaces | `/_not-found`, route errors, `global-error` | Implemented, not verified | Observability (#36) |
+
+These surfaces must not be hidden behind sign-in, email delivery, CAPTCHA or an optional flag. Their own release evidence remains mandatory for go-live (#74).
+
+### Optional capabilities
+
+| Capability group | Flags (all safe-default `false`) | Lifecycle status | Parent epic | Target milestone | Release disposition |
+| --- | --- | --- | --- | --- | --- |
+| Companion reading text | `translations`, `transliteration` | Implemented, not verified | #66, #67 | MVP only if rights-cleared | Disabled — exact-edition rights and coverage (#9, #81, #17) |
+| Search | `search` | Implemented, not verified | #66 | MVP only if quality and rights pass | Disabled — quality review (#14), companion rights (#9) |
+| Recitation audio | `audio` | Implemented, not verified | #66 | MVP only if rights pass | Disabled — provider and recording rights (#9), quality (#14) |
+| Offline/PWA caching | `offline` | Implemented, not verified | #66 | MVP only if lifecycle passes | Disabled — lifecycle QA (#11, #79), caching rights (#9) |
+| Reader layout and artwork | `mushafLayout`, `surahHeaders` | Implemented, not verified | #66 | `mushafLayout` MVP subset; `surahHeaders` deferred | Disabled — reader audit (#78); artwork rights (#9) |
+| Personal data | `bookmarks`, `notes`, `readingProgress`, `readerPreferences`, `accountProfile` | Implemented, not verified | #66, #69 | MVP only if auth is enabled | Disabled — auth/RLS (#10), data lifecycle (#88), sync (#11) |
+| Account-enabled launch auth | `authEmailPassword`, `authPasswordReset`, `authEmailOtp`, `authMagicLink` | Implemented, not verified | #65 | MVP only per ADR-014 and #94 evidence | Disabled — email delivery (#102), security/abuse (#10, #92), hosted verification |
+| Selected public pages | `pageAbout`, `pageFaq`, `pageContact` | Implemented, not verified | #65 | MVP only if approved | Disabled — content/config approval (#40); Turnstile and rate limits for contact (#92) |
+| Announcement banner | `announcementBanner` | Implemented, not verified | #65 | MVP optional | Disabled — requires a reviewed, current announcement |
+| Study material | `tafsir`, `wordByWord` | Implemented, not verified | #67 | Post-MVP | Deferred — explicit #93 non-goal; rights (#9) |
+| Social OAuth | `authGoogle`, `authMicrosoft`, `authFacebook` | Implemented, not verified | #65 | Post-MVP unless separately approved | Deferred — not in the ADR-014 launch selection |
+| Post-MVP public pages | `pageSponsor`, `pageCareers`, `pageInternships`, `pageChangelog` | Implemented, not verified | #71 | Post-MVP | Deferred — outside MVP (#93) |
+| Analytics | `analytics` | Implemented, not verified | #65 | Post-MVP | Deferred — #106 approval and privacy review; not an MVP dependency |
+
+The exact MVP-enabled/disabled split is repeated in [MVP_SCOPE.md](MVP_SCOPE.md#d-mvp-enabled-feature-set-and-explicitly-disabled-capabilities). Any change to this table requires an owner-approved readiness review and evidence in #94 and #74.
+
+---
+
+## 5. Enforcement Boundaries
+
+Hiding a button is not a release gate. Each optional capability must be enforced at every boundary that can expose it:
+
+| Boundary | Requirement |
+| --- | --- |
+| UI | Navigation, sections, controls and empty states use the effective availability, not an unchecked raw flag. No dead links or misleading "coming soon" controls. |
+| Route | Disabled pages and flows return `notFound()`/404 or an honest unavailable state; they are not reachable by direct URL. |
+| Server/data | Route handlers, server actions and data fetches re-check the flag and rights. A client-only check is insufficient. |
+| Authorization | Flags are product availability controls, **not** authorization. Supabase RLS and server-side account checks remain mandatory. |
+| Content rights | A true flag never overrides an unresolved resource-rights status. The effective availability must fail closed. |
+| Offline/cache | Disabled capabilities must not be served from a stale cache, service-worker cache or previously downloaded copy. |
+
+The reader shell, Arabic text, surah navigation and juz navigation must remain available if any optional check fails. RLS, authentication and resource rights remain independently enforced.
+
+---
+
+## 6. Required Flag Tests
+
+For every flag that can be enabled, the same pull request or a linked prerequisite must prove:
+
+- [ ] The default is `false` when unset, empty or unrecognized.
+- [ ] The feature is genuinely available when the flag is enabled and its rights/dependencies are satisfied.
+- [ ] The feature is unavailable when the flag is disabled, including direct route/API access.
+- [ ] Rights or dependency failure keeps the feature unavailable even when the flag is `true`.
+- [ ] Disabling the flag does not remove guest Quran reading or another independent capability.
+- [ ] Authentication flags are tested per method/provider; one disabled method does not disable another.
+- [ ] Server and data boundaries are tested separately from the rendered UI where applicable.
+
+Current baseline coverage includes `features.test.ts`, `feature-availability.test.ts`, the study API route test, the offline-availability route test and `capability-matrix.test.ts`. New flags must add equivalent evidence rather than relying on these examples.
+
+---
+
+## 7. Milestone Readiness Review
+
+Before a release, the release owner records this review in #94 and carries the outcome into #74:
+
+1. List every capability requested for the release and its current lifecycle status.
+2. Confirm each has a GitHub milestone association, or is a documented prerequisite that is not user-facing.
+3. Confirm every **Ready for release** claim links acceptance, CI, E2E, accessibility, security/rights/educator evidence and the implementing PR.
+4. Confirm disabled/deferred capabilities are off and unreachable through direct routes or server/data endpoints.
+5. Confirm the protected guest reader works with every optional capability disabled and without Supabase, email or CAPTCHA.
+6. Confirm the exact deployed flag values and provider configuration; repository defaults are not deployment evidence.
+7. Record the enabled list, disabled list, known limitations, owner approval, go/no-go decision and rollback plan.
+
+If the milestone association cannot be verified in GitHub, the capability is not authorized for enablement until the association is confirmed.
+
+---
+
+## 8. Release Record and Rollback
+
+The release record (owned by #74) must include:
+
+- release version, date and owner approval;
+- exact enabled capabilities and deployed flag values;
+- exact translation/transliteration editions and interface locales, if any;
+- enabled authentication methods and providers, or an explicit statement that accounts are disabled;
+- rights/attribution evidence for every published resource;
+- accessibility, security, RLS, safeguarding and performance evidence;
+- known limitations and unsupported coverage;
+- explicitly disabled/deferred capabilities;
+- rollback or disable steps for each optional capability, including rebuild/redeploy requirements;
+- post-release smoke tests for guest Quran reading and the enabled capability set.
+
+Because flags are build-time `NEXT_PUBLIC_*` values, disabling a capability requires a rebuild and redeploy or a release rollback plan that the owner has verified. A failure after launch disables the affected optional capability or rolls back the release, and the incident and corrective issue are recorded.
+
+---
+
+## 9. Drift Protection
+
+`apps/web/src/lib/feature-readiness.test.ts` checks that:
+
+- this document keeps the lifecycle, readiness checklist, enforcement boundaries and current enablement record;
+- the pull request template includes feature-readiness checks;
+- the issue template captures parent epic, milestone, owner, evidence, flag/default and rollback;
+- every optional flag and protected capability is registered here;
+- [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) maps its inventory statuses to the #94 lifecycle;
+- [MVP_SCOPE.md](MVP_SCOPE.md) keeps the exact MVP-enabled and disabled/deferred dispositions.
+
+When adding a capability, update the feature issue, this record, the capability matrix, the MVP scope where applicable and the flag registry in the same change. Do not enable a capability in a deployment while its readiness row still says otherwise.
