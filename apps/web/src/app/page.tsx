@@ -4,11 +4,12 @@ import { HomeQuickRecitation } from "@/components/home/HomeQuickRecitation";
 import { defaultOpenGraph } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getFeatureAvailability } from "@/lib/feature-availability";
+import { hasEnabledAuthMethod } from "@/lib/features";
 
 export const metadata: Metadata = {
   title: siteConfig.name,
-  description:
-    "A Quran reader with source-attributed Arabic text, translation, transliteration, recitation, and study resources.",
+  description: "A guest-accessible Quran reading and learning platform.",
   openGraph: {
     ...defaultOpenGraph,
     title: siteConfig.name,
@@ -20,23 +21,19 @@ const foundations = [
   {
     title: "A carefully sourced foundation",
     description:
-      "Reader text is structurally checked, attributed to its source, and shown with an honest rights-status note.",
-  },
-  {
-    title: "Yours to keep",
-    description:
-      "The reading experience is designed to work offline, with personal data kept separate and private.",
+      "Reader text is structurally checked, with its active edition and source clearly identified.",
   },
   {
     title: "Built to grow gently",
     description:
-      "A calm reader with recitation, tafsir and word-by-word glosses, plus more resources after review.",
+      "Optional learning resources become available after their rights and release-readiness reviews.",
   },
 ];
 
 export default function HomePage() {
   const surahs = getSurahIndex().slice(0, 3);
   const quickStartSurah = surahs[0];
+  const features = getFeatureAvailability();
 
   return (
     <main id="main-content" className="mx-auto min-h-[60vh] max-w-7xl px-5 pb-16 sm:px-8">
@@ -45,8 +42,8 @@ export default function HomePage() {
           <h1>Welcome to your Quran experience</h1>
           <p className="home-intro__motto">{siteConfig.tagline}</p>
           <p>
-            No account required. Start reading immediately. Read, listen, and explore the Quran
-            with a thoughtful, source-attributed experience. A quieter space for reflection.
+            No account required. Start reading immediately. Optional resources appear only after
+            their rights and release-readiness checks are complete.
           </p>
           <div className="home-actions">
             <Link className="button-primary" href="/quran">
@@ -63,7 +60,7 @@ export default function HomePage() {
       <section aria-label={`Explore ${siteConfig.name}`} className="home-bento">
         <article className="home-bento__panel home-bento__reading">
           <h2>Choose a surah</h2>
-          <p>Open the reader or start with Al-Fātiĥah in the recitation panel.</p>
+          <p>Open the reader and begin with the Arabic Quran text.</p>
           <div className="home-bento__surahs">
             {surahs.map((surah) => (
               <Link className="home-bento__surah-link" href={`/surah/${surah.number}`} key={surah.number}>
@@ -82,9 +79,9 @@ export default function HomePage() {
             </svg>
           </Link>
         </article>
-        {quickStartSurah ? (
+        {features.audio && quickStartSurah ? (
           <article className="home-bento__recitation">
-            <HomeQuickRecitation surah={quickStartSurah} />
+            <HomeQuickRecitation audioEnabled={features.audio} surah={quickStartSurah} />
           </article>
         ) : null}
         <article className="home-bento__panel home-bento__juz">
@@ -100,20 +97,21 @@ export default function HomePage() {
         <article className="home-bento__panel home-bento__sources">
           <h2>Every resource deserves clear attribution.</h2>
           <p>
-            The reader includes the selected Arabic text, Saheeh International translation
-            and English transliteration. Resource-level rights information is
-            disclosed in the reader; audio and study aids are separately attributed, with more
-            resources planned after review.
+            The reader identifies its active content editions and links to their source catalogues. Optional
+            translations, study aids and recitations remain unavailable until their use is cleared.
           </p>
         </article>
-        <article aria-labelledby="personalize-heading" className="home-bento__panel home-bento__personal">
-          <h2 id="personalize-heading">Want to personalize your experience?</h2>
-          <p>Sign in to save bookmarks, notes, reading progress and preferences across devices.</p>
-          <div className="home-bento__personal-actions">
-            <Link className="button-primary" href="/sign-in">Sign in</Link>
-            <Link className="button-secondary" href="/quran">Continue reading as guest</Link>
-          </div>
-        </article>
+        {features.accountProfile && hasEnabledAuthMethod(features) &&
+        (features.bookmarks || features.notes || features.readingProgress || features.readerPreferences) ? (
+          <article aria-labelledby="personalize-heading" className="home-bento__panel home-bento__personal">
+            <h2 id="personalize-heading">Want to personalize your experience?</h2>
+            <p>Sign in to use the account features currently available.</p>
+            <div className="home-bento__personal-actions">
+              <Link className="button-primary" href="/sign-in">Sign in</Link>
+              <Link className="button-secondary" href="/quran">Continue reading as guest</Link>
+            </div>
+          </article>
+        ) : null}
       </section>
 
       <section aria-label={`${siteConfig.name} foundations`} className="home-principles" id="approach">

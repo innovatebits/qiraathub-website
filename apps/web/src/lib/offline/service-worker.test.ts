@@ -31,7 +31,7 @@ describe("public reader service worker", () => {
     const self = {
       addEventListener: (type: string, listener: (event: unknown) => void) => listeners.set(type, listener),
       clients: { claim: vi.fn() },
-      location: { origin: "https://example.test" },
+      location: { href: "https://example.test/sw.js?offline=true", origin: "https://example.test" },
       skipWaiting: vi.fn(),
     };
 
@@ -98,7 +98,7 @@ describe("public reader service worker", () => {
     const self = {
       addEventListener: (type: string, listener: (event: unknown) => void) => listeners.set(type, listener),
       clients: { claim: vi.fn() },
-      location: { origin: "https://example.test" },
+      location: { href: "https://example.test/sw.js?offline=true", origin: "https://example.test" },
       skipWaiting: vi.fn(),
     };
 
@@ -124,5 +124,43 @@ describe("public reader service worker", () => {
     expect(await (await responsePromise).text()).toBe("fresh asset");
     expect(cache.delete).toHaveBeenCalledTimes(1);
     expect(cache.delete).toHaveBeenCalledWith(cachedRequests[0]);
+  });
+
+  it("clears existing public cache data and does not intercept requests when offline is disabled", async () => {
+    const listeners = new Map<string, (event: unknown) => void>();
+    const caches = {
+      delete: vi.fn().mockResolvedValue(true),
+      keys: vi.fn().mockResolvedValue(["qiraathub-public-v3"]),
+      open: vi.fn(),
+    };
+    const self = {
+      addEventListener: (type: string, listener: (event: unknown) => void) => listeners.set(type, listener),
+      clients: { claim: vi.fn() },
+      location: { href: "https://example.test/sw.js?offline=false", origin: "https://example.test" },
+      skipWaiting: vi.fn(),
+    };
+
+    runInNewContext(serviceWorkerSource, { caches, Promise, self, URL });
+
+    let installPromise: Promise<void> | undefined;
+    (listeners.get("install") as ((event: { waitUntil: (promise: Promise<void>) => void }) => void) | undefined)?.({
+      waitUntil: (promise) => (installPromise = promise),
+    });
+    await installPromise;
+    expect(caches.open).not.toHaveBeenCalled();
+
+    let activatePromise: Promise<void> | undefined;
+    (listeners.get("activate") as ((event: { waitUntil: (promise: Promise<void>) => void }) => void) | undefined)?.({
+      waitUntil: (promise) => (activatePromise = promise),
+    });
+    await activatePromise;
+    expect(caches.delete).toHaveBeenCalledWith("qiraathub-public-v3");
+
+    let responded = false;
+    (listeners.get("fetch") as ((event: { request: Request; respondWith: () => void }) => void) | undefined)?.({
+      request: new Request("https://example.test/surah/1"),
+      respondWith: () => (responded = true),
+    });
+    expect(responded).toBe(false);
   });
 });

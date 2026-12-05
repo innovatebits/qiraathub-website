@@ -35,7 +35,11 @@ test("home and surah pages expose canonical and social metadata", async ({ page 
 test("private pages are marked noindex", async ({ page }) => {
   for (const path of ["/account", "/settings", "/sign-in", "/search"]) {
     await page.goto(path);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/u);
+    const robotsDirectives = await page.locator('meta[name="robots"]').evaluateAll((metas) =>
+      metas.map((meta) => meta.getAttribute("content") ?? ""),
+    );
+    expect(robotsDirectives.length).toBeGreaterThan(0);
+    expect(robotsDirectives.every((directives) => /noindex/u.test(directives))).toBe(true);
   }
 });
 

@@ -2,23 +2,29 @@
 
 import { useEffect, useState } from "react";
 import { QuranStudyAyahPublicSchema, type QuranStudyAyahPublic } from "@qiraathub/quran-data";
-import { featureFlags } from "@/lib/features";
 
 type StudyAidProps = {
   surahNumber: number;
   ayahNumber: number;
+  tafsirEnabled: boolean;
+  wordByWordEnabled: boolean;
 };
 
 type LoadStatus = "idle" | "loading" | "ready" | "error";
 
-export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
+export function StudyAid({
+  surahNumber,
+  ayahNumber,
+  tafsirEnabled,
+  wordByWordEnabled,
+}: StudyAidProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [studyAyah, setStudyAyah] = useState<QuranStudyAyahPublic | null>(null);
   const [status, setStatus] = useState<LoadStatus>("idle");
   const panelId = `study-${surahNumber}-${ayahNumber}`;
 
   useEffect(() => {
-    if (!isOpen || studyAyah) return;
+    if (!isOpen || studyAyah || (!tafsirEnabled && !wordByWordEnabled)) return;
 
     const controller = new AbortController();
     let active = true;
@@ -43,9 +49,9 @@ export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
       active = false;
       controller.abort();
     };
-  }, [ayahNumber, isOpen, studyAyah, surahNumber]);
+  }, [ayahNumber, isOpen, studyAyah, surahNumber, tafsirEnabled, wordByWordEnabled]);
 
-  if (!featureFlags.tafsir && !featureFlags.wordByWord) return null;
+  if (!tafsirEnabled && !wordByWordEnabled) return null;
 
   return (
     <section className="study-aid">
@@ -59,7 +65,7 @@ export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
         }}
         type="button"
       >
-        {featureFlags.tafsir && featureFlags.wordByWord ? "Tafsir and word-by-word study" : featureFlags.tafsir ? "Tafsir" : "Word-by-word study"} {isOpen ? "−" : "+"}
+        {tafsirEnabled && wordByWordEnabled ? "Tafsir and word-by-word study" : tafsirEnabled ? "Tafsir" : "Word-by-word study"} {isOpen ? "−" : "+"}
       </button>
       {isOpen ? (
         <div className="study-aid__content space-y-5" id={panelId}>
@@ -71,7 +77,7 @@ export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
             </p>
           ) : studyAyah ? (
             <>
-              {featureFlags.tafsir ? (
+              {tafsirEnabled && studyAyah.tafsir ? (
               <section aria-labelledby={`${panelId}-tafsir-title`}>
                 <h3 className="font-semibold text-[var(--green)]" id={`${panelId}-tafsir-title`}>
                   Tafsir · Abridged Explanation of the Quran
@@ -85,7 +91,7 @@ export function StudyAid({ surahNumber, ayahNumber }: StudyAidProps) {
                 <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[var(--ink)]">{studyAyah.tafsir}</p>
               </section>
               ) : null}
-              {featureFlags.wordByWord ? (
+              {wordByWordEnabled && studyAyah.words.length > 0 ? (
               <section aria-labelledby={`${panelId}-words-title`}>
                 <h3 className="font-semibold text-[var(--green)]" id={`${panelId}-words-title`}>
                   English word-by-word glosses

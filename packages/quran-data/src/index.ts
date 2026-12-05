@@ -119,6 +119,26 @@ export const QuranRightsReviewSchema = z
 
 export type QuranRightsReview = z.infer<typeof QuranRightsReviewSchema>;
 
+export type QuranRightsPermission = keyof QuranRightsReview["permissions"];
+
+export function isQuranUsePermitted(
+  rightsReview: QuranRightsReview,
+  permission: QuranRightsPermission,
+): boolean {
+  return (
+    rightsReview.reviewStatus === "reviewed" &&
+    rightsReview.permissions[permission] === "permitted" &&
+    rightsReview.attribution.status !== "unknown"
+  );
+}
+
+export function isQuranContentDisplayPermitted(rightsReview: QuranRightsReview): boolean {
+  return (
+    isQuranUsePermitted(rightsReview, "publicDisplay") &&
+    isQuranUsePermitted(rightsReview, "redistribution")
+  );
+}
+
 export const UNKNOWN_QURAN_RIGHTS_REVIEW: QuranRightsReview = QuranRightsReviewSchema.parse({
   reviewStatus: "unreviewed",
   rightsHolder: null,
@@ -454,7 +474,7 @@ export const QuranStudyAyahSchema = z
   .object({
     surahNumber: z.number().int().min(1).max(EXPECTED_SURAH_COUNT),
     ayahNumber: z.number().int().positive(),
-    tafsir: z.string().min(1),
+    tafsir: z.string().min(1).nullable(),
     words: z
       .array(
         z
@@ -463,8 +483,7 @@ export const QuranStudyAyahSchema = z
             gloss: z.string().nullable(),
           })
           .strict(),
-      )
-      .min(1),
+      ),
     missingGlossNumbers: z.array(z.number().int().positive()),
     sources: z
       .object({
@@ -485,7 +504,7 @@ export const QuranStudyAyahPublicSchema = z
   .object({
     surahNumber: z.number().int().min(1).max(EXPECTED_SURAH_COUNT),
     ayahNumber: z.number().int().positive(),
-    tafsir: z.string().min(1),
+    tafsir: z.string().min(1).nullable(),
     words: QuranStudyAyahSchema.shape.words,
     missingGlossNumbers: z.array(z.number().int().positive()),
     sources: z

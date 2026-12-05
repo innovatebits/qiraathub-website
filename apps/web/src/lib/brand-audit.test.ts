@@ -20,6 +20,7 @@ const ALLOWED_TECHNICAL_PATTERNS: readonly RegExp[] = [
   /qiraathub:announcement-dismissed/g,
   /qiraathub-offline-v1/g,
   /X-Qiraathub-Cache/g,
+  /hasQiraathubWorker/g,
 ];
 
 const FORBIDDEN_USER_FACING_PATTERNS: readonly { label: string; regex: RegExp }[] = [

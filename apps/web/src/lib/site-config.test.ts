@@ -9,7 +9,7 @@ describe("site identity", () => {
     expect(siteConfig.name).toBeTruthy();
     expect(siteConfig.shortName).toBeTruthy();
     expect(siteConfig.compactName).toBeTruthy();
-    expect(siteConfig.tagline).toBe("Read · Listen · Understand · Learn the Quran");
+    expect(siteConfig.tagline).toBe("Read and learn the Quran");
     expect(siteDomain).toBe(new URL(siteConfig.defaultUrl).hostname);
   });
 
@@ -61,7 +61,7 @@ describe("navigation visibility", () => {
   });
 
   it("shows bookmarks when either bookmarks or notes is enabled", () => {
-    const onlyNotes = buildFeatureFlags({ bookmarks: "false" });
+    const onlyNotes = buildFeatureFlags({ bookmarks: "false", notes: "true" });
     expect(visibleLinks(primaryNav, onlyNotes).map((l) => l.href)).toContain("/bookmarks");
     const neither = buildFeatureFlags({ bookmarks: "false", notes: "false" });
     expect(visibleLinks(primaryNav, neither).map((l) => l.href)).not.toContain("/bookmarks");

@@ -1,8 +1,8 @@
 # Qiraat Hub
 
-**Read · Listen · Understand · Learn the Quran.**
+**Read and learn the Quran.**
 
-QiraatHub is a learning-first Quran reading and learning platform. It aims to help learners progress from Arabic-script foundations toward reading the Quran with confidence and understanding, while keeping the Quran reader directly accessible to everyone. It is an offline-capable Quran web app built with Next.js. Quran content is versioned independently from accounts; Supabase stores authentication and user-owned data; Cloudflare Workers hosts the web application.
+QiraatHub is a learning-first Quran reading and learning platform. It aims to help learners progress from Arabic-script foundations toward reading the Quran with confidence and understanding, while keeping the Quran reader directly accessible to everyone. It is a Next.js web app with an optional, rights-gated offline capability that defaults off. Quran content is versioned independently from accounts; Supabase stores authentication and user-owned data; Cloudflare Workers hosts the web application.
 
 ## Project status
 
@@ -93,13 +93,13 @@ The contact form needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public build variable) 
 
 ## Authentication
 
-The codebase contains configurable flows for email/password (including password recovery), email OTP, magic links and Google/Microsoft/Facebook OAuth. Source wiring does not mean that providers, SMTP delivery, templates, redirect allowlists or production credentials are configured or release-ready. The currently requested account-enabled launch methods are email/password, email OTP and magic link; social OAuth providers require separate approval. Each method is independently gated by [#10](https://github.com/innovatebits/qiraathub-website/issues/10), [#93](https://github.com/innovatebits/qiraathub-website/issues/93) and [#94](https://github.com/innovatebits/qiraathub-website/issues/94). Configure providers and email delivery in Supabase only after owner approval; see [Supabase Auth documentation](https://supabase.com/docs/guides/auth).
+The codebase contains configurable flows for email/password (including password recovery), email OTP, magic links and Google/Microsoft/Facebook OAuth. All authentication methods default off. Source wiring does not mean that providers, SMTP delivery, templates, redirect allowlists or production credentials are configured or release-ready. The currently requested account-enabled launch methods are email/password, email OTP and magic link; social OAuth providers require separate approval. Each method is independently gated by [#10](https://github.com/innovatebits/qiraathub-website/issues/10), [#93](https://github.com/innovatebits/qiraathub-website/issues/93) and [#94](https://github.com/innovatebits/qiraathub-website/issues/94). Configure providers and email delivery in Supabase only after owner approval; see [Supabase Auth documentation](https://supabase.com/docs/guides/auth).
 
 ## Feature configuration
 
-Optional capabilities are controlled by `NEXT_PUBLIC_FEATURE_*` flags in the deployment environment. See [`.env.example`](.env.example) for the complete list and defaults. Set a flag to `false` to disable that capability, then rebuild/redeploy. The core Quran reader and Arabic text remain available.
+Optional capabilities are controlled by `NEXT_PUBLIC_FEATURE_*` build-time flags and all default off. See [the complete feature inventory](docs/feature-flags.md) and [`.env.example`](.env.example) for dependencies and variable names. Changing a flag requires a rebuild/redeploy. Rights-uncleared content stays unavailable even if a flag is set to `true`; the core guest Quran reader and Arabic text remain available.
 
-For example, set `NEXT_PUBLIC_FEATURE_BOOKMARKS=false` to hide bookmarks or `NEXT_PUBLIC_FEATURE_AUTH_MICROSOFT=false` to remove Microsoft sign-in. For Cloudflare deployments, define the same names as GitHub Actions repository variables so the build receives them. Flags control product availability, not authorization. Supabase RLS continues to protect user data.
+For example, `NEXT_PUBLIC_FEATURE_BOOKMARKS=true` requests bookmarks only after their dependencies are ready, while `NEXT_PUBLIC_FEATURE_AUTH_MICROSOFT=true` is not approval to enable that provider. `NEXT_PUBLIC_*` values must be present when `bun run cf:build` runs; Cloudflare runtime variables cannot change values already inlined at build time. The checked-in CI workflow does not forward repository variables or deploy to Cloudflare, so do not assume defining GitHub variables alone changes the built application. Flags control product availability, not authorization. Supabase RLS continues to protect user data.
 
 ## Account data
 

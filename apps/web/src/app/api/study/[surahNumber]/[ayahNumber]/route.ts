@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
-import { featureFlags } from "@/lib/features";
+import { featureFlags } from "../../../../../lib/features";
 
 export async function GET(
   _request: Request,
@@ -12,12 +12,15 @@ export async function GET(
     return new NextResponse(null, { status: 404 });
   }
 
-  const studyAyah = getPublicStudyAyah(Number(surahValue), Number(ayahValue));
+  const studyAyah = getPublicStudyAyah(Number(surahValue), Number(ayahValue), {
+    tafsir: featureFlags.tafsir,
+    wordByWord: featureFlags.wordByWord,
+  });
   if (!studyAyah) return new NextResponse(null, { status: 404 });
 
   return NextResponse.json(studyAyah, {
     headers: {
-      "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+      "Cache-Control": "no-store, private",
     },
   });
 }

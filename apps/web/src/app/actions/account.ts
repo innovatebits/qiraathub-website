@@ -1,9 +1,8 @@
 "use server";
 
-import { isDeleteConfirmed } from "@/lib/account-export";
-import { isFeatureEnabled } from "@/lib/features";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { createClient } from "@/lib/supabase/server";
+import { isDeleteConfirmed } from "../../lib/account-export";
+import { isSupabaseConfigured } from "../../lib/supabase/env";
+import { createClient } from "../../lib/supabase/server";
 
 export type DeleteAccountState = { status: "idle" | "deleted" | "error"; message?: string };
 
@@ -12,7 +11,7 @@ export type DeleteAccountState = { status: "idle" | "deleted" | "error"; message
  * deletes the caller's own record, identified by their session, never an id supplied by the client.
  */
 export async function deleteAccountAction(_previous: DeleteAccountState, formData: FormData): Promise<DeleteAccountState> {
-  if (!isFeatureEnabled("accountProfile") || !isSupabaseConfigured()) {
+  if (!isSupabaseConfigured()) {
     return { status: "error", message: "Account deletion is not available right now." };
   }
   if (!isDeleteConfirmed(formData.get("confirmation"))) {

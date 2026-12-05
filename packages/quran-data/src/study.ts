@@ -11,6 +11,7 @@ import {
   QuranWordByWordExportSchema,
   QuranWordByWordMetadataSchema,
   QuranWordByWordValidationSchema,
+  isQuranContentDisplayPermitted,
   type QuranSource,
   type QuranStudyAyah,
 } from "./index";
@@ -30,29 +31,45 @@ export interface QuranStudySource {
   source: QuranSource;
 }
 
-export function getStudyAyah(surahNumber: number, ayahNumber: number): QuranStudyAyah | undefined {
+export function getStudyAyah(
+  surahNumber: number,
+  ayahNumber: number,
+  options: { tafsir?: boolean; wordByWord?: boolean } = {},
+): QuranStudyAyah | undefined {
   const surah = getSurah(surahNumber);
   if (!surah || !surah.ayahs.some((ayah) => ayah.number === ayahNumber)) return undefined;
+
+  const showTafsir =
+    options.tafsir === true &&
+    isQuranContentDisplayPermitted(tafsirMetadata.source.rightsReview);
+  const showWordByWord =
+    options.wordByWord === true &&
+    isQuranContentDisplayPermitted(wordByWordMetadata.source.rightsReview);
+  if (!showTafsir && !showWordByWord) return undefined;
 
   const verseKey = `${surahNumber}:${ayahNumber}`;
   const wordCount = wordByWordValidation.wordCountsByVerse[verseKey];
   const verseTafsir = tafsir[verseKey];
-  if (!wordCount || !verseTafsir) return undefined;
+  if ((showTafsir && !verseTafsir) || (showWordByWord && !wordCount)) return undefined;
 
-  const words = Array.from({ length: wordCount }, (_, index) => {
-    const number = index + 1;
-    return {
-      number,
-      gloss: englishWordByWord[`${verseKey}:${number}`] ?? null,
-    };
-  });
+  const words = showWordByWord
+    ? Array.from({ length: wordCount ?? 0 }, (_, index) => {
+        const number = index + 1;
+        return {
+          number,
+          gloss: englishWordByWord[`${verseKey}:${number}`] ?? null,
+        };
+      })
+    : [];
 
   return QuranStudyAyahSchema.parse({
     surahNumber,
     ayahNumber,
-    tafsir: verseTafsir.text,
-    words,
-    missingGlossNumbers: words.filter((word) => word.gloss === null).map((word) => word.number),
+    tafsir: showTafsir ? verseTafsir.text : null,
+    words: showWordByWord ? words : [],
+    missingGlossNumbers: showWordByWord
+      ? words.filter((word) => word.gloss === null).map((word) => word.number)
+      : [],
     sources: {
       tafsir: tafsirMetadata.source,
       wordByWord: wordByWordMetadata.source,
@@ -66,8 +83,9 @@ export function getStudyAyah(surahNumber: number, ayahNumber: number): QuranStud
 export function getPublicStudyAyah(
   surahNumber: number,
   ayahNumber: number,
+  options: { tafsir?: boolean; wordByWord?: boolean } = {},
 ) {
-  const studyAyah = getStudyAyah(surahNumber, ayahNumber);
+  const studyAyah = getStudyAyah(surahNumber, ayahNumber, options);
   if (!studyAyah) return undefined;
 
   return QuranStudyAyahPublicSchema.parse({

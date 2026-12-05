@@ -3,6 +3,7 @@ import { LegalPage, LegalSection } from "../../components/legal/LegalPage";
 import { announcement, getActiveAnnouncement } from "../../lib/announcement-config";
 import { analyticsEnabled } from "../../lib/analytics-env";
 import { featureFlags } from "../../lib/features";
+import { getFeatureAvailability } from "../../lib/feature-availability";
 import { siteConfig } from "../../lib/site-config";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 const announcementBannerActive = featureFlags.announcementBanner && getActiveAnnouncement(announcement) !== null;
 
 export default function CookiesPage() {
+  const features = getFeatureAvailability();
   return (
     <LegalPage
       intro={`This notice explains what ${siteConfig.name} stores in your browser. ${analyticsEnabled ? "We do not use advertising cookies, and our analytics do not use cookies." : "We do not currently use advertising or analytics cookies."}`}
@@ -33,10 +35,24 @@ export default function CookiesPage() {
               choice is saved on your device only, so the same announcement is not shown again.
             </li>
           ) : null}
+          {features.offline ? (
           <li>
             <strong>Offline content (cache and IndexedDB):</strong> saves Quran pages you have viewed so they work
-            offline, and, if you are signed in, queues personal changes until they sync.
+            offline.
           </li>
+          ) : (
+            <li>
+              <strong>Offline page caching:</strong> currently disabled. Any cache from a previous version is
+              cleared when this device next loads the updated app online; a disconnected device cannot be cleared
+              remotely.
+            </li>
+          )}
+          {features.bookmarks || features.notes || features.readingProgress ? (
+          <li>
+            <strong>Personal changes (IndexedDB):</strong> if you use personal reading features, pending changes can
+            be queued in your browser until they sync.
+          </li>
+          ) : null}
         </ul>
       </LegalSection>
 
@@ -62,7 +78,7 @@ export default function CookiesPage() {
       <LegalSection title="Managing storage">
         <p>
           You can clear cookies, site data and caches in your browser settings. Doing so will sign you out and remove
-          locally saved preferences and offline content.
+          locally saved preferences and any offline content stored on this device.
         </p>
       </LegalSection>
     </LegalPage>

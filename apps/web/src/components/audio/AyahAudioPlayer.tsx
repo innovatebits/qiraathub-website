@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { featureFlags } from "@/lib/features";
 import {
   getAyahAudioUrl,
+  getStreamableQuranAudioReciters,
   QURAN_AUDIO_RECITERS,
   QURAN_AUDIO_SOURCE,
 } from "@qiraathub/quran-data/audio";
@@ -13,6 +13,7 @@ type AyahAudioPlayerProps = {
   ayahNumber: number;
   ayahCount: number;
   onAyahChange: (ayahNumber: number) => void;
+  audioEnabled: boolean;
   title?: string;
 };
 
@@ -23,17 +24,20 @@ export function AyahAudioPlayer({
   ayahNumber,
   ayahCount,
   onAyahChange,
+  audioEnabled,
   title = "Ayah recitation",
 }: AyahAudioPlayerProps) {
-  const [reciterId, setReciterId] = useState(QURAN_AUDIO_RECITERS[0]!.identifier);
+  const [reciterId, setReciterId] = useState(QURAN_AUDIO_RECITERS[0]?.identifier ?? "");
   const [playbackRate, setPlaybackRate] = useState(1);
   const [repeat, setRepeat] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const audioEnabled = featureFlags.audio;
-  const reciter = QURAN_AUDIO_RECITERS.find((item) => item.identifier === reciterId) ?? QURAN_AUDIO_RECITERS[0]!;
-  const audioUrl = getAyahAudioUrl(surahNumber, ayahNumber, reciterId);
+  const reciters = audioEnabled ? getStreamableQuranAudioReciters() : [];
+  const reciter = reciters.find((item) => item.identifier === reciterId) ?? reciters[0];
+  const audioUrl = reciter
+    ? getAyahAudioUrl(surahNumber, ayahNumber, reciter.identifier, audioEnabled)
+    : undefined;
   const unavailable = audioUrl !== undefined && failedUrl === audioUrl;
 
   useEffect(() => {
@@ -49,7 +53,7 @@ export function AyahAudioPlayer({
     };
   }, []);
 
-  if (!audioEnabled) {
+  if (!audioEnabled || !reciter) {
     return (
       <p className="audio-unavailable mt-5" role="status">
         Recitation is not available right now.
@@ -73,9 +77,9 @@ export function AyahAudioPlayer({
             className="mt-2 block w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5"
             id={`reciter-${surahNumber}`}
             onChange={(event) => setReciterId(event.currentTarget.value)}
-            value={reciterId}
+            value={reciter.identifier}
           >
-            {QURAN_AUDIO_RECITERS.map((item) => (
+            {reciters.map((item) => (
               <option key={item.identifier} value={item.identifier}>
                 {item.englishName} · {item.style}
               </option>

@@ -4,6 +4,7 @@ import { ContentSources } from "@/components/quran/ContentSources";
 import { SurahReader } from "@/components/quran/SurahReader";
 import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
 import { defaultOpenGraph } from "@/lib/seo";
+import { getFeatureAvailability } from "@/lib/feature-availability";
 
 export const dynamic = "force-static";
 
@@ -13,11 +14,11 @@ export async function generateMetadata({ params }: { params: Promise<{ surahId: 
   if (!surah) {
     return {
       title: "Surah reader",
-      description: "Read Quran ayahs with separately attributed translation and transliteration.",
+      description: "Read Quran ayahs in Arabic with any currently available companion resources.",
     };
   }
   const title = `${surah.nameTransliteration} (${surah.nameArabic}) · Surah ${surah.number}`;
-  const description = `Read Surah ${surah.nameTransliteration}, ${surah.ayahCount} ayahs, in Arabic with separately attributed translation and transliteration.`;
+  const description = `Read Surah ${surah.nameTransliteration}, ${surah.ayahCount} ayahs, in Arabic.`;
   return {
     title,
     description,
@@ -35,7 +36,11 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
   if (!/^\d+$/.test(surahId)) notFound();
 
   const surahNumber = Number(surahId);
-  const surah = getSurah(surahNumber);
+  const features = getFeatureAvailability();
+  const surah = getSurah(surahNumber, {
+    translations: features.translations,
+    transliteration: features.transliteration,
+  });
   if (!surah) notFound();
 
   const surahs = getSurahIndex();
@@ -45,7 +50,12 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
   return (
     <main id="main-content" className="mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8">
 
-      <SurahReader nextSurah={nextSurah} previousSurah={previousSurah} surah={surah} />
+      <SurahReader
+        features={features}
+        nextSurah={nextSurah}
+        previousSurah={previousSurah}
+        surah={surah}
+      />
 
       <div className="mt-10">
         <ContentSources />

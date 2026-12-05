@@ -7,18 +7,21 @@ import { DeleteAccountForm } from "@/components/account/DeleteAccountForm";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { getPersonalData } from "@/lib/personal-data";
 import { getAccountIdentityLabel } from "@/lib/account-identity";
-import { featureFlags } from "@/lib/features";
+import { featureFlags, hasEnabledAuthMethod } from "@/lib/features";
+import { getFeatureAvailability } from "@/lib/feature-availability";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   robots: noIndex,
   title: "Account",
-  description: "Manage your profile, bookmarks, notes, and Quran reading progress.",
+  description: "Manage your account and the personal features currently available.",
 };
 
 export default async function AccountPage() {
   const personalData = await getPersonalData();
+  const features = getFeatureAvailability();
+  const signInAvailable = hasEnabledAuthMethod(features);
   const surahs = getSurahIndex();
   const progressSurah = personalData.progress
     ? surahs[personalData.progress.surah_number - 1]
@@ -35,13 +38,21 @@ export default async function AccountPage() {
           </p>
         ) : !personalData.user ? (
           <div className="mt-4 rounded-2xl border border-[var(--line)] bg-white/80 p-5">
-            <p className="text-sm leading-6 text-[var(--muted)]">
-              Sign in to manage your private profile and reading data. The Quran reader remains
-              available without an account.
-            </p>
-            <Link className="button-primary mt-4" href="/sign-in">
-              Sign in with a provider
-            </Link>
+            {signInAvailable ? (
+              <>
+                <p className="text-sm leading-6 text-[var(--muted)]">
+                  Sign in to manage your private profile and any personal features currently available.
+                  The Quran reader remains available without an account.
+                </p>
+                <Link className="button-primary mt-4" href="/sign-in">
+                  Sign in
+                </Link>
+              </>
+            ) : (
+              <p className="text-sm leading-6 text-[var(--muted)]" role="status">
+                Sign-in methods are not currently available. The Quran reader remains available without an account.
+              </p>
+            )}
           </div>
         ) : (
           <div className="mt-6 space-y-6">
@@ -59,7 +70,7 @@ export default async function AccountPage() {
               </form>
             </div>
 
-            {featureFlags.accountProfile ? (
+            {features.accountProfile ? (
             <form action={updateProfileAction} className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
               <h2 className="text-lg font-semibold text-[var(--green)]">Profile preferences</h2>
               <label className="mt-4 block max-w-sm text-sm font-medium text-[var(--ink)]" htmlFor="preferred-language">
@@ -110,31 +121,29 @@ export default async function AccountPage() {
               ) : null}
             </section>
 
-            {featureFlags.accountProfile ? (
-              <section aria-labelledby="your-data" className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
-                <h2 className="text-lg font-semibold text-[var(--green)]" id="your-data">Your data</h2>
-                <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-                  Download a copy of your profile, bookmarks, notes and reading position as a JSON file.
+            <section aria-labelledby="your-data" className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
+              <h2 className="text-lg font-semibold text-[var(--green)]" id="your-data">Your data</h2>
+              <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+                Download a copy of your account data as a JSON file or permanently delete your account.
+              </p>
+              <a
+                className="button-secondary mt-4"
+                download
+                href="/account/export"
+              >
+                Download my data
+              </a>
+              <div className="mt-8 border-t border-[var(--line)] pt-6">
+                <h3 className="text-base font-semibold text-red-800">Delete account</h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                  This permanently deletes your account, profile, bookmarks, notes, reading position and sign-in
+                  record. It cannot be undone, and anything saved only on this device for your account is removed
+                  too. Download your data first if you want to keep it. Messages you sent through the contact form
+                  are not linked to your account and are not removed.
                 </p>
-                <a
-                  className="button-secondary mt-4"
-                  download
-                  href="/account/export"
-                >
-                  Download my data
-                </a>
-                <div className="mt-8 border-t border-[var(--line)] pt-6">
-                  <h3 className="text-base font-semibold text-red-800">Delete account</h3>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                    This permanently deletes your account, profile, bookmarks, notes, reading position and sign-in
-                    record. It cannot be undone, and anything saved only on this device for your account is removed
-                    too. Download your data first if you want to keep it. Messages you sent through the contact form
-                    are not linked to your account and are not removed.
-                  </p>
-                  <DeleteAccountForm ownerId={personalData.user.id} />
-                </div>
-              </section>
-            ) : null}
+                <DeleteAccountForm ownerId={personalData.user.id} />
+              </div>
+            </section>
 
             {featureFlags.notes && personalData.notes.length ? (
               <section className="rounded-2xl border border-[var(--line)] bg-white/80 p-5">

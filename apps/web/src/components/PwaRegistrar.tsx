@@ -1,17 +1,42 @@
 "use client";
 
 import { useEffect } from "react";
-import { featureFlags } from "@/lib/features";
 
-export function PwaRegistrar() {
+export function getServiceWorkerUrl(offlineEnabled: boolean) {
+  return `/sw.js?offline=${offlineEnabled ? "true" : "false"}`;
+}
+
+export function PwaRegistrar({ offlineRequested }: { offlineRequested: boolean }) {
   useEffect(() => {
-    if (
-      featureFlags.offline &&
-      "serviceWorker" in navigator
-    ) {
-      void navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => undefined);
-    }
-  }, []);
+    if (!("serviceWorker" in navigator)) return;
+
+    void navigator.serviceWorker
+      .getRegistrations()
+      .then(async (registrations) => {
+        const hasQiraathubWorker = registrations.some((registration) =>
+          [registration.active, registration.installing, registration.waiting].some(
+            (worker) => worker !== null && new URL(worker.scriptURL).pathname === "/sw.js",
+          ),
+        );
+        if (!offlineRequested && !hasQiraathubWorker) return;
+
+        let offlineEnabled = false;
+        if (offlineRequested) {
+          try {
+            const response = await fetch("/api/offline-availability", { cache: "no-store" });
+            if (response.ok) {
+              const result = (await response.json()) as { available?: unknown };
+              offlineEnabled = result.available === true;
+            }
+          } catch {
+            offlineEnabled = false;
+          }
+        }
+
+        return navigator.serviceWorker.register(getServiceWorkerUrl(offlineEnabled), { scope: "/" });
+      })
+      .catch(() => undefined);
+  }, [offlineRequested]);
 
   return null;
 }
