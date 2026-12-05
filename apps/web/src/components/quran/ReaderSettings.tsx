@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { featureFlags } from "@/lib/features";
+import type { FeatureFlags } from "@/lib/features";
 import {
   useReaderPreferences,
   type ReaderPreferences,
 } from "@/components/quran/ReaderPreferences";
 
-export function ReaderSettings() {
+export function ReaderSettings({ features }: { features: FeatureFlags }) {
   const {
     preferences,
     updatePreference,
@@ -50,7 +50,7 @@ export function ReaderSettings() {
               </span>
             </span>
           </label>
-          {featureFlags.mushafLayout ? (
+          {features.mushafLayout ? (
           <label className="reader-settings__option flex cursor-pointer items-start gap-3 rounded-lg border p-4">
             <input
               checked={preferences.readingMode === "mushaf"}
@@ -71,7 +71,7 @@ export function ReaderSettings() {
       </fieldset>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        {featureFlags.translations ? (
+        {features.translations ? (
         <label className="rounded-2xl border border-[var(--line)] bg-white/80 p-5">
           <span className="block text-sm font-semibold text-[var(--green)]">Translation</span>
           <select
@@ -94,7 +94,7 @@ export function ReaderSettings() {
         </label>
         ) : null}
 
-        {featureFlags.transliteration ? (
+        {features.transliteration ? (
         <label className="flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-white/80 p-5">
           <input
             checked={preferences.showTransliteration}

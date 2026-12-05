@@ -1,5 +1,6 @@
 const CACHE_NAME = "qiraathub-public-v3";
 const MAX_CACHE_ENTRIES = 256;
+const OFFLINE_ENABLED = new URL(self.location.href).searchParams.get("offline") === "true";
 const PRECACHE_URLS = [
   "/offline.html",
   "/icons/icon.svg",
@@ -47,7 +48,8 @@ async function fetchAndCachePublicPage(request) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting()),
+    (OFFLINE_ENABLED ? caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)) : Promise.resolve())
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -58,7 +60,12 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => (key.startsWith("qiraathub-") || key.startsWith("muslim-ayat-")) && key !== CACHE_NAME)
+            .filter(
+              (key) =>
+                ((key.startsWith("qiraathub-") || key.startsWith("muslim-ayat-")) &&
+                  key !== CACHE_NAME) ||
+                (!OFFLINE_ENABLED && key === CACHE_NAME),
+            )
             .map((key) => caches.delete(key)),
         ),
       )
@@ -67,6 +74,8 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (!OFFLINE_ENABLED) return;
+
   const request = event.request;
   const url = new URL(request.url);
 

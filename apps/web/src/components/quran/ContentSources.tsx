@@ -1,13 +1,16 @@
 import { getContentSources } from "@qiraathub/quran-data/reader";
+import { getFeatureAvailability } from "../../lib/feature-availability";
 
-const learnerVisibleSourceIds = new Set([
-  "quran-uthmani",
-  "saheeh-international",
-  "english-transliteration-tajweed",
-]);
+const learnerVisibleSourceIds = new Set(["quran-uthmani"]);
 
 export function ContentSources() {
-  const sources = getContentSources().filter((source) => learnerVisibleSourceIds.has(source.id));
+  const features = getFeatureAvailability();
+  const availableSourceIds = new Set([
+    ...learnerVisibleSourceIds,
+    ...(features.translations ? ["saheeh-international"] : []),
+    ...(features.transliteration ? ["english-transliteration-tajweed"] : []),
+  ]);
+  const sources = getContentSources().filter((source) => availableSourceIds.has(source.id));
 
   return (
     <details className="source-collection rounded-xl border p-5 text-sm">

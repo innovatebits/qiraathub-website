@@ -37,4 +37,4 @@ Build-time configuration is the simplest initial pattern that preserves public r
 
 ## Current implementation observation
 
-The current main branch implements the typed build-time registry. Some optional flags currently default to true; #112 owns reconciliation with the #94 safe-default policy. This observation does not change this ADR's Proposed status.
+The current implementation uses typed build-time flags that default off for optional capabilities. Rights-managed display, study, audio and offline behavior also requires permission for the intended use; account-data export and deletion remain available to signed-in users as privacy safeguards. #112 records the implementation audit. This observation does not change this ADR's Proposed status.

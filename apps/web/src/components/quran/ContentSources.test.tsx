@@ -9,8 +9,8 @@ describe("ContentSources", () => {
 
     expect(markup).toContain("Content editions and sources");
     expect(markup).toContain("QUL Uthmani Simple");
-    expect(markup).toContain("Saheeh International");
-    expect(markup).toContain("English Transliteration");
+    expect(markup).not.toContain("Saheeh International");
+    expect(markup).not.toContain("English Transliteration");
     expect(markup).not.toContain("Abridged Explanation of the Quran");
     expect(markup).not.toContain("Word-by-Word Translation");
     expect(markup).not.toContain("recitation recording");
@@ -31,7 +31,7 @@ describe("ContentSources", () => {
   it("links each visible edition to its source catalogue record", () => {
     const markup = renderToStaticMarkup(createElement(ContentSources));
 
-    expect(markup.match(/View source catalogue/g)).toHaveLength(3);
-    expect(markup).toContain('href="https://qul.tarteel.ai/resources/translation/193"');
+    expect(markup.match(/View source catalogue/g)).toHaveLength(1);
+    expect(markup).not.toContain("resources/translation/193");
   });
 });

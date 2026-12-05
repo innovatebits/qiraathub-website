@@ -4,7 +4,7 @@ import Link from "next/link";
 import { deleteBookmarkAction, deleteNoteAction } from "@/app/actions/personal-data";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { getPersonalData } from "@/lib/personal-data";
-import { featureFlags } from "@/lib/features";
+import { featureFlags, hasEnabledAuthMethod } from "@/lib/features";
 import { notFound } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +19,7 @@ export default async function BookmarksPage() {
   if (!featureFlags.bookmarks && !featureFlags.notes) notFound();
   const personalData = await getPersonalData();
   const surahs = getSurahIndex();
+  const signInAvailable = hasEnabledAuthMethod();
 
   return (
     <main id="main-content" className="mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8">
@@ -31,10 +32,18 @@ export default async function BookmarksPage() {
           </p>
         ) : !personalData.user ? (
           <div className="mt-4 rounded-2xl border border-[var(--line)] bg-white/80 p-5">
-            <p className="text-sm text-[var(--muted)]">Your bookmarks and notes are private to your account.</p>
-            <Link className="mt-4 inline-block text-sm font-semibold text-[var(--green)] hover:underline" href="/sign-in">
-              Sign in to continue
-            </Link>
+            {signInAvailable ? (
+              <>
+                <p className="text-sm text-[var(--muted)]">Your bookmarks and notes are private to your account.</p>
+                <Link className="mt-4 inline-block text-sm font-semibold text-[var(--green)] hover:underline" href="/sign-in">
+                  Sign in to continue
+                </Link>
+              </>
+            ) : (
+              <p className="text-sm text-[var(--muted)]" role="status">
+                Sign-in methods are not currently available. Your Quran reading remains available without an account.
+              </p>
+            )}
           </div>
         ) : (
           <div className="mt-6 grid gap-8 md:grid-cols-2">

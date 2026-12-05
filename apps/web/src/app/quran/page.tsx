@@ -4,14 +4,16 @@ import { ContentSources } from "@/components/quran/ContentSources";
 import { FutureReleaseNote } from "@/components/quran/FutureReleaseNote";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { featureFlags } from "@/lib/features";
+import { getFeatureAvailability } from "@/lib/feature-availability";
 
 export const metadata: Metadata = {
   title: "Quran reader",
-  description: "Browse the Quran with QUL Arabic text, Saheeh International translation, and transliteration.",
+  description: "Browse the Quran in Arabic, with any currently available companion resources.",
 };
 
 export default function QuranPage() {
   const surahs = getSurahIndex();
+  const features = getFeatureAvailability();
 
   return (
     <main id="main-content" className="mx-auto min-h-[60vh] max-w-7xl px-5 pb-16 sm:px-8">
@@ -21,18 +23,23 @@ export default function QuranPage() {
           The Quran
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)]">
-          Browse the Quran in its original Arabic script{featureFlags.translations ? ", with translation" : ""}{featureFlags.transliteration ? " and transliteration" : ""}. Edition details and source catalogue links are available below.
+          Browse the Quran in its original Arabic script{features.translations ? ", with translation" : ""}{features.transliteration ? " and transliteration" : ""}. Edition details and source catalogue links are available below.
         </p>
         {featureFlags.search ? (
           <form action="/search" className="reader-search" method="get" role="search">
             <label className="sr-only" htmlFor="quran-search">
-              Search Arabic, translation, or transliteration
+              Search Arabic{features.translations ? ", translation" : ""}
+              {features.transliteration ? ", or transliteration" : ""}
             </label>
             <input
               className="reader-search__input"
               id="quran-search"
               name="q"
-              placeholder="Search Arabic or English text"
+              placeholder={
+                features.translations || features.transliteration
+                  ? "Search Arabic or English text"
+                  : "Search Arabic text"
+              }
               type="search"
             />
             <button

@@ -1,8 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { getContentSources, getSurah, getSurahIndex, searchQuran } from "./reader";
+import {
+  isQuranContentDisplayPermitted,
+  isQuranUsePermitted,
+  QuranRightsReviewSchema,
+  UNKNOWN_QURAN_RIGHTS_REVIEW,
+} from "./index";
+import {
+  getAvailableTranslations,
+  getAvailableTransliterations,
+  getContentSources,
+  getSurah,
+  getSurahIndex,
+  searchQuran,
+} from "./reader";
 
 describe("Quran reader data access", () => {
-  it("returns the full surah index and ayah content with separate companion text", () => {
+  it("returns the full surah index and protects optional companion text by default", () => {
     const surahs = getSurahIndex();
     const firstSurah = getSurah(1);
 
@@ -21,8 +34,12 @@ describe("Quran reader data access", () => {
     });
     expect(firstSurah?.ayahs[0]).toMatchObject({
       number: 1,
-      translation: "In the name of Allāh, the Entirely Merciful, the Especially Merciful.",
-      transliteration: "Bismil laahir Rahmaanir Raheem",
+      translation: null,
+      transliteration: null,
+    });
+    expect(getSurah(1, { translations: true, transliteration: true })?.ayahs[0]).toMatchObject({
+      translation: null,
+      transliteration: null,
     });
     expect(firstSurah?.ayahs[0]?.textUthmani).toMatch(/[\u0600-\u06ff]/u);
   });
@@ -30,6 +47,13 @@ describe("Quran reader data access", () => {
   it("returns no surah for an invalid identifier", () => {
     expect(getSurah(0)).toBeUndefined();
     expect(getSurah(115)).toBeUndefined();
+  });
+
+  it("does not list companion editions while disabled or rights-unknown", () => {
+    expect(getAvailableTranslations()).toEqual([]);
+    expect(getAvailableTranslations(true)).toEqual([]);
+    expect(getAvailableTransliterations()).toEqual([]);
+    expect(getAvailableTransliterations(true)).toEqual([]);
   });
 
   it("includes each source and audio rights record exactly once", () => {
@@ -66,20 +90,16 @@ describe("Quran reader data access", () => {
     });
   });
 
-  it("searches Arabic, translation, and transliteration by ayah", () => {
+  it("searches core Arabic text but excludes disabled or rights-unknown companions", () => {
     const firstAyah = getSurah(1)?.ayahs[0];
 
-    expect(searchQuran("In the name of Allāh")[0]).toMatchObject({
-      surahNumber: 1,
-      ayahNumber: 1,
-    });
-    expect(searchQuran("Bismil laahir")[0]).toMatchObject({
-      surahNumber: 1,
-      ayahNumber: 1,
-    });
+    expect(searchQuran("In the name of Allāh")).toEqual([]);
+    expect(searchQuran("Bismil laahir", 50, { transliteration: true })).toEqual([]);
     expect(searchQuran(firstAyah?.textUthmani ?? "")[0]).toMatchObject({
       surahNumber: 1,
       ayahNumber: 1,
+      translation: null,
+      transliteration: null,
     });
     expect(searchQuran("   ")).toEqual([]);
   });
@@ -133,5 +153,32 @@ describe("Quran reader data access", () => {
 
     expect(result?.textUthmani).toBe(canonicalText);
     expect(getSurah(1)?.ayahs[4]?.textUthmani).toBe(canonicalText);
+  });
+
+  it("requires reviewed permission and resolved attribution for each intended use", () => {
+    const permittedReview = QuranRightsReviewSchema.parse({
+      reviewStatus: "reviewed",
+      rightsHolder: "Synthetic rights holder",
+      evidence: [{ kind: "terms", label: "Synthetic rights terms", url: "https://example.test/rights" }],
+      attribution: { status: "not-required", text: null },
+      reviewerRole: "qualified rights reviewer",
+      reviewedAt: "2026-01-01T00:00:00.000Z",
+      permissions: {
+        publicDisplay: "permitted",
+        redistribution: "unknown",
+        offlineCaching: "unknown",
+        commercialUse: "unknown",
+      },
+    });
+
+    expect(isQuranUsePermitted(permittedReview, "publicDisplay")).toBe(true);
+    expect(isQuranContentDisplayPermitted(permittedReview)).toBe(false);
+    expect(isQuranUsePermitted(permittedReview, "offlineCaching")).toBe(false);
+    const redistributedReview = QuranRightsReviewSchema.parse({
+      ...permittedReview,
+      permissions: { ...permittedReview.permissions, redistribution: "permitted" },
+    });
+    expect(isQuranContentDisplayPermitted(redistributedReview)).toBe(true);
+    expect(isQuranUsePermitted(UNKNOWN_QURAN_RIGHTS_REVIEW, "publicDisplay")).toBe(false);
   });
 });

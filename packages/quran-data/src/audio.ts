@@ -3,6 +3,8 @@ import {
   QuranRightsReviewSchema,
   SURAH_AYAH_COUNTS,
   UNKNOWN_QURAN_RIGHTS_REVIEW,
+  isQuranUsePermitted,
+  type QuranRightsReview,
 } from "./index";
 
 export const QuranAudioSourceSchema = z
@@ -77,6 +79,25 @@ export const QURAN_AUDIO_RECITERS = QuranAudioReciterSchema.array().parse([
   },
 ]);
 
+export function isAudioStreamEligible(
+  providerRights: QuranRightsReview,
+  recordingRights: QuranRightsReview,
+) {
+  return (
+    isQuranUsePermitted(providerRights, "publicDisplay") &&
+    isQuranUsePermitted(recordingRights, "publicDisplay")
+  );
+}
+
+export function getStreamableQuranAudioReciters() {
+  return QURAN_AUDIO_RECITERS.filter((reciter) =>
+    isAudioStreamEligible(
+      QURAN_AUDIO_SOURCE.providerTermsRightsReview,
+      reciter.recordingPerformanceRights,
+    ),
+  );
+}
+
 export function getGlobalAyahNumber(surahNumber: number, ayahNumber: number) {
   const ayahCount = SURAH_AYAH_COUNTS[surahNumber - 1];
   if (!ayahCount || !Number.isInteger(ayahNumber) || ayahNumber < 1 || ayahNumber > ayahCount) {
@@ -89,14 +110,19 @@ export function getGlobalAyahNumber(surahNumber: number, ayahNumber: number) {
   );
 }
 
-export function getAyahAudioUrl(surahNumber: number, ayahNumber: number, identifier: string) {
-  const reciter = QURAN_AUDIO_RECITERS.find((candidate) => candidate.identifier === identifier);
+export function getAyahAudioUrl(
+  surahNumber: number,
+  ayahNumber: number,
+  identifier: string,
+  featureEnabled: boolean,
+) {
+  if (!featureEnabled) return undefined;
+
+  const reciter = getStreamableQuranAudioReciters().find(
+    (candidate) => candidate.identifier === identifier,
+  );
   const globalNumber = getGlobalAyahNumber(surahNumber, ayahNumber);
   if (!reciter || !globalNumber) return undefined;
 
   return `${QURAN_AUDIO_SOURCE.cdnOrigin}/quran/audio/${reciter.bitrate}/${reciter.identifier}/${globalNumber}.mp3`;
-}
-
-export function isAudioFeatureEnabled(flag: string | undefined) {
-  return flag !== "false";
 }

@@ -23,8 +23,11 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-013 | Accepted | [Supabase CLI local development](ADR-013-supabase-cli-local-development.md) |
 | ADR-014 | Accepted | [Account-enabled launch authentication methods](ADR-014-account-enabled-launch-authentication-methods.md) |
 | ADR-015 | Accepted — validation strategy | [Strict canonical Quran corpus validation](ADR-015-strict-canonical-quran-corpus-validation.md) |
-| ADR-016 | Accepted — preference contract; implementation pending | [Independent language preferences and Profile persistence](ADR-016-independent-language-preferences.md) |\n| ADR-017 | Accepted — owner source acceptance; rights review separate | [Product-owner acceptance of audited MVP content sources](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md) |\n| ADR-018 | Accepted — presentation policy; UI implementation pending | [User-facing provenance, attribution and rights-status presentation](ADR-018-user-facing-provenance-and-attribution-presentation.md) |
+| ADR-016 | Accepted — preference contract; implementation pending | [Independent language preferences and Profile persistence](ADR-016-independent-language-preferences.md) |
 | ADR-017 | Accepted — owner source acceptance; legal/content verification remains separate | [Product-owner acceptance of audited MVP content sources](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md) |
+| ADR-018 | Accepted — presentation policy; UI implementation pending | [User-facing provenance, attribution and rights-status presentation](ADR-018-user-facing-provenance-and-attribution-presentation.md) |
+
+Current implementation note: optional capabilities default off, rights-managed display/study/audio/offline uses require matching permissions, and signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
 
 ## Original decision register (historical summaries)
 

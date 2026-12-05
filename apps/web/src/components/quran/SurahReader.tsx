@@ -5,21 +5,22 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AyahAudioPlayer } from "@/components/audio/AyahAudioPlayer";
 import type { QuranReaderSurah, QuranSurahSummary } from "@qiraathub/quran-data/reader";
+import type { FeatureFlags } from "@/lib/features";
 import { PersonalAyahControls } from "./PersonalAyahControls";
 import { StudyAid } from "./StudyAid";
 import { useReaderPreferences } from "./ReaderPreferences";
-import { featureFlags } from "@/lib/features";
 
 type SurahReaderProps = {
   surah: QuranReaderSurah;
+  features: FeatureFlags;
   previousSurah?: QuranSurahSummary;
   nextSurah?: QuranSurahSummary;
 };
 
-export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProps) {
+export function SurahReader({ surah, features, previousSurah, nextSurah }: SurahReaderProps) {
   const { preferences } = useReaderPreferences();
   const [selectedAyah, setSelectedAyah] = useState(1);
-  const isMushaf = featureFlags.mushafLayout && preferences.readingMode === "mushaf";
+  const isMushaf = features.mushafLayout && preferences.readingMode === "mushaf";
   const arabicSize = preferences.arabicFontSize === "large" ? "text-4xl" : "text-3xl";
   const headerImage =
     surah.number > 1 ? `/surah-headers/surah-${String(surah.number).padStart(3, "0")}.svg` : null;
@@ -48,13 +49,14 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
     <div className="surah-reader">
       <div className="surah-reader__heading">
         <div>
-          {isMushaf && featureFlags.surahHeaders && headerImage ? (
+          {isMushaf && features.surahHeaders && headerImage ? (
             <Image
               alt=""
               aria-hidden="true"
               className="mx-auto mb-4 mt-3 h-auto w-full max-w-[28rem]"
               height={205}
               loading="eager"
+              unoptimized
               src={headerImage}
               width={455}
             />
@@ -85,7 +87,7 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
               </option>
             ))}
           </select>
-          {featureFlags.readerPreferences ? (
+          {features.readerPreferences ? (
             <Link className="button-secondary" href="/settings">Reading settings</Link>
           ) : null}
         </div>
@@ -112,15 +114,16 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
         ) : null}
       </nav>
 
-      {featureFlags.audio ? (
+      {features.audio ? (
         <AyahAudioPlayer
           ayahCount={surah.ayahCount}
           ayahNumber={selectedAyah}
+          audioEnabled={features.audio}
           onAyahChange={navigateToAyah}
           surahNumber={surah.number}
         />
       ) : null}
-      {(featureFlags.bookmarks || featureFlags.notes || featureFlags.readingProgress) ? (
+      {(features.bookmarks || features.notes || features.readingProgress) ? (
         <PersonalAyahControls ayahNumber={selectedAyah} surahNumber={surah.number} />
       ) : null}
 
@@ -128,7 +131,7 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
         className={
           isMushaf ? "reader-content mushaf-page" : "reader-content reader-content--continuous"
         }
-        data-reading-mode={preferences.readingMode}
+        data-reading-mode={isMushaf ? "mushaf" : "continuous"}
       >
         {surah.ayahs.map((ayah) => (
           <article
@@ -159,18 +162,23 @@ export function SurahReader({ surah, previousSurah, nextSurah }: SurahReaderProp
             >
               {ayah.textUthmani}
             </p>
-            {featureFlags.transliteration && preferences.showTransliteration && ayah.transliteration ? (
+            {features.transliteration && preferences.showTransliteration && ayah.transliteration ? (
               <p className="surah-reader__transliteration" lang="en-Latn">
                 {ayah.transliteration}
               </p>
             ) : null}
-            {featureFlags.translations && preferences.translationId !== "none" && ayah.translation ? (
+            {features.translations && preferences.translationId !== "none" && ayah.translation ? (
               <p className="surah-reader__translation">
                 {ayah.translation}
               </p>
             ) : null}
-            {(featureFlags.tafsir || featureFlags.wordByWord) ? (
-              <StudyAid ayahNumber={ayah.number} surahNumber={surah.number} />
+            {(features.tafsir || features.wordByWord) ? (
+              <StudyAid
+                ayahNumber={ayah.number}
+                surahNumber={surah.number}
+                tafsirEnabled={features.tafsir}
+                wordByWordEnabled={features.wordByWord}
+              />
             ) : null}
           </article>
         ))}

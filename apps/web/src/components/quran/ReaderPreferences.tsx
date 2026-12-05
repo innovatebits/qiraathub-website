@@ -14,6 +14,7 @@ import {
 import { ReaderPreferencesSchema, type ReaderPreferences } from "@qiraathub/shared";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isFeatureEnabled } from "@/lib/features";
 
 export type { ReaderPreferences } from "@qiraathub/shared";
 
@@ -102,7 +103,7 @@ export function ReaderPreferencesProvider({ children }: Readonly<{ children: Rea
   );
 
   useEffect(() => {
-    if (!isSupabaseConfigured()) return;
+    if (!isFeatureEnabled("readerPreferences") || !isSupabaseConfigured()) return;
 
     let active = true;
     const client = createClient();

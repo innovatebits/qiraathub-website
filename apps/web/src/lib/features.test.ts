@@ -23,14 +23,33 @@ describe("parseFlag", () => {
 });
 
 describe("feature flags", () => {
-  it("enables existing optional capabilities by default", () => {
+  it("keeps optional capabilities off until readiness is verified", () => {
     const flags = buildFeatureFlags({});
-    expect(flags.translations).toBe(true);
-    expect(flags.mushafLayout).toBe(true);
-    expect(flags.surahHeaders).toBe(true);
-    expect(flags.bookmarks).toBe(true);
-    expect(flags.authMicrosoft).toBe(true);
-    expect(flags.authPasswordReset).toBe(true);
+    for (const key of [
+      "translations",
+      "mushafLayout",
+      "surahHeaders",
+      "transliteration",
+      "tafsir",
+      "wordByWord",
+      "search",
+      "audio",
+      "offline",
+      "bookmarks",
+      "notes",
+      "readingProgress",
+      "readerPreferences",
+      "accountProfile",
+      "authEmailPassword",
+      "authPasswordReset",
+      "authEmailOtp",
+      "authMagicLink",
+      "authGoogle",
+      "authMicrosoft",
+      "authFacebook",
+    ] as const) {
+      expect(flags[key], key).toBe(false);
+    }
   });
 
   it("keeps new public pages off until they are enabled", () => {
@@ -44,6 +63,7 @@ describe("feature flags", () => {
       "pageInternships",
       "pageChangelog",
       "announcementBanner",
+      "analytics",
     ] as const) {
       expect(flags[key]).toBe(false);
     }
@@ -53,7 +73,8 @@ describe("feature flags", () => {
   it("lets a flag be disabled independently", () => {
     const flags = buildFeatureFlags({ bookmarks: "false" });
     expect(flags.bookmarks).toBe(false);
-    expect(flags.notes).toBe(true);
+    expect(flags.notes).toBe(false);
+    expect(buildFeatureFlags({ notes: "true" }).notes).toBe(true);
   });
 
   it("does not expose protected core capabilities as flags", () => {

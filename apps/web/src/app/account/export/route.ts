@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import { buildAccountExport, exportFileName } from "@/lib/account-export";
-import { isFeatureEnabled } from "@/lib/features";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { createClient } from "@/lib/supabase/server";
+import { buildAccountExport, exportFileName } from "../../../lib/account-export";
+import { isSupabaseConfigured } from "../../../lib/supabase/env";
+import { createClient } from "../../../lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +11,7 @@ const MAX_PAGES = 20;
 const privateHeaders = { "Cache-Control": "no-store, private" };
 
 export async function GET() {
-  if (!isFeatureEnabled("accountProfile") || !isSupabaseConfigured()) {
+  if (!isSupabaseConfigured()) {
     return new NextResponse(null, { status: 404, headers: privateHeaders });
   }
 
