@@ -12,6 +12,9 @@ export default function NotFound() {
         <Link className="button-primary" href="/quran">
           Open the Quran
         </Link>
+        <Link className="button-secondary" href="/juz">
+          Browse by Juz
+        </Link>
         <Link className="button-secondary" href="/">
           Go home
         </Link>
