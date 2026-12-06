@@ -1,6 +1,6 @@
 const availableResources = [
-  { title: "Ayah recitation", detail: "Streamed from AlQuran Cloud; rights status is shown in the reader." },
-  { title: "Tafsir", detail: "Available in the reader; rights status is shown with each source." },
+  { title: "Ayah recitation", detail: "Streamed from AlQuran Cloud; source details are shown in the reader." },
+  { title: "Tafsir", detail: "Available in the reader; source details are shown with each resource." },
   { title: "English word-by-word", detail: "Available in the reader; rights status is shown with each source." },
 ];
 

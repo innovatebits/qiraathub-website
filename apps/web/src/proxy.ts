@@ -1,4 +1,3 @@
-import { isSurahHeaderArtworkClearedForDisplay } from "@qiraathub/quran-data/rights";
 import { NextResponse, type NextRequest } from "next/server";
 import { featureFlags } from "./lib/features";
 
@@ -23,9 +22,7 @@ export function proxy(request: NextRequest) {
 
   if (
     requestsSurahHeaderArtwork &&
-    (!featureFlags.mushafLayout ||
-      !featureFlags.surahHeaders ||
-      !isSurahHeaderArtworkClearedForDisplay())
+    (!featureFlags.mushafLayout || !featureFlags.surahHeaders)
   ) {
     return new NextResponse(null, { status: 404 });
   }

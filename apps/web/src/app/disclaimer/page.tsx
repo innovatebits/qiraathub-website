@@ -35,16 +35,11 @@ export default function DisclaimerPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Rights and attribution status">
+      <LegalSection title="Source attribution">
         <p>
-          Each resource lists its source, edition and attribution on the reader pages under &quot;Sources and rights
-          information&quot;. At the time of writing, the rights review for these resources is recorded as unreviewed:
-          licences and permissions have not yet been confirmed, and no clearance is claimed. This disclosure will be
-          updated as reviews are completed.
-        </p>
-        <p>
-          If you are a rights holder with a concern about any content, please use the support email shown on the
-          Privacy Policy.
+          Each resource identifies its original source or provider where known, with a link to the source catalogue.
+          The reader credits Quranic Universal Library, Quran.com, Quran411 and AlQuran Cloud as applicable. Third-party
+          creators and providers remain the source of their respective materials.
         </p>
       </LegalSection>
 

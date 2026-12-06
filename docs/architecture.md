@@ -74,9 +74,7 @@ The import scripts preserve source exports, validate resource structure and reco
 
 ### Rights and attribution
 
-Resource rights are tracked independently. Several selected QUL resources currently have an unknown rights status; the tafsir export's catalogue identity/rightsholder is not fully verified. The header assets contain an embedded credit and CC BY 4.0 notice, but that does not establish the rights of other resources. Audio is streamed from an external CDN and its rights status is also recorded as unknown.
-
-Before public production distribution, review the source terms and obtain the required rights/permissions for every dataset and audio source. Do not interpret availability on QUL or a CDN as a redistribution licence.
+Resource rights are tracked independently. Selected resources record their source and edition. Where known, the reader also gives source or provider credit. Licence and redistribution terms are recorded separately and are not an automatic runtime or feature-enablement blocker under the current product policy.
 
 ## Application data flow
 
@@ -134,7 +132,7 @@ Optional capabilities are controlled centrally by `apps/web/src/lib/features.ts`
 
 Flags cover content capabilities (translation, transliteration, tafsir, word-by-word, search, audio and offline support), reader presentation (Mushaf layout and Surah headers), personal capabilities (bookmarks, notes, reading progress, reader preferences and optional profile preferences), each authentication method/provider, and optional public site pages and services (about, FAQ, contact, sponsor, careers, internships, changelog, announcements and analytics). Optional capabilities remain off until their rights, dependencies, tests and release approvals are complete. Account-data export/deletion safeguards remain available to signed-in users and are not disabled by the profile-preferences flag. Legal pages and core reading are protected capabilities and are never flags.
 
-Feature flags are deployment configuration, not per-user preferences and not a security system. Every disabled capability must be hidden in navigation/UI and rejected or omitted at the corresponding server route/action/data accessor. Rights-managed content additionally requires recorded permission, and public static files must pass the same rights gate. Database RLS remains mandatory regardless of flags. The core Quran reader and Arabic Quran text are deliberately not switchable off because they are the product's primary access guarantee.
+Feature flags are deployment configuration, not per-user preferences and not a security system. Every disabled capability must be hidden in navigation/UI and rejected or omitted at the corresponding server route/action/data accessor. Public static files should retain the source credit shown by the interface and preserve the source inventory. Database RLS remains mandatory regardless of flags. The core Quran reader and Arabic Quran text are deliberately not switchable off because they are the product's primary access guarantee.
 
 To change flags, set the relevant environment variables in local `.env.local` or in the environment that runs `bun run cf:build`, then rebuild/redeploy the application. The checked-in CI workflow neither forwards GitHub repository variables into a Cloudflare build nor deploys to Cloudflare; do not assume defining repository variables alone changes the built application. Do not expose an unauthenticated public admin endpoint for changing global flags. A future remotely managed feature-flag service would require authenticated administrative authorization, audit history, safe defaults and server-side enforcement.
 

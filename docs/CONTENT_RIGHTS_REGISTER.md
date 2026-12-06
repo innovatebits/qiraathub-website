@@ -36,9 +36,9 @@ These assets are separate from Quran-data source records and require their own p
 | Barlow Semi Condensed font | [`apps/web/assets/fonts/`](../apps/web/assets/fonts/) (four 400/700 Latin/Latin-ext WOFF2 exports), loaded by [`apps/web/src/app/globals.css`](../apps/web/src/app/globals.css) | The bundled [`OFL.txt`](../apps/web/assets/fonts/OFL.txt) names Copyright 2017 The Barlow Project Authors and records SIL Open Font License 1.1. This is recorded evidence, not completed legal clearance or a human release decision. Embedding, redistribution, modification and commercial-use obligations must still be checked against the exact files and intended distribution. | Preserve the OFL notice with redistributions, confirm reserved font names and attribution requirements for any derivative format/build, and record the human review result. |
 | Surah header SVG collection | [`apps/web/public/surah-headers/`](../apps/web/public/surah-headers/) (113 SVG files for Surahs 2–114) | See the Surah header artwork entry above. Rights status remains unknown despite repository attribution text until the rightsholders confirm the licence and terms. | Verify the CC BY 4.0 claim and attribution text with the rightsholders; confirm public display, redistribution, offline/cache and commercial-use scope. |
 
-## Current release-blocking observation (2026-12-05)
+## Current provenance and attribution status
 
-The resources listed above still have unknown/unverified rights in the repository register. This audit did not obtain new primary-source permissions or legal/subject-matter clearance. Do not interpret the fact that resource files or UI components exist as permission to display, redistribute, bundle, stream, or cache them. The current UI and feature-flag defaults must be reconciled with these statuses under #9 and #112. Keep the resource unavailable or restricted for any use that is not supported by recorded evidence and required review.
+The resources listed above retain source and edition records; several licence fields remain unknown or unverified. Under the current product policy, these are not automatic runtime or feature-enablement blockers. The website gives source/provider credit, and the register remains available for future provenance, attribution or legal follow-up without claiming clearance.
 
 ## Evidence and decision workflow
 

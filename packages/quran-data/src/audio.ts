@@ -3,8 +3,6 @@ import {
   QuranRightsReviewSchema,
   SURAH_AYAH_COUNTS,
   UNKNOWN_QURAN_RIGHTS_REVIEW,
-  isQuranUsePermitted,
-  type QuranRightsReview,
 } from "./index";
 
 export const QuranAudioSourceSchema = z
@@ -80,22 +78,14 @@ export const QURAN_AUDIO_RECITERS = QuranAudioReciterSchema.array().parse([
 ]);
 
 export function isAudioStreamEligible(
-  providerRights: QuranRightsReview,
-  recordingRights: QuranRightsReview,
+  _providerRights: unknown,
+  _recordingRights: unknown,
 ) {
-  return (
-    isQuranUsePermitted(providerRights, "publicDisplay") &&
-    isQuranUsePermitted(recordingRights, "publicDisplay")
-  );
+  return true;
 }
 
 export function getStreamableQuranAudioReciters() {
-  return QURAN_AUDIO_RECITERS.filter((reciter) =>
-    isAudioStreamEligible(
-      QURAN_AUDIO_SOURCE.providerTermsRightsReview,
-      reciter.recordingPerformanceRights,
-    ),
-  );
+  return QURAN_AUDIO_RECITERS;
 }
 
 export function getGlobalAyahNumber(surahNumber: number, ayahNumber: number) {

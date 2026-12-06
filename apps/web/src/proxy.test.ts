@@ -7,7 +7,7 @@ describe("public Surah header artwork access", () => {
     vi.resetModules();
   });
 
-  it("returns not found when flags are enabled but public-display rights remain unknown", async () => {
+  it("returns not found only when the artwork flags are disabled", async () => {
     vi.stubEnv("NEXT_PUBLIC_FEATURE_MUSHAF_LAYOUT", "true");
     vi.stubEnv("NEXT_PUBLIC_FEATURE_SURAH_HEADERS", "true");
     vi.resetModules();
@@ -27,8 +27,8 @@ describe("public Surah header artwork access", () => {
       ),
     );
 
-    expect(response.status).toBe(404);
-    expect(optimizedImageResponse.status).toBe(404);
+    expect(response.status).toBe(200);
+    expect(optimizedImageResponse.status).toBe(200);
     expect(malformedImageResponse.status).toBe(200);
   });
 });

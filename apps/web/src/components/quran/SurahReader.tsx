@@ -50,16 +50,29 @@ export function SurahReader({ surah, features, previousSurah, nextSurah }: Surah
       <div className="surah-reader__heading">
         <div>
           {isMushaf && features.surahHeaders && headerImage ? (
-            <Image
-              alt=""
-              aria-hidden="true"
-              className="mx-auto mb-4 mt-3 h-auto w-full max-w-[28rem]"
-              height={205}
-              loading="eager"
-              unoptimized
-              src={headerImage}
-              width={455}
-            />
+            <>
+              <Image
+                alt=""
+                aria-hidden="true"
+                className="mx-auto mb-4 mt-3 h-auto w-full max-w-[28rem]"
+                height={205}
+                loading="eager"
+                unoptimized
+                src={headerImage}
+                width={455}
+              />
+              <p className="mb-3 text-xs leading-5 text-[var(--muted)]">
+                Surah header artwork by Naveed Ahmad and Muath Ahmed Ibn-Hassan ·{" "}
+                <a
+                  className="underline underline-offset-2"
+                  href="https://qul.tarteel.ai/resources/font/surah-name-header-svg"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  QUL source
+                </a>
+              </p>
+            </>
           ) : null}
           <h1 className="surah-reader__title">
             {surah.nameTransliteration}

@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getContentSources } from "./reader";
-import {
-  buildContentRightsReport,
-  validateContentRightsForRelease,
-} from "./rights-report";
+import { buildContentRightsReport } from "./rights-report";
 
 describe("content rights report", () => {
   it("is deterministic and reports every current resource once", () => {
@@ -72,40 +69,4 @@ describe("content rights report", () => {
     );
   });
 
-  it("blocks release for unknown or restricted rights, while allowing a fully reviewed inventory", () => {
-    const sources = getContentSources();
-
-    expect(() => validateContentRightsForRelease(sources)).toThrow(
-      "Content rights release validation failed",
-    );
-    expect(() =>
-      validateContentRightsForRelease(sources.filter((source) => source.id !== "quran-juz-boundaries")),
-    ).toThrow("Rights report is missing resource categories");
-
-    const reviewed = structuredClone(sources).map((source) => ({
-      ...source,
-      rightsReview: {
-        reviewStatus: "reviewed" as const,
-        rightsHolder: "Verified rightsholder",
-        evidence: [
-          {
-            kind: "license" as const,
-            label: "Primary license",
-            url: "https://example.test/license",
-          },
-        ],
-        attribution: { status: "not-required" as const, text: null },
-        reviewerRole: "Legal reviewer",
-        reviewedAt: "2026-12-06T00:00:00.000Z",
-        permissions: {
-          publicDisplay: "permitted" as const,
-          redistribution: "permitted" as const,
-          offlineCaching: "permitted" as const,
-          commercialUse: "permitted" as const,
-        },
-      },
-    }));
-
-    expect(() => validateContentRightsForRelease(reviewed)).not.toThrow();
-  });
 });

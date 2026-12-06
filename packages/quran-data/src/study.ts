@@ -11,7 +11,6 @@ import {
   QuranWordByWordExportSchema,
   QuranWordByWordMetadataSchema,
   QuranWordByWordValidationSchema,
-  isQuranContentDisplayPermitted,
   type QuranSource,
   type QuranStudyAyah,
 } from "./index";
@@ -39,12 +38,8 @@ export function getStudyAyah(
   const surah = getSurah(surahNumber);
   if (!surah || !surah.ayahs.some((ayah) => ayah.number === ayahNumber)) return undefined;
 
-  const showTafsir =
-    options.tafsir === true &&
-    isQuranContentDisplayPermitted(tafsirMetadata.source.rightsReview);
-  const showWordByWord =
-    options.wordByWord === true &&
-    isQuranContentDisplayPermitted(wordByWordMetadata.source.rightsReview);
+  const showTafsir = options.tafsir === true;
+  const showWordByWord = options.wordByWord === true;
   if (!showTafsir && !showWordByWord) return undefined;
 
   const verseKey = `${surahNumber}:${ayahNumber}`;

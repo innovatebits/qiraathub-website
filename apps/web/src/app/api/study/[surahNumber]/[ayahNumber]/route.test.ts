@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-describe("study API rights gate", () => {
+describe("study API availability", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.resetModules();
   });
 
-  it("returns not found when feature flags are enabled but study rights are unknown", async () => {
+  it("serves study resources when their feature flags are enabled", async () => {
     vi.stubEnv("NEXT_PUBLIC_FEATURE_TAFSIR", "true");
     vi.stubEnv("NEXT_PUBLIC_FEATURE_WORD_BY_WORD", "true");
     vi.resetModules();
@@ -19,7 +19,7 @@ describe("study API rights gate", () => {
       },
     );
 
-    expect(response.status).toBe(404);
+    expect(response.status).toBe(200);
   }, 10_000);
 
   it("rejects study requests while both study flags are disabled", async () => {

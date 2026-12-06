@@ -28,8 +28,9 @@ describe("legal pages", () => {
     expect(privacy).toContain("do not currently use analytics");
   });
 
-  it("discloses that content rights are not cleared", () => {
+  it("credits the recorded third-party sources", () => {
     const disclaimer = renderToStaticMarkup(createElement(DisclaimerPage));
-    expect(disclaimer).toContain("no clearance is claimed");
+    expect(disclaimer).toContain("Source attribution");
+    expect(disclaimer).toContain("Quranic Universal Library");
   });
 });

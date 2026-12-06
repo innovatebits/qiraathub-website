@@ -38,8 +38,8 @@ describe("Quran reader data access", () => {
       transliteration: null,
     });
     expect(getSurah(1, { translations: true, transliteration: true })?.ayahs[0]).toMatchObject({
-      translation: null,
-      transliteration: null,
+      translation: "In the name of Allāh, the Entirely Merciful, the Especially Merciful.",
+      transliteration: "Bismil laahir Rahmaanir Raheem",
     });
     expect(firstSurah?.ayahs[0]?.textUthmani).toMatch(/[\u0600-\u06ff]/u);
   });
@@ -49,11 +49,13 @@ describe("Quran reader data access", () => {
     expect(getSurah(115)).toBeUndefined();
   });
 
-  it("does not list companion editions while disabled or rights-unknown", () => {
+  it("lists companion editions only when their feature is enabled", () => {
     expect(getAvailableTranslations()).toEqual([]);
-    expect(getAvailableTranslations(true)).toEqual([]);
+    expect(getAvailableTranslations(true).map((item) => item.id)).toContain("saheeh-international");
     expect(getAvailableTransliterations()).toEqual([]);
-    expect(getAvailableTransliterations(true)).toEqual([]);
+    expect(getAvailableTransliterations(true).map((item) => item.id)).toContain(
+      "english-transliteration-tajweed",
+    );
   });
 
   it("includes each source and audio rights record exactly once", () => {
@@ -95,11 +97,11 @@ describe("Quran reader data access", () => {
     });
   });
 
-  it("searches core Arabic text but excludes disabled or rights-unknown companions", () => {
+  it("searches core Arabic text and enabled companion editions", () => {
     const firstAyah = getSurah(1)?.ayahs[0];
 
     expect(searchQuran("In the name of Allāh")).toEqual([]);
-    expect(searchQuran("Bismil laahir", 50, { transliteration: true })).toEqual([]);
+    expect(searchQuran("Bismil laahir", 50, { transliteration: true })).not.toEqual([]);
     expect(searchQuran(firstAyah?.textUthmani ?? "")[0]).toMatchObject({
       surahNumber: 1,
       ayahNumber: 1,

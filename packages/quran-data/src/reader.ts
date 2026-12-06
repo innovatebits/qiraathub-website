@@ -15,7 +15,6 @@ import {
   QuranSurahMetadataSchema,
   QuranTafsirMetadataSchema,
   QuranWordByWordMetadataSchema,
-  isQuranContentDisplayPermitted,
   type QuranSource,
   type QuranTextResource,
 } from "./index";
@@ -157,13 +156,9 @@ export function getSurah(
   const translation = getResource(companions.translations, "saheeh-international");
   const transliteration = getResource(companions.transliterations, "english-transliteration-tajweed");
   const showTranslation =
-    options.translations === true &&
-    translation !== undefined &&
-    isQuranContentDisplayPermitted(translation.source.rightsReview);
+    options.translations === true && translation !== undefined;
   const showTransliteration =
-    options.transliteration === true &&
-    transliteration !== undefined &&
-    isQuranContentDisplayPermitted(transliteration.source.rightsReview);
+    options.transliteration === true && transliteration !== undefined;
 
   return {
     ...summary,
@@ -274,13 +269,9 @@ export function searchQuran(
     "english-transliteration-tajweed",
   );
   const searchTranslations =
-    options.translations === true &&
-    translation !== undefined &&
-    isQuranContentDisplayPermitted(translation.source.rightsReview);
+    options.translations === true && translation !== undefined;
   const searchTransliteration =
-    options.transliteration === true &&
-    transliteration !== undefined &&
-    isQuranContentDisplayPermitted(transliteration.source.rightsReview);
+    options.transliteration === true && transliteration !== undefined;
 
   const safeLimit = Number.isFinite(limit) ? Math.min(Math.max(Math.floor(limit), 1), 100) : 50;
   const queryTokens = normalizedQuery.split(" ");
@@ -392,15 +383,11 @@ export function getContentSources(): QuranContentSource[] {
 export function getAvailableTranslations(featureEnabled = false) {
   if (!featureEnabled) return [];
 
-  return companions.translations
-    .filter((resource) => isQuranContentDisplayPermitted(resource.source.rightsReview))
-    .map(({ id, name, locale }) => ({ id, name, locale }));
+  return companions.translations.map(({ id, name, locale }) => ({ id, name, locale }));
 }
 
 export function getAvailableTransliterations(featureEnabled = false) {
   if (!featureEnabled) return [];
 
-  return companions.transliterations
-    .filter((resource) => isQuranContentDisplayPermitted(resource.source.rightsReview))
-    .map(({ id, name, locale }) => ({ id, name, locale }));
+  return companions.transliterations.map(({ id, name, locale }) => ({ id, name, locale }));
 }

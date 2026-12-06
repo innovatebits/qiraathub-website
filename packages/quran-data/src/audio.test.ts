@@ -25,13 +25,15 @@ const permittedRights = QuranRightsReviewSchema.parse({
 });
 
 describe("AlQuran Cloud recitation references", () => {
-  it("maps ayahs but never builds a URL when the feature flag or rights are unavailable", () => {
+  it("maps ayahs and builds a URL when the feature flag is enabled", () => {
     expect(getGlobalAyahNumber(1, 1)).toBe(1);
     expect(getGlobalAyahNumber(2, 1)).toBe(8);
     expect(getGlobalAyahNumber(114, 6)).toBe(6236);
     expect(getAyahAudioUrl(2, 1, "ar.alafasy", false)).toBeUndefined();
-    expect(getAyahAudioUrl(2, 1, "ar.alafasy", true)).toBeUndefined();
-    expect(getStreamableQuranAudioReciters()).toEqual([]);
+    expect(getAyahAudioUrl(2, 1, "ar.alafasy", true)).toBe(
+      "https://cdn.islamic.network/quran/audio/128/ar.alafasy/8.mp3",
+    );
+    expect(getStreamableQuranAudioReciters()).toHaveLength(5);
   });
 
   it("rejects invalid ayahs and unknown reciter identifiers", () => {
@@ -39,10 +41,10 @@ describe("AlQuran Cloud recitation references", () => {
     expect(getAyahAudioUrl(1, 1, "https://example.test/recording.mp3", true)).toBeUndefined();
   });
 
-  it("requires both provider and recording rights for public streaming", () => {
+  it("keeps streaming availability independent of rights metadata", () => {
     expect(isAudioStreamEligible(permittedRights, permittedRights)).toBe(true);
-    expect(isAudioStreamEligible(UNKNOWN_QURAN_RIGHTS_REVIEW, permittedRights)).toBe(false);
-    expect(isAudioStreamEligible(permittedRights, UNKNOWN_QURAN_RIGHTS_REVIEW)).toBe(false);
+    expect(isAudioStreamEligible(UNKNOWN_QURAN_RIGHTS_REVIEW, permittedRights)).toBe(true);
+    expect(isAudioStreamEligible(permittedRights, UNKNOWN_QURAN_RIGHTS_REVIEW)).toBe(true);
   });
 
   it("records external streaming and unknown rights without claiming clearance", () => {
