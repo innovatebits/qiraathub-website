@@ -1,6 +1,6 @@
 begin;
 
-select plan(25);
+select plan(30);
 
 insert into auth.users (id, aud, role, email, encrypted_password, email_confirmed_at)
 values
@@ -84,6 +84,26 @@ set local role anon;
 select set_config('request.jwt.claim.sub', '', true);
 select throws_ok($$select count(*) from public.profiles$$, '42501', 'permission denied for table profiles', 'a signed-out visitor cannot read profiles');
 select throws_ok($$select count(*) from public.bookmarks$$, '42501', 'permission denied for table bookmarks', 'a signed-out visitor cannot read bookmarks');
+select throws_ok($$select count(*) from public.reading_progress$$, '42501', 'permission denied for table reading_progress', 'a signed-out visitor cannot read reading progress');
+select throws_ok($$select count(*) from public.user_notes$$, '42501', 'permission denied for table user_notes', 'a signed-out visitor cannot read notes');
+select throws_ok(
+  $$select public.sync_bookmark('00000000-0000-4000-8000-000000000001', 1::smallint, 1::smallint, '2099-01-01T00:00:00Z', '00000000-0000-4000-8000-0000000000b1', false)$$,
+  '42501',
+  'permission denied for function sync_bookmark(uuid,smallint,smallint,timestamptz,uuid,boolean)',
+  'a signed-out visitor cannot execute the bookmark sync RPC'
+);
+select throws_ok(
+  $$select public.sync_note('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000003', 1::smallint, 1::smallint, 'Forbidden', '2099-01-01T00:00:00Z', '00000000-0000-4000-8000-0000000000b2', false)$$,
+  '42501',
+  'permission denied for function sync_note(uuid,uuid,smallint,smallint,text,timestamptz,uuid,boolean)',
+  'a signed-out visitor cannot execute the note sync RPC'
+);
+select throws_ok(
+  $$select public.sync_reading_progress('00000000-0000-4000-8000-000000000001', 1::smallint, 1::smallint, '2099-01-01T00:00:00Z', '00000000-0000-4000-8000-0000000000b3')$$,
+  '42501',
+  'permission denied for function sync_reading_progress(uuid,smallint,smallint,timestamptz,uuid)',
+  'a signed-out visitor cannot execute the reading-progress sync RPC'
+);
 
 select * from finish();
 rollback;
