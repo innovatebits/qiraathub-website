@@ -56,4 +56,30 @@ describe("QUL Quran text import", () => {
 
     expect(() => buildQulCorpus(sourceExport, source)).toThrow("Invalid QUL ayah 1:1");
   });
+
+  it("rejects duplicate or out-of-sequence ayah IDs", () => {
+    const sourceExport = makeQulExport();
+    const firstAyah = sourceExport["1:1"] as { id: number };
+    const secondAyah = sourceExport["1:2"] as { id: number };
+    secondAyah.id = firstAyah.id;
+
+    expect(() => buildQulCorpus(sourceExport, source)).toThrow("Invalid QUL ayah 1:2");
+  });
+
+  it("rejects extra out-of-range records", () => {
+    const sourceExport = makeQulExport();
+    Object.assign(sourceExport, {
+      "115:1": {
+        id: 6237,
+        verse_key: "115:1",
+        surah: 115,
+        ayah: 1,
+        text: "unexpected-surah",
+      },
+    });
+
+    expect(() => buildQulCorpus(sourceExport, source)).toThrow(
+      "Expected 6236 QUL ayahs, received 6237",
+    );
+  });
 });
