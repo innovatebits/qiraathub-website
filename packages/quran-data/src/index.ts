@@ -613,12 +613,15 @@ export function sourceChecksumMatches(expected: string, actual: string) {
 }
 
 export function buildQulCorpus(input: unknown, source: QuranSource): QuranCorpus {
+  if (typeof input === "object" && input !== null && !Array.isArray(input)) {
+    const entries = Object.keys(input);
+    if (entries.length > EXPECTED_AYAH_COUNT) {
+      throw new Error(`Expected ${EXPECTED_AYAH_COUNT} QUL ayahs, received ${entries.length}`);
+    }
+  }
+
   const parsedExport = QulExportSchema.parse(input);
   const entries = Object.keys(parsedExport);
-
-  if (entries.length > EXPECTED_AYAH_COUNT) {
-    throw new Error(`Expected ${EXPECTED_AYAH_COUNT} QUL ayahs, received ${entries.length}`);
-  }
 
   let expectedId = 1;
   const surahs = SURAH_AYAH_COUNTS.map((ayahCount, surahIndex) => {
@@ -655,6 +658,15 @@ export function buildQulTextResource(
   input: unknown,
   metadata: QuranTextResourceMetadata,
 ): QuranTextResource {
+  if (typeof input === "object" && input !== null && !Array.isArray(input)) {
+    const entries = Object.keys(input);
+    if (entries.length > EXPECTED_AYAH_COUNT) {
+      throw new Error(
+        `Expected ${EXPECTED_AYAH_COUNT} QUL companion ayahs, received ${entries.length}`,
+      );
+    }
+  }
+
   const parsedExport = QulCompanionExportSchema.parse(input);
   const entries = Object.keys(parsedExport);
 

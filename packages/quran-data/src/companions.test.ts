@@ -56,4 +56,19 @@ describe("QUL companion text import", () => {
       }),
     ).toThrow("Missing QUL companion ayah 2:1");
   });
+
+  it("rejects duplicate IDs and out-of-range companion keys", () => {
+    const sourceExport = makeQulTextExport();
+    sourceExport["115:1"] = { t: "unexpected companion text" };
+
+    expect(() =>
+      buildQulTextResource(sourceExport, {
+        id: "saheeh-international",
+        name: "Saheeh International",
+        locale: "en",
+        kind: "translation",
+        source,
+      }),
+    ).toThrow();
+  });
 });
