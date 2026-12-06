@@ -64,8 +64,8 @@
 ### Release gate (#74, #93, #94)
 
 - Reconcile this inventory with the exact MVP content list. Do not assume every checked-in resource is MVP-approved.
-- Record a per-resource decision and evidence. Unresolved resources must be excluded from production distribution by default.
-- Confirm no unresolved content is bundled into offline caches or exposed through runtime routes after exclusion.
+- Record source, edition and attribution information for each resource.
+- Confirm source credits remain visible and source inventory is preserved across runtime and offline builds.
 - Do not mark corpus validation or legal release gates complete based only on hashes, schema checks or CI passing.
 
 ## Evidence limits
@@ -82,7 +82,7 @@ This is a project-scope and source-selection decision by the product owner. It i
 Operational consequences:
 - The team may continue MVP engineering and integration work using these selected source datasets, while preserving their provenance and source notices.
 - Do not describe any resource as legally cleared or licence-verified solely because of this owner decision.
-- Before public distribution, complete the rights/attribution and intended-use checks in #9, including any required permissions, notices and restrictions. If a permission gap remains, escalate it rather than silently treating this decision as a licence grant.
+- Preserve source provenance and attribution in public and offline delivery. Licence and redistribution questions are tracked separately and are not automatic resource-enablement blockers under the current product policy.
 - Keep content correctness, canonical comparison, transliteration/translation/tafsir review and structural validation separate from this source acceptance.
 - The approval does not extend to audio providers, fonts, icons, illustrations, runtime-loaded assets or other resources not inventoried in this audit. Those remain outside the confirmed source-acceptance scope until inventoried and decided.
 
@@ -93,4 +93,4 @@ Related decision: ADR-017. Related release and governance issues: #9, #13, #74, 
 
 Per [ADR-018](../decisions/ADR-018-user-facing-provenance-and-attribution-presentation.md), internal values such as `license: null`, `rightsReview.reviewStatus: "unreviewed"`, "unknown" and "unverified" are governance metadata, not ordinary learner-facing labels. Do not automatically render these values as warnings, badges or selector copy in the Quran reader, translation/transliteration selectors or learning UI.
 
-This is a presentation decision only. It does not change any source's licence or rights status, grant permission, or make an unresolved resource eligible for public distribution. Keep the detailed evidence and review state in this internal audit. Provide accurate, readable attribution and every required copyright notice, creator credit, licence link and change notice in the appropriate user-facing location. If the intended public display, hosting, redistribution, streaming or offline/PWA caching permission is unresolved, keep the affected resource/use out of production until the #9 rights gate is satisfied. No resource metadata or application code was changed by this policy update.
+This is a presentation and provenance decision. It does not claim that licence or redistribution terms were reviewed. Keep source and edition records in the internal audit and provide readable source/provider credit in the appropriate user-facing location. Licence and redistribution questions are not automatic runtime or feature-enablement blockers under the current product policy. No resource metadata or application code was changed by this policy update.

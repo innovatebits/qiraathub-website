@@ -51,10 +51,10 @@ describe("HomePageContent", () => {
     expect(markup).not.toContain("Ayah recitation");
   });
 
-  it("shows no recitation control when availability is not rights-cleared", () => {
+  it("shows recitation when the audio feature flag is enabled", () => {
     const markup = render({ audio: "true" });
-    expect(markup).not.toContain('aria-label="Ayah recitation"');
-    expect(markup).toContain("Recitation is not available right now.");
+    expect(markup).toContain('aria-label="Ayah recitation"');
+    expect(markup).not.toContain("Recitation is not available right now.");
   });
 
   it("does not advertise learning until an approved destination exists", () => {

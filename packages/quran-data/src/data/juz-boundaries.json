@@ -7,7 +7,21 @@
     "edition": "Juz metadata returned by the endpoint's default configuration",
     "retrievedOn": "2026-11-25",
     "license": null,
-    "licenseStatus": "unknown"
+    "licenseStatus": "unknown",
+    "rightsReview": {
+      "reviewStatus": "unreviewed",
+      "rightsHolder": null,
+      "evidence": [],
+      "attribution": { "status": "unknown", "text": null },
+      "reviewerRole": null,
+      "reviewedAt": null,
+      "permissions": {
+        "publicDisplay": "unknown",
+        "redistribution": "unknown",
+        "offlineCaching": "unknown",
+        "commercialUse": "unknown"
+      }
+    }
   },
   "juzs": [
     { "number": 1, "start": { "surah": 1, "ayah": 1 }, "end": { "surah": 2, "ayah": 141 } },

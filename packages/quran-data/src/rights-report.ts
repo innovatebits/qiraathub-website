@@ -10,6 +10,7 @@ const requiredResourceKinds: QuranContentSource["kind"][] = [
   "tafsir",
   "word-by-word-translation",
   "surah-metadata",
+  "juz-metadata",
   "surah-header",
   "audio",
 ];

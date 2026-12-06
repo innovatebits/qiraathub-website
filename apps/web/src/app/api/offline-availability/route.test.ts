@@ -6,7 +6,7 @@ describe("offline availability API", () => {
     vi.resetModules();
   });
 
-  it("denies offline caching when the flag is on but source rights are unknown", async () => {
+  it("allows offline availability when the feature flag is on", async () => {
     vi.stubEnv("NEXT_PUBLIC_FEATURE_OFFLINE", "true");
     vi.resetModules();
     const { GET } = await import("./route");
@@ -14,7 +14,7 @@ describe("offline availability API", () => {
     const response = GET();
 
     expect(response.headers.get("Cache-Control")).toBe("no-store");
-    await expect(response.json()).resolves.toEqual({ available: false });
+    await expect(response.json()).resolves.toEqual({ available: true });
   }, 10_000);
 
   it("keeps offline caching unavailable when the feature flag is off", async () => {

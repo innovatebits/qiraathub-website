@@ -22,11 +22,11 @@ const principles = [
   },
   {
     title: "Honest attribution",
-    body: "Translations, transliteration, tafsir and recitations are distinct works by their own authors. Each is shown only when its intended use has been cleared, with source and edition information.",
+    body: "Translations, transliteration, tafsir and recitations are distinct works by their own authors. Each is credited with its source and edition information where shown.",
   },
   {
     title: "Works without relying on an account service",
-    body: "Public reading does not depend on our account database. Offline caching remains off unless its flag and every required resource permission are approved.",
+    body: "Public reading does not depend on our account database. Offline caching remains off unless its lifecycle flag and availability checks pass.",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function AboutPage() {
       <p className="mt-5 text-base leading-7 text-[var(--muted)]">
         {siteConfig.name} is a Quran-first space to read and learn. We aim to make the Quran easy to open
         on any device, with careful sourcing and clear attribution, and to add study tools gradually and only after
-        they meet our quality and rights checks.
+        they meet our quality and source-credit checks.
       </p>
 
       <section className="mt-10">
@@ -55,7 +55,7 @@ export default function AboutPage() {
           {features.tafsir ? <li>Open the available tafsir study material.</li> : null}
           {features.wordByWord ? <li>Open available word-by-word study material.</li> : null}
           {features.search ? <li>Search surah names and Arabic ayah text.</li> : null}
-          {features.audio ? <li>Listen to rights-cleared streamed recitation.</li> : null}
+          {features.audio ? <li>Listen to sourced streamed recitation.</li> : null}
           {features.readerPreferences ? <li>Adjust available reader preferences.</li> : null}
           {features.offline ? <li>Read previously opened pages offline.</li> : null}
           {signInAvailable &&
@@ -81,7 +81,7 @@ export default function AboutPage() {
         <h2 className="text-2xl font-semibold tracking-tight text-[var(--green)]">Content sources</h2>
         <p className="mt-3 text-[15px] leading-7 text-[var(--muted)]">
           The list below identifies the reader editions and their source catalogues; it does not mean every optional
-          edition is enabled. Companion resources appear only after the rights needed for their use are reviewed.
+          edition is enabled.           Companion resources appear according to their feature availability and retain source/edition information.
           Core Arabic reading remains available. See the{" "}
           <Link className="underline" href="/disclaimer">
             Content disclaimer

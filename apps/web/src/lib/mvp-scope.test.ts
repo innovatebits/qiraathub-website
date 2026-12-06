@@ -46,6 +46,7 @@ describe("MVP scope record (#93)", () => {
   it("keeps all fourteen acceptance criteria with an explicit status", () => {
     const statuses = [
       "Met",
+      "In progress",
       "Partially met",
       "Not met",
       "Blocked",

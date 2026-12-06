@@ -2,9 +2,9 @@
 
 ## Purpose and limits
 
-Qiraat Hub records evidence-backed rights decisions in `packages/quran-data` and exposes them through the source disclosures and a repeatable report. The report is an inventory of metadata, not legal advice, scholarly validation, permission, or release approval. Source availability, source listings, attribution text in a file, and checksum matches do not establish redistribution or other rights.
+Qiraat Hub records source provenance in `packages/quran-data` and exposes source and edition information through the reader and a repeatable report. The report is an inventory and attribution reference, not a determination that third-party licensing or redistribution terms have been reviewed. Source availability, source listings, attribution text in a file, and checksum matches only identify provenance.
 
-Legal/rightsholder review and qualified scholarly review are external prerequisites. No review or rights clearance is asserted by this implementation. All resource decisions remain `unknown` until appropriate evidence and reviews are recorded.
+The product policy is to record where each resource came from and give source credit on the website. This implementation does not block resources solely because licence or redistribution terms are unresolved.
 
 ## Generate the report
 
@@ -44,7 +44,7 @@ For every release that includes Quran resources:
 5. Decide whether the candidate release is acceptable for its actual uses. Any unresolved permission or applicable restriction requires an explicit human decision; this report cannot determine that decision. Do not approve release use that lacks required permission or attribution.
 6. Record the human release decision, reviewers, date, and reviewed report/commit in the release PR or ticket. This is the signoff record, not a second independently maintained rights register; Quran-data metadata remains the source of truth for resource decisions.
 
-There is currently no automated CI rights-status or deployment blocker. A successful report command means only that the metadata is structurally valid and the inventory can be reported; it does not mean the resources are cleared or the release is ready. Runtime readers, study APIs, audio URLs, public header-asset requests, and offline registration now require the relevant feature flag and recorded use permission, but these guards are not a substitute for release review. Until automated release enforcement is implemented, #9/#94 require a human release decision that excludes any resource/use without recorded primary permission and required review. Public reading/search/study/listening availability in source code is not evidence of clearance.
+The rights report is an attribution and provenance inventory only. It does not add a CI release blocker or claim legal clearance. Runtime readers, study APIs, audio URLs, public header-asset requests, and offline registration use their normal feature flags. Public source/edition credit remains required, while licence and redistribution concerns are not treated as unresolved release blockers by this policy.
 
 ## Current review status
 

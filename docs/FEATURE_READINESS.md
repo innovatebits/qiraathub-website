@@ -108,11 +108,11 @@ These surfaces must not be hidden behind sign-in, email delivery, CAPTCHA or an 
 
 | Capability group | Flags (all safe-default `false`) | Lifecycle status | Parent epic | Target milestone | Release disposition |
 | --- | --- | --- | --- | --- | --- |
-| Companion reading text | `translations`, `transliteration` | Implemented, not verified | #66, #67 | MVP only if rights-cleared | Disabled — exact-edition rights and coverage (#9, #81, #17) |
-| Search | `search` | Implemented, not verified | #66 | MVP only if quality and rights pass | Disabled — quality review (#14), companion rights (#9) |
-| Recitation audio | `audio` | Implemented, not verified | #66 | MVP only if rights pass | Disabled — provider and recording rights (#9), quality (#14) |
-| Offline/PWA caching | `offline` | Implemented, not verified | #66 | MVP only if lifecycle passes | Disabled — lifecycle QA (#11, #79), caching rights (#9) |
-| Reader layout and artwork | `mushafLayout`, `surahHeaders` | Implemented, not verified | #66 | `mushafLayout` MVP subset; `surahHeaders` deferred | Disabled — reader audit (#78); artwork rights (#9) |
+| Companion reading text | `translations`, `transliteration` | Implemented, not verified | #66, #67 | MVP conditional | Disabled — edition/source coverage and QA (#9, #81, #17) |
+| Search | `search` | Implemented, not verified | #66 | MVP only if quality passes | Disabled — quality review (#14), companion source coverage (#9) |
+| Recitation audio | `audio` | Implemented, not verified | #66 | MVP conditional | Disabled — provider source credit and quality (#9, #14) |
+| Offline/PWA caching | `offline` | Implemented, not verified | #66 | MVP only if lifecycle passes | Disabled — lifecycle QA (#11, #79), source inventory (#9) |
+| Reader layout and artwork | `mushafLayout`, `surahHeaders` | Implemented, not verified | #66 | `mushafLayout` MVP subset; `surahHeaders` deferred | Disabled — reader audit (#78); artwork source credit (#9) |
 | Personal data | `bookmarks`, `notes`, `readingProgress`, `readerPreferences`, `accountProfile` | Implemented, not verified | #66, #69 | MVP only if auth is enabled | Disabled — auth/RLS (#10), data lifecycle (#88), sync (#11) |
 | Account-enabled launch auth | `authEmailPassword`, `authPasswordReset`, `authEmailOtp`, `authMagicLink` | Implemented, not verified | #65 | MVP only per ADR-014 and #94 evidence | Disabled — email delivery (#102), security/abuse (#10, #92), hosted verification |
 | Selected public pages | `pageAbout`, `pageFaq`, `pageContact` | Implemented, not verified | #65 | MVP only if approved | Disabled — content/config approval (#40); Turnstile and rate limits for contact (#92) |
@@ -139,7 +139,7 @@ Hiding a button is not a release gate. Each optional capability must be enforced
 | Route | Disabled pages and flows return `notFound()`/404 or an honest unavailable state; they are not reachable by direct URL. |
 | Server/data | Route handlers, server actions and data fetches re-check the flag and rights. A client-only check is insufficient. |
 | Authorization | Flags are product availability controls, **not** authorization. Supabase RLS and server-side account checks remain mandatory. |
-| Content rights | A true flag never overrides an unresolved resource-rights status. The effective availability must fail closed. |
+| Source provenance | A true flag requires source/edition attribution where the resource is presented. Licence and redistribution review is not a feature-enablement gate under the current product policy. |
 | Offline/cache | Disabled capabilities must not be served from a stale cache, service-worker cache or previously downloaded copy. |
 
 The reader shell, Arabic text, surah navigation and juz navigation must remain available if any optional check fails. RLS, authentication and resource rights remain independently enforced.
@@ -151,9 +151,9 @@ The reader shell, Arabic text, surah navigation and juz navigation must remain a
 For every flag that can be enabled, the same pull request or a linked prerequisite must prove:
 
 - [ ] The default is `false` when unset, empty or unrecognized.
-- [ ] The feature is genuinely available when the flag is enabled and its rights/dependencies are satisfied.
+- [ ] The feature is genuinely available when the flag is enabled and applicable dependencies are satisfied.
 - [ ] The feature is unavailable when the flag is disabled, including direct route/API access.
-- [ ] Rights or dependency failure keeps the feature unavailable even when the flag is `true`.
+- [ ] Dependency failure keeps the feature unavailable even when the flag is `true`; source provenance and credit remain recorded separately.
 - [ ] Disabling the flag does not remove guest Quran reading or another independent capability.
 - [ ] Authentication flags are tested per method/provider; one disabled method does not disable another.
 - [ ] Server and data boundaries are tested separately from the rendered UI where applicable.

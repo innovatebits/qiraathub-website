@@ -6,6 +6,7 @@ import surahHeaderSourceJson from "./data/surah-header-source.json";
 import tafsirMetadataJson from "./data/tafsir-source.json";
 import wordByWordMetadataJson from "./data/word-by-word-source.json";
 import { QURAN_AUDIO_RECITERS, QURAN_AUDIO_SOURCE } from "./audio";
+import { getJuzResource } from "./juz";
 import {
   QuranCompanionBundleSchema,
   QuranCorpusSchema,
@@ -14,7 +15,6 @@ import {
   QuranSurahMetadataSchema,
   QuranTafsirMetadataSchema,
   QuranWordByWordMetadataSchema,
-  isQuranContentDisplayPermitted,
   type QuranSource,
   type QuranTextResource,
 } from "./index";
@@ -63,6 +63,7 @@ export const QuranContentSourceSchema = z
       "transliteration",
       "surah-metadata",
       "surah-header",
+      "juz-metadata",
       "tafsir",
       "word-by-word-translation",
       "audio",
@@ -155,13 +156,9 @@ export function getSurah(
   const translation = getResource(companions.translations, "saheeh-international");
   const transliteration = getResource(companions.transliterations, "english-transliteration-tajweed");
   const showTranslation =
-    options.translations === true &&
-    translation !== undefined &&
-    isQuranContentDisplayPermitted(translation.source.rightsReview);
+    options.translations === true && translation !== undefined;
   const showTransliteration =
-    options.transliteration === true &&
-    transliteration !== undefined &&
-    isQuranContentDisplayPermitted(transliteration.source.rightsReview);
+    options.transliteration === true && transliteration !== undefined;
 
   return {
     ...summary,
@@ -272,13 +269,9 @@ export function searchQuran(
     "english-transliteration-tajweed",
   );
   const searchTranslations =
-    options.translations === true &&
-    translation !== undefined &&
-    isQuranContentDisplayPermitted(translation.source.rightsReview);
+    options.translations === true && translation !== undefined;
   const searchTransliteration =
-    options.transliteration === true &&
-    transliteration !== undefined &&
-    isQuranContentDisplayPermitted(transliteration.source.rightsReview);
+    options.transliteration === true && transliteration !== undefined;
 
   const safeLimit = Number.isFinite(limit) ? Math.min(Math.max(Math.floor(limit), 1), 100) : 50;
   const queryTokens = normalizedQuery.split(" ");
@@ -330,6 +323,20 @@ export function getContentSources(): QuranContentSource[] {
       "surah-metadata",
       surahMetadata.source,
     ),
+    (() => {
+      const juzResource = getJuzResource();
+      return {
+        id: "quran-juz-boundaries",
+        name: "Quran Juz boundaries",
+        kind: "juz-metadata" as const,
+        source: juzResource.provenance.sourceName,
+        edition: juzResource.provenance.edition,
+        url: juzResource.provenance.sourceUrl,
+        license: juzResource.provenance.license,
+        rightsReview: juzResource.provenance.rightsReview,
+        integrity: null,
+      };
+    })(),
     createContentSource(
       "qul-surah-headers",
       "QUL Surah name header images",
@@ -376,15 +383,11 @@ export function getContentSources(): QuranContentSource[] {
 export function getAvailableTranslations(featureEnabled = false) {
   if (!featureEnabled) return [];
 
-  return companions.translations
-    .filter((resource) => isQuranContentDisplayPermitted(resource.source.rightsReview))
-    .map(({ id, name, locale }) => ({ id, name, locale }));
+  return companions.translations.map(({ id, name, locale }) => ({ id, name, locale }));
 }
 
 export function getAvailableTransliterations(featureEnabled = false) {
   if (!featureEnabled) return [];
 
-  return companions.transliterations
-    .filter((resource) => isQuranContentDisplayPermitted(resource.source.rightsReview))
-    .map(({ id, name, locale }) => ({ id, name, locale }));
+  return companions.transliterations.map(({ id, name, locale }) => ({ id, name, locale }));
 }

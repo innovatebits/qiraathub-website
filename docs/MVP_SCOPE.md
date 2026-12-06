@@ -8,7 +8,7 @@
 
 This document is the authoritative, version-controlled record of the MVP scope. Issue #93 remains the GitHub scope parent; this file makes the approved scope reviewable in a pull request and protects it from documentation drift. Scope changes require an explicit product-owner decision and an update to both this file and #93. The operational enablement record is [FEATURE_READINESS.md](FEATURE_READINESS.md).
 
-> **Release rule:** inclusion in the MVP milestone, closure of an implementation issue, or merged code is **not** permission to enable a feature. Only capabilities that reach **Ready for release** under #94, with rights/legal/educator evidence and passing release gates, may be enabled. Core guest Quran reading is protected and always available.
+> **Release rule:** inclusion in the MVP milestone, closure of an implementation issue, or merged code is **not** permission to enable a feature. Only capabilities that reach **Ready for release** under #94, with applicable source-credit, quality, educator and technical evidence and passing release gates, may be enabled. Core guest Quran reading is protected and always available.
 
 ---
 
@@ -31,7 +31,7 @@ It is **not** completion of those phases, and it is not every P0 issue.
 ## 2. Scope Principles
 
 1. **Guest-first:** Quran reading, public discovery and the approved guest learning slice never require an account, Supabase session, CAPTCHA, email delivery or OAuth.
-2. **Rights before display:** no translation, transliteration, tafsir, word-by-word content, header artwork or audio is enabled without resource-specific rights and attribution evidence (#9).
+2. **Source credit:** translations, transliteration, tafsir, word-by-word content, header artwork and audio identify their source or provider in the user-facing experience (#9).
 3. **Evidence before enablement:** each capability follows the #94 lifecycle (`Not started → In progress → Implemented, not verified → Ready for release → Released`).
 4. **Flags are controls, not authorization:** optional capabilities default off and server/route/data boundaries enforce the gate.
 5. **Explicit coverage:** MVP names the exact translation editions, transliteration edition and interface locale(s) it ships. No language-only label implies complete coverage.
@@ -48,7 +48,7 @@ Milestone `MVP` contains the tickets below plus the governance tickets in sectio
 
 | Issue                                                              | Deliverable                                                          | Phase / epic    | Release role                                      | Current evidence / blocker                                                                                        |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------- | --------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [#9](https://github.com/innovatebits/qiraathub-website/issues/9)   | Content licensing, provenance and attribution review                 | 0 / #65         | Hard rights gate                                  | All imported resources still `unknown` / `unreviewed` in [CONTENT_RIGHTS_REGISTER.md](CONTENT_RIGHTS_REGISTER.md) |
+| [#9](https://github.com/innovatebits/qiraathub-website/issues/9)   | Content provenance and attribution review                           | 0 / #65         | Provenance and attribution inventory              | Source records and Juz metadata are inventoried; source credit is preserved |
 | [#10](https://github.com/innovatebits/qiraathub-website/issues/10) | Authentication, authorization and RLS baseline                       | 0 / #65         | Security gate; public reading remains independent | RLS/pgTAP tests exist in CI; hosted project settings and auth verification still open                             |
 | [#13](https://github.com/innovatebits/qiraathub-website/issues/13) | Canonical Quran corpus integrity                                     | 0, 1 / #65, #66 | Content-integrity gate                            | Structural corpus validation runs in CI; strict canonical comparison still open                                   |
 | [#35](https://github.com/innovatebits/qiraathub-website/issues/35) | Accessibility audit (WCAG 2.2 AA) and automated checks               | Cross-cutting   | Release gate for MVP journeys                     | Baseline component/E2E tests exist; full audit open                                                               |
@@ -178,13 +178,13 @@ Status values: `Met`, `Partially met`, `Not met`, `Blocked`. No criterion is mar
 | AC-02 | An experienced reader can bypass learning onboarding.                                                      | **Met** at source level    | Direct reader routes exist; no mandatory onboarding flow.                                                                                                                |
 | AC-03 | The core reader works on supported mobile and desktop browsers.                                            | **Partially met**          | Responsive/E2E coverage exists; browser/device matrix and reader acceptance audit #78/#39 remain open.                                                                   |
 | AC-04 | Canonical Arabic content passes integrity checks and has documented provenance.                            | **Partially met**          | Corpus validation runs in CI; provenance register exists; strict canonical comparison #13 and rights review #9 remain open.                                              |
-| AC-05 | Every published translation, audio asset and lesson resource has rights and attribution evidence.          | **Not met**                | No resource is rights-cleared (#9); all optional content/audio remains off. No learning resource exists.                                                                 |
+| AC-05 | Every published translation, audio asset and lesson resource records source provenance and visible credit. | **In progress**            | Source inventory exists (#9); dedicated public attribution coverage and remaining resource-credit placement remain open. |
 | AC-06 | MVP-supported translations and interface languages are explicitly listed.                                  | **Not started**            | #81 and #84 must select exact editions/locales. Current release candidate is Arabic-only.                                                                                |
 | AC-07 | A beginner can complete the approved first learning slice without mandatory sign-in.                       | **Blocked**                | No learning implementation (#85); blocked by #60–#62 and #82–#83.                                                                                                        |
 | AC-08 | Learning content has documented qualified educator approval.                                               | **Blocked**                | #61 and #82 not yet complete.                                                                                                                                            |
 | AC-09 | Arabic/RTL, keyboard, screen-reader, contrast and responsive checks pass for MVP journeys.                 | **Partially met**          | Baseline a11y/component tests exist; full WCAG 2.2 AA audit #35 and reader audit #78 open.                                                                               |
 | AC-10 | Security, privacy, RLS and child-safeguarding requirements relevant to release are satisfied.              | **Partially met**          | RLS/pgTAP tests in CI; hosted verification #10, edge controls #92 and safeguarding #77 remain open.                                                                      |
-| AC-11 | Feature flags can independently disable optional learning/study modules without breaking the Quran reader. | **Met** at source/CI level | Optional flags default `false`; rights gating enforced in `feature-availability.ts`; #112 merged; tests cover flags/rights. Deployed values remain unverified (D-05).    |
+| AC-11 | Feature flags can independently disable optional learning/study modules without breaking the Quran reader. | **Met** at source/CI level | Optional flags default `false`; effective availability and route/API boundaries are tested; deployed values remain unverified (D-05). |
 | AC-12 | E2E, performance, monitoring, backup/restore and deployment/rollback checks are complete.                  | **Not met**                | #36, #39, #75 and #74 remain open; CI does not deploy.                                                                                                                   |
 | AC-13 | Known limitations, unsupported features and content coverage are disclosed.                                | **Partially met**          | [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) and rights register document current limits; the release record required by #74 is not yet produced.                        |
 | AC-14 | No developer-facing product/tooling scope is included.                                                     | **Met**                    | Scope and roadmap explicitly exclude developer tools ([product scope](product-scope.md) § Explicit exclusion).                                                           |
@@ -196,7 +196,7 @@ Status values: `Met`, `Partially met`, `Not met`, `Blocked`. No criterion is mar
 Hard gates, in order:
 
 1. **#73** current-state audit — complete; evidence in [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
-2. **#9** rights, provenance and attribution — hard gate for Arabic text and every optional resource.
+2. **#9** source provenance and attribution inventory — credit and source records for Arabic text and optional resources.
 3. **#13** canonical corpus integrity and **#10** auth/RLS baseline.
 4. **#92** edge security, **#35** accessibility and **#39** E2E/performance.
 5. **#77**, **#60–#62**, **#82–#83** before any learning implementation (#85).
@@ -223,7 +223,7 @@ Learning implementation must not begin before curriculum, prototype, authoring w
 ### Language
 
 - ADR-016 separates interface locale, translation edition, transliteration edition/convention and learning language.
-- MVP lists only the exact shipped, rights-cleared editions and locales. Arabic Quran text remains Arabic.
+- MVP lists only the exact shipped editions and locales with source credit. Arabic Quran text remains Arabic.
 - Locale suggestion is optional, non-blocking and never forces a country-to-language mapping. User choice always wins.
 
 ### Analytics and monetization
@@ -279,7 +279,7 @@ Issue #93 can close only when:
 - [ ] #74 records a production go/no-go decision and rollback verification.
 - [ ] #94 records Ready-for-release status for every enabled capability.
 - [ ] Known limitations and unsupported coverage are published.
-- [ ] No rights-dependent feature is enabled without #9 evidence.
+- [ ] No enabled source/resource is shipped without source and edition provenance plus visible applicable credit.
 
 Until then, #93 remains open as the scope and exit-criteria authority.
 

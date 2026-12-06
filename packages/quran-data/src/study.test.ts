@@ -3,12 +3,12 @@ import { QuranStudyAyahPublicSchema } from "./index";
 import { getPublicStudyAyah, getStudyAyah, getStudySources } from "./study";
 
 describe("Quran study resource access", () => {
-  it("does not return study text when disabled or rights are unknown", () => {
+  it("does not return study text when disabled and serves enabled study source text", () => {
     expect(getStudyAyah(1, 1)).toBeUndefined();
-    expect(getStudyAyah(1, 1, { tafsir: true })).toBeUndefined();
-    expect(getStudyAyah(1, 1, { wordByWord: true })).toBeUndefined();
-    expect(getStudyAyah(1, 1, { tafsir: true, wordByWord: true })).toBeUndefined();
-    expect(getPublicStudyAyah(1, 1, { tafsir: true, wordByWord: true })).toBeUndefined();
+    expect(getStudyAyah(1, 1, { tafsir: true })).toBeDefined();
+    expect(getStudyAyah(1, 1, { wordByWord: true })).toBeDefined();
+    expect(getStudyAyah(1, 1, { tafsir: true, wordByWord: true })).toBeDefined();
+    expect(getPublicStudyAyah(1, 1, { tafsir: true, wordByWord: true })).toBeDefined();
   });
 
   it("validates a sanitized public payload without internal rights-review metadata", () => {
