@@ -76,6 +76,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "@opennextjs/aws@4.2.0": "patches/@opennextjs%2Faws@4.2.0.patch",
+  },
   "packages": {
     "@alloc/quick-lru": ["@alloc/quick-lru@5.3.0", "", {}, "sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA=="],
 
@@ -397,18 +400,6 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
 
-    "@qiraathub/database": ["@qiraathub/database@workspace:packages/database"],
-
-    "@qiraathub/quran": ["@qiraathub/quran@workspace:packages/quran"],
-
-    "@qiraathub/quran-data": ["@qiraathub/quran-data@workspace:packages/quran-data"],
-
-    "@qiraathub/shared": ["@qiraathub/shared@workspace:packages/shared"],
-
-    "@qiraathub/ui": ["@qiraathub/ui@workspace:packages/ui"],
-
-    "@qiraathub/web": ["@qiraathub/web@workspace:apps/web"],
-
     "@next/env": ["@next/env@16.4.6", "", {}, "sha512-SunBjJ6t+oBtecS3dTjdVuMhUogP5wD/vrGL5EVuQYM1iS4O5ilL51HkiJ3sPjMzRHiCChvr4dbaSJbR7F3lxA=="],
 
     "@next/eslint-plugin-next": ["@next/eslint-plugin-next@16.4.6", "", { "dependencies": { "@eslint-community/eslint-utils": "4.9.1", "fast-glob": "3.3.1" } }, "sha512-HdqERVOafOD8JaUSAkwf9aSu/1rsHlkN8C5GcXYBH3C/z1MxBhZFxB5rz/xqMMRiIj7r9tIv8OCLQ9JWUxCvWA=="],
@@ -454,6 +445,18 @@
     "@poppinss/dumper": ["@poppinss/dumper@0.6.5", "", { "dependencies": { "@poppinss/colors": "^4.1.5", "@sindresorhus/is": "^7.0.2", "supports-color": "^10.0.0" } }, "sha512-NBdYIb90J7LfOI32dOewKI1r7wnkiH6m920puQ3qHUeZkxNkQiFnXVWoE6YtFSv6QOiPPf7ys6i+HWWecDz7sw=="],
 
     "@poppinss/exception": ["@poppinss/exception@1.2.3", "", {}, "sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw=="],
+
+    "@qiraathub/database": ["@qiraathub/database@workspace:packages/database"],
+
+    "@qiraathub/quran": ["@qiraathub/quran@workspace:packages/quran"],
+
+    "@qiraathub/quran-data": ["@qiraathub/quran-data@workspace:packages/quran-data"],
+
+    "@qiraathub/shared": ["@qiraathub/shared@workspace:packages/shared"],
+
+    "@qiraathub/ui": ["@qiraathub/ui@workspace:packages/ui"],
+
+    "@qiraathub/web": ["@qiraathub/web@workspace:apps/web"],
 
     "@rollup/rollup-android-arm-eabi": ["@rollup/rollup-android-arm-eabi@4.68.8", "", { "os": "android", "cpu": "arm" }, "sha512-7l9FdeCGjhmMTVePgndK4t9u5tLR+VuTTMoyc0PscqZDdYjS07ZsQ0vQYsWsODu/ZZYPG7WVJwbUZ77n1hVT+w=="],
 

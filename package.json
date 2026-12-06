@@ -17,6 +17,7 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e --filter=@qiraathub/web",
+    "test:cf-cookies": "bun run --cwd apps/web test:cf-cookies",
     "import:quran-data": "bun run scripts/import-qul-quran-data.ts",
     "import:quran-companions": "bun run scripts/import-qul-companions.ts",
     "import:quran-metadata": "bun run scripts/import-qul-surah-metadata.ts",
@@ -48,5 +49,8 @@
     "turbo": "^2.5.0",
     "typescript": "^5.8.3",
     "vitest": "^3.1.2"
+  },
+  "patchedDependencies": {
+    "@opennextjs/aws@4.2.0": "patches/@opennextjs%2Faws@4.2.0.patch"
   }
 }

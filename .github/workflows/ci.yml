@@ -44,6 +44,9 @@ jobs:
       - name: End-to-end tests
         run: bun run test:e2e
 
+      - name: Cloudflare cookie regression
+        run: bun run test:cf-cookies
+
       - name: Build
         run: bun run build
 
