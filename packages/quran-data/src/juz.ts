@@ -1,6 +1,7 @@
 import { z } from "zod";
 import juzJson from "./data/juz-boundaries.json";
 import { EXPECTED_AYAH_COUNT, EXPECTED_SURAH_COUNT, SURAH_AYAH_COUNTS } from "./index";
+import { QuranRightsReviewSchema } from "./index";
 
 const QuranAyahReferenceSchema = z
   .object({
@@ -27,6 +28,7 @@ const QuranJuzProvenanceSchema = z
     retrievedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
     license: z.null(),
     licenseStatus: z.literal("unknown"),
+    rightsReview: QuranRightsReviewSchema,
   })
   .strict();
 
@@ -132,6 +134,16 @@ export function parseQuranJuzResource(input: unknown): QuranJuzResource {
 }
 
 const juzResource = parseQuranJuzResource(juzJson as unknown);
+
+export function getJuzResource(): QuranJuzResource {
+  return {
+    ...juzResource,
+    provenance: {
+      ...juzResource.provenance,
+      rightsReview: juzResource.provenance.rightsReview,
+    },
+  };
+}
 
 function copyBoundary(juz: QuranJuzBoundary): QuranJuzBoundary {
   return { ...juz, start: { ...juz.start }, end: { ...juz.end } };

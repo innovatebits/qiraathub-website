@@ -38,6 +38,9 @@ jobs:
       - name: Validate Quran corpus (current structural baseline)
         run: bun run validate:quran-data
 
+      - name: Validate content rights release gate
+        run: bun run validate:content-rights
+
       - name: Install Playwright browser
         run: bunx playwright install --with-deps chromium
 

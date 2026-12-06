@@ -4,6 +4,7 @@ import {
   getJuzByNumber,
   getJuzForAyah,
   getJuzIndex,
+  getJuzResource,
   QuranJuzResourceSchema,
 } from "./juz";
 
@@ -87,6 +88,19 @@ describe("Quran Juz boundaries", () => {
     expect(getJuzByNumber(31)).toBeUndefined();
     expect(getJuzForAyah(0, 1)).toBeUndefined();
     expect(getJuzForAyah(2, 287)).toBeUndefined();
+  });
+
+  it("keeps Juz rights metadata explicit and unreviewed", () => {
+    expect(getJuzResource().provenance.rightsReview).toMatchObject({
+      reviewStatus: "unreviewed",
+      rightsHolder: null,
+      permissions: {
+        publicDisplay: "unknown",
+        redistribution: "unknown",
+        offlineCaching: "unknown",
+        commercialUse: "unknown",
+      },
+    });
   });
 
   it.each(invalidMutations)("rejects %s in boundary metadata", (_case, mutate) => {

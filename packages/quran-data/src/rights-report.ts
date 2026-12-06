@@ -10,6 +10,7 @@ const requiredResourceKinds: QuranContentSource["kind"][] = [
   "tafsir",
   "word-by-word-translation",
   "surah-metadata",
+  "juz-metadata",
   "surah-header",
   "audio",
 ];
@@ -153,4 +154,37 @@ export function buildContentRightsReport(input: unknown): string {
   }
 
   return `${lines.join("\n")}\n`;
+}
+
+export function validateContentRightsForRelease(input: unknown): void {
+  const sources = QuranContentSourcesSchema.parse(input);
+  buildContentRightsReport(sources);
+  const blockers: string[] = [];
+
+  for (const source of sources) {
+    const review = source.rightsReview;
+    if (
+      review.reviewStatus !== "reviewed" ||
+      review.rightsHolder === null ||
+      review.evidence.length === 0 ||
+      review.attribution.status === "unknown"
+    ) {
+      blockers.push(`${source.id}: rights review or attribution is unresolved`);
+      continue;
+    }
+
+    for (const permission of ["publicDisplay", "redistribution"] as const) {
+      if (review.permissions[permission] !== "permitted") {
+        blockers.push(
+          `${source.id}: ${permission === "publicDisplay" ? "public display" : "redistribution"} is not permitted`,
+        );
+      }
+    }
+  }
+
+  if (blockers.length > 0) {
+    throw new Error(
+      `Content rights release validation failed:\n- ${blockers.join("\n- ")}`,
+    );
+  }
 }

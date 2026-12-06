@@ -6,6 +6,7 @@ import surahHeaderSourceJson from "./data/surah-header-source.json";
 import tafsirMetadataJson from "./data/tafsir-source.json";
 import wordByWordMetadataJson from "./data/word-by-word-source.json";
 import { QURAN_AUDIO_RECITERS, QURAN_AUDIO_SOURCE } from "./audio";
+import { getJuzResource } from "./juz";
 import {
   QuranCompanionBundleSchema,
   QuranCorpusSchema,
@@ -63,6 +64,7 @@ export const QuranContentSourceSchema = z
       "transliteration",
       "surah-metadata",
       "surah-header",
+      "juz-metadata",
       "tafsir",
       "word-by-word-translation",
       "audio",
@@ -330,6 +332,20 @@ export function getContentSources(): QuranContentSource[] {
       "surah-metadata",
       surahMetadata.source,
     ),
+    (() => {
+      const juzResource = getJuzResource();
+      return {
+        id: "quran-juz-boundaries",
+        name: "Quran Juz boundaries",
+        kind: "juz-metadata" as const,
+        source: juzResource.provenance.sourceName,
+        edition: juzResource.provenance.edition,
+        url: juzResource.provenance.sourceUrl,
+        license: juzResource.provenance.license,
+        rightsReview: juzResource.provenance.rightsReview,
+        integrity: null,
+      };
+    })(),
     createContentSource(
       "qul-surah-headers",
       "QUL Surah name header images",

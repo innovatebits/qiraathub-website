@@ -59,13 +59,18 @@ describe("Quran reader data access", () => {
   it("includes each source and audio rights record exactly once", () => {
     const sources = getContentSources();
 
-    expect(sources).toHaveLength(13);
+    expect(sources).toHaveLength(14);
     expect(new Set(sources.map((source) => source.id)).size).toBe(sources.length);
     expect(sources.find((source) => source.id === "qul-surah-metadata")).toMatchObject({
       kind: "surah-metadata",
       edition: "Surah names - quran-metadata (Surah by Surah), resource 70",
       rightsReview: { reviewStatus: "unreviewed" },
       integrity: { sha256: expect.any(String), verifiedAt: expect.any(String) },
+    });
+    expect(sources.find((source) => source.id === "quran-juz-boundaries")).toMatchObject({
+      kind: "juz-metadata",
+      edition: "Juz metadata returned by the endpoint's default configuration",
+      rightsReview: { reviewStatus: "unreviewed" },
     });
     expect(sources.find((source) => source.id === "qul-surah-headers")).toMatchObject({
       kind: "surah-header",
