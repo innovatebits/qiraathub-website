@@ -1,8 +1,8 @@
 # ADR-020: Offline sync: base-version design for hard delete and note conflicts
 
-- Status: **Proposed.** A design note, not an implementation instruction, until the product owner accepts or amends it (ADR-004). Recommendations are the author's, not decisions.
+- Status: **Accepted on 2026-12-08** (see "Decision recorded" at the end), staged in four steps; step 1 is being implemented, steps 2 to 4 are not started. Recommendations in the options text are the author's.
 - Date proposed: 2026-12-08
-- Decision owner: product owner (not yet decided)
+- Decision owner: product owner
 - Governing issue: [#11](https://github.com/innovatebits/qiraathub-website/issues/11). Follows from two directions already decided in [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md): decision 1 (tombstones are hard-deleted at once) and decision 4 (both versions of a conflicting note are kept; a permanently rejected operation is quarantined).
 
 ## Context
@@ -102,3 +102,19 @@ pgTAP for each server outcome above (missing row with and without a base, matchi
 ## Evidence
 
 Source read on 2026-12-08: `supabase/migrations/20261125000001_personal_sync_functions.sql`, `packages/shared/src/index.ts`, `apps/web/src/lib/offline/{repository,sync}.ts`; tests `sync-reconcile.test.ts`, `sync-lost-response.test.ts`, `sync-retry-idempotency.test.sql`, `sync-timestamp-edge-cases.*`. The design has not been prototyped.
+
+## Decision recorded (2026-12-08)
+
+The product owner **accepted ADR-020** in chat on 2026-12-08 ("Accept ADR-020, start step 1"), as written: option B, the base-version check, staged in the four steps above.
+
+What the acceptance covers and what it leaves open:
+
+- **Covered:** option B; the recommended answer to question 2 (a `gone` edit is recreated as a new note with a notice, never dropped); the residual risks listed above (question 3), by accepting the ADR as written; and starting step 1.
+- **Not decided, still the owner's:** step 4 (the one-off removal of existing tombstones, question 4) and the wording and placement of the notices and lists (question 5). Step 3 (hard delete) should not start before the hosted tombstone counts are taken and step 2 is merged.
+- Each step is its own small PR with tests. Step 1 changes no behavior.
+
+### Implementation note, step 1
+
+The base version does not need a new stored field. A local record that has no queued operation is, by construction, in the acknowledged state (every local save queues an operation in the same transaction; only server replies and snapshots store a record without one), so its `syncOperationId` **is** the last server version the device saw. The base for a new edit is therefore taken at queue time: the previous queued operation's base if there is one (coalescing keeps the oldest), otherwise the record's `syncOperationId`. No IndexedDB version bump and no change to records already on devices. `supersedes` is capped (the most recent 50 ids), so a long offline chain cannot grow an operation without bound.
+
+The RPCs gain the two parameters by replacing the existing functions (dropping the old signature and creating the extended one, with the new parameters defaulted), not by overloading: PostgREST cannot choose between overloads whose defaults overlap. Existing six- and eight-argument callers keep working. A client that sends the new parameters to a database that has not yet had the migration gets a "function not found" error, so the client falls back to the old call once for the session and logs nothing sensitive; that shim is temporary and is removed once the hosted project has the migration.

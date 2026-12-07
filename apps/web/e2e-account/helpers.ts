@@ -70,6 +70,16 @@ export async function countOwnRows(email: string, password: string, table: strin
   return ((await response.json()) as unknown[]).length;
 }
 
+/** The signed-in user's own rows of a table, as the API returns them (soft-deleted rows included). */
+export async function getOwnRows<Row = Record<string, unknown>>(email: string, password: string, table: string): Promise<Row[]> {
+  const token = await sessionToken(email, password);
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, {
+    headers: { apikey: PUBLISHABLE_KEY, Authorization: `Bearer ${token}` },
+  });
+  if (!response.ok) throw new Error(`Could not read ${table}: ${response.status} ${await response.text()}`);
+  return (await response.json()) as Row[];
+}
+
 /** Waits until the local API answers authenticated table queries (PostgREST can lag right after `supabase start`). */
 export async function waitForApi(email: string, password: string): Promise<void> {
   const deadline = Date.now() + 60_000;

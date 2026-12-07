@@ -42,25 +42,36 @@ const SyncOperationMetadataSchema = z.object({
   changedAt: z.string().datetime(),
 });
 
+/**
+ * Optional lineage of a bookmark or note edit (ADR-020): the server version it was based on, and the operations it
+ * replaced in the queue. Absent for a create and for operations queued before this existed. The cap keeps a long
+ * offline chain of edits from growing an operation without bound.
+ */
+export const MAX_SUPERSEDED_OPERATIONS = 50;
+const SyncOperationLineageSchema = z.object({
+  baseOperationId: z.string().uuid().optional(),
+  supersedes: z.array(z.string().uuid()).max(MAX_SUPERSEDED_OPERATIONS).optional(),
+});
+
 export const PersonalSyncOperationSchema = z.discriminatedUnion("type", [
-  SyncOperationMetadataSchema.extend({
+  SyncOperationMetadataSchema.merge(SyncOperationLineageSchema).extend({
     type: z.literal("bookmark-upsert"),
     surahNumber: z.number().int().min(1).max(114),
     ayahNumber: z.number().int().min(1).max(286),
   }).strict(),
-  SyncOperationMetadataSchema.extend({
+  SyncOperationMetadataSchema.merge(SyncOperationLineageSchema).extend({
     type: z.literal("bookmark-delete"),
     surahNumber: z.number().int().min(1).max(114),
     ayahNumber: z.number().int().min(1).max(286),
   }).strict(),
-  SyncOperationMetadataSchema.extend({
+  SyncOperationMetadataSchema.merge(SyncOperationLineageSchema).extend({
     type: z.literal("note-upsert"),
     clientId: z.string().uuid(),
     surahNumber: z.number().int().min(1).max(114),
     ayahNumber: z.number().int().min(1).max(286),
     content: z.string().trim().min(1).max(10_000),
   }).strict(),
-  SyncOperationMetadataSchema.extend({
+  SyncOperationMetadataSchema.merge(SyncOperationLineageSchema).extend({
     type: z.literal("note-delete"),
     clientId: z.string().uuid(),
     surahNumber: z.number().int().min(1).max(114),

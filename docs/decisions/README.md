@@ -27,7 +27,7 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-017 | Accepted — owner source acceptance; legal/content verification remains separate | [Product-owner acceptance of audited MVP content sources](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md) |
 | ADR-018 | Accepted — presentation policy; UI implementation pending | [User-facing provenance, attribution and rights-status presentation](ADR-018-user-facing-provenance-and-attribution-presentation.md) |
 | ADR-019 | Decided in direction 2026-12-08 — design notes outstanding for retention (hard delete) and conflicts | [Offline sync data lifecycle and conflict policy](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) |
-| ADR-020 | Proposed — design note for hard delete and note conflicts (base-version check); awaiting product-owner decision | [Offline sync base-version design](ADR-020-offline-sync-base-version-design.md) |
+| ADR-020 | Accepted 2026-12-08 — base-version design for hard delete and note conflicts; step 1 of 4 in progress | [Offline sync base-version design](ADR-020-offline-sync-base-version-design.md) |
 
 Current implementation note: optional capabilities default off, rights-managed display/study/audio/offline uses require matching permissions, and signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
 
@@ -185,7 +185,6 @@ Current implementation note: optional capabilities default off, rights-managed d
 
 ## ADR-020: Offline sync base-version design
 
-- Status: Proposed. Not an implementation instruction until the product owner accepts it.
-- Date: 2026-12-08
+- Status: Accepted on 2026-12-08, staged in four steps (step 1 in progress; the one-off tombstone removal and the notice wording remain the owner's). Date: 2026-12-08
 - Summary: One mechanism (each queued edit records the server version it was based on) for the two things ADR-019 left open: stopping hard-deleted records from being recreated by an older queued write, and keeping both versions of a conflicting note. Compares four options, recommends the base-version check, stages it in four small steps and states the residual risks.
 - Record: [ADR-020](ADR-020-offline-sync-base-version-design.md)
