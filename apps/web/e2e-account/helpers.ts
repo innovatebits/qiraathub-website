@@ -70,16 +70,6 @@ export async function countOwnRows(email: string, password: string, table: strin
   return ((await response.json()) as unknown[]).length;
 }
 
-/** The signed-in user's own rows of a table, as the API returns them (soft-deleted rows included). */
-export async function getOwnRows<Row = Record<string, unknown>>(email: string, password: string, table: string): Promise<Row[]> {
-  const token = await sessionToken(email, password);
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, {
-    headers: { apikey: PUBLISHABLE_KEY, Authorization: `Bearer ${token}` },
-  });
-  if (!response.ok) throw new Error(`Could not read ${table}: ${response.status} ${await response.text()}`);
-  return (await response.json()) as Row[];
-}
-
 /** Waits until the local API answers authenticated table queries (PostgREST can lag right after `supabase start`). */
 export async function waitForApi(email: string, password: string): Promise<void> {
   const deadline = Date.now() + 60_000;
@@ -111,4 +101,44 @@ export async function addUserData(email: string, password: string, userId: strin
     body: JSON.stringify({ user_id: userId, surah_number: 1, ayah_number: 2, content: "Throwaway synthetic note." }),
   });
   if (!bookmark.ok || !note.ok) throw new Error(`Could not add throwaway data: ${bookmark.status} ${await bookmark.text()} / ${note.status} ${await note.text()}`);
+}
+
+/**
+ * Reads and calls the API as one signed-in user with ONE password grant, for specs that poll. The local auth server
+ * rate-limits sign-ins, and a poll that signed in on every attempt used up the allowance and made later specs flaky.
+ */
+export async function openUserApi(email: string, password: string) {
+  const token = await sessionToken(email, password);
+  const headers = { apikey: PUBLISHABLE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+  return {
+    async rows<Row = Record<string, unknown>>(table: string): Promise<Row[]> {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, { headers });
+      if (!response.ok) throw new Error(`Could not read ${table}: ${response.status} ${await response.text()}`);
+      return (await response.json()) as Row[];
+    },
+    /** What "another device" does in a test: call a database function with the user's own session. */
+    async rpc<Result = unknown>(fn: string, args: Record<string, unknown>): Promise<Result> {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers, body: JSON.stringify(args) });
+      if (!response.ok) throw new Error(`Could not call ${fn}: ${response.status} ${await response.text()}`);
+      return (await response.json()) as Result;
+    },
+  };
+}
+
+/** Number of queued changes on this device for the owner (the outbox of the page's offline database). */
+export async function queuedChanges(page: Page, ownerId: string) {
+  return page.evaluate(async (owner) => {
+    const database = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open("qiraathub-offline-v1");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const count = await new Promise<number>((resolve, reject) => {
+      const request = database.transaction("outbox", "readonly").objectStore("outbox").index("byOwnerId").count(owner);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    database.close();
+    return count;
+  }, ownerId);
 }

@@ -13,9 +13,11 @@ import {
   getOwnerOutbox,
   getOwnerProgress,
   reconcileOwnerRecordsAbsentFromRemote,
+  resolveNoteConflict,
   storeRemoteBookmark,
   storeRemoteNote,
   storeRemoteProgress,
+  type NoteOperation,
   type OfflineBookmarkRecord,
   type OfflineNoteRecord,
   type OfflineProgressRecord,
@@ -294,6 +296,18 @@ export async function synchronizeWithAdapter(
   });
 }
 
+/**
+ * True when the server answered a note edit with a version that is not the edit itself and not a version this device
+ * already knew (the base, or an operation the edit replaced): another device changed the note since. An edit without a
+ * base (a create, or one queued by an older build) never conflicts and keeps today's newest-wins behavior.
+ */
+export function isNoteConflict(operation: PersonalSyncOperation, returned: { syncOperationId: string }) {
+  if (operation.type !== "note-upsert" && operation.type !== "note-delete") return false;
+  if (!operation.baseOperationId) return false;
+  const known = [operation.operationId, operation.baseOperationId, ...(operation.supersedes ?? [])];
+  return !known.includes(returned.syncOperationId);
+}
+
 /** Operations replayed per batch. The outbox is re-read between batches, so edits saved mid-run join the same run. */
 export const OUTBOX_BATCH_SIZE = 50;
 
@@ -326,6 +340,13 @@ async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) 
       if (operation.ownerId !== ownerId) continue;
 
       const remoteRecord = await adapter.apply(operation);
+      if (remoteRecord.kind === "note" && isNoteConflict(operation, remoteRecord.record)) {
+        // The server kept another device's version (ADR-020 step 2): keep both instead of storing it over the edit.
+        await resolveNoteConflict(operation as NoteOperation, remoteRecord.record);
+        synced += 1;
+        acknowledged += 1;
+        continue;
+      }
       if (remoteRecord.kind === "bookmark") await storeRemoteBookmark(remoteRecord.record);
       if (remoteRecord.kind === "note") await storeRemoteNote(remoteRecord.record);
       if (remoteRecord.kind === "progress") await storeRemoteProgress(remoteRecord.record);

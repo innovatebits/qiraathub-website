@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { createThrowawayUser, getOwnRows, removeThrowawayUser, seedUsers, signInThroughUi, waitForApi } from "./helpers";
+import { expect, test } from "@playwright/test";
+import { createThrowawayUser, openUserApi, queuedChanges, removeThrowawayUser, seedUsers, signInThroughUi, waitForApi } from "./helpers";
 
 /**
  * ADR-020, step 1, end to end against the local Supabase stack: an edit of a record the server already holds is sent
@@ -9,24 +9,6 @@ import { createThrowawayUser, getOwnRows, removeThrowawayUser, seedUsers, signIn
 test.beforeAll(async () => {
   await waitForApi(seedUsers.a.email, seedUsers.a.password);
 });
-
-/** Number of queued changes on this device for the owner. */
-async function queuedChanges(page: Page, ownerId: string) {
-  return page.evaluate(async (owner) => {
-    const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("qiraathub-offline-v1");
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
-    const count = await new Promise<number>((resolve, reject) => {
-      const request = database.transaction("outbox", "readonly").objectStore("outbox").index("byOwnerId").count(owner);
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
-    database.close();
-    return count;
-  }, ownerId);
-}
 
 interface BookmarkRow {
   sync_operation_id: string;
@@ -53,11 +35,12 @@ test.describe("lineage of edits", () => {
       await route.continue();
     });
 
+    const api = await openUserApi(user.email, user.password);
     await signInThroughUi(page, user.email, user.password);
     await page.goto("/surah/1");
     await page.getByRole("button", { name: "Save bookmark" }).first().click();
-    await expect.poll(async () => (await getOwnRows<BookmarkRow>(user.email, user.password, "bookmarks")).length, { timeout: 15_000 }).toBe(1);
-    const [created] = await getOwnRows<BookmarkRow>(user.email, user.password, "bookmarks");
+    await expect.poll(async () => (await api.rows<BookmarkRow>("bookmarks")).length, { timeout: 15_000 }).toBe(1);
+    const [created] = await api.rows<BookmarkRow>("bookmarks");
     expect(created?.is_deleted).toBe(false);
     // The device must have processed the server reply too, or the next edit would still be based on the create.
     await expect.poll(() => queuedChanges(page, userId), { timeout: 15_000 }).toBe(0);
@@ -71,7 +54,7 @@ test.describe("lineage of edits", () => {
     await page.context().setOffline(false);
     await page.reload();
 
-    await expect.poll(async () => (await getOwnRows<BookmarkRow>(user.email, user.password, "bookmarks"))[0]?.is_deleted, { timeout: 15_000 }).toBe(true);
+    await expect.poll(async () => (await api.rows<BookmarkRow>("bookmarks"))[0]?.is_deleted, { timeout: 15_000 }).toBe(true);
     const edit = sent.at(-1);
     expect(edit).toMatchObject({ p_base_operation_id: created?.sync_operation_id, p_is_deleted: true });
   });
