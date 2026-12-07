@@ -343,6 +343,73 @@ export function acknowledgeOutboxOperation(operationId: string) {
   });
 }
 
+export type NoteOperation = Extract<PersonalSyncOperation, { type: "note-upsert" | "note-delete" }>;
+
+export type NoteConflictOutcome =
+  | { outcome: "kept-both"; copyClientId: string }
+  | { outcome: "kept-server-version" }
+  | { outcome: "already-replaced" };
+
+/**
+ * Settles a note edit that the server did not apply because the note had been changed since the edit was based on it
+ * (ADR-020 step 2, ADR-019 decision 4: keep both versions).
+ *
+ * In ONE transaction: the server version is stored under the original id, the conflicting operation leaves the outbox,
+ * and for an edit the device's text is saved as a NEW note (new id, queued as a create) so nothing the user wrote is
+ * lost. A delete that conflicts is not applied: the server version stays and there is nothing to copy.
+ *
+ * If the operation is no longer in the outbox, the user has edited the note again meanwhile (the newer operation took
+ * its place and carries the same base), so nothing is touched here; the newer operation is settled when it syncs.
+ */
+export function resolveNoteConflict(
+  operation: NoteOperation,
+  serverRecord: OfflineNoteRecord,
+  copyClientId = newId(),
+): Promise<NoteConflictOutcome> {
+  return runTransaction(["notes", "outbox"], "readwrite", (transaction, setResult) => {
+    const outbox = transaction.objectStore("outbox");
+    const notes = transaction.objectStore("notes");
+    const queued = outbox.get(operation.operationId);
+    queued.onsuccess = () => {
+      if (!queued.result) {
+        setResult({ outcome: "already-replaced" });
+        return;
+      }
+      outbox.delete(operation.operationId);
+      notes.put(serverRecord);
+      if (operation.type === "note-delete") {
+        setResult({ outcome: "kept-server-version" });
+        return;
+      }
+      const changedAt = now();
+      const copyOperation = validateOperation({
+        type: "note-upsert",
+        operationId: newId(),
+        ownerId: operation.ownerId,
+        changedAt,
+        clientId: copyClientId,
+        surahNumber: operation.surahNumber,
+        ayahNumber: operation.ayahNumber,
+        content: operation.content,
+      });
+      const copyKey = noteKey(operation.ownerId, copyClientId);
+      outbox.put({ ...copyOperation, recordKey: copyKey } satisfies OfflinePersonalSyncOperation);
+      notes.put({
+        key: copyKey,
+        ownerId: operation.ownerId,
+        clientId: copyClientId,
+        surahNumber: operation.surahNumber,
+        ayahNumber: operation.ayahNumber,
+        content: operation.content,
+        clientUpdatedAt: changedAt,
+        syncOperationId: copyOperation.operationId,
+        isDeleted: false,
+      } satisfies OfflineNoteRecord);
+      setResult({ outcome: "kept-both", copyClientId });
+    };
+  });
+}
+
 export function storeRemoteBookmark(record: OfflineBookmarkRecord) {
   return runTransaction(["bookmarks"], "readwrite", (transaction, setResult) => {
     transaction.objectStore("bookmarks").put(record);
