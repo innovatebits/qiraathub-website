@@ -64,7 +64,7 @@ Source: `apps/web/src/lib/offline/repository.ts`, `sync.ts`, `components/quran/P
 | Failure part-way | Operations already acknowledged stay acknowledged; the failing operation and later ones remain queued | `account-isolation.test.ts` |
 | Replay of an already-synced queue | Idempotent | `account-isolation.test.ts` |
 | Session expired, revoked or refresh fails | Sync does not send; operations stay queued | `account-isolation.test.ts`; local rehearsal (manual) |
-| Sign-out | Auth state change clears in-memory state. **IndexedDB records and the outbox stay on the device** (F1) | local rehearsal (manual) |
+| Sign-out (account page) | Online, nothing queued: the owner's local records and outbox are cleared in one transaction, then the session ends. Online with changes queued: the user chooses sync then sign out, keep on the device, or discard (after a second confirmation). Offline: **sign-out cannot complete** (it is a server request; observed in a browser: the offline error page appears and the user stays signed in), so the user is told it needs a connection, their changes are safe on the device, and nothing is cleared. Without JavaScript the form still signs out and leaves local data. A failure to clear never blocks sign-out. Other ways a session ends (expiry, revocation, another tab or device) do not clear (F1) | `sign-out-flow.test.ts`, `sign-out-clear.test.ts` (including the atomic clear and a save racing it), `e2e-account/sign-out.spec.ts` (7 tests, local Supabase) |
 | User B signs in after A on the same browser | B loads only B's partition and syncs only B's outbox. A's queue is not replayed as B | `account-isolation.test.ts`; local rehearsal (manual) |
 | A signs back in | A's queue syncs under A | local rehearsal (manual) |
 | Account deletion | Server deletion, then `clearOwnerOfflineData(ownerId)` (errors are swallowed), then redirect | `repository.test.ts`; `e2e-account` (server side) |
@@ -108,7 +108,7 @@ Confirmed in the code on 2026-12-08:
    by time, which is a schema version change not made here). The outbox is coalesced per record, so its size is bounded
    by the number of distinct records edited while offline.
 4. The merge only applies remote rows; a local record that is absent remotely is not reconciled.
-5. F1: sign-out leaves the previous owner's records on the device (owner-partitioned, not shown to another account). Decided, not yet implemented (ADR-019): clear when nothing is pending; otherwise the user chooses sync, keep or discard.
+5. F1: **partly remediated (ADR-019).** Signing out from the account page now clears this device's copy when nothing is queued, and otherwise asks (sync, keep, discard). Records still remain when the user keeps queued changes, when the session ends another way (expiry, revocation, another tab or device), and for other devices after account deletion. Sign-out offline is not possible and is reported honestly rather than attempted.
 6. Cache-first entries are never revalidated (section 1).
 
 Client side, confirmed: the local merge compares the client-recorded timestamp (`compareRecordVersions`), so a record

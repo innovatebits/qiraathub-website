@@ -79,9 +79,11 @@ script exists to create that volume.
 
 | ID | Steps | Expected |
 |---|---|---|
-| F1 | As A, add a bookmark and a note, then sign out from `/account`. In DevTools, Application, IndexedDB, `qiraathub-offline-v1`, look at `bookmarks`, `notes` and `outbox`. | Records remain (F1 is open). Record what is visible. |
+| F1 | As A, add a bookmark and a note and let them sync, then sign out from `/account`. In DevTools, Application, IndexedDB, `qiraathub-offline-v1`, look at `bookmarks`, `notes` and `outbox`. | Nothing was waiting, so A's records are gone (ADR-019). Record what is visible. |
+| F1b | As A, make a change while Supabase is stopped (it stays queued), then press Sign out. | A prompt says "1 change hasn’t been saved to your account" with sync now, keep, discard (with a second confirmation) and Cancel. Try each; after "keep", the record and queued change remain in IndexedDB. |
 | F2 | Sign in as B on the same profile. | B sees only B's items; none of A's. |
-| F3 | As A, go offline, add a change, sign out, go online, sign in as A again. | The queued change syncs under A. |
+| F3 | As A, make a change that stays queued, choose "Sign out and keep it on this device", then sign in as A again online. | The queued change syncs under A. |
+| F3b | As A with a queued change, go offline (network really off) and press Sign out. | "You’re offline, so you can’t sign out right now." You stay signed in and nothing is cleared. Sign-out cannot complete offline. |
 | F4 | Create a throwaway synthetic user (not a seed user) and delete it through the app on this device. | That device's local copy is cleared and the sign-in page shows the notice. Check IndexedDB. |
 
 ## 6. Account deleted on another device (ADR-019 decision 3)

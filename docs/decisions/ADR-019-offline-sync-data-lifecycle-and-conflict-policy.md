@@ -76,7 +76,15 @@ Scope and what is still open:
 - Reader preferences and announcement dismissals live in `localStorage`, are not owner data, and are not cleared by this decision.
 - Public content cached by the service worker is not personal data and is unaffected.
 - The account-deletion part of decision 3 (another device's pending changes after the account is deleted) is **not decided** and still depends on the phase 4 manual check (section 6 of `docs/development/offline-manual-verification.md`).
-- Implementation is client-side, before the sign-out form submits (as `DeleteAccountForm` does for deletion), with tests. When it lands, F1 in `docs/SECURITY_ACCESS_CONTROL.md` is updated from the verified result, not before.
+- Implementation is client-side, before the sign-out form submits (as `DeleteAccountForm` does for deletion), with tests. F1 in `docs/SECURITY_ACCESS_CONTROL.md` is updated from the verified result.
+
+#### Implementation note: offline sign-out (found while implementing, owner review needed)
+
+The second answer (offline with changes pending: sign out, keep, tell the user) **could not be implemented as stated.** Ending the session is a request to the server, so it cannot complete offline. This was observed in a real browser against the local stack: pressing Sign out offline shows the app's offline error page and the user stays signed in (auth cookie still present, local data untouched). This is not new; sign-out has never worked offline.
+
+What was implemented instead, as the safe default: offline, the user is told that signing out needs a connection and that any waiting changes are safe on the device; nothing is cleared and no sign-out is attempted. This is effectively the "block until online" option from the question, chosen because the alternative does not exist, not because the owner preferred it.
+
+The only way to make an offline sign-out real is a **local-only sign-out** (end the session in this browser without revoking it on the server). That leaves the refresh token valid on the server, which is a security trade-off and a separate decision for the owner; it was not made here.
 
 ## Decision 4: Which conflicts need user intervention
 
