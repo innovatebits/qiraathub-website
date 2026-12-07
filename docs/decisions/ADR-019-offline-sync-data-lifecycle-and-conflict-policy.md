@@ -1,6 +1,6 @@
 # ADR-019: Offline personal-data synchronization: data lifecycle and conflict policy
 
-- Status: **Partially accepted.** Decision 2 (client clock trust) and decision 3, the sign-out part only, were decided on 2026-12-08 (recorded below). Decisions 1 and 4 and the account-deletion part of decision 3 remain **Proposed**: nothing in them is an implementation instruction until the product owner accepts or amends it (ADR-004). Recommendations are the author's, not decisions.
+- Status: **Decided in direction on 2026-12-08, with design notes outstanding.** Decision 2 (client clock trust) and decision 3, the sign-out part, are decided and implemented. Decision 1 (hard delete at once), decision 4 (keep both copies of conflicting notes; quarantine rejected operations) and decision 3, the account-deletion part (wait for phase 4), were decided in direction on 2026-12-08 and recorded below; decisions 1 and 4 are **not implementation instructions** until a design note is accepted (ADR-004). Recommendations in the options text remain the author's.
 - Date proposed: 2026-12-08
 - Decision owner: product owner (not yet decided)
 - Governing issue: [#11 — validate offline reading, caching and personal-data synchronization](https://github.com/innovatebits/qiraathub-website/issues/11); related [#10](https://github.com/innovatebits/qiraathub-website/issues/10), ADR-012, `docs/OFFLINE_AND_SYNC.md`, `docs/SECURITY_ACCESS_CONTROL.md` (F1)
@@ -62,6 +62,23 @@ Read from `apps/web/src/lib/offline/sync.ts`, `supabase/migrations/2026112400000
 **Needed from the owner (unchanged):** option, window length if purging, and whether retaining a deleted bookmark's position for the window is acceptable. One new, smaller question: is it acceptable that the reconciliation rule (1) ships on its own, ahead of any purge? It changes behavior for a device whose server record is gone (it now disappears locally), which is correct but visible.
 
 **Not verified:** real-device behavior; hosted row counts and egress; whether `pg_cron` is usable on the Free plan; any legal or regulatory retention or erasure requirement (assumption only, not a compliance claim).
+
+### Decision recorded: tombstone retention (2026-12-08)
+
+Recorded from the product owner's answers given in chat on 2026-12-08:
+
+1. **Option 3: hard delete at once.** A deleted bookmark or note is removed from the server instead of being kept as a tombstone.
+2. The follow-up question "if purging, how long?" was answered **90 days**. That window belongs to option 2 (purge after a window), which was not chosen, so it is **not recorded as a decision**. The owner **confirmed in chat on 2026-12-08 that hard delete was meant**, not a 90-day purge; the 90-day figure does not apply.
+
+What this changes, and what it does not decide (author's analysis, from the source; not decisions):
+
+- **The per-device watermark in the option text is probably unnecessary.** The pull is a full snapshot and reconciliation (#159) already drops local records the server no longer holds, so a returning device learns of a removal from the snapshot. That was not true when the option was written.
+- **The real risk is resurrection.** Tombstones are what stop an older queued write from recreating a deleted record. Without one, a second device that was offline with an older pending upsert of the same record will recreate it on its next sync, and the delete is lost. The same applies to a replayed older upsert. A safe hard delete needs an explicit rule for this (for example a short-lived tombstone, or refusing writes older than a per-user compaction point, or accepting resurrection). **That rule is not decided and needs a design note and owner review before any code.**
+- **Privacy gain:** a deleted bookmark's position is no longer retained on the server.
+- **Cost gain:** tombstones stop growing and stop being downloaded on every sync.
+- Reconciliation (#159) is already merged and is the prerequisite either way.
+
+Status: direction decided; implementation is **not authorised** until the resurrection rule is decided (ADR-004). Hosted tombstone counts are still worth taking, to size the one-off cleanup of existing tombstones.
 
 ## Decision 2: Trust in the client clock
 
@@ -130,6 +147,10 @@ What was implemented instead, as the safe default: offline, the user is told tha
 
 The only way to make an offline sign-out real is a **local-only sign-out** (end the session in this browser without revoking it on the server). That leaves the refresh token valid on the server, which is a security trade-off and a separate decision for the owner; it was not made here.
 
+### Decision recorded: account deletion on other devices (2026-12-08)
+
+Recorded from the product owner's answer on 2026-12-08, taking the recommended option: **do nothing special for other devices after an account is deleted until the invalid-session behaviour is verified** (phase 4, section 6 of `docs/development/offline-manual-verification.md`). A revoked session and a deleted account cannot yet be told apart safely, so a device with pending changes keeps them for now. Revisit after the manual check has been run.
+
 ## Decision 4: Which conflicts need user intervention
 
 **Why it matters.** Last-writer-wins is silent. For bookmarks and progress that is usually harmless. For notes, two devices that edit the same note offline lose one version without any sign.
@@ -144,6 +165,21 @@ The only way to make an offline sign-out real is a **local-only sign-out** (end 
 **Recommendation.** Option 2 for the conflict rule and quarantine, not drop, for rejected operations. Both need a design note and tests first.
 
 **Needed from the owner:** option, and whether a user may ever lose a note edit without being told.
+
+### Decision recorded: conflicts and rejected operations (2026-12-08)
+
+Recorded from the product owner's answers given in chat on 2026-12-08, both taking the recommended option:
+
+1. **Conflicts: option 2.** Last writer wins for bookmarks and reading progress. For notes changed on two devices since they last synced, **both versions are kept** (the losing text is saved as a separate conflict copy).
+2. **A permanently rejected operation is quarantined, not dropped.** An operation that can never succeed moves to a visible "not saved" list and the rest of the queue continues; nothing is silently discarded.
+
+What this does not decide:
+
+- **Both need a design note and tests before any code.** The conflict rule needs the client to record the server version it last saw and the RPC to accept it as the expected base (a schema and protocol change); the quarantine needs a rule for which errors can never succeed.
+- Not decided: the wording and placement of the conflict copy and the "not saved" list, and how a user resolves or clears either.
+- The answers imply a user should not lose a note edit without being told. That is the author's reading of "keep both copies", not an explicit statement; the owner should confirm it.
+
+Status: direction decided; implementation is **not authorised** until the design note is accepted (ADR-004). Until then behaviour is unchanged (last writer wins; one rejected operation blocks the queue, pinned by `sync-timestamp-edge-cases.test.ts`).
 
 ## Consequences
 
