@@ -4,6 +4,7 @@ import {
   type PersonalSyncOperation,
 } from "@qiraathub/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { getRetryDelayMs, recordSyncFailure, resetSyncBackoff } from "./sync-backoff";
 import { runExclusivelyForOwner } from "./sync-lock";
 import {
   acknowledgeOutboxOperation,
@@ -212,12 +213,37 @@ export async function synchronizeWithAdapter(
   ownerId: string,
   adapter: OfflineSyncAdapter,
   isOnline = typeof navigator === "undefined" || navigator.onLine,
+  options: { backoff?: boolean } = {},
 ) {
   if (!isOnline) {
     return { status: "offline" as const, synced: 0 };
   }
 
-  return runExclusivelyForOwner(ownerId, () => runSynchronization(ownerId, adapter));
+  return runExclusivelyForOwner(ownerId, async () => {
+    // Checked inside the lock so a run that queued behind a failing one does not retry straight away.
+    if (options.backoff) {
+      const retryAfterMs = getRetryDelayMs(ownerId);
+      if (retryAfterMs > 0) return { status: "backoff" as const, synced: 0, retryAfterMs };
+    }
+    try {
+      const result = await runSynchronization(ownerId, adapter);
+      if (options.backoff && result.status === "synced") resetSyncBackoff(ownerId);
+      return result;
+    } catch (error) {
+      if (options.backoff) recordSyncFailure(ownerId);
+      throw error;
+    }
+  });
+}
+
+/** Operations replayed per batch. The outbox is re-read between batches, so edits saved mid-run join the same run. */
+export const OUTBOX_BATCH_SIZE = 50;
+
+function sortedOutbox(operations: Awaited<ReturnType<typeof getOwnerOutbox>>) {
+  return operations.sort((left, right) => {
+    const timeDifference = Date.parse(left.changedAt) - Date.parse(right.changedAt);
+    return timeDifference || left.operationId.localeCompare(right.operationId);
+  });
 }
 
 async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) {
@@ -225,25 +251,32 @@ async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) 
     return { status: "different-user" as const, synced: 0 };
   }
 
-  const operations = (await getOwnerOutbox(ownerId)).sort((left, right) => {
-    const timeDifference = Date.parse(left.changedAt) - Date.parse(right.changedAt);
-    return timeDifference || left.operationId.localeCompare(right.operationId);
-  });
   let synced = 0;
 
-  for (const queued of operations) {
-    const untrustedOperation = Object.fromEntries(
-      Object.entries(queued).filter(([key]) => key !== "recordKey"),
-    );
-    const operation = PersonalSyncOperationSchema.parse(untrustedOperation);
-    if (operation.ownerId !== ownerId) continue;
+  // Oldest first, in batches. A batch that acknowledges nothing ends the loop, so a queue that cannot drain
+  // (for example operations skipped as foreign to this owner) can never spin forever.
+  for (;;) {
+    const batch = sortedOutbox(await getOwnerOutbox(ownerId)).slice(0, OUTBOX_BATCH_SIZE);
+    if (batch.length === 0) break;
+    let acknowledged = 0;
 
-    const remoteRecord = await adapter.apply(operation);
-    if (remoteRecord.kind === "bookmark") await storeRemoteBookmark(remoteRecord.record);
-    if (remoteRecord.kind === "note") await storeRemoteNote(remoteRecord.record);
-    if (remoteRecord.kind === "progress") await storeRemoteProgress(remoteRecord.record);
-    await acknowledgeOutboxOperation(operation.operationId);
-    synced += 1;
+    for (const queued of batch) {
+      const untrustedOperation = Object.fromEntries(
+        Object.entries(queued).filter(([key]) => key !== "recordKey"),
+      );
+      const operation = PersonalSyncOperationSchema.parse(untrustedOperation);
+      if (operation.ownerId !== ownerId) continue;
+
+      const remoteRecord = await adapter.apply(operation);
+      if (remoteRecord.kind === "bookmark") await storeRemoteBookmark(remoteRecord.record);
+      if (remoteRecord.kind === "note") await storeRemoteNote(remoteRecord.record);
+      if (remoteRecord.kind === "progress") await storeRemoteProgress(remoteRecord.record);
+      await acknowledgeOutboxOperation(operation.operationId);
+      synced += 1;
+      acknowledged += 1;
+    }
+
+    if (acknowledged === 0) break;
   }
 
   await mergeRemoteSnapshot(ownerId, await adapter.pull(ownerId));
@@ -260,5 +293,5 @@ export function synchronizeOfflineData(client: Client, ownerId: string) {
     apply: (operation) => applyOperation(client, operation, ownerId),
     pull: (activeOwnerId) => pullRemoteChanges(client, activeOwnerId),
   };
-  return synchronizeWithAdapter(ownerId, adapter);
+  return synchronizeWithAdapter(ownerId, adapter, undefined, { backoff: true });
 }

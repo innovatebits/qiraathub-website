@@ -12,6 +12,7 @@ import {
   saveLocalNote,
   saveLocalProgress,
 } from "./repository";
+import { resetAllSyncBackoffForTests } from "./sync-backoff";
 import { synchronizeOfflineData } from "./sync";
 
 const USER_A = "00000000-0000-4000-8000-0000000000a1";
@@ -21,6 +22,8 @@ let uuidCounter = 0;
 
 beforeEach(async () => {
   uuidCounter = 0;
+  // Backoff state is module-level; without this a failure in one test would delay the next.
+  resetAllSyncBackoffForTests();
   vi.stubGlobal("navigator", { onLine: true });
   vi.stubGlobal("crypto", {
     randomUUID: () => `00000000-0000-4000-8000-${String(++uuidCounter).padStart(12, "0")}`,

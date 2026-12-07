@@ -90,8 +90,23 @@ Confirmed in the code on 2026-12-08:
    still sent by the next one, which usually finds nothing left to send. Different owners never block each other, and a
    failed run releases the lock. Where `navigator.locks` is missing, an in-memory queue serializes runs within one tab
    only; **cross-tab exclusion is not provided in that case** (unit-tested with a fake lock manager and the fallback; not
-   yet tested with two real browser tabs). **Still open: no retry backoff.**
-3. The outbox is read in full per run, with no batch bound.
+   yet tested with two real browser tabs).
+   **Retry backoff: fixed (phase 2).** After a failed run, further runs for that owner return `backoff` without touching
+   the network until a delay has passed: 2 s, doubling per consecutive failure, capped at 5 minutes, spread by +/-20%
+   (`sync-backoff.ts`). The gate is checked inside the lock, so a run queued behind a failing one does not retry at
+   once. State is in memory per tab and resets on reload; the `online` event clears it, and a success resets it. The
+   reader schedules one retry when the delay ends (`PersonalAyahControls`; the component itself has no unit test). The
+   delays are engineering defaults, not product policy, and are assumptions until reviewed. Every failure is treated
+   alike, so a permanently rejected operation, which blocks the queue behind it (replay stops at the first failure),
+   costs one request per 5 minutes; deciding what to do with such operations is a phase 3 conflict-policy question.
+   The reader also no longer shows "synced" when a run was `offline`, `different-user` or `backoff`
+   (`sync-status.ts`): only a completed run does.
+3. ~~The outbox is read in full per run, with no batch bound.~~ **Partly fixed (phase 2).** Replay runs in batches of
+   50, oldest first, re-reading the outbox between batches (so an edit saved during a long replay joins the same run);
+   a batch that acknowledges nothing ends the loop. **Not bounded at the storage layer:** each batch still reads the
+   owner's whole outbox from IndexedDB and sorts it, because the only index is by owner (a bounded read needs an index
+   by time, which is a schema version change not made here). The outbox is coalesced per record, so its size is bounded
+   by the number of distinct records edited while offline.
 4. The merge only applies remote rows; a local record that is absent remotely is not reconciled.
 5. F1: sign-out leaves the previous owner's records on the device (owner-partitioned, not shown to another account).
 6. Cache-first entries are never revalidated (section 1).
