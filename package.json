@@ -18,6 +18,7 @@
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e --filter=@qiraathub/web",
     "test:e2e:enabled": "bun run --cwd apps/web test:e2e:enabled",
+    "test:e2e:offline": "bun run --cwd apps/web test:e2e:offline",
     "test:e2e:account": "bun run --cwd apps/web test:e2e:account",
     "test:cf-cookies": "bun run --cwd apps/web test:cf-cookies",
     "import:quran-data": "bun run scripts/import-qul-quran-data.ts",
