@@ -72,3 +72,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) | Proposed — awaiting product-owner decision | Options and recommendations for tombstone retention, client clock trust, pending changes on sign-out and account deletion, and conflict intervention. No decision made; no values proposed. |
+
+## 2026-12-08 — ADR-019 (decision 3, sign-out)
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) | Partially accepted — sign-out only | Sign-out clears the owner's local data when nothing is pending; with pending changes the user chooses sync, keep or discard; offline with pending changes keeps them and tells the user. Warning wording, the account-deletion part and decisions 1, 2 and 4 remain undecided. |

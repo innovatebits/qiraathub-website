@@ -108,7 +108,7 @@ Confirmed in the code on 2026-12-08:
    by time, which is a schema version change not made here). The outbox is coalesced per record, so its size is bounded
    by the number of distinct records edited while offline.
 4. The merge only applies remote rows; a local record that is absent remotely is not reconciled.
-5. F1: sign-out leaves the previous owner's records on the device (owner-partitioned, not shown to another account).
+5. F1: sign-out leaves the previous owner's records on the device (owner-partitioned, not shown to another account). Decided, not yet implemented (ADR-019): clear when nothing is pending; otherwise the user chooses sync, keep or discard.
 6. Cache-first entries are never revalidated (section 1).
 
 Client side, confirmed: the local merge compares the client-recorded timestamp (`compareRecordVersions`), so a record
@@ -119,7 +119,7 @@ retention or compaction policy.
 Undecided and requiring owner review (do not implement without a decision, ADR-004): tombstone retention and
 compaction, client clock trust, what happens to pending changes on sign-out and account deletion, and which conflicts
 need user intervention. Options and recommendations are written up in
-[ADR-019](decisions/ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) (status: Proposed, awaiting the owner).
+[ADR-019](decisions/ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) (status: partially accepted: the sign-out behavior was decided on 2026-12-08 and is not implemented yet; the rest awaits the owner).
 
 Still not covered by any automated test: refresh of a stale cached page when the connection returns (cache-first
 entries are never revalidated, see above), real network loss, storage eviction, other browsers, and the
