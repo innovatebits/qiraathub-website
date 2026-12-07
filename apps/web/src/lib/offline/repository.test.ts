@@ -73,8 +73,9 @@ describe("IndexedDB offline repository", () => {
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
-    expect(database.version).toBe(2);
+    expect(database.version).toBe(3);
     expect(Array.from(database.objectStoreNames)).not.toContain("publicQuran");
+    expect(Array.from(database.objectStoreNames)).toContain("quarantine");
     database.close();
   });
 

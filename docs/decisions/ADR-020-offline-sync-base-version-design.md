@@ -1,6 +1,6 @@
 # ADR-020: Offline sync: base-version design for hard delete and note conflicts
 
-- Status: **Accepted on 2026-12-08** (see "Decision recorded" at the end), staged in four steps; step 1 is merged (#165), step 2 is being implemented in parts (2a: the conflict rule and keeping both copies), steps 3 and 4 are not started. Recommendations in the options text are the author's.
+- Status: **Accepted on 2026-12-08** (see "Decision recorded" at the end), staged in four steps; step 1 is merged (#165), step 2 is being implemented in parts (2a merged (#166): the conflict rule and keeping both copies; 2b: the quarantine list; 2c, the notices, not started), steps 3 and 4 are not started. Recommendations in the options text are the author's.
 - Date proposed: 2026-12-08
 - Decision owner: product owner
 - Governing issue: [#11](https://github.com/innovatebits/qiraathub-website/issues/11). Follows from two directions already decided in [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md): decision 1 (tombstones are hard-deleted at once) and decision 4 (both versions of a conflicting note are kept; a permanently rejected operation is quarantined).
@@ -129,3 +129,14 @@ Step 2 is split so each PR stays small. **2a** is the data behavior; **2b** is t
 - **Decision made here, for the owner to confirm:** a delete that meets another device's edit keeps the edit (the note is not deleted). The ADR text covers writes in general; this reading favours not losing text over honouring the delete. Reversing it is one condition in the function.
 - **Reachability today.** The notes screen can only add and delete notes, so a conflict can arise only from a delete meeting another device's change (or a direct API write). The edit-against-edit path is built and tested but has no UI trigger until notes become editable.
 - **Still the owner's:** the wording and placement of the notices (2c) and the "not saved" list (2b). Rollout: apply `20261210000000` after `20261209000000`; rollback is the previous `sync_note` definition.
+
+### Implementation note, step 2b (quarantine list)
+
+Client only; no database change.
+
+- **What is quarantined.** A queued change the server answers with a permanent database error: SQLSTATE class 22 (data exception), class 23 (integrity constraint) or `42501` (insufficient privilege). Everything else stays temporary and is retried with backoff exactly as before: no network, timeouts, an expired session (`PGRST301`), server and serialization errors, a missing function during a rollout (`PGRST202`). The list of codes is deliberately short; a code not on it is retried, never quarantined.
+- **How.** The change moves from the outbox to a new `quarantine` store (IndexedDB version 3, added on upgrade; queued changes and records are untouched) in one transaction. It is stored whole, with only the error code as the reason, never the server message. The queue behind it keeps syncing. If the user replaced the change with a newer edit while it was in flight, nothing is quarantined: the newer edit is their latest intent.
+- **Never dropped, never silently wiped.** A quarantined change counts as waiting: sign-out does not clear the device while one exists, and a complete pull does not remove the local record it belongs to. Only an explicit discard, or removing the owner's local data (account deletion), clears it.
+- **Base of a later edit.** A rejected change leaves its never-acknowledged id on the local record, which would break the step 1 rule that a record with nothing queued carries a server version. While the record still carries that id, the base of the next edit is the rejected change's own base (none if it was a create).
+- **Not changed.** A queued change that is not a valid operation at all still fails the run and stays queued, as pinned by the timestamp tests in #160. Quarantining those is a separate decision.
+- **Not built (2c, the owner's):** any screen. Nothing tells the user yet that a change was set aside, and there is no retry or discard button. The count and list are available to the UI (`getOwnerQuarantine`, and the sync result carries `quarantined` when it is above zero).
