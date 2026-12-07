@@ -203,6 +203,43 @@ describe("authentication server actions", () => {
     ).toBe("/sign-in?error=credentials");
   });
 
+  describe("rate limiting", () => {
+    const rateLimit = { status: 429, code: "over_email_send_rate_limit", name: "AuthApiError", message: "user@example.test throttled" };
+
+    it.each([
+      ["sign-up", "authEmailPassword", () => signUpWithPasswordAction(form({ email: "user@example.test", password: "synthetic-password" })), { signUp: vi.fn().mockResolvedValue({ data: { session: null }, error: rateLimit }) }],
+      ["email OTP", "authEmailOtp", () => sendEmailOtpAction(form({ email: "user@example.test" })), { signInWithOtp: vi.fn().mockResolvedValue({ error: rateLimit }) }],
+      ["magic link", "authMagicLink", () => sendMagicLinkAction(form({ email: "user@example.test" })), { signInWithOtp: vi.fn().mockResolvedValue({ error: rateLimit }) }],
+      ["password reset", "authPasswordReset", () => sendPasswordResetAction(form({ email: "user@example.test" })), { resetPasswordForEmail: vi.fn().mockResolvedValue({ error: rateLimit }) }],
+      ["password sign-in", "authEmailPassword", () => signInWithPasswordAction(form({ email: "user@example.test", password: "synthetic-password" })), { signInWithPassword: vi.fn().mockResolvedValue({ error: rateLimit }) }],
+    ])("shows a distinct message when %s is rate limited, and logs only the code", async (_name, flag, action, overrides) => {
+      flags[flag] = true;
+      flags.authEmailPassword = true;
+      authClient(overrides);
+      const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+      expect(await redirectOf(action)).toBe("/sign-in?error=rate-limit");
+
+      expect(log).toHaveBeenCalledOnce();
+      const logged = JSON.stringify(log.mock.calls[0]);
+      expect(logged).toContain("over_email_send_rate_limit");
+      expect(logged).not.toContain("user@example.test");
+      expect(logged).not.toContain("synthetic-password");
+      log.mockRestore();
+    });
+
+    it("keeps the original error code for ordinary failures", async () => {
+      flags.authEmailPassword = true;
+      authClient({ signUp: vi.fn().mockResolvedValue({ data: { session: null }, error: { status: 422, code: "weak_password" } }) });
+      const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+      expect(
+        await redirectOf(() => signUpWithPasswordAction(form({ email: "user@example.test", password: "synthetic-password" }))),
+      ).toBe("/sign-in?error=signup");
+      log.mockRestore();
+    });
+  });
+
   it("uses the configured callback origin and never an attacker-supplied redirect", async () => {
     flags.authMagicLink = true;
     const auth = authClient();

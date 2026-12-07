@@ -30,6 +30,7 @@ const errorMessages: Record<string, string> = {
   credentials: "The email address or password is incorrect.",
   signup: "Your account could not be created. Check the details and try again.",
   email: "The email could not be sent. Please try again later.",
+  "rate-limit": "Too many attempts right now. Please wait a few minutes and try again.",
   otp: "The verification code is invalid or expired. Request a new code and try again.",
 };
 

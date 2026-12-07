@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getOAuthCallbackUrl } from "@/lib/auth-oauth";
 import { isFeatureEnabled } from "@/lib/features";
+import { describeAuthError, isRateLimited } from "@/lib/auth-errors";
 import { isSocialAuthProvider } from "../sign-in/providers";
 
 function value(formData: FormData, name: string) {
@@ -25,6 +26,16 @@ function getCallbackUrl() {
   const url = getOAuthCallbackUrl(process.env.NEXT_PUBLIC_APP_URL);
   if (!url) redirect("/sign-in?error=setup");
   return url;
+}
+
+/**
+ * Logs a failed Auth call (code and status only, never the email) and redirects. Rate limiting gets its own
+ * message so a person is not told their details are wrong when the project is simply throttling email.
+ */
+function failAuth(action: string, error: unknown, fallbackCode: string): never {
+  const log = isRateLimited(error) ? console.error : console.warn;
+  log(`[auth] ${action} failed`, describeAuthError(error));
+  redirect(isRateLimited(error) ? "/sign-in?error=rate-limit" : `/sign-in?error=${fallbackCode}`);
 }
 
 function requireAuthSetup() {
@@ -60,14 +71,17 @@ export async function signInWithPasswordAction(formData: FormData) {
   if (!validEmail(email) || !password) redirect("/sign-in?error=invalid-input");
 
   let failed = false;
+  let failure: unknown = null;
   try {
     const client = await createClient();
     const { error } = await client.auth.signInWithPassword({ email, password });
     failed = Boolean(error);
-  } catch {
+    failure = error;
+  } catch (error) {
     failed = true;
+    failure = error;
   }
-  if (failed) redirect("/sign-in?error=credentials");
+  if (failed) failAuth("sign-in", failure, "credentials");
   redirect("/account");
 }
 
@@ -80,6 +94,7 @@ export async function signUpWithPasswordAction(formData: FormData) {
 
   const emailRedirectTo = getCallbackUrl();
   let failed = false;
+  let failure: unknown = null;
   let hasSession = false;
   try {
     const client = await createClient();
@@ -89,11 +104,13 @@ export async function signUpWithPasswordAction(formData: FormData) {
       options: { emailRedirectTo },
     });
     failed = Boolean(error);
+    failure = error;
     hasSession = Boolean(data.session);
-  } catch {
+  } catch (error) {
     failed = true;
+    failure = error;
   }
-  if (failed) redirect("/sign-in?error=signup");
+  if (failed) failAuth("sign-up", failure, "signup");
   redirect(hasSession ? "/account" : "/sign-in?notice=check-email");
 }
 
@@ -105,6 +122,7 @@ export async function sendEmailOtpAction(formData: FormData) {
 
   const emailRedirectTo = getCallbackUrl();
   let failed = false;
+  let failure: unknown = null;
   try {
     const client = await createClient();
     const { error } = await client.auth.signInWithOtp({
@@ -112,10 +130,12 @@ export async function sendEmailOtpAction(formData: FormData) {
       options: { emailRedirectTo, shouldCreateUser: true },
     });
     failed = Boolean(error);
-  } catch {
+    failure = error;
+  } catch (error) {
     failed = true;
+    failure = error;
   }
-  if (failed) redirect("/sign-in?error=email");
+  if (failed) failAuth("send-otp", failure, "email");
   redirect("/sign-in?notice=otp-sent");
 }
 
@@ -146,6 +166,7 @@ export async function sendMagicLinkAction(formData: FormData) {
 
   const emailRedirectTo = getCallbackUrl();
   let failed = false;
+  let failure: unknown = null;
   try {
     const client = await createClient();
     const { error } = await client.auth.signInWithOtp({
@@ -156,10 +177,12 @@ export async function sendMagicLinkAction(formData: FormData) {
       },
     });
     failed = Boolean(error);
-  } catch {
+    failure = error;
+  } catch (error) {
     failed = true;
+    failure = error;
   }
-  if (failed) redirect("/sign-in?error=email");
+  if (failed) failAuth("send-magic-link", failure, "email");
   redirect("/sign-in?notice=magic-link-sent");
 }
 
@@ -174,14 +197,17 @@ export async function sendPasswordResetAction(formData: FormData) {
   const resetUrl = new URL(getCallbackUrl());
   resetUrl.searchParams.set("next", "/reset-password");
   let failed = false;
+  let failure: unknown = null;
   try {
     const client = await createClient();
     const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: resetUrl.toString() });
     failed = Boolean(error);
-  } catch {
+    failure = error;
+  } catch (error) {
     failed = true;
+    failure = error;
   }
-  if (failed) redirect("/sign-in?error=email");
+  if (failed) failAuth("password-reset", failure, "email");
   redirect("/sign-in?notice=password-reset-sent");
 }
 
