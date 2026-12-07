@@ -147,6 +147,17 @@ Use this inbox to test:
 
 Local email capture is not Resend and does not verify hosted SMTP deliverability. Do not configure real user-facing SMTP credentials for routine local development. OAuth provider credentials are also a separate hosted-provider configuration task; local tests should use mocks or explicitly designated development OAuth credentials.
 
+## Seed data (local only)
+
+`bun run db:reset` also applies `supabase/seed.sql`, which creates two synthetic, email-confirmed users for manual testing. The passwords are published in the file and are valid only on the local stack. Never run the seed against a hosted project.
+
+| User | Email | Password | Data |
+|---|---|---|---|
+| A | `seed-a@example.test` | `LocalSeed-A-2026!` | 3 bookmarks, 1 note, reading progress |
+| B | `seed-b@example.test` | `LocalSeed-B-2026!` | 1 bookmark only |
+
+Sign in as A and then B on the same browser to check that B never sees A's data. The seed uses fixed IDs that do not collide with the IDs in `supabase/tests/`. Re-run `bun run db:reset` to restore the seed state.
+
 ## Guest-reader independence
 
 The Quran reader and versioned Quran content must continue to work without a Supabase session. A useful smoke test is:
