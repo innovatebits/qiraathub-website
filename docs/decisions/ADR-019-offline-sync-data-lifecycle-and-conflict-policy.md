@@ -1,0 +1,88 @@
+# ADR-019: Offline personal-data synchronization: data lifecycle and conflict policy
+
+- Status: **Proposed.** Nothing here is an implementation instruction until the product owner accepts or amends it (ADR-004). Recommendations are the author's, not decisions.
+- Date proposed: 2026-12-08
+- Decision owner: product owner (not yet decided)
+- Governing issue: [#11 — validate offline reading, caching and personal-data synchronization](https://github.com/innovatebits/qiraathub-website/issues/11); related [#10](https://github.com/innovatebits/qiraathub-website/issues/10), ADR-012, `docs/OFFLINE_AND_SYNC.md`, `docs/SECURITY_ACCESS_CONTROL.md` (F1)
+
+## Context
+
+Personal data (bookmarks, notes, reading progress) is stored in IndexedDB on each device, queued in an outbox, and synchronized to Supabase through three RPCs. Phase 0 to 2 of #11 documented that behavior and fixed the mechanical defects (paging, per-owner lock, batching, backoff). Four questions remain that are **product and privacy policy, not engineering defaults**, so they were deliberately left unimplemented. This ADR states what the code does today (read from source on 2026-12-08), the options, and a recommendation for each, so the owner can decide.
+
+Not verified here: behavior on real devices, hosted-project data volume, and any legal or regulatory position (retention and erasure obligations are **assumptions** until reviewed by whoever owns that review; nothing below is a compliance claim).
+
+## How the system behaves today (facts)
+
+- **Conflict rule.** Each record carries `client_updated_at` and `sync_operation_id`. The RPCs `sync_bookmark`, `sync_note` and `sync_reading_progress` apply a write only if `(client_updated_at, sync_operation_id)` is greater than the stored pair, so the newest client timestamp wins and ties go to the larger operation id (`supabase/migrations/20261125000001_personal_sync_functions.sql`). The client merge applies the same comparison (`compareRecordVersions`).
+- **Timestamps come from the device.** `changedAt` is `new Date().toISOString()` on the client. No SQL in `supabase/migrations` compares it with server time or limits it.
+- **Deletes are tombstones.** A delete is an upsert with `is_deleted = true`. Nothing in the migrations purges, expires or compacts rows. A deleted note's text is overwritten with the literal "Deleted note" (client and server action); a deleted bookmark keeps its surah and ayah. The sync pull downloads tombstones too; the account export and the lists the reader sees filter them out.
+- **Sign-out** (`signOutAction`) ends the server session only. IndexedDB records and the outbox stay on the device, partitioned by owner (F1).
+- **Account deletion** deletes the user server-side (cascade removes the rows), then clears the *deleting device's* local copy (`DeleteAccountForm`). Any other device's local copy and outbox are not touched by anything.
+- **Queue blocking.** Replay stops at the first failing operation, so one permanently rejected operation holds back every later one (retries are now spaced by backoff, but it is still blocked).
+- A local record that is absent from the server is not reconciled by the merge (known gap 4 in `OFFLINE_AND_SYNC.md`).
+
+## Decision 1: Tombstone retention and compaction
+
+**Why it matters.** Tombstones grow without bound against the Free-tier database budget (ADR-012), every sync downloads them, and a deleted bookmark's position remains stored after the user "deleted" it.
+
+**Options**
+1. **Keep forever (today).** Simplest and safest for ordering; growth and retained positions are accepted.
+2. **Purge tombstones older than a window.** Bounds growth. Risk: a device that stayed offline longer than the window still holds the live record. It is not re-uploaded by itself (the merge does not reconcile absent records), but it keeps showing a deleted item, and any later edit of it recreates it on the server. Safe only together with a rule that a device offline longer than the window re-pulls and drops local records the server no longer has.
+3. **Hard delete at once, with a per-device "last synced" watermark.** Smallest retention, largest change (schema, RPC and client protocol).
+
+**Recommendation.** Option 2, but only after the reconciliation rule (gap 4) exists and has tests; keep option 1 until then. The window length is **the owner's choice**: it should exceed the longest period a device is plausibly offline for this product. I am not proposing a number.
+
+**Needed from the owner:** option, window length (if option 2), and whether retaining a deleted bookmark's position for the window is acceptable.
+
+## Decision 2: Trust in the client clock
+
+**Why it matters.** Because the device supplies the timestamp, a device whose clock is far ahead writes a record that wins every comparison until a correct-clock edit exceeds it, so the user's later edits from other devices silently lose. Impact is limited to that user's own data (every RPC requires `auth.uid()` to equal the owner); it is a correctness problem, not a cross-user one.
+
+**Options**
+1. **Accept and document (today).**
+2. **Clamp on the server:** the RPC stores `least(client_updated_at, now() + tolerance)`, still ordering by client time. Small SQL change plus a pgTAP test; the client already stores the returned row.
+3. **Server-assigned versions** (server time or a counter, with compare-and-set on a base version). Strongest, but offline edits would then be ordered by arrival, not by when the user made them, which changes the product behavior and needs a protocol change.
+
+**Recommendation.** Option 2. The tolerance is **the owner's choice** (it trades rejecting a skewed-but-honest clock against how long a bad clock can hold a record).
+
+**Needed from the owner:** option and tolerance.
+
+## Decision 3: Pending changes on sign-out and account deletion (F1)
+
+**Why it matters.** On a shared device the previous user's notes (plain text) stay readable in IndexedDB after sign-out. Clearing on sign-out would discard unsynced offline edits.
+
+**Options for sign-out**
+1. **Keep local data (today).** Edits survive; F1 stays open.
+2. **Clear only when safe.** If the outbox is empty, clear that owner's local data on sign-out. If changes are pending, tell the user how many and offer: sync now, sign out and keep them on this device, or sign out and discard them.
+3. **Always clear.** Strongest privacy; offline edits that never synced are lost, and signing out while offline would have to block or discard.
+
+**Account deletion on other devices.** Today only the deleting device is cleaned. Whether another device with pending changes should keep, discard or ask is open; it also depends on how that device behaves once its session is invalid (not verified; a manual check is in phase 4).
+
+**Recommendation.** Option 2 for sign-out, implemented client-side before the sign-out form submits (as `DeleteAccountForm` does for deletion). For other devices after deletion, do nothing special until the invalid-session behavior is verified, because a revoked session and a deleted account cannot yet be told apart safely.
+
+**Needed from the owner:** option, and the wording the user should see when changes are pending.
+
+## Decision 4: Which conflicts need user intervention
+
+**Why it matters.** Last-writer-wins is silent. For bookmarks and progress that is usually harmless. For notes, two devices that edit the same note offline lose one version without any sign.
+
+**Options**
+1. **Last-writer-wins everywhere (today).**
+2. **Last-writer-wins for bookmarks and progress; keep both for notes** when a note was changed on two devices since they last synced (for example by saving the losing text as a separate conflict copy). Needs the client to record the server version it last saw and the RPC to accept it as the expected base (schema and protocol change), so it needs its own design before any code.
+3. **Ask the user for every conflict.** Most control, most interruption.
+
+**Separate question: a permanently rejected operation.** Options: leave it blocking and show an error (today); or recognise errors that can never succeed, move that operation to a visible "not saved" list, and let the rest continue (never silently dropped).
+
+**Recommendation.** Option 2 for the conflict rule and quarantine, not drop, for rejected operations. Both need a design note and tests first.
+
+**Needed from the owner:** option, and whether a user may ever lose a note edit without being told.
+
+## Consequences
+
+- Until decided, behavior is unchanged and `OFFLINE_AND_SYNC.md` keeps these items as undecided.
+- Each accepted decision becomes a small PR with tests; decisions 1 and 4 depend on the reconciliation work (gap 4) and a base-version design respectively.
+- This proposal supersedes no accepted ADR. If decision 1 is accepted with a purge window, ADR-012's operating model gains an explicit retention rule, which should be cross-referenced then.
+
+## Evidence
+
+Source read on 2026-12-08: `supabase/migrations/20261125000001_personal_sync_functions.sql`, `apps/web/src/lib/offline/{repository,sync}.ts`, `apps/web/src/app/actions/{auth,account,personal-data}.ts`, `apps/web/src/components/account/DeleteAccountForm.tsx`, `apps/web/src/app/account/export/route.ts`. Mechanical fixes already merged: #148 (paging), #149 (per-owner lock), #150 (batching and backoff).

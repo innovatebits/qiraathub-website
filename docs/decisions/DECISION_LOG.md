@@ -66,3 +66,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-018](ADR-018-user-facing-provenance-and-attribution-presentation.md) | Accepted — presentation policy; implementation pending | Keep internal unknown/unreviewed rights statuses out of ordinary learner UI; provide purposeful attribution and required notices; unresolved rights remain a release gate for affected uses. |
+
+## 2026-12-08 — ADR-019
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) | Proposed — awaiting product-owner decision | Options and recommendations for tombstone retention, client clock trust, pending changes on sign-out and account deletion, and conflict intervention. No decision made; no values proposed. |
