@@ -166,6 +166,10 @@ Current baseline coverage includes `features.test.ts`, `feature-availability.tes
 
 **Not covered, so these flags are not Ready for release:** account sync of preferences to `profiles.reader_preferences` (needs the local Supabase stack), Mushaf layout on real devices and screen readers, and the owner's sign-off. `readerPreferences` is still listed with the personal-data group above; it is device-local for guests but syncs to the account profile when signed in.
 
+### Evidence log: search and audio (#14, #9)
+
+The same reader-area run also turns `SEARCH` and `AUDIO` on (`e2e-reader/search-audio.spec.ts`, audio CDN intercepted), and `packages/quran-data/src/search-quality.test.ts` holds a fixed query set. Findings, the audio source inventory and the open owner and reviewer decisions are in `docs/development/search-and-audio-review.md`. **Not Ready for release:** audio provider terms and recording rights are unreviewed (and `AUDIO=true` streams regardless), and search result quality has had no human review.
+
 ---
 
 ## 7. Milestone Readiness Review

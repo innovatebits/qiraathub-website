@@ -2,10 +2,11 @@ import { defineConfig, devices } from "@playwright/test";
 import { featureFlagEnv } from "./playwright.flags";
 
 /**
- * Reader-flag end-to-end tests (issue #78): reader preferences, Mushaf layout, translations and transliteration.
+ * Reader-area flag end-to-end tests (issues #78, #14, #9): reader preferences, Mushaf layout, translations,
+ * transliteration, search and audio.
  *
  * Feature flags are build-time (ADR-005), so the "flag on" behaviour needs its own build and server. This config
- * turns only those four flags ON, on its own port and dist directory, so it never collides with the default
+ * turns only these flags ON, on its own port and dist directory, so it never collides with the default
  * flag-off run or the other enabled-state runs. SURAH_HEADERS stays off on purpose: the header artwork's rights are
  * unknown. Supabase is not configured, so these tests cover the device-only behaviour; account sync of preferences
  * needs the local Supabase stack and is not covered here. Nothing leaves the machine.
@@ -33,7 +34,7 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: process.env.PLAYWRIGHT_REUSE_SERVER === "1",
     env: {
-      ...featureFlagEnv(["READER_PREFERENCES", "MUSHAF_LAYOUT", "TRANSLATIONS", "TRANSLITERATION"]),
+      ...featureFlagEnv(["READER_PREFERENCES", "MUSHAF_LAYOUT", "TRANSLATIONS", "TRANSLITERATION", "SEARCH", "AUDIO"]),
       NEXT_PUBLIC_APP_URL: baseURL,
       NEXT_PUBLIC_SUPABASE_URL: "",
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
