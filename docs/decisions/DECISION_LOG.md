@@ -78,3 +78,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) | Partially accepted — sign-out only | Sign-out clears the owner's local data when nothing is pending; with pending changes the user chooses sync, keep or discard; offline with pending changes keeps them and tells the user. Warning wording, the account-deletion part and decisions 1, 2 and 4 remain undecided. |
+
+## 2026-12-08 — ADR-019 (decision 2, client clock trust)
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) | Partially accepted — clock trust decided | The server clamps a client timestamp more than 5 minutes ahead of server time to server time plus 5 minutes, on all writes to the personal-data tables; ordering still follows client edit time. Existing out-of-range rows are not rewritten. Decisions 1 and 4 and the account-deletion part of decision 3 remain undecided. |

@@ -70,12 +70,12 @@ select throws_ok(
   'Sync owner does not match the authenticated user',
   'sync RPC rejects another owner ID'
 );
-select is((public.sync_bookmark('00000000-0000-4000-8000-000000000001', 1::smallint, 1::smallint, '2099-01-01T00:00:00Z', '00000000-0000-4000-8000-0000000000a2', true)).is_deleted, true, 'the newer bookmark tombstone wins');
-select is((public.sync_bookmark('00000000-0000-4000-8000-000000000001', 1::smallint, 1::smallint, '2098-01-01T00:00:00Z', '00000000-0000-4000-8000-0000000000a3', false)).is_deleted, true, 'an older bookmark replay cannot undo a deletion');
-select is((public.sync_note('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000003', 1::smallint, 1::smallint, 'Newer owner note', '2099-01-01T00:00:00Z', '00000000-0000-4000-8000-0000000000a4', false)).is_deleted, false, 'the newer note revision is accepted');
-select is((public.sync_note('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000003', 1::smallint, 1::smallint, 'Deleted note', '2098-01-01T00:00:00Z', '00000000-0000-4000-8000-0000000000a5', true)).content, 'Newer owner note', 'an older note deletion cannot replace newer content');
-select is((public.sync_reading_progress('00000000-0000-4000-8000-000000000001', 1::smallint, 3::smallint, '2099-01-01T00:00:00Z', '00000000-0000-4000-8000-0000000000a6')).ayah_number::integer, 3, 'the newer reading position is accepted');
-select is((public.sync_reading_progress('00000000-0000-4000-8000-000000000001', 2::smallint, 1::smallint, '2098-01-01T00:00:00Z', '00000000-0000-4000-8000-0000000000a7')).surah_number::integer, 1, 'an older reading position cannot replace the newer one');
+select is((public.sync_bookmark('00000000-0000-4000-8000-000000000001', 1::smallint, 1::smallint, now() + interval '2 minutes', '00000000-0000-4000-8000-0000000000a2', true)).is_deleted, true, 'the newer bookmark tombstone wins');
+select is((public.sync_bookmark('00000000-0000-4000-8000-000000000001', 1::smallint, 1::smallint, now() + interval '1 minute', '00000000-0000-4000-8000-0000000000a3', false)).is_deleted, true, 'an older bookmark replay cannot undo a deletion');
+select is((public.sync_note('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000003', 1::smallint, 1::smallint, 'Newer owner note', now() + interval '2 minutes', '00000000-0000-4000-8000-0000000000a4', false)).is_deleted, false, 'the newer note revision is accepted');
+select is((public.sync_note('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000003', 1::smallint, 1::smallint, 'Deleted note', now() + interval '1 minute', '00000000-0000-4000-8000-0000000000a5', true)).content, 'Newer owner note', 'an older note deletion cannot replace newer content');
+select is((public.sync_reading_progress('00000000-0000-4000-8000-000000000001', 1::smallint, 3::smallint, now() + interval '2 minutes', '00000000-0000-4000-8000-0000000000a6')).ayah_number::integer, 3, 'the newer reading position is accepted');
+select is((public.sync_reading_progress('00000000-0000-4000-8000-000000000001', 2::smallint, 1::smallint, now() + interval '1 minute', '00000000-0000-4000-8000-0000000000a7')).surah_number::integer, 1, 'an older reading position cannot replace the newer one');
 
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000002', true);
 select is((select count(*)::integer from public.user_notes), 1, 'the second user sees their own note');

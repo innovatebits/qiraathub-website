@@ -112,14 +112,20 @@ Confirmed in the code on 2026-12-08:
 6. Cache-first entries are never revalidated (section 1).
 
 Client side, confirmed: the local merge compares the client-recorded timestamp (`compareRecordVersions`), so a record
-stamped with a far-future clock would win local comparisons. Stated in the issue's audit and not re-verified here (server
-SQL was not re-read in this pass): the server RPCs also use the client-supplied timestamp, and tombstones have no
-retention or compaction policy.
+stamped with a far-future clock would win local comparisons until the server's reply replaces the local record. Server
+side (read from `20261125000001_personal_sync_functions.sql`): the RPCs order writes by the client-supplied
+`(client_updated_at, sync_operation_id)`. **Clock trust: decided and implemented (ADR-019, decision 2).** A trigger on
+the three personal-data tables stores a client timestamp more than 5 minutes ahead of server time at server time plus 5
+minutes; earlier timestamps are kept exactly, so ordering still follows client edit time (`20261208000000_clamp_future_client_timestamps.sql`,
+`supabase/tests/sync-timestamp-clamp.test.sql`; the device stores the timestamp the server returns, tested in
+`sync.test.ts`). A record written beyond the tolerance can still beat an honest edit made within the next few minutes
+(accepted). Rows that already hold an out-of-range timestamp are not rewritten, and the migration is not yet applied to the
+hosted test project (the owner's step). Tombstones still have no retention or compaction policy.
 
 Undecided and requiring owner review (do not implement without a decision, ADR-004): tombstone retention and
-compaction, client clock trust, what happens to pending changes on sign-out and account deletion, and which conflicts
+compaction, what happens to pending changes on account deletion (the sign-out part is decided), and which conflicts
 need user intervention. Options and recommendations are written up in
-[ADR-019](decisions/ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) (status: partially accepted: the sign-out behavior was decided on 2026-12-08 and is not implemented yet; the rest awaits the owner).
+[ADR-019](decisions/ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) (status: partially accepted: the sign-out behavior and clock trust were decided on 2026-12-08 and are implemented; the rest awaits the owner).
 
 Still not covered by any automated test: refresh of a stale cached page when the connection returns (cache-first
 entries are never revalidated, see above), real network loss, storage eviction, other browsers, and the
