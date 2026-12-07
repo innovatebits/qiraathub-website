@@ -79,8 +79,11 @@ automated. Test names above were read, not re-run for this document.
 
 Confirmed in the code on 2026-12-08:
 
-1. The remote pull reads bookmarks and notes with `.limit(1000)` and no paging (`sync.ts`): rows beyond 1,000 never reach
-   the local copy.
+1. ~~The remote pull read bookmarks and notes with `.limit(1000)` and no paging.~~ **Fixed (phase 2).** The pull now pages
+   by `id` (keyset, 500 rows per request) until the server returns an empty page, so a server-side row cap below the page
+   size cannot be mistaken for the end. Any page error, or exceeding 200 pages, throws, so a partial snapshot is never
+   merged. Tested in `sync-paging.test.ts` (2,350 rows, exact multiples, row cap, owner isolation, mid-pull failure,
+   ignored cursor). Reading progress is a single row and is not paged.
 2. No lock or multi-tab guard around a sync run, and no retry backoff.
 3. The outbox is read in full per run, with no batch bound.
 4. The merge only applies remote rows; a local record that is absent remotely is not reconciled.

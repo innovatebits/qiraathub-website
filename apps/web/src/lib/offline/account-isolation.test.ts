@@ -52,7 +52,7 @@ function fakeClient(session: { userId: string | null; getUserError?: unknown }) 
     }
     return { data: null, error: { message: "unexpected rpc" } };
   });
-  const empty = { eq: () => empty, limit: async () => ({ data: [], error: null }), maybeSingle: async () => ({ data: null, error: null }) };
+  const empty = { eq: () => empty, order: () => empty, limit: async () => ({ data: [], error: null }), maybeSingle: async () => ({ data: null, error: null }) };
   const client = {
     auth: {
       getUser: vi.fn(async () =>

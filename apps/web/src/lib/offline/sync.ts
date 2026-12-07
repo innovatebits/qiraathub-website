@@ -129,19 +129,52 @@ async function applyOperation(client: Client, operation: PersonalSyncOperation, 
   return { kind: "progress" as const, record: toOfflineProgress(ownerId, data) };
 }
 
-async function pullRemoteChanges(client: Client, ownerId: string): Promise<RemoteSyncSnapshot> {
-  const [bookmarksResult, notesResult, progressResult] = await Promise.all([
-    client.from("bookmarks").select("*").eq("user_id", ownerId).limit(1000),
-    client.from("user_notes").select("*").eq("user_id", ownerId).limit(1000),
+/** Rows requested per page. Kept below the API's default 1,000-row response cap. */
+export const PULL_PAGE_SIZE = 500;
+/** Ceiling on pages per table (100,000 rows at the page size above); a runaway loop fails instead of hanging. */
+export const MAX_PULL_PAGES = 200;
+
+type PageResult<Row> = { data: Row[] | null; error: unknown };
+
+/**
+ * Reads every row of an owner-scoped table with keyset paging on the primary key. Stable under concurrent inserts and
+ * deletes (unlike offset paging), and it stops only on an empty page, so a server-side row cap below the page size can
+ * never be mistaken for the end of the data. A partial result is never returned: any error, or hitting the page
+ * ceiling, throws and the sync fails visibly instead of treating a truncated snapshot as complete.
+ */
+export async function pullAllPages<Row extends { id: string }>(
+  fetchPage: (afterId: string | null) => PromiseLike<PageResult<Row>>,
+): Promise<Row[]> {
+  const rows: Row[] = [];
+  let afterId: string | null = null;
+  for (let page = 0; page < MAX_PULL_PAGES; page += 1) {
+    const { data, error } = await fetchPage(afterId);
+    if (error) throw error;
+    const lastRow = data?.at(-1);
+    if (!data || !lastRow) return rows;
+    rows.push(...data);
+    afterId = lastRow.id;
+  }
+  throw new Error("Remote personal data exceeded the synchronization page limit.");
+}
+
+export async function pullRemoteChanges(client: Client, ownerId: string): Promise<RemoteSyncSnapshot> {
+  const [bookmarkRows, noteRows, progressResult] = await Promise.all([
+    pullAllPages((afterId) => {
+      const query = client.from("bookmarks").select("*").eq("user_id", ownerId).order("id").limit(PULL_PAGE_SIZE);
+      return afterId ? query.gt("id", afterId) : query;
+    }),
+    pullAllPages((afterId) => {
+      const query = client.from("user_notes").select("*").eq("user_id", ownerId).order("id").limit(PULL_PAGE_SIZE);
+      return afterId ? query.gt("id", afterId) : query;
+    }),
     client.from("reading_progress").select("*").eq("user_id", ownerId).maybeSingle(),
   ]);
-  if (bookmarksResult.error || notesResult.error || progressResult.error) {
-    throw bookmarksResult.error ?? notesResult.error ?? progressResult.error;
-  }
+  if (progressResult.error) throw progressResult.error;
 
   return {
-    bookmarks: bookmarksResult.data.map((row) => toOfflineBookmark(ownerId, row)),
-    notes: notesResult.data.map((row) => toOfflineNote(ownerId, row)),
+    bookmarks: bookmarkRows.map((row) => toOfflineBookmark(ownerId, row)),
+    notes: noteRows.map((row) => toOfflineNote(ownerId, row)),
     progress: progressResult.data ? toOfflineProgress(ownerId, progressResult.data) : null,
   };
 }
