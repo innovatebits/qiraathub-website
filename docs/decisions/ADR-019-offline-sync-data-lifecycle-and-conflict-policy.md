@@ -34,6 +34,35 @@ Not verified here: behavior on real devices, hosted-project data volume, and any
 
 **Needed from the owner:** option, window length (if option 2), and whether retaining a deleted bookmark's position for the window is acceptable.
 
+### Decision 1, decision-ready analysis (added 2026-12-08, from source; still Proposed)
+
+Read from `apps/web/src/lib/offline/sync.ts`, `supabase/migrations/20261124000000_initial_schema.sql` and `20261125000000_offline_personal_sync.sql`. Recommendations are the author's.
+
+**What the source shows that changes the options**
+
+1. **Every sync downloads the owner's whole set, tombstones included.** The pull is a paged snapshot (`select * where user_id = …`, keyset by `id`), not a delta. So tombstones cost egress on every sync, which is the real Free-tier argument for purging (ADR-012: 5 GB egress, 500 MB database), and a returning device always receives a complete picture of what the server holds.
+2. **That makes reconciliation (gap 4) small, and it is the prerequisite for any purge.** After a complete pull, a local record that is absent from the snapshot is one the server does not have. Today the merge only adds or updates and never removes (`mergeRemoteSnapshot`), so such a record stays on the device. Proposed rule: after a complete pull, drop local bookmarks and notes that are absent from the snapshot **and have no queued operation**, checked in the same IndexedDB transaction as the drop (the pattern of `clearOwnerOfflineDataIfNoPending`), so an edit saved a moment earlier cannot be lost. Reading progress is one row per user and never a tombstone, so it is out of scope. This also covers a record purged or deleted while a device was offline, with no extra protocol.
+3. **Bookmarks have no server-time modification column.** `bookmarks` has `created_at` and the device-supplied `client_updated_at` only (notes and progress have a server `updated_at`). A purge window measured from the client timestamp would be wrong: a device that was offline for months and then syncs an old delete would produce a tombstone that is already past the window. Any purge needs a server-time `deleted_at` (or `updated_at`) on bookmarks first. This is a schema change, so it is not free.
+4. **No scheduler exists in the repository** (no `pg_cron` usage). A purge can instead run **inside the sync RPCs for the calling owner** (delete that owner's own tombstones older than the window when they write), which needs no job and no new privilege. Cost: a user who never syncs again keeps their tombstones, which is a small, bounded amount. Using `pg_cron` on the Free plan is an assumption not checked here.
+5. **Size is not measured.** I have no hosted row counts. Before choosing a window, count them on the hosted project (read-only): `select count(*) filter (where is_deleted), count(*) from public.bookmarks;` and the same for `user_notes`. Do not pick a window from a guess.
+
+**Options, restated with the above**
+
+| | Keep forever (today) | Purge after a window (owner-scoped, in the sync RPCs) | Hard delete at once with a per-device watermark |
+|---|---|---|---|
+| Growth and egress | Unbounded; every sync pays for all tombstones | Bounded by the window | Smallest |
+| Deleted bookmark's position retained | Forever | For the window | Not retained |
+| Needs reconciliation (gap 4) first | No | **Yes** | Yes, plus a device protocol |
+| Schema change | None | `deleted_at` on bookmarks, an index, a purge statement | New table or columns and client protocol |
+| Offline device returning after the window | Not affected | Handled by reconciliation: it drops the record on its next complete pull, unless it edited it meanwhile (then the edit recreates it, which is the user's latest intent) | Same |
+| Size of change | None | Medium: migration, RPC change, client reconcile, tests | Large |
+
+**Recommendation (unchanged, now with a path).** Keep forever until reconciliation exists. Then adopt the window option as three small PRs, in this order: (1) client reconciliation with the same-transaction rule and tests; (2) migration adding the server-time deletion column on bookmarks; (3) owner-scoped purge in the sync RPCs, with pgTAP tests (purges only the caller's tombstones, only past the window, never a live row). The window length is **the owner's choice**; it must comfortably exceed the longest plausible offline period for this product, and the hosted counts above should inform it. I am not proposing a number.
+
+**Needed from the owner (unchanged):** option, window length if purging, and whether retaining a deleted bookmark's position for the window is acceptable. One new, smaller question: is it acceptable that the reconciliation rule (1) ships on its own, ahead of any purge? It changes behavior for a device whose server record is gone (it now disappears locally), which is correct but visible.
+
+**Not verified:** real-device behavior; hosted row counts and egress; whether `pg_cron` is usable on the Free plan; any legal or regulatory retention or erasure requirement (assumption only, not a compliance claim).
+
 ## Decision 2: Trust in the client clock
 
 **Why it matters.** Because the device supplies the timestamp, a device whose clock is far ahead writes a record that wins every comparison until a correct-clock edit exceeds it, so the user's later edits from other devices silently lose. Impact is limited to that user's own data (every RPC requires `auth.uid()` to equal the owner); it is a correctness problem, not a cross-user one.
