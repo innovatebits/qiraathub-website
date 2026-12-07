@@ -159,6 +159,8 @@ The Quran reader and versioned Quran content must continue to work without a Sup
 
 Do not add Supabase calls to canonical Quran content loading or public reader rendering. Docker/Supabase being unavailable must not block guest access to Quran text.
 
+> Checks that local Docker cannot cover (real email delivery, the hosted redirect allowlist) are listed in the [hosted verification runbook](hosted-supabase-verification.md). Never point local scripts at a remote project.
+
 ## Safe local/remote boundary
 
 - Local scripts do not link to, deploy to, reset or push migrations to a hosted project.
