@@ -87,4 +87,4 @@ The project pins Supabase CLI **3.4.0** as the common local-development and CI t
 
 The repository retains `supabase/config.toml`. Supabase CLI 3.4.0 continues to support TOML, so converting the configuration format is not part of this decision. Before accepting the alignment, test the v3 major-version changes against the existing commands/config: local-vs-remote command targeting, confirmation requirements for hosted changes, environment/config precedence, pg-delta behavior for any schema diff commands, removed flags/config keys, and local SMTP config compatibility. The current config has no legacy `[inbucket]` section. CI must use only local services and must not receive hosted credentials.
 
-This version policy is a documented selection, not evidence that dependency/CI alignment or v3 migration tests have been implemented. See #104 for acceptance evidence.
+Dependency and CI alignment is done (#104). The v3 breaking-change review is recorded in `docs/development/docker-local-development.md` (2026-12-08); it found one deprecated config key still in use (`[auth.email] enable_signup`), to be replaced before v4.
