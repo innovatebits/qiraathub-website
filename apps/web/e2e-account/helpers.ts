@@ -46,24 +46,48 @@ export async function removeThrowawayUser(userId: string): Promise<void> {
   await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${userId}`, { method: "DELETE", headers: adminHeaders() });
 }
 
-/** Counts a user's rows in a table using the secret key (bypasses RLS; for verification only). */
-export async function countRows(table: string, userId: string, column = "user_id"): Promise<number> {
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${column}=eq.${userId}&select=${column}`, {
-    headers: { ...adminHeaders(), Prefer: "count=exact" },
-  });
-  if (!response.ok) throw new Error(`Could not count ${table}: ${response.status}`);
-  return ((await response.json()) as unknown[]).length;
-}
-
-/** Inserts a bookmark and a note as the user (through the public API with the user's own session). */
-export async function addUserData(email: string, password: string, userId: string): Promise<void> {
-  const tokenResponse = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+async function sessionToken(email: string, password: string): Promise<string> {
+  const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
     method: "POST",
     headers: { apikey: PUBLISHABLE_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
   });
-  if (!tokenResponse.ok) throw new Error(`Could not sign in throwaway user: ${tokenResponse.status}`);
-  const { access_token: token } = (await tokenResponse.json()) as { access_token: string };
+  if (!response.ok) throw new Error(`Could not sign in ${email}: ${response.status} ${await response.text()}`);
+  return ((await response.json()) as { access_token: string }).access_token;
+}
+
+/**
+ * Counts the user's own rows through the public API with the user's own session (the same path the app uses).
+ * The secret key is deliberately not used for table access: privileges for service_role on application tables
+ * differ between Supabase CLI versions, and the app itself never relies on them.
+ */
+export async function countOwnRows(email: string, password: string, table: string): Promise<number> {
+  const token = await sessionToken(email, password);
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, {
+    headers: { apikey: PUBLISHABLE_KEY, Authorization: `Bearer ${token}` },
+  });
+  if (!response.ok) throw new Error(`Could not count ${table}: ${response.status} ${await response.text()}`);
+  return ((await response.json()) as unknown[]).length;
+}
+
+/** Waits until the local API answers authenticated table queries (PostgREST can lag right after `supabase start`). */
+export async function waitForApi(email: string, password: string): Promise<void> {
+  const deadline = Date.now() + 60_000;
+  let last = "";
+  while (Date.now() < deadline) {
+    try {
+      await countOwnRows(email, password, "bookmarks");
+      return;
+    } catch (error) {
+      last = error instanceof Error ? error.message : String(error);
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+  }
+  throw new Error(`Local Supabase API was not ready within 60s: ${last}`);
+}
+/** Inserts a bookmark and a note as the user (through the public API with the user's own session). */
+export async function addUserData(email: string, password: string, userId: string): Promise<void> {
+  const token = await sessionToken(email, password);
   const headers = { apikey: PUBLISHABLE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
 
   const bookmark = await fetch(`${SUPABASE_URL}/rest/v1/bookmarks`, {
@@ -76,5 +100,5 @@ export async function addUserData(email: string, password: string, userId: strin
     headers,
     body: JSON.stringify({ user_id: userId, surah_number: 1, ayah_number: 2, content: "Throwaway synthetic note." }),
   });
-  if (!bookmark.ok || !note.ok) throw new Error(`Could not add throwaway data: ${bookmark.status}/${note.status}`);
+  if (!bookmark.ok || !note.ok) throw new Error(`Could not add throwaway data: ${bookmark.status} ${await bookmark.text()} / ${note.status} ${await note.text()}`);
 }

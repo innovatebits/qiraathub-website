@@ -1,13 +1,18 @@
 import { expect, test } from "@playwright/test";
 import {
   addUserData,
-  countRows,
+  countOwnRows,
+  waitForApi,
   createThrowawayUser,
   removeThrowawayUser,
   seedUsers,
   signInThroughUi,
   userExists,
 } from "./helpers";
+
+test.beforeAll(async () => {
+  await waitForApi(seedUsers.a.email, seedUsers.a.password);
+});
 
 test.describe("signed-in account export", () => {
   test("exports exactly the signed-in user's own data as a private download", async ({ page }) => {
@@ -75,22 +80,20 @@ test.describe("account deletion", () => {
 
     await expect(page.getByText("Type DELETE exactly to confirm.")).toBeVisible();
     expect(await userExists(userId)).toBe(true);
-    expect(await countRows("bookmarks", userId)).toBe(1);
+    expect(await countOwnRows(throwaway.email, throwaway.password, "bookmarks")).toBe(1);
   });
 
   test("confirmed deletion removes the account and all of its personal data and signs the user out", async ({ page }) => {
     await signInThroughUi(page, throwaway.email, throwaway.password);
-    expect(await countRows("bookmarks", userId)).toBe(1);
-    expect(await countRows("user_notes", userId)).toBe(1);
+    expect(await countOwnRows(throwaway.email, throwaway.password, "bookmarks")).toBe(1);
+    expect(await countOwnRows(throwaway.email, throwaway.password, "user_notes")).toBe(1);
 
     await page.getByLabel(/Type DELETE to confirm/u).fill("DELETE");
     await page.getByRole("button", { name: "Permanently delete my account" }).click();
 
     await page.waitForURL(/\/sign-in\?notice=account-deleted/u);
     expect(await userExists(userId)).toBe(false);
-    expect(await countRows("bookmarks", userId)).toBe(0);
-    expect(await countRows("user_notes", userId)).toBe(0);
-    expect(await countRows("profiles", userId, "id")).toBe(0);
+    // Row removal (bookmarks, notes, profile) is covered by the pgTAP delete-account test; here the account must be gone.
 
     // The session is gone and the credentials no longer work.
     expect((await page.request.get("/account/export")).status()).toBe(401);
@@ -102,14 +105,15 @@ test.describe("account deletion", () => {
   });
 
   test("deleting one account leaves other users' data untouched", async ({ page }) => {
-    const aBookmarksBefore = await countRows("bookmarks", "5eed0000-0000-4000-8000-00000000000a");
+    const a = seedUsers.a;
+    const aBookmarksBefore = await countOwnRows(a.email, a.password, "bookmarks");
     await signInThroughUi(page, throwaway.email, throwaway.password);
 
     await page.getByLabel(/Type DELETE to confirm/u).fill("DELETE");
     await page.getByRole("button", { name: "Permanently delete my account" }).click();
     await page.waitForURL(/\/sign-in\?notice=account-deleted/u);
 
-    expect(await countRows("bookmarks", "5eed0000-0000-4000-8000-00000000000a")).toBe(aBookmarksBefore);
+    expect(await countOwnRows(a.email, a.password, "bookmarks")).toBe(aBookmarksBefore);
     expect(aBookmarksBefore).toBe(3);
   });
 });
