@@ -157,7 +157,8 @@ describe("retry backoff through synchronizeOfflineData", () => {
     now += delay;
     failing = false;
     await expect(synchronizeOfflineData(client, OWNER)).resolves.toMatchObject({ status: "synced" });
-    expect(getUser).toHaveBeenCalledTimes(2);
+    // One check before replay and one after the pull (before absent records are reconciled).
+    expect(getUser).toHaveBeenCalledTimes(3);
   });
 
   it("starts the delay over after a success", async () => {

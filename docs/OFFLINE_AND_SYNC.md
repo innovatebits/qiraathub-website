@@ -107,7 +107,14 @@ Confirmed in the code on 2026-12-08:
    owner's whole outbox from IndexedDB and sorts it, because the only index is by owner (a bounded read needs an index
    by time, which is a schema version change not made here). The outbox is coalesced per record, so its size is bounded
    by the number of distinct records edited while offline.
-4. The merge only applies remote rows; a local record that is absent remotely is not reconciled.
+4. ~~The merge only applies remote rows; a local record that is absent remotely is not reconciled.~~ **Fixed.** After
+   every successful sync, once the complete paged snapshot has been merged, local bookmarks and notes that the snapshot
+   does not contain are removed, **unless they have a queued change**. The check and the removal share one IndexedDB
+   transaction (`reconcileOwnerRecordsAbsentFromRemote`), so an edit saved at the same moment survives. The signed-in
+   user is verified again after the pull and nothing is removed if it no longer matches, because an expired session
+   reads as zero rows with no error. Reading progress is not reconciled. Tests: `sync-reconcile.test.ts`. Today the
+   server never removes rows (tombstones stay), so this only has an effect once a purge exists (ADR-019, decision 1)
+   or when a row is removed by hand; it is the prerequisite for a purge. Not verified: behaviour on a real device.
 5. F1: **partly remediated (ADR-019).** Signing out from the account page now clears this device's copy when nothing is queued, and otherwise asks (sync, keep, discard). Records still remain when the user keeps queued changes, when the session ends another way (expiry, revocation, another tab or device), and for other devices after account deletion. Sign-out offline is not possible and is reported honestly rather than attempted.
 6. Cache-first entries are never revalidated (section 1).
 

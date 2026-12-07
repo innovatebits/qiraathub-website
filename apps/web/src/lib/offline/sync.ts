@@ -12,6 +12,7 @@ import {
   getOwnerNotes,
   getOwnerOutbox,
   getOwnerProgress,
+  reconcileOwnerRecordsAbsentFromRemote,
   storeRemoteBookmark,
   storeRemoteNote,
   storeRemoteProgress,
@@ -209,6 +210,21 @@ async function mergeRemoteSnapshot(ownerId: string, remote: RemoteSyncSnapshot) 
   }
 }
 
+/**
+ * Removes local bookmarks and notes the server no longer holds (for example a tombstone purged while this device was
+ * offline), unless they have a queued change. The snapshot is complete (paging throws rather than truncating), but a
+ * session that ended mid-sync reads as zero rows with no error, so the signed-in user is verified AGAIN after the pull:
+ * if it no longer matches, nothing is removed.
+ */
+async function reconcileAbsentRecords(ownerId: string, remote: RemoteSyncSnapshot, adapter: OfflineSyncAdapter) {
+  if ((await adapter.getAuthenticatedUserId()) !== ownerId) return;
+  await reconcileOwnerRecordsAbsentFromRemote(
+    ownerId,
+    new Set(remote.bookmarks.map((record) => record.key)),
+    new Set(remote.notes.map((record) => record.key)),
+  );
+}
+
 export async function synchronizeWithAdapter(
   ownerId: string,
   adapter: OfflineSyncAdapter,
@@ -279,7 +295,9 @@ async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) 
     if (acknowledged === 0) break;
   }
 
-  await mergeRemoteSnapshot(ownerId, await adapter.pull(ownerId));
+  const snapshot = await adapter.pull(ownerId);
+  await mergeRemoteSnapshot(ownerId, snapshot);
+  await reconcileAbsentRecords(ownerId, snapshot, adapter);
   return { status: "synced" as const, synced };
 }
 

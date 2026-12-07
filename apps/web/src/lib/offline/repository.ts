@@ -329,6 +329,49 @@ export async function getOwnerOfflineData(ownerId: string): Promise<OfflinePerso
   };
 }
 
+/**
+ * Removes this owner's local bookmarks and notes that a complete server snapshot no longer contains, but only those
+ * with no queued change. Deciding and removing happen in ONE transaction, so an edit saved from another tab at the
+ * same moment is either seen as queued (and kept) or committed after this transaction (and unaffected). Reading
+ * progress is one row per user and is never reconciled here. The caller must pass a snapshot that was read completely
+ * and while the session was verified; an incomplete one would remove live records (ADR-019, decision 1, gap 4).
+ */
+export function reconcileOwnerRecordsAbsentFromRemote(
+  ownerId: string,
+  remoteBookmarkKeys: ReadonlySet<string>,
+  remoteNoteKeys: ReadonlySet<string>,
+): Promise<{ bookmarks: number; notes: number }> {
+  return runTransaction<{ bookmarks: number; notes: number }>(
+    ["bookmarks", "notes", "outbox"],
+    "readwrite",
+    (transaction, setResult) => {
+      const removed = { bookmarks: 0, notes: 0 };
+      const queued = transaction.objectStore("outbox").index("byOwnerId").getAll(ownerId);
+      queued.onsuccess = () => {
+        const pendingKeys = new Set(
+          (queued.result as OfflinePersonalSyncOperation[]).map((operation) => operation.recordKey),
+        );
+        const targets = [
+          { store: "bookmarks", remoteKeys: remoteBookmarkKeys },
+          { store: "notes", remoteKeys: remoteNoteKeys },
+        ] as const;
+        for (const { store, remoteKeys } of targets) {
+          const objectStore = transaction.objectStore(store);
+          const records = objectStore.index("byOwnerId").getAll(ownerId);
+          records.onsuccess = () => {
+            for (const record of records.result as { key: string }[]) {
+              if (remoteKeys.has(record.key) || pendingKeys.has(record.key)) continue;
+              objectStore.delete(record.key);
+              removed[store] += 1;
+            }
+          };
+        }
+        setResult(removed);
+      };
+    },
+  );
+}
+
 /** Removes every locally stored personal record (bookmarks, notes, progress, queued changes) for one owner. */
 export function clearOwnerOfflineData(ownerId: string): Promise<void> {
   return runTransaction<void>(["bookmarks", "notes", "progress", "outbox"], "readwrite", (transaction, setResult) => {

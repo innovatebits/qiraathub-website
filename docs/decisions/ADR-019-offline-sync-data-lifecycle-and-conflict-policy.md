@@ -19,7 +19,7 @@ Not verified here: behavior on real devices, hosted-project data volume, and any
 - **Sign-out** (`signOutAction`) ends the server session only. IndexedDB records and the outbox stay on the device, partitioned by owner (F1).
 - **Account deletion** deletes the user server-side (cascade removes the rows), then clears the *deleting device's* local copy (`DeleteAccountForm`). Any other device's local copy and outbox are not touched by anything.
 - **Queue blocking.** Replay stops at the first failing operation, so one permanently rejected operation holds back every later one (retries are now spaced by backoff, but it is still blocked).
-- A local record that is absent from the server is not reconciled by the merge (known gap 4 in `OFFLINE_AND_SYNC.md`).
+- A local record that is absent from the server was not reconciled by the merge (known gap 4 in `OFFLINE_AND_SYNC.md`). **Now implemented** (2026-12-08, after this ADR's analysis): after a complete pull, local bookmarks and notes absent from the snapshot and without a queued change are removed, with a second session check after the pull. It has no effect on today's data because the server never removes rows; it is the prerequisite the retention option below depends on.
 
 ## Decision 1: Tombstone retention and compaction
 
