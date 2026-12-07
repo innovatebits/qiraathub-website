@@ -158,6 +158,18 @@ Local email capture is not Resend and does not verify hosted SMTP deliverability
 
 Sign in as A and then B on the same browser to check that B never sees A's data. The seed uses fixed IDs that do not collide with the IDs in `supabase/tests/`. Re-run `bun run db:reset` to restore the seed state.
 
+## Account flow end-to-end tests
+
+`apps/web/e2e-account/` signs in as the seed users and exercises account export and deletion against the local stack. It refuses any non-loopback Supabase URL, creates and removes its own throwaway users, and never deletes the seed users. With the stack running and seeded (`bun run db:reset`), export the local keys from `bun run supabase:status` and run:
+
+```powershell
+$env:SUPABASE_E2E_PUBLISHABLE_KEY = '<local publishable key>'
+$env:SUPABASE_E2E_SECRET_KEY = '<local secret key>'
+bun run test:e2e:account
+```
+
+These are the stack's local demo keys only; never use hosted keys. CI runs the suite in the `account-e2e` job.
+
 ## Guest-reader independence
 
 The Quran reader and versioned Quran content must continue to work without a Supabase session. A useful smoke test is:
