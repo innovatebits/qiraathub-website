@@ -9,6 +9,7 @@ const eslintConfig = [
       ".next/**",
       ".next-playwright/**",
       ".next-playwright-enabled/**",
+      ".next-playwright-account/**",
       ".open-next/**",
       ".wrangler/**",
       "node_modules/**",

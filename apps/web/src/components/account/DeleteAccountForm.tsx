@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useState, type FormEvent } from "react";
 import { deleteAccountAction, type DeleteAccountState } from "@/app/actions/account";
 import { DELETE_CONFIRMATION_WORD } from "@/lib/account-export";
 import { clearOwnerOfflineData } from "@/lib/offline/repository";
@@ -8,26 +8,37 @@ import { clearOwnerOfflineData } from "@/lib/offline/repository";
 const initialState: DeleteAccountState = { status: "idle" };
 
 export function DeleteAccountForm({ ownerId }: Readonly<{ ownerId: string }>) {
-  const [state, formAction, pending] = useActionState(deleteAccountAction, initialState);
+  const [state, setState] = useState<DeleteAccountState>(initialState);
+  const [pending, setPending] = useState(false);
 
-  useEffect(() => {
-    if (state.status !== "deleted") return;
-    // The account is gone on the server; also remove this device's copy before leaving the page.
-    clearOwnerOfflineData(ownerId)
-      .catch(() => undefined)
-      .finally(() => window.location.replace("/sign-in?notice=account-deleted"));
-  }, [state.status, ownerId]);
+  /**
+   * Handled here instead of with useActionState on purpose: once the account is deleted the server session
+   * is gone, so the account page re-renders signed-out and this component unmounts. The clean-up and the
+   * redirect below must not depend on a React effect that would never run.
+   */
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    const formData = new FormData(event.currentTarget);
+    setPending(true);
+    const result = await deleteAccountAction(initialState, formData).catch(
+      (): DeleteAccountState => ({ status: "error", message: "We could not delete your account. Nothing was changed. Please try again." }),
+    );
+    if (result.status === "deleted") {
+      // The account is gone on the server; also remove this device's copy before leaving the page.
+      await clearOwnerOfflineData(ownerId).catch(() => undefined);
+      window.location.replace("/sign-in?notice=account-deleted");
+      return;
+    }
+    setState(result);
+    setPending(false);
+  }
 
   return (
-    <form action={formAction} className="mt-4 space-y-4">
+    <form className="mt-4 space-y-4" onSubmit={handleSubmit}>
       {state.status === "error" && state.message ? (
         <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-900" role="alert">
           {state.message}
-        </p>
-      ) : null}
-      {state.status === "deleted" ? (
-        <p className="rounded-xl border border-[var(--line)] bg-white p-3 text-sm" role="status">
-          Your account has been deleted. Redirecting…
         </p>
       ) : null}
       <label className="block text-sm font-medium text-[var(--ink)]" htmlFor="delete-confirmation">
@@ -43,7 +54,7 @@ export function DeleteAccountForm({ ownerId }: Readonly<{ ownerId: string }>) {
       </label>
       <button
         className="button-danger disabled:opacity-60"
-        disabled={pending || state.status === "deleted"}
+        disabled={pending}
         type="submit"
       >
         {pending ? "Deleting…" : "Permanently delete my account"}

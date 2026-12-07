@@ -53,6 +53,43 @@ jobs:
       - name: Build
         run: bun run build
 
+  account-e2e:
+    # Signed-in export and deletion against a real, seeded local Supabase stack (#26). Local stack only.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright browser
+        run: bunx playwright install --with-deps chromium
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 2.108.0
+
+      - name: Start local Supabase (applies migrations and supabase/seed.sql)
+        run: supabase start
+
+      - name: Account flow end-to-end tests
+        run: |
+          eval "$(supabase status -o env | grep -E '^(ANON_KEY|SERVICE_ROLE_KEY)=')"
+          export SUPABASE_E2E_PUBLISHABLE_KEY="$ANON_KEY"
+          export SUPABASE_E2E_SECRET_KEY="$SERVICE_ROLE_KEY"
+          bun run test:e2e:account
+
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup
+
   rls:
     runs-on: ubuntu-latest
     steps:

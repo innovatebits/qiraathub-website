@@ -11,6 +11,7 @@
     "test": "vitest run src",
     "test:e2e": "playwright test",
     "test:e2e:enabled": "playwright test --config playwright.enabled.config.ts",
+    "test:e2e:account": "playwright test --config playwright.account.config.ts",
     "test:cf-cookies": "bun run cf:build && playwright test e2e/cloudflare-cookies.spec.ts --config playwright.cloudflare.config.ts",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare preview",
