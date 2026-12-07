@@ -37,7 +37,6 @@ export default function JuzPage() {
           return (
             <li key={juz.number}>
               <Link
-                aria-label={`Read Juz ${juz.number}, starting at ${startName} ${juz.start.surah}:${juz.start.ayah}`}
                 className="juz-link"
                 href={`/surah/${juz.start.surah}#ayah-${juz.start.ayah}`}
               >

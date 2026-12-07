@@ -161,7 +161,7 @@ export function SurahReader({ surah, features, previousSurah, nextSurah }: Surah
                 {ayah.number}
               </span>
               <a
-                aria-label={`Link to ayah ${ayah.number}`}
+                aria-label={`Link to ayah ${surah.number}:${ayah.number}`}
                 className="text-xs text-[var(--muted)] hover:text-[var(--green)]"
                 href={`#ayah-${ayah.number}`}
               >
