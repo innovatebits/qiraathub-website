@@ -128,6 +128,12 @@ minutes; earlier timestamps are kept exactly, so ordering still follows client e
 `sync.test.ts`). A record written beyond the tolerance can still beat an honest edit made within the next few minutes
 (accepted). Rows that already hold an out-of-range timestamp are not rewritten, and the migration is not yet applied to the
 hosted test project (the owner's step). Tombstones still have no retention or compaction policy.
+Invalid and skewed timestamps are pinned by `supabase/tests/sync-timestamp-edge-cases.test.sql` (a null timestamp is
+refused by all three RPCs, a malformed one fails at the type boundary, `infinity` is clamped, `-infinity` is stored and
+loses to any real timestamp, a device a day or two behind loses and is handed the stored winner) and by
+`sync-timestamp-edge-cases.test.ts` (the operation schema refuses non-ISO-UTC timestamps; a corrupted queued timestamp
+fails the run, sends nothing and stays queued, which blocks the queue until handled, ADR-019 decision 4; a slow clock
+adopts the newer server record). Not covered: a device clock far *ahead* between runs of the same edit, and real devices.
 
 Undecided and requiring owner review (do not implement without a decision, ADR-004): tombstone retention and
 compaction, what happens to pending changes on account deletion (the sign-out part is decided), and which conflicts
