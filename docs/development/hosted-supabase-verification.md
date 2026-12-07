@@ -148,7 +148,13 @@ Findings to follow up:
 - Saving `enen` as the preferred language produced no row and no visible message. It is unknown whether the save was
   rejected or not submitted; check client and server validation feedback.
 - While signed in as B the page tried to reach `http://127.0.0.1:54321` (the earlier local stack), which the CSP blocked.
-  Probably stale local offline-sync state in that browser (related to F1); unverified.
+  No local address exists in the source. Most likely cause (not reproduced): after `.env.local` was switched from the local
+  stack to the hosted project, the browser kept a client bundle compiled with the old `NEXT_PUBLIC_SUPABASE_URL` while the
+  restarted server built its CSP from the new one. Developer-only; not related to F1. After changing `.env.local`, restart
+  the dev server and hard-refresh or clear site data. Production check on 2026-12-08: the deployed CSP `connect-src` lists
+  no Supabase host (`self` and Cloudflare Insights only), so production is not configured for Supabase yet and no mismatch
+  is possible there. When auth is enabled on production, set the `NEXT_PUBLIC_SUPABASE_*` variables in the build
+  environment, redeploy, and confirm `connect-src` lists exactly the project host.
 - The email allowance on the built-in sender is small; testing email paths needs custom SMTP or a later window (#102).
 
 Owner follow-up: remove the `http://localhost:3000/auth/callback` redirect URL from the hosted project (listed in
