@@ -344,6 +344,44 @@ export function clearOwnerOfflineData(ownerId: string): Promise<void> {
   });
 }
 
+/** Number of queued changes for this owner that have not been acknowledged by the server. */
+export async function countOwnerPendingChanges(ownerId: string): Promise<number> {
+  return runTransaction<number>(["outbox"], "readonly", (transaction, setResult) => {
+    const request = transaction.objectStore("outbox").index("byOwnerId").count(ownerId);
+    request.onsuccess = () => setResult(request.result);
+  });
+}
+
+/**
+ * Clears the owner's local personal data only if nothing is waiting to sync, deciding and deleting in ONE
+ * transaction so a change queued from another tab cannot slip in between the check and the delete. Returns whether
+ * it cleared, and the queued-change count when it did not (ADR-019, sign-out).
+ */
+export function clearOwnerOfflineDataIfNoPending(ownerId: string): Promise<{ cleared: boolean; pending: number }> {
+  return runTransaction<{ cleared: boolean; pending: number }>(
+    ["bookmarks", "notes", "progress", "outbox"],
+    "readwrite",
+    (transaction, setResult) => {
+      const count = transaction.objectStore("outbox").index("byOwnerId").count(ownerId);
+      count.onsuccess = () => {
+        if (count.result > 0) {
+          setResult({ cleared: false, pending: count.result });
+          return;
+        }
+        for (const store of ["bookmarks", "notes"] as const) {
+          const objectStore = transaction.objectStore(store);
+          const keys = objectStore.index("byOwnerId").getAllKeys(ownerId);
+          keys.onsuccess = () => {
+            for (const key of keys.result) objectStore.delete(key);
+          };
+        }
+        transaction.objectStore("progress").delete(ownerId);
+        setResult({ cleared: true, pending: 0 });
+      };
+    },
+  );
+}
+
 export async function resetOfflineDatabaseForTests() {
   if (databasePromise) {
     const database = await databasePromise;

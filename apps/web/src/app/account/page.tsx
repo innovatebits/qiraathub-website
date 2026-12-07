@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { noIndex } from "@/lib/seo";
 import Link from "next/link";
-import { signOutAction } from "@/app/actions/auth";
 import { updateProfileAction } from "@/app/actions/personal-data";
 import { DeleteAccountForm } from "@/components/account/DeleteAccountForm";
+import { SignOutForm } from "@/components/account/SignOutForm";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { getPersonalData } from "@/lib/personal-data";
 import { getAccountIdentityLabel } from "@/lib/account-identity";
@@ -82,11 +82,7 @@ export default async function AccountPage({
                   {getAccountIdentityLabel(personalData.user.email)}
                 </span>
               </p>
-              <form action={signOutAction}>
-                <button className="button-secondary" type="submit">
-                  Sign out
-                </button>
-              </form>
+              <SignOutForm ownerId={personalData.user.id} />
             </div>
 
             {features.accountProfile ? (
