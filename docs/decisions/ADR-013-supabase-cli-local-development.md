@@ -29,7 +29,7 @@ Maintaining both a custom Compose definition for Supabase internals and the Supa
 7. Keep local database lifecycle commands local by default; never link or mutate a hosted project as part of routine onboarding.
 8. Preserve the guest-first invariant: public Quran reading and versioned Quran content must work without Supabase running.
 
-The root scripts currently pin Supabase CLI 3.4.0 in their invocation while the project-scoped dependency and lockfile update are completed under issue #104. CLI upgrades must be reviewed and pinned deliberately.
+Supabase CLI 3.4.0 is a root devDependency with a committed lockfile, the root scripts run the locked binary, and CI installs the same version (#104). CLI upgrades must be reviewed and pinned deliberately.
 
 ## Alternatives considered
 
@@ -83,7 +83,7 @@ Implementation and verification evidence is tracked by #104. Acceptance requires
 
 ## Supabase CLI version policy (2026-12-05)
 
-The project pins Supabase CLI **3.4.0** as the common local-development and CI target. The root scripts already invoke this exact version; issue #104 owns adding it as a project-scoped root development dependency, updating the Bun lockfile, and aligning `supabase/setup-cli@v3` in CI. Do not let local and CI versions drift.
+The project pins Supabase CLI **3.4.0** as the common local-development and CI target: a root development dependency, a committed Bun lockfile, and `supabase/setup-cli@v3` pinned to the same version in CI (done in #104). Do not let local and CI versions drift.
 
 The repository retains `supabase/config.toml`. Supabase CLI 3.4.0 continues to support TOML, so converting the configuration format is not part of this decision. Before accepting the alignment, test the v3 major-version changes against the existing commands/config: local-vs-remote command targeting, confirmation requirements for hosted changes, environment/config precedence, pg-delta behavior for any schema diff commands, removed flags/config keys, and local SMTP config compatibility. The current config has no legacy `[inbucket]` section. CI must use only local services and must not receive hosted credentials.
 

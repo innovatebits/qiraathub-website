@@ -32,7 +32,7 @@ bun run test:e2e
 bun run build
 ```
 
-If you changed anything under `supabase/`, also run `bunx supabase db reset`, `bunx supabase db lint --schema public` and `bunx supabase test db`.
+If you changed anything under `supabase/`, also run `bun run db:reset`, `bun run supabase db lint --schema public` and `bun run db:test` (they use the pinned CLI).
 
 ## Pull request guidelines
 
