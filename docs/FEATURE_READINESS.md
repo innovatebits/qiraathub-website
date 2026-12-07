@@ -174,6 +174,10 @@ The same reader-area run also turns `SEARCH` and `AUDIO` on (`e2e-reader/search-
 
 `packages/quran-data/src/companion-coverage.test.ts` proves both editions are complete for all 6,236 ayahs, clean, and identical to the recorded source files; `e2e-reader/companions.spec.ts` proves they reach the page with a sources list. Details and open decisions: `docs/development/translations-review.md`. **Not Ready for release:** QUL records no licence, rights review is unreviewed, attribution is unknown, and no scholarly review has happened.
 
+### Evidence log: offline lifecycle (#79)
+
+`bun run test:e2e:offline` (Chromium, context offline switch) now also checks: the manifest is complete and its icons load; cleared caches (simulated eviction) still give the offline page, and reading recovers once online; and only public reader pages and static assets are cached, never other pages or non-GET requests. The eviction test found a gap: with `offline.html` also gone the worker answered with nothing and the browser showed its own error page. `public/sw.js` now falls back to a built-in offline page. Manual install and update checks (I1 to I4) were added to `docs/development/offline-manual-verification.md`. **Not Ready for release:** the manual checks (real network loss, real devices, other browsers, install, update) have not been run, and the owner's lifecycle sign-off is outstanding.
+
 ---
 
 ## 7. Milestone Readiness Review

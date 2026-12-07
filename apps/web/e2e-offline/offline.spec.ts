@@ -140,3 +140,72 @@ test("keeps reading when the Supabase endpoint is unreachable", async ({ page })
 
   expect(pageErrors).toEqual([]);
 });
+
+// Lifecycle checks added for #79. Still Chromium with the context offline switch: no real network loss and no
+// installed-app behavior (see docs/development/offline-manual-verification.md for the device checks).
+
+test("the web app manifest is complete enough to install and its icons load", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/manifest.webmanifest");
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  expect(manifest).toMatchObject({ start_url: "/", scope: "/", display: "standalone" });
+  expect(manifest.name).toBeTruthy();
+  expect(manifest.id).toBeTruthy();
+  const sizes = (manifest.icons as { sizes: string }[]).map((icon) => icon.sizes);
+  expect(sizes).toEqual(expect.arrayContaining(["192x192", "512x512"]));
+  expect((manifest.icons as { purpose: string }[]).some((icon) => icon.purpose === "maskable")).toBe(true);
+  for (const icon of manifest.icons as { src: string }[]) {
+    const response = await request.get(icon.src);
+    expect(response.status(), icon.src).toBe(200);
+  }
+});
+
+test("after the browser clears the caches, offline shows the offline page and going online restores reading", async ({
+  page,
+  context,
+}) => {
+  await startControlled(page);
+  await page.goto("/surah/2");
+  expect(await cachedPaths(page)).toContain("/surah/2");
+
+  // Simulated storage eviction: every cache is gone while the worker is still registered.
+  await page.evaluate(async () => {
+    for (const name of await caches.keys()) await caches.delete(name);
+  });
+  await context.setOffline(true);
+  await page.goto("/surah/2");
+  await expect(page.getByRole("heading", { name: /offline right now/u })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Al-Baqarah" })).toHaveCount(0);
+
+  await context.setOffline(false);
+  await page.goto("/surah/2");
+  await expect(page.getByRole("heading", { name: "Al-Baqarah" })).toBeVisible();
+  await expect.poll(async () => cachedPaths(page), { timeout: 15_000 }).toContain("/surah/2");
+});
+
+test("only public reader pages and static assets are cached, never other pages or non-GET requests", async ({
+  page,
+}) => {
+  await startControlled(page);
+  const before = await cachedPaths(page);
+  await page.goto("/settings");
+  await page.goto("/about");
+  await page.evaluate(() => fetch("/surah/1", { method: "POST" }).catch(() => undefined));
+  const after = await cachedPaths(page);
+  for (const path of ["/settings", "/about", "/search"]) expect(after).not.toContain(path);
+  // New entries may only be public reader pages (including their prefetch data) or hashed static assets.
+  const allowed = /^(\/_next\/static\/|\/quran(\?|$)|\/surah\/\d+(\?|$))/u;
+  expect(after.filter((path) => !before.includes(path) && !allowed.test(path))).toEqual([]);
+});
+
+test("a reader who never opened a surah keeps the offline page link working and the app shell intact", async ({
+  page,
+  context,
+}) => {
+  await startControlled(page);
+  await context.setOffline(true);
+  await page.goto("/surah/5");
+  await expect(page.getByRole("heading", { name: /offline right now/u })).toBeVisible();
+  await page.goto("/surah/1");
+  await expect(page.getByRole("heading", { name: "Al-Fātiĥah" })).toBeVisible();
+});
