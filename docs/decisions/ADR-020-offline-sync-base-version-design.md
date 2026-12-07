@@ -1,6 +1,6 @@
 # ADR-020: Offline sync: base-version design for hard delete and note conflicts
 
-- Status: **Accepted on 2026-12-08** (see "Decision recorded" at the end), staged in four steps; step 1 is merged (#165), step 2 is being implemented in parts (2a merged (#166): the conflict rule and keeping both copies; 2b: the quarantine list; 2c, the notices, not started), steps 3 and 4 are not started. Recommendations in the options text are the author's.
+- Status: **Accepted on 2026-12-08** (see "Decision recorded" at the end), staged in four steps; step 1 is merged (#165), step 2 is being implemented in parts (2a merged (#166): the conflict rule and keeping both copies; 2b merged (#167): the quarantine list; 2c: the notices and the list screen, with placeholder wording), steps 3 and 4 are not started. Recommendations in the options text are the author's.
 - Date proposed: 2026-12-08
 - Decision owner: product owner
 - Governing issue: [#11](https://github.com/innovatebits/qiraathub-website/issues/11). Follows from two directions already decided in [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md): decision 1 (tombstones are hard-deleted at once) and decision 4 (both versions of a conflicting note are kept; a permanently rejected operation is quarantined).
@@ -140,3 +140,13 @@ Client only; no database change.
 - **Base of a later edit.** A rejected change leaves its never-acknowledged id on the local record, which would break the step 1 rule that a record with nothing queued carries a server version. While the record still carries that id, the base of the next edit is the rejected change's own base (none if it was a create).
 - **Not changed.** A queued change that is not a valid operation at all still fails the run and stays queued, as pinned by the timestamp tests in #160. Quarantining those is a separate decision.
 - **Not built (2c, the owner's):** any screen. Nothing tells the user yet that a change was set aside, and there is no retry or discard button. The count and list are available to the UI (`getOwnerQuarantine`, and the sync result carries `quarantined` when it is above zero).
+
+### Implementation note, step 2c (notices and the "not saved" list, placeholder wording)
+
+Client only; no database change. **All wording is placeholder and unapproved.** It lives in one file, `apps/web/src/lib/offline/attention-copy.ts`, so rewording changes no behaviour. Placement is also a proposal: a section on the account page, plus a one-line pointer under the personal actions on a surah page.
+
+- **Where.** A "Needs your attention" section on the account page (`SyncAttention`). It renders nothing when there is nothing to show. After a sync run that set something aside or settled a note conflict, the personal actions on a surah page show a short "see what happened" link to it.
+- **Notices.** Two kinds, stored in a new `notices` store (IndexedDB version 4, additive): both versions of a note were kept (with a variant for "the other device had deleted it, so your edit came back as a new note"), and a delete was not applied because another device had changed the note. A notice is written in the same transaction as the conflict it describes. It holds ids and the ayah position only, never note text. It is informational: it is not a pending change, never blocks sign-out, and the user dismisses it.
+- **Quarantine list.** Each change the server refused is listed with **Try again** and **Discard**. *Try again* puts it back in the outbox and runs a sync, but only when no change for the same record is queued (a queued one is the user's newer edit; the older one stays listed). If the server refuses it again it returns to the list. *Discard* asks for confirmation, deletes the change, and deletes the local record when that record still carries the discarded change, so the next complete pull brings back the server's version rather than leaving a copy the server will never have.
+- **Privacy.** Both new stores are cleared with the rest of the owner's device data (sign-out when nothing is pending, account deletion).
+- **Still the owner's:** the wording, the placement, whether a notice should also show where the note itself is, and whether the quarantine list needs a bulk action.
