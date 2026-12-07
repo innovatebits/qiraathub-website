@@ -133,7 +133,15 @@ refused by all three RPCs, a malformed one fails at the type boundary, `infinity
 loses to any real timestamp, a device a day or two behind loses and is handed the stored winner) and by
 `sync-timestamp-edge-cases.test.ts` (the operation schema refuses non-ISO-UTC timestamps; a corrupted queued timestamp
 fails the run, sends nothing and stays queued, which blocks the queue until handled, ADR-019 decision 4; a slow clock
-adopts the newer server record). Not covered: a device clock far *ahead* between runs of the same edit, and real devices.
+adopts the newer server record).
+Retries after a lost response (the server committed, the device was never told) are covered by
+`supabase/tests/sync-retry-idempotency.test.sql` (a replayed bookmark, note or progress operation changes nothing, creates no
+second row and returns the stored record; a replayed older delete cannot undo a newer edit; at an equal timestamp the larger
+operation id wins) and by `sync-lost-response.test.ts` (the device keeps the operation queued, resends the **same**
+operation id, survives several lost responses in a row, and an edit made meanwhile replaces the queued operation and wins).
+Not covered, so the idempotency-key lifetime question in ADR-019 stays open: how long the server must remember an operation
+id (today it remembers only the last operation per record, so an old replay is simply older than the stored one). Also not
+covered: a device clock far *ahead* between runs of the same edit, and real devices.
 
 Undecided and requiring owner review (do not implement without a decision, ADR-004): tombstone retention and
 compaction, what happens to pending changes on account deletion (the sign-out part is decided), and which conflicts
