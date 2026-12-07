@@ -5,6 +5,7 @@ import {
 } from "@qiraathub/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getRetryDelayMs, recordSyncFailure, resetSyncBackoff } from "./sync-backoff";
+import { classifyPermanentRejection } from "./sync-errors";
 import { runExclusivelyForOwner } from "./sync-lock";
 import {
   acknowledgeOutboxOperation,
@@ -12,6 +13,7 @@ import {
   getOwnerNotes,
   getOwnerOutbox,
   getOwnerProgress,
+  quarantineOutboxOperation,
   reconcileOwnerRecordsAbsentFromRemote,
   resolveNoteConflict,
   storeRemoteBookmark,
@@ -324,6 +326,7 @@ async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) 
   }
 
   let synced = 0;
+  let quarantined = 0;
 
   // Oldest first, in batches. A batch that acknowledges nothing ends the loop, so a queue that cannot drain
   // (for example operations skipped as foreign to this owner) can never spin forever.
@@ -339,7 +342,19 @@ async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) 
       const operation = PersonalSyncOperationSchema.parse(untrustedOperation);
       if (operation.ownerId !== ownerId) continue;
 
-      const remoteRecord = await adapter.apply(operation);
+      let remoteRecord: RemoteSyncRecord;
+      try {
+        remoteRecord = await adapter.apply(operation);
+      } catch (error) {
+        const rejection = classifyPermanentRejection(error);
+        if (!rejection) throw error;
+        // The server refused this change for good (ADR-020 step 2b): keep it on the quarantine list, never drop it.
+        if (await quarantineOutboxOperation(operation.operationId, { kind: "rejected", code: rejection.code })) {
+          quarantined += 1;
+        }
+        acknowledged += 1;
+        continue;
+      }
       if (remoteRecord.kind === "note" && isNoteConflict(operation, remoteRecord.record)) {
         // The server kept another device's version (ADR-020 step 2): keep both instead of storing it over the edit.
         await resolveNoteConflict(operation as NoteOperation, remoteRecord.record);
@@ -361,7 +376,7 @@ async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) 
   const snapshot = await adapter.pull(ownerId);
   await mergeRemoteSnapshot(ownerId, snapshot);
   await reconcileAbsentRecords(ownerId, snapshot, adapter);
-  return { status: "synced" as const, synced };
+  return { status: "synced" as const, synced, ...(quarantined > 0 ? { quarantined } : {}) };
 }
 
 export function synchronizeOfflineData(client: Client, ownerId: string) {

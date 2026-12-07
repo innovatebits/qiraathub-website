@@ -289,9 +289,9 @@ describe("sending lineage to the RPCs", () => {
 
   it("does not fall back on any other error", async () => {
     await queueServerBookmarkEdit();
-    const rpc = vi.fn(async () => ({ data: null, error: { code: "42501", message: "Sync owner does not match" } }));
+    const rpc = vi.fn(async () => ({ data: null, error: { code: "57014", message: "canceling statement due to statement timeout" } }));
 
-    await expect(synchronizeOfflineData(fakeClient(rpc), OWNER)).rejects.toMatchObject({ code: "42501" });
+    await expect(synchronizeOfflineData(fakeClient(rpc), OWNER)).rejects.toMatchObject({ code: "57014" });
 
     expect(rpc).toHaveBeenCalledTimes(1);
     expect(await getOwnerOutbox(OWNER)).toHaveLength(1);

@@ -1,13 +1,13 @@
 import "fake-indexeddb/auto";
 import type { PersonalSyncOperation } from "@qiraathub/shared";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   getOwnerNotes,
   getOwnerOutbox,
   resetOfflineDatabaseForTests,
   resolveNoteConflict,
-  saveLocalNote,
-  deleteLocalNote,
+  saveLocalNote as saveLocalNoteNow,
+  deleteLocalNote as deleteLocalNoteNow,
   type NoteOperation,
   type OfflineNoteRecord,
 } from "./repository";
@@ -22,13 +22,28 @@ import { isNoteConflict, synchronizeWithAdapter, type OfflineSyncAdapter } from 
 const OWNER = "00000000-0000-4000-8000-0000000000a1";
 const NOTE = "00000000-0000-4000-8000-0000000000c1";
 
+// Every save gets a later timestamp than the one before. With the real clock two saves in the same millisecond tie and
+// the server's newest-wins rule then picks by random operation id, which made the lost-reply test fail now and then.
 beforeEach(async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-06-01T00:00:00.000Z"));
   await resetOfflineDatabaseForTests();
 });
 
 afterEach(async () => {
+  vi.useRealTimers();
   await resetOfflineDatabaseForTests();
 });
+
+function saveLocalNote(...args: Parameters<typeof saveLocalNoteNow>) {
+  vi.setSystemTime(Date.now() + 1_000);
+  return saveLocalNoteNow(...args);
+}
+
+function deleteLocalNote(...args: Parameters<typeof deleteLocalNoteNow>) {
+  vi.setSystemTime(Date.now() + 1_000);
+  return deleteLocalNoteNow(...args);
+}
 
 class FakeServer {
   notes = new Map<string, OfflineNoteRecord>();

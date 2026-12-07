@@ -5,9 +5,9 @@ import {
 } from "@qiraathub/shared";
 
 export const OFFLINE_DATABASE_NAME = "qiraathub-offline-v1";
-const DATABASE_VERSION = 2;
+const DATABASE_VERSION = 3;
 
-type StoreName = "bookmarks" | "notes" | "progress" | "outbox";
+type StoreName = "bookmarks" | "notes" | "progress" | "outbox" | "quarantine";
 
 export interface OfflineBookmarkRecord {
   key: string;
@@ -41,6 +41,14 @@ export interface OfflineProgressRecord {
 }
 
 export type OfflinePersonalSyncOperation = PersonalSyncOperation & { recordKey: string };
+
+/**
+ * A queued change the server permanently rejected (ADR-020 step 2b). It leaves the outbox so it cannot block the changes
+ * behind it, but it is kept whole, never dropped: the user's data is still here and nothing deletes it except an
+ * explicit discard or removing the owner's local data. `reason` holds only an error code, never a server message.
+ */
+export type QuarantineReason = { kind: "rejected"; code: string };
+export type QuarantinedOperation = OfflinePersonalSyncOperation & { quarantinedAt: string; reason: QuarantineReason };
 
 export interface OfflinePersonalData {
   bookmarks: OfflineBookmarkRecord[];
@@ -78,6 +86,11 @@ function openDatabase(): Promise<IDBDatabase> {
         const outbox = database.createObjectStore("outbox", { keyPath: "operationId" });
         outbox.createIndex("byOwnerId", "ownerId");
         outbox.createIndex("byRecordKey", "recordKey");
+      }
+      if (!database.objectStoreNames.contains("quarantine")) {
+        const quarantine = database.createObjectStore("quarantine", { keyPath: "operationId" });
+        quarantine.createIndex("byOwnerId", "ownerId");
+        quarantine.createIndex("byRecordKey", "recordKey");
       }
     };
     request.onsuccess = () => resolve(request.result);
@@ -139,34 +152,35 @@ function queueRecord<T>(
   recordKey: string,
   operation: PersonalSyncOperation,
 ): Promise<T> {
-  return runTransaction([store, "outbox"], "readwrite", (transaction, setResult) => {
+  return runTransaction([store, "outbox", "quarantine"], "readwrite", (transaction, setResult) => {
     const outbox = transaction.objectStore("outbox");
     const recordStore = transaction.objectStore(store);
     const queued = outbox.index("byRecordKey").getAll(recordKey);
     const existing = recordStore.get(recordKey);
-    let queuedReady = false;
-    let existingReady = false;
+    const rejected = transaction.objectStore("quarantine").index("byRecordKey").getAll(recordKey);
+    let ready = 0;
     const proceed = () => {
-      if (!queuedReady || !existingReady) return;
+      ready += 1;
+      if (ready < 3) return;
       const previous = (queued.result as OfflinePersonalSyncOperation[]).filter(
         (queuedOperation) => queuedOperation.ownerId === operation.ownerId,
       );
       for (const old of previous) outbox.delete(old.operationId);
       outbox.put({
-        ...withLineage(operation, previous, existing.result as { syncOperationId?: string } | undefined),
+        ...withLineage(
+          operation,
+          previous,
+          existing.result as { syncOperationId?: string } | undefined,
+          (rejected.result as QuarantinedOperation[]).filter((item) => item.ownerId === operation.ownerId),
+        ),
         recordKey,
       } satisfies OfflinePersonalSyncOperation);
       recordStore.put(record);
       setResult(record);
     };
-    queued.onsuccess = () => {
-      queuedReady = true;
-      proceed();
-    };
-    existing.onsuccess = () => {
-      existingReady = true;
-      proceed();
-    };
+    queued.onsuccess = proceed;
+    existing.onsuccess = proceed;
+    rejected.onsuccess = proceed;
   });
 }
 
@@ -179,18 +193,31 @@ function queueRecord<T>(
  * without one), so its `syncOperationId` is the server version. With an operation already queued, the OLDEST base is
  * kept, because the first edit of a chain is the one made against a server version. Operations queued before this
  * existed have no base, so they stay without one (treated as a create, as today). Reading progress carries no lineage.
+ *
+ * One exception to "a record with no queued operation is acknowledged": a quarantined operation (step 2b) leaves its
+ * unacknowledged id on the local record. While the record still carries that id, the base is the quarantined
+ * operation's own base (the server never saw it), not the record's id.
  */
 function withLineage<T extends PersonalSyncOperation>(
   operation: T,
   previous: OfflinePersonalSyncOperation[],
   existing: { syncOperationId?: string } | undefined,
+  rejected: QuarantinedOperation[] = [],
 ): T {
   if (operation.type === "progress-upsert") return operation;
 
   const chain = [...previous].sort((left, right) => Date.parse(left.changedAt) - Date.parse(right.changedAt));
   const oldest = chain[0];
+  const unacknowledged = rejected
+    .filter((item) => item.operationId === existing?.syncOperationId)
+    .sort((left, right) => Date.parse(left.changedAt) - Date.parse(right.changedAt))[0];
+  const baseWithoutQueue = unacknowledged
+    ? "baseOperationId" in unacknowledged
+      ? unacknowledged.baseOperationId
+      : undefined
+    : existing?.syncOperationId;
   const base =
-    oldest === undefined ? existing?.syncOperationId : "baseOperationId" in oldest ? oldest.baseOperationId : undefined;
+    oldest === undefined ? baseWithoutQueue : "baseOperationId" in oldest ? oldest.baseOperationId : undefined;
   const superseded = chain.flatMap((old) => [...(("supersedes" in old && old.supersedes) || []), old.operationId]);
   const supersedes = superseded.slice(-MAX_SUPERSEDED_OPERATIONS);
 
@@ -336,6 +363,40 @@ export function getOwnerOutbox(ownerId: string): Promise<OfflinePersonalSyncOper
   });
 }
 
+/**
+ * Moves one queued operation to the quarantine list in ONE transaction, so it is never in neither place. Returns false
+ * when the operation is no longer queued (it was replaced by a newer edit meanwhile), in which case nothing is kept:
+ * the newer edit carries the user's latest intent.
+ */
+export function quarantineOutboxOperation(operationId: string, reason: QuarantineReason): Promise<boolean> {
+  return runTransaction<boolean>(["outbox", "quarantine"], "readwrite", (transaction, setResult) => {
+    const outbox = transaction.objectStore("outbox");
+    const queued = outbox.get(operationId);
+    queued.onsuccess = () => {
+      if (!queued.result) {
+        setResult(false);
+        return;
+      }
+      transaction
+        .objectStore("quarantine")
+        .put({ ...(queued.result as OfflinePersonalSyncOperation), quarantinedAt: now(), reason } satisfies QuarantinedOperation);
+      outbox.delete(operationId);
+      setResult(true);
+    };
+  });
+}
+
+/** Changes the server permanently rejected, oldest first, for the list the user will see (step 2c). */
+export function getOwnerQuarantine(ownerId: string): Promise<QuarantinedOperation[]> {
+  return runTransaction<QuarantinedOperation[]>(["quarantine"], "readonly", (transaction, setResult) => {
+    const request = transaction.objectStore("quarantine").index("byOwnerId").getAll(ownerId);
+    request.onsuccess = () =>
+      setResult(
+        (request.result as QuarantinedOperation[]).sort((left, right) => left.quarantinedAt.localeCompare(right.quarantinedAt)),
+      );
+  });
+}
+
 export function acknowledgeOutboxOperation(operationId: string) {
   return runTransaction(["outbox"], "readwrite", (transaction, setResult) => {
     transaction.objectStore("outbox").delete(operationId);
@@ -458,14 +519,20 @@ export function reconcileOwnerRecordsAbsentFromRemote(
   remoteNoteKeys: ReadonlySet<string>,
 ): Promise<{ bookmarks: number; notes: number }> {
   return runTransaction<{ bookmarks: number; notes: number }>(
-    ["bookmarks", "notes", "outbox"],
+    ["bookmarks", "notes", "outbox", "quarantine"],
     "readwrite",
     (transaction, setResult) => {
       const removed = { bookmarks: 0, notes: 0 };
       const queued = transaction.objectStore("outbox").index("byOwnerId").getAll(ownerId);
-      queued.onsuccess = () => {
+      const rejected = transaction.objectStore("quarantine").index("byOwnerId").getAll(ownerId);
+      let ready = 0;
+      const decide = () => {
+        ready += 1;
+        if (ready < 2) return;
         const pendingKeys = new Set(
-          (queued.result as OfflinePersonalSyncOperation[]).map((operation) => operation.recordKey),
+          [...(queued.result as OfflinePersonalSyncOperation[]), ...(rejected.result as QuarantinedOperation[])].map(
+            (operation) => operation.recordKey,
+          ),
         );
         const targets = [
           { store: "bookmarks", remoteKeys: remoteBookmarkKeys },
@@ -484,14 +551,16 @@ export function reconcileOwnerRecordsAbsentFromRemote(
         }
         setResult(removed);
       };
+      queued.onsuccess = decide;
+      rejected.onsuccess = decide;
     },
   );
 }
 
 /** Removes every locally stored personal record (bookmarks, notes, progress, queued changes) for one owner. */
 export function clearOwnerOfflineData(ownerId: string): Promise<void> {
-  return runTransaction<void>(["bookmarks", "notes", "progress", "outbox"], "readwrite", (transaction, setResult) => {
-    for (const store of ["bookmarks", "notes", "outbox"] as const) {
+  return runTransaction<void>(["bookmarks", "notes", "progress", "outbox", "quarantine"], "readwrite", (transaction, setResult) => {
+    for (const store of ["bookmarks", "notes", "outbox", "quarantine"] as const) {
       const objectStore = transaction.objectStore(store);
       const request = objectStore.index("byOwnerId").getAllKeys(ownerId);
       request.onsuccess = () => {
@@ -503,11 +572,21 @@ export function clearOwnerOfflineData(ownerId: string): Promise<void> {
   });
 }
 
-/** Number of queued changes for this owner that have not been acknowledged by the server. */
+/**
+ * Number of changes for this owner that the server has not accepted: queued ones and quarantined ones. A quarantined
+ * change is still the only copy of the user's work, so it counts as waiting (sign-out must not wipe it silently).
+ */
 export async function countOwnerPendingChanges(ownerId: string): Promise<number> {
-  return runTransaction<number>(["outbox"], "readonly", (transaction, setResult) => {
-    const request = transaction.objectStore("outbox").index("byOwnerId").count(ownerId);
-    request.onsuccess = () => setResult(request.result);
+  return runTransaction<number>(["outbox", "quarantine"], "readonly", (transaction, setResult) => {
+    const queued = transaction.objectStore("outbox").index("byOwnerId").count(ownerId);
+    const rejected = transaction.objectStore("quarantine").index("byOwnerId").count(ownerId);
+    let ready = 0;
+    const done = () => {
+      ready += 1;
+      if (ready === 2) setResult(queued.result + rejected.result);
+    };
+    queued.onsuccess = done;
+    rejected.onsuccess = done;
   });
 }
 
@@ -518,13 +597,18 @@ export async function countOwnerPendingChanges(ownerId: string): Promise<number>
  */
 export function clearOwnerOfflineDataIfNoPending(ownerId: string): Promise<{ cleared: boolean; pending: number }> {
   return runTransaction<{ cleared: boolean; pending: number }>(
-    ["bookmarks", "notes", "progress", "outbox"],
+    ["bookmarks", "notes", "progress", "outbox", "quarantine"],
     "readwrite",
     (transaction, setResult) => {
-      const count = transaction.objectStore("outbox").index("byOwnerId").count(ownerId);
-      count.onsuccess = () => {
-        if (count.result > 0) {
-          setResult({ cleared: false, pending: count.result });
+      const queued = transaction.objectStore("outbox").index("byOwnerId").count(ownerId);
+      const rejected = transaction.objectStore("quarantine").index("byOwnerId").count(ownerId);
+      let ready = 0;
+      const decide = () => {
+        ready += 1;
+        if (ready < 2) return;
+        const pending = queued.result + rejected.result;
+        if (pending > 0) {
+          setResult({ cleared: false, pending });
           return;
         }
         for (const store of ["bookmarks", "notes"] as const) {
@@ -537,6 +621,8 @@ export function clearOwnerOfflineDataIfNoPending(ownerId: string): Promise<{ cle
         transaction.objectStore("progress").delete(ownerId);
         setResult({ cleared: true, pending: 0 });
       };
+      queued.onsuccess = decide;
+      rejected.onsuccess = decide;
     },
   );
 }
