@@ -47,6 +47,9 @@ jobs:
       - name: Enabled-state end-to-end tests
         run: bun run test:e2e:enabled
 
+      - name: Reader-flag end-to-end tests
+        run: bun run test:e2e:reader
+
       - name: Offline end-to-end tests
         run: bun run test:e2e:offline
 

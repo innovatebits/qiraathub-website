@@ -80,6 +80,7 @@ web_modules/
 .next-playwright-enabled
 .next-playwright-account
 .next-playwright-offline
+.next-playwright-reader
 out
 
 # Nuxt.js build / generate output

@@ -102,7 +102,7 @@ pressure. Real eviction is hard to trigger on purpose; use these approximations 
 
 | ID | Steps | Expected |
 |---|---|---|
-| E1 | With the worker active, DevTools, Application, Storage, "Clear site data". Go offline and reload `/surah/2`. | The browser's own offline error page. A first visit with no worker cannot be served by anything; this is a documented limit. |
+| E1 | With the worker active, DevTools, Application, Storage, "Clear site data". Go offline and reload `/surah/2`. | The offline page ("You're offline right now."), served by the worker even though its cache was cleared. If the worker itself was also removed, the browser's own offline error page. A first visit with no worker cannot be served by anything; this is a documented limit. |
 | E2 | Online after E1, reload. | The worker reinstalls and caches again. |
 | E3 | If your browser offers "Simulate custom storage quota" (Chrome, Application, Storage), set a very small quota and save notes while signed in. | The reader shows "Could not save this change locally. Check browser storage availability and try again." Public reading still works. Record what you see. |
 | E4 | Block site data for the origin in browser settings, reload, and read a surah. | Public reading works. Record what the personal actions show (per the code, the "Could not save…" message). |
@@ -122,6 +122,17 @@ duplicate runs; record it).
 | Safari, macOS | | | | | |
 | Safari, iOS | | | | | HTTPS origin needed |
 | Chrome, Android | | | | | HTTPS origin needed |
+
+## 8b. Install and update (#79)
+
+Needs an HTTPS origin on the device. The automated tests only check that the manifest is complete and its icons load (`e2e-offline`); nothing automated installs the app or exercises a waiting worker.
+
+| ID | Do | Expect |
+|---|---|---|
+| I1 | In a browser that offers it, install the app (address-bar install, "Add to Home Screen" or "Add to Dock"). Open it from the icon. | It opens standalone at `/`, with the app name, theme colour and icon (check the maskable icon is not cropped badly on Android). |
+| I2 | In the installed app, read a surah online, switch the device to airplane mode, reopen the app and open that surah. | The surah shows. A surah never opened shows the offline page, not a blank screen. |
+| I3 | Deploy (or serve) a new build with a changed `public/sw.js`, then open the installed app. The worker calls `skipWaiting`, so there is no "waiting" state. | The new worker takes over on the next load; old `qiraathub-*` caches are removed and the new one fills; reading still works throughout. Record any page that stayed stale. |
+| I4 | Uninstall the app, then open the site in the browser tab. | The site works as before; record whether the cached pages remain. |
 
 ## 9. Results
 

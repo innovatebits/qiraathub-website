@@ -9,6 +9,17 @@ const PRECACHE_URLS = [
   "/surah/1",
 ];
 
+// The cached offline page can be missing if the browser cleared this cache. Never answer a navigation with nothing:
+// fall back to a minimal built-in page so the reader sees the same message instead of a browser error.
+async function offlineResponse() {
+  const cached = await caches.match("/offline.html");
+  if (cached) return cached;
+  return new Response(
+    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offline</title><main><h1>You’re offline right now.</h1><p>Reconnect to continue.</p><a href="/">Try again</a></main></html>',
+    { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } },
+  );
+}
+
 function isPublicReaderPath(pathname) {
   const normalizedPath = pathname.replace(/\/$/u, "");
   return normalizedPath === "/quran" || /^\/surah\/\d+$/u.test(normalizedPath);
@@ -85,11 +96,11 @@ self.addEventListener("fetch", (event) => {
     if (isPublicReaderPath(url.pathname)) {
       event.respondWith(
         fetchAndCachePublicPage(request).catch(async () => {
-          return (await caches.match(request)) ?? (await caches.match("/offline.html"));
+          return (await caches.match(request)) ?? (await offlineResponse());
         }),
       );
     } else {
-      event.respondWith(fetch(request).catch(() => caches.match("/offline.html")));
+      event.respondWith(fetch(request).catch(() => offlineResponse()));
     }
     return;
   }

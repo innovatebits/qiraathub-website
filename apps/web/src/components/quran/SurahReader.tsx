@@ -197,7 +197,7 @@ export function SurahReader({ surah, features, previousSurah, nextSurah }: Surah
         ))}
       </div>
 
-      <nav aria-label="Surah navigation" className="surah-navigation surah-navigation--bottom">
+      <nav aria-label="Surah navigation, end of surah" className="surah-navigation surah-navigation--bottom">
         {previousSurah ? (
           <Link className="surah-navigation__link" href={`/surah/${previousSurah.number}`}>
             <svg aria-hidden="true" className="size-4 shrink-0" fill="none" viewBox="0 0 20 20">
