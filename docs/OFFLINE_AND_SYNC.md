@@ -127,7 +127,7 @@ minutes; earlier timestamps are kept exactly, so ordering still follows client e
 `supabase/tests/sync-timestamp-clamp.test.sql`; the device stores the timestamp the server returns, tested in
 `sync.test.ts`). A record written beyond the tolerance can still beat an honest edit made within the next few minutes
 (accepted). Rows that already hold an out-of-range timestamp are not rewritten, and the migration is not yet applied to the
-hosted test project (the owner's step). Tombstones still have no retention or compaction policy.
+hosted test project (the owner's step). Tombstones are still kept forever; the direction (hard delete) is decided but not implemented (ADR-019, decision 1).
 Invalid and skewed timestamps are pinned by `supabase/tests/sync-timestamp-edge-cases.test.sql` (a null timestamp is
 refused by all three RPCs, a malformed one fails at the type boundary, `infinity` is clamped, `-infinity` is stored and
 loses to any real timestamp, a device a day or two behind loses and is handed the stored winner) and by
@@ -135,10 +135,7 @@ loses to any real timestamp, a device a day or two behind loses and is handed th
 fails the run, sends nothing and stays queued, which blocks the queue until handled, ADR-019 decision 4; a slow clock
 adopts the newer server record). Not covered: a device clock far *ahead* between runs of the same edit, and real devices.
 
-Undecided and requiring owner review (do not implement without a decision, ADR-004): tombstone retention and
-compaction, what happens to pending changes on account deletion (the sign-out part is decided), and which conflicts
-need user intervention. Options and recommendations are written up in
-[ADR-019](decisions/ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) (status: partially accepted: the sign-out behavior and clock trust were decided on 2026-12-08 and are implemented; the rest awaits the owner).
+Decided in direction on 2026-12-08 but **not yet implementable** (ADR-004; see ADR-019): tombstones are to be hard-deleted at once, which first needs a rule for an older queued write recreating a deleted record; conflicting note edits keep both versions and a permanently rejected operation is quarantined, both needing a design note; account deletion on other devices waits for the phase 4 session check. Sign-out and clock trust are decided and implemented.
 
 Still not covered by any automated test: refresh of a stale cached page when the connection returns (cache-first
 entries are never revalidated, see above), real network loss, storage eviction, other browsers, and the
