@@ -170,6 +170,10 @@ Current baseline coverage includes `features.test.ts`, `feature-availability.tes
 
 The same reader-area run also turns `SEARCH` and `AUDIO` on (`e2e-reader/search-audio.spec.ts`, audio CDN intercepted), and `packages/quran-data/src/search-quality.test.ts` holds a fixed query set. Findings, the audio source inventory and the open owner and reviewer decisions are in `docs/development/search-and-audio-review.md`. **Not Ready for release:** audio provider terms and recording rights are unreviewed (and `AUDIO=true` streams regardless), and search result quality has had no human review.
 
+### Evidence log: translations and transliteration (#9, #81, #17)
+
+`packages/quran-data/src/companion-coverage.test.ts` proves both editions are complete for all 6,236 ayahs, clean, and identical to the recorded source files; `e2e-reader/companions.spec.ts` proves they reach the page with a sources list. Details and open decisions: `docs/development/translations-review.md`. **Not Ready for release:** QUL records no licence, rights review is unreviewed, attribution is unknown, and no scholarly review has happened.
+
 ---
 
 ## 7. Milestone Readiness Review
