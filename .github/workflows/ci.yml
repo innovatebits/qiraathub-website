@@ -47,6 +47,9 @@ jobs:
       - name: Enabled-state end-to-end tests
         run: bun run test:e2e:enabled
 
+      - name: Offline end-to-end tests
+        run: bun run test:e2e:offline
+
       - name: Cloudflare cookie regression
         run: bun run test:cf-cookies
 

@@ -1,8 +1,9 @@
 # Offline reading and personal-data synchronization: verified behavior (issue #11)
 
-Status: **inventory only (phase 0).** This document records what the code does today, read from the source on
-2026-12-08 at `main` (see git history for the commit). It is not test evidence. Browser-level offline behavior has not
-been validated; nothing here claims it works. Gaps and undecided policy are listed explicitly at the end.
+Status: **inventory plus first browser tests (phases 0 and 1).** Sections 1 to 4 record what the code does, read from the
+source on 2026-12-08. Section 5 lists what the Chromium end-to-end suite (`bun run test:e2e:offline`) checks. Offline is
+simulated with the browser context's offline switch in Chromium only; real network loss, other browsers and storage
+eviction are not validated. Gaps and undecided policy are listed explicitly at the end.
 Companion documents: `docs/architecture.md` (summary), `docs/SECURITY_ACCESS_CONTROL.md` (F1, F2),
 `docs/CAPABILITY_MATRIX.md` (offline is still "Needs validation").
 
@@ -95,6 +96,31 @@ Undecided and requiring owner review (do not implement without a decision, ADR-0
 compaction, client clock trust, what happens to pending changes on sign-out and account deletion, and which conflicts
 need user intervention.
 
-Not covered by any automated browser test: first visit online or offline, repeat visit offline, reconnect refresh,
-cache version change, Supabase unavailable while reading, real network loss, Cache Storage inspection in a normal
-browser, storage eviction, and the supported-browser matrix. These are the scope of the next phases of #11.
+Still not covered by any automated test: refresh of a stale cached page when the connection returns (cache-first
+entries are never revalidated, see above), real network loss, storage eviction, other browsers, and the
+supported-browser matrix. A true first visit with no worker cannot be served offline by anything; the browser shows its
+own error page, so it is a documented limit, not a testable behavior.
+
+## 5. Browser test coverage (Chromium, `apps/web/e2e-offline`)
+
+Runs against its own build with the offline flag on (`playwright.offline.config.ts`, port 3103); Supabase points at a
+closed loopback port, so nothing leaves the machine. Each test uses a fresh browser context.
+
+| Scenario (issue #11) | Test |
+|---|---|
+| 1 First visit online | The worker installs, takes control, and precaches only the public shell; the only cache is `qiraathub-public-v3` |
+| 4 Repeat visit offline | A surah read online, the Quran index, and a precached page load while offline |
+| 2 First visit offline (worker installed, page never read) | An unread surah shows `/offline.html`, not a broken reader |
+| FR-01 Private data never cached | After visiting sign-in, account, an API route and the export, none is in any cache; offline `/account` shows the offline page |
+| Reconnect | After the offline page, going online and following "Try again" returns to the home page |
+| 7 Cache version change | Obsolete `qiraathub-*` caches are deleted when the worker re-activates; an unrelated cache is kept |
+| 16 Supabase unavailable | Surahs read normally while the Supabase endpoint is unreachable, with no page errors |
+| 15 Flag off | Covered by the default suite (`e2e/home.spec.ts`): no worker, no cache |
+
+Two findings from writing these:
+
+- Privacy depends on **two independent guards** in the worker: only reader paths are treated as public, and a response is
+  stored only if it carries `X-Qiraathub-Cache: public`. Removing either alone does not leak `/account`; the privacy test
+  fails only if both are removed (checked by temporarily editing the worker, then restoring it).
+- The worker registers asynchronously after the page loads, so a test (or a very quick offline switch) before it controls
+  the page gets no offline support. Tests wait for control and for the precache to exist.
