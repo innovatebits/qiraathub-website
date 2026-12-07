@@ -327,6 +327,7 @@ async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) 
 
   let synced = 0;
   let quarantined = 0;
+  let conflicts = 0;
 
   // Oldest first, in batches. A batch that acknowledges nothing ends the loop, so a queue that cannot drain
   // (for example operations skipped as foreign to this owner) can never spin forever.
@@ -357,7 +358,8 @@ async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) 
       }
       if (remoteRecord.kind === "note" && isNoteConflict(operation, remoteRecord.record)) {
         // The server kept another device's version (ADR-020 step 2): keep both instead of storing it over the edit.
-        await resolveNoteConflict(operation as NoteOperation, remoteRecord.record);
+        const settled = await resolveNoteConflict(operation as NoteOperation, remoteRecord.record);
+        if (settled.outcome !== "already-replaced") conflicts += 1;
         synced += 1;
         acknowledged += 1;
         continue;
@@ -376,7 +378,12 @@ async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) 
   const snapshot = await adapter.pull(ownerId);
   await mergeRemoteSnapshot(ownerId, snapshot);
   await reconcileAbsentRecords(ownerId, snapshot, adapter);
-  return { status: "synced" as const, synced, ...(quarantined > 0 ? { quarantined } : {}) };
+  return {
+    status: "synced" as const,
+    synced,
+    ...(quarantined > 0 ? { quarantined } : {}),
+    ...(conflicts > 0 ? { conflicts } : {}),
+  };
 }
 
 export function synchronizeOfflineData(client: Client, ownerId: string) {

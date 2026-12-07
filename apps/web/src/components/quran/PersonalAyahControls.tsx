@@ -13,9 +13,10 @@ import {
   type OfflineBookmarkRecord,
   type OfflineNoteRecord,
 } from "@/lib/offline/repository";
+import { attentionCopy } from "@/lib/offline/attention-copy";
 import { synchronizeOfflineData } from "@/lib/offline/sync";
 import { getRetryDelayMs, resetSyncBackoff } from "@/lib/offline/sync-backoff";
-import { displayStatusForSyncRun } from "@/lib/offline/sync-status";
+import { attentionCount, displayStatusForSyncRun } from "@/lib/offline/sync-status";
 import { featureFlags } from "@/lib/features";
 
 type OfflineStatus = "loading" | "local-only" | "pending" | "syncing" | "synced" | "error";
@@ -35,6 +36,7 @@ export function PersonalAyahControls({
   const [noteDraft, setNoteDraft] = useState("");
   const [status, setStatus] = useState<OfflineStatus>("loading");
   const [notesOpen, setNotesOpen] = useState(false);
+  const [needsAttention, setNeedsAttention] = useState(false);
   const [showAccountPrompt, setShowAccountPrompt] = useState(false);
   const activeOwnerRef = useRef<string | null>(null);
   const loadedOwnerRef = useRef<string | null>(null);
@@ -72,6 +74,8 @@ export function PersonalAyahControls({
       const outcome = await synchronizeOfflineData(client, userId);
       await refreshLocalData(activeOwnerId);
       if (activeOwnerRef.current === activeOwnerId) setStatus(displayStatusForSyncRun(outcome));
+      // A change the server set aside, or a note kept in two versions: point the reader to the account page.
+      if (activeOwnerRef.current === activeOwnerId && attentionCount(outcome) > 0) setNeedsAttention(true);
       // Retry once the backoff has passed; edits stay queued meanwhile.
       if (outcome.status === "backoff") scheduleRetry(activeOwnerId, userId, outcome.retryAfterMs);
     } catch {
@@ -248,6 +252,14 @@ export function PersonalAyahControls({
       {isAuthenticated ? (
         <p aria-live="polite" className="mt-3 text-xs text-[var(--muted)]" role="status">
           {statusMessage}
+        </p>
+      ) : null}
+      {isAuthenticated && needsAttention ? (
+        <p className="mt-1 text-xs text-[var(--ink)]" role="status">
+          {attentionCopy.statusHint}{" "}
+          <Link className="font-medium text-[var(--green)] underline" href="/account#sync-attention">
+            {attentionCopy.statusHintLink}
+          </Link>
         </p>
       ) : null}
       {showAccountPrompt ? (

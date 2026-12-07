@@ -4,6 +4,7 @@ import Link from "next/link";
 import { updateProfileAction } from "@/app/actions/personal-data";
 import { DeleteAccountForm } from "@/components/account/DeleteAccountForm";
 import { SignOutForm } from "@/components/account/SignOutForm";
+import { SyncAttention } from "@/components/account/SyncAttention";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { getPersonalData } from "@/lib/personal-data";
 import { getAccountIdentityLabel } from "@/lib/account-identity";
@@ -84,6 +85,8 @@ export default async function AccountPage({
               </p>
               <SignOutForm ownerId={personalData.user.id} />
             </div>
+
+            <SyncAttention ownerId={personalData.user.id} />
 
             {features.accountProfile ? (
             <form action={updateProfileAction} className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">

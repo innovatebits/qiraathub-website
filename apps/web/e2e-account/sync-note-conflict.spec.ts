@@ -82,5 +82,12 @@ test.describe("note conflicts", () => {
     // And the device shows it, instead of the note it deleted.
     await page.getByRole("button", { name: /^Notes \(/u }).first().click();
     await expect(page.getByText("edited on another device").first()).toBeVisible();
+
+    // The reader is told, on the account page, and can dismiss it.
+    await page.goto("/account");
+    const section = page.getByRole("region", { name: "Needs your attention" });
+    await expect(section).toBeVisible();
+    await section.getByRole("button", { name: "Dismiss" }).click();
+    await expect(section).toBeHidden();
   });
 });
