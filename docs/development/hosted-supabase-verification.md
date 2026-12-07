@@ -1,6 +1,6 @@
 # Hosted Supabase verification runbook (issue #10, Layer 2)
 
-Status: **hosted verification not started.** A local rehearsal was completed on 2026-12-07 (see below); it does not
+Status: **hosted verification not started; hosted schema applied and verified (see preconditions).** A local rehearsal was completed on 2026-12-07 (see below); it does not
 substitute for the hosted run. This is a runbook, not evidence of hosted behaviour.
 Record results in the table at the end and link them from #10 and #94.
 
@@ -13,12 +13,15 @@ Record results in the table at the end and link them from #10 and #94.
 - [ ] The deployed test web origin is recorded: `__________` (must match the exact redirect allowlist below).
 - [ ] Two synthetic mailboxes the owner controls (User A, User B). No real learner data.
 - [ ] Test passwords/OTPs/tokens are never written to the repo, issues, PR text or logs.
-- [ ] Migrations were applied to the test project through the owner's normal reviewed process
+- [x] Migrations were applied to the test project through the owner's normal reviewed process
       (do not run remote DB commands from local scripts; see `docker-local-development.md`).
-      **Unconfirmed.** On 2026-12-07 a `schema_migrations` listing showing all 9 repository migrations was shared in
-      chat, but a saved query snippet suggests it may have been run in the *local* Studio, which would list the same
-      versions. Re-run `select version from supabase_migrations.schema_migrations order by version;` in the **hosted**
-      dashboard SQL editor (confirm the project name shown in the dashboard header) and record the result here.
+      Done 2026-12-07 by the owner: the hosted project had no application schema (no tables or functions, no
+      `supabase_migrations.schema_migrations`), so `hosted-bootstrap/01-apply.sql` was run in the hosted SQL editor.
+      A re-run was refused by its guard (schema already present). `hosted-bootstrap/02-verify.sql` returned: 5 tables
+      (`profiles`, `bookmarks`, `user_notes`, `reading_progress` with RLS enabled and forced; `contact_reports` with RLS
+      enabled), the 6 expected functions, 0 anon/PUBLIC table grants, and anon able to execute only
+      `submit_contact_report` and the `set_updated_at` trigger function. No migration history table exists on the
+      hosted project; baseline it (`supabase migration repair`) before ever using `supabase db push`.
 - [ ] The exact redirect URL for the test origin is added by the owner and removed again after the run.
 
 ## 1. Configuration inspection (read-only dashboard review)
