@@ -1,6 +1,7 @@
 # Hosted Supabase verification runbook (issue #10, Layer 2)
 
-Status: **not started — awaiting a designated hosted test project.** This is a runbook, not evidence.
+Status: **hosted verification not started.** A local rehearsal was completed on 2026-12-07 (see below); it does not
+substitute for the hosted run. This is a runbook, not evidence of hosted behaviour.
 Record results in the table at the end and link them from #10 and #94.
 
 ## Preconditions (all must hold before any hosted step)
@@ -14,6 +15,11 @@ Record results in the table at the end and link them from #10 and #94.
 - [ ] Test passwords/OTPs/tokens are never written to the repo, issues, PR text or logs.
 - [ ] Migrations were applied to the test project through the owner's normal reviewed process
       (do not run remote DB commands from local scripts; see `docker-local-development.md`).
+      **Unconfirmed.** On 2026-12-07 a `schema_migrations` listing showing all 9 repository migrations was shared in
+      chat, but a saved query snippet suggests it may have been run in the *local* Studio, which would list the same
+      versions. Re-run `select version from supabase_migrations.schema_migrations order by version;` in the **hosted**
+      dashboard SQL editor (confirm the project name shown in the dashboard header) and record the result here.
+- [ ] The exact redirect URL for the test origin is added by the owner and removed again after the run.
 
 ## 1. Configuration inspection (read-only dashboard review)
 
@@ -68,6 +74,35 @@ and the legal pages still load.
 
 - Delete both synthetic accounts through the self-serve deletion flow and confirm their rows are gone.
 - Remove any test-only configuration changed for the run and record that it was restored.
+
+## Local rehearsal (2026-12-07)
+
+A manual walkthrough of the app in a browser against the **local** Supabase stack (CLI-managed Docker, seeded with
+`supabase/seed.sql`: synthetic users A and B). It exercises the app code paths but not hosted configuration.
+Not a substitute for sections 1-6 above.
+
+| Check | Result |
+|---|---|
+| Email/password sign-in as A through the real form; account page shows only A's data | Pass |
+| Offline bookmark queued as A, then sign-out: stays queued under A's owner id | Pass |
+| Sign in as B on the same browser: B sees only B's own bookmark; no A notes or progress | Pass |
+| A's queue is not replayed as B (no row created on the server while B is signed in) | Pass |
+| Sign A back in: queued bookmark syncs under A and the queue empties | Pass |
+| A's session revoked while an edit is queued, then back online: edit stays queued, nothing reaches the server | Pass |
+| `/account` with a revoked session shows a normal signed-out page with a Sign in link | Pass |
+| Public reading works with no session (`/surah/1` returns 200) | Pass |
+
+Not covered by the rehearsal:
+
+- **Cache Storage inspection** (section 4 step 3): the embedded browser registered no service worker, so there were
+  no caches to inspect. Needs a production build in a normal browser.
+- **Real network loss:** offline was simulated by overriding `navigator.onLine`.
+- **Email flows** (magic link, OTP, recovery), delivery, the hosted redirect allowlist and hosted rate limits.
+- **Known, documented gap (F1 in `docs/SECURITY_ACCESS_CONTROL.md`):** sign-out does not clear the previous owner's
+  IndexedDB records; they stay owner-partitioned on the device. Observed again; unchanged.
+
+Setup note: `next.config` builds the Content Security Policy at server start from `NEXT_PUBLIC_SUPABASE_URL`. After
+changing `.env.local`, restart the dev server, otherwise the browser blocks calls to the new Supabase URL.
 
 ## Results
 
