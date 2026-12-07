@@ -68,7 +68,7 @@ Read from `apps/web/src/lib/offline/sync.ts`, `supabase/migrations/2026112400000
 Recorded from the product owner's answers given in chat on 2026-12-08:
 
 1. **Option 3: hard delete at once.** A deleted bookmark or note is removed from the server instead of being kept as a tombstone.
-2. The follow-up question "if purging, how long?" was answered **90 days**. That window belongs to option 2 (purge after a window), which was not chosen, so it is **not recorded as a decision**. If a hybrid was intended (keep a tombstone for 90 days, then remove it), that is option 2, and the owner should confirm it.
+2. The follow-up question "if purging, how long?" was answered **90 days**. That window belongs to option 2 (purge after a window), which was not chosen, so it is **not recorded as a decision**. The owner **confirmed in chat on 2026-12-08 that hard delete was meant**, not a 90-day purge; the 90-day figure does not apply.
 
 What this changes, and what it does not decide (author's analysis, from the source; not decisions):
 
