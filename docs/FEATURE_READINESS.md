@@ -160,6 +160,12 @@ For every flag that can be enabled, the same pull request or a linked prerequisi
 
 Current baseline coverage includes `features.test.ts`, `feature-availability.test.ts`, the study API route test, the offline-availability route test and `capability-matrix.test.ts`. New flags must add equivalent evidence rather than relying on these examples.
 
+### Evidence log: reader flags (#78)
+
+`bun run test:e2e:reader` (`apps/web/e2e-reader`, CI step "Reader-flag end-to-end tests") builds with only `READER_PREFERENCES`, `MUSHAF_LAYOUT`, `TRANSLATIONS` and `TRANSLITERATION` on, with no Supabase configured. It shows: the settings page and every control are available to a guest; text size, Mushaf layout, translation and transliteration choices are stored on the device, change the reader and survive a reload; unreadable or out-of-range stored values fall back to the defaults; the layout choice works from the keyboard; the settings page makes no account request without Supabase; Mushaf mode shows no header artwork and its files stay 404 while `SURAH_HEADERS` is off; and axe finds no violations on the settings page and a Mushaf-mode surah page. The flag-off side stays in `e2e/home.spec.ts`. The audit also found two navigation landmarks with the same label on a surah page; the bottom one is now labelled "Surah navigation, end of surah".
+
+**Not covered, so these flags are not Ready for release:** account sync of preferences to `profiles.reader_preferences` (needs the local Supabase stack), Mushaf layout on real devices and screen readers, and the owner's sign-off. `readerPreferences` is still listed with the personal-data group above; it is device-local for guests but syncs to the account profile when signed in.
+
 ---
 
 ## 7. Milestone Readiness Review

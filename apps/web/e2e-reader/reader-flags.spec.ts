@@ -1,0 +1,121 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+/**
+ * Reader flags ON (READER_PREFERENCES, MUSHAF_LAYOUT, TRANSLATIONS, TRANSLITERATION), issue #78.
+ * Guest, device-only: Supabase is not configured in this run. The flag-OFF behaviour is in e2e/home.spec.ts.
+ */
+const KEY = "qiraathub-reader-preferences-v1";
+const TRANSLITERATION = "Bismil laahir Rahmaanir Raheem";
+const TRANSLATION = "In the name of Allāh, the Entirely Merciful, the Especially Merciful.";
+
+async function storedPreferences(page: import("@playwright/test").Page) {
+  return page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "null"), KEY);
+}
+
+test("shows every reading preference to a guest and says they stay on this device", async ({ page }) => {
+  await page.goto("/settings");
+  await expect(page.getByRole("heading", { name: "Reading preferences" })).toBeVisible();
+  await expect(page.getByRole("radio", { name: /Continuous/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: /Mushaf-style page/ })).not.toBeChecked();
+  await expect(page.getByLabel("Translation", { exact: true })).toHaveValue("saheeh-international");
+  await expect(page.getByLabel("Show English transliteration")).toBeChecked();
+  await expect(page.getByLabel("Arabic text size")).toHaveValue("comfortable");
+  await expect(page.getByRole("status").filter({ hasText: "save automatically in this browser" })).toBeVisible();
+});
+
+test("reading settings link appears on a surah page and leads to the settings page", async ({ page }) => {
+  await page.goto("/surah/1");
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Reading settings" })).toBeVisible();
+  await page.locator("#main-content").getByRole("link", { name: "Reading settings" }).click();
+  await expect(page).toHaveURL(/\/settings$/u);
+});
+
+test("a text size choice is stored on the device, applied to the reader and kept after a reload", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByLabel("Arabic text size").selectOption("large");
+  expect((await storedPreferences(page)).arabicFontSize).toBe("large");
+
+  await page.goto("/surah/1");
+  await expect(page.locator(".surah-reader__arabic").first()).toHaveClass(/text-4xl/u);
+  await page.reload();
+  await expect(page.locator(".surah-reader__arabic").first()).toHaveClass(/text-4xl/u);
+});
+
+test("Mushaf layout switches the reader mode, and switching back restores the continuous list", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByRole("radio", { name: /Mushaf-style page/ }).check();
+  await page.goto("/surah/2");
+  await expect(page.locator('[data-reading-mode="mushaf"]')).toBeVisible();
+  // SURAH_HEADERS is off, so no header artwork is shown even in Mushaf mode and its files stay unreachable.
+  await expect(page.locator('img[src*="/surah-headers/"]')).toHaveCount(0);
+  expect((await page.request.get("/surah-headers/surah-002.svg")).status()).toBe(404);
+
+  await page.goto("/settings");
+  await page.getByRole("radio", { name: /Continuous/ }).check();
+  await page.goto("/surah/2");
+  await expect(page.locator('[data-reading-mode="continuous"]')).toBeVisible();
+});
+
+test("transliteration and translation can each be hidden without hiding the Arabic text", async ({ page }) => {
+  await page.goto("/surah/1");
+  await expect(page.getByText(TRANSLITERATION)).toBeVisible();
+  await expect(page.getByText(TRANSLATION)).toBeVisible();
+
+  await page.goto("/settings");
+  await page.getByLabel("Show English transliteration").uncheck();
+  await page.goto("/surah/1");
+  await expect(page.getByText(TRANSLITERATION)).toHaveCount(0);
+  await expect(page.getByText(TRANSLATION)).toBeVisible();
+
+  await page.goto("/settings");
+  await page.getByLabel("Translation", { exact: true }).selectOption("none");
+  await page.goto("/surah/1");
+  await expect(page.getByText(TRANSLATION)).toHaveCount(0);
+  await expect(page.locator(".surah-reader__arabic").first()).not.toBeEmpty();
+});
+
+for (const [name, stored] of [
+  ["not valid JSON", "{not json"],
+  ["values outside the allowed set", JSON.stringify({ readingMode: "poster", arabicFontSize: 9 })],
+] as const) {
+  test(`stored preferences that are ${name} fall back to the defaults`, async ({ page }) => {
+    await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [KEY, stored] as const);
+    await page.goto("/settings");
+    await expect(page.getByRole("radio", { name: /Continuous/ })).toBeChecked();
+    await expect(page.getByLabel("Arabic text size")).toHaveValue("comfortable");
+    await page.goto("/surah/1");
+    await expect(page.locator(".surah-reader__arabic").first()).not.toBeEmpty();
+  });
+}
+
+test("the layout choice can be made with the keyboard alone", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByRole("radio", { name: /Continuous/ }).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("radio", { name: /Mushaf-style page/ })).toBeChecked();
+  expect((await storedPreferences(page)).readingMode).toBe("mushaf");
+});
+
+test("with no Supabase configured the settings page makes no account request", async ({ page }) => {
+  const accountRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/supabase|\/rest\/v1\/|\/auth\/v1\//u.test(request.url())) accountRequests.push(request.url());
+  });
+  await page.goto("/settings");
+  await page.getByLabel("Arabic text size").selectOption("large");
+  await page.waitForLoadState("networkidle");
+  expect(accountRequests).toEqual([]);
+});
+
+test("the settings page and a Mushaf-mode surah page have no detectable accessibility violations", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByRole("radio", { name: /Mushaf-style page/ }).check();
+  const settings = await new AxeBuilder({ page }).analyze();
+  expect(settings.violations).toEqual([]);
+
+  await page.goto("/surah/2");
+  await expect(page.locator('[data-reading-mode="mushaf"]')).toBeVisible();
+  const reader = await new AxeBuilder({ page }).analyze();
+  expect(reader.violations).toEqual([]);
+});
