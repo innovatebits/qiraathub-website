@@ -136,7 +136,7 @@ Playwright browser installation may be required on a new machine; follow the bro
 
 ## Authentication and local email
 
-The local Supabase stack includes a development email capture service. Use the email/inbucket URL printed by `bun run supabase:status` to inspect test messages. The default local service commonly exposes its inbox UI at `http://127.0.0.1:54324`; the status output is authoritative.
+The local Supabase stack includes a development email capture service. Use the Mailpit URL (`MAILPIT_URL`) printed by `bun run supabase:status` to inspect test messages. CLI v3 no longer prints `INBUCKET_URL`. The default local service commonly exposes its inbox UI at `http://127.0.0.1:54324`; the status output is authoritative.
 
 Use this inbox to test:
 - Email/password registration and confirmation.
@@ -239,3 +239,21 @@ References:
 ## CLI version consistency note (2026-12-05)
 
 Local scripts and CI both use Supabase CLI `3.4.0` (root devDependency; `supabase/setup-cli@v3` with `version: 3.4.0` in CI). Check the local version with `bun run supabase:version`. When upgrading, change the three places together (package.json with a regenerated `bun.lock`, and both CI entries). Do not hand-edit bun.lock.
+
+## CLI v3 breaking-change review (2026-12-08)
+
+Reviewed against the [Supabase CLI v3 migration guide](https://supabase.com/docs/guides/local-development/cli/migrating-to-v3) (summarised from that page; the CLI source and release notes were not read) and checked against this repository at CLI 3.4.0. The review is about this repository's own scripts, CI and config, not about the guide.
+
+| v3 change | This repository |
+|---|---|
+| Database commands default to the local stack; hosted targets need `--remote` | Only `start`, `stop`, `status`, `db reset`, `test db` and `db lint` are used, all local. No `--remote`, `--linked`, `--project-ref`, `--db-url` or `supabase link` appears in scripts, CI or config. |
+| Hosted-mutating commands ask first and fail without `--yes` in CI | Nothing here mutates a hosted project (`db push`, `functions deploy`, `secrets`, `config push` are not used), so no `--yes` is needed or set. |
+| Config precedence: flag, shell `SUPABASE_*`, project env files, then config | There are no `supabase/.env*` or root `.env*` files; CI sets only `SUPABASE_E2E_*` variables for the tests. |
+| Local container names come from `project_id` | `project_id = "qiraathub"` is set in `supabase/config.toml`. |
+| pg-delta is the default for `db diff` and `db pull` | Neither command is used by any script or CI job. If `db diff` is adopted, re-read the guide first. |
+| Removed commands, flags, config keys (`[inbucket]`, `auth.external.linkedin`/`slack`, per-function `import_map.json`, `supabase-go`, and others) | None are present: no `[inbucket]` section, no external providers, no `supabase/functions`, no `supabase-go`. |
+| `INBUCKET_URL` replaced by `MAILPIT_URL` in `status` output | Nothing reads `INBUCKET_URL`. CI reads `ANON_KEY` and `SERVICE_ROLE_KEY` from `supabase status -o env`, which still print on 3.4.0. The email section above now says Mailpit. |
+| `[auth.email] enable_signup` is deprecated in favour of `enabled` (removed in v4) | **Still used** (`supabase/config.toml`), and the CLI prints a deprecation warning. Not changed here: `enabled` also controls whether existing users can sign in this way, so the replacement needs a deliberate choice before v4. |
+| `[auth.sms] enable_confirmations` applied as written | No `[auth.sms]` section. |
+
+Verified by running, on 3.4.0: `db reset`, `db lint --schema public`, `test db`, start and stop, and CI (`rls`, `account-e2e`, `checks`). This review does not cover `db diff`, `db pull`, `db push` or hosted commands, which the project does not use.
