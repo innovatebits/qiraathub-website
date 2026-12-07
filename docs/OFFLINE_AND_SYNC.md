@@ -123,7 +123,8 @@ need user intervention. Options and recommendations are written up in
 
 Still not covered by any automated test: refresh of a stale cached page when the connection returns (cache-first
 entries are never revalidated, see above), real network loss, storage eviction, other browsers, and the
-supported-browser matrix. A true first visit with no worker cannot be served offline by anything; the browser shows its
+supported-browser matrix (a manual script for these is in
+`docs/development/offline-manual-verification.md`, not yet run). A true first visit with no worker cannot be served offline by anything; the browser shows its
 own error page, so it is a documented limit, not a testable behavior.
 
 ## 5. Browser test coverage (Chromium, `apps/web/e2e-offline`)
