@@ -118,7 +118,8 @@ retention or compaction policy.
 
 Undecided and requiring owner review (do not implement without a decision, ADR-004): tombstone retention and
 compaction, client clock trust, what happens to pending changes on sign-out and account deletion, and which conflicts
-need user intervention.
+need user intervention. Options and recommendations are written up in
+[ADR-019](decisions/ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) (status: Proposed, awaiting the owner).
 
 Still not covered by any automated test: refresh of a stale cached page when the connection returns (cache-first
 entries are never revalidated, see above), real network loss, storage eviction, other browsers, and the

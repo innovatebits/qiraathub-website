@@ -26,6 +26,7 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-016 | Accepted — preference contract; implementation pending | [Independent language preferences and Profile persistence](ADR-016-independent-language-preferences.md) |
 | ADR-017 | Accepted — owner source acceptance; legal/content verification remains separate | [Product-owner acceptance of audited MVP content sources](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md) |
 | ADR-018 | Accepted — presentation policy; UI implementation pending | [User-facing provenance, attribution and rights-status presentation](ADR-018-user-facing-provenance-and-attribution-presentation.md) |
+| ADR-019 | Proposed — awaiting product-owner decision | [Offline sync data lifecycle and conflict policy](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) |
 
 Current implementation note: optional capabilities default off, rights-managed display/study/audio/offline uses require matching permissions, and signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
 
@@ -173,3 +174,10 @@ Current implementation note: optional capabilities default off, rights-managed d
 - Date: 2026-12-05
 - Decision: Keep internal unknown/unreviewed rights states out of ordinary learner UI. Present purposeful, accurate attribution and all legally required notices; unresolved intended-use permissions remain a release blocker for the affected resource/use.
 - Record: [ADR-018](ADR-018-user-facing-provenance-and-attribution-presentation.md)
+
+## ADR-019: Offline sync data lifecycle and conflict policy
+
+- Status: Proposed. Not an implementation instruction until the product owner decides.
+- Date: 2026-12-08
+- Summary: Options and recommendations for four open policy questions in #11: tombstone retention and compaction, client clock trust, pending changes on sign-out and account deletion, and which conflicts need user intervention. No numeric values are proposed.
+- Record: [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md)
