@@ -131,4 +131,23 @@ describe("offline synchronization", () => {
     expect((await getOwnerOfflineData(ownerId)).notes[0]?.content).toBe("Remote newer note");
     expect(await getOwnerOutbox(ownerId)).toHaveLength(0);
   });
+  it("keeps the timestamp the server returned, so a clamped future timestamp is what the device holds", async () => {
+    const ownerId = "00000000-0000-4000-8000-000000000501";
+    await saveLocalBookmark(ownerId, 3, 3);
+    const clampedByServer = "2020-01-01T00:00:00.000Z";
+    const adapter: OfflineSyncAdapter = {
+      getAuthenticatedUserId: async () => ownerId,
+      apply: async (operation) => {
+        const result = bookmarkResult(ownerId, operation);
+        if (result.kind !== "bookmark") throw new Error("Expected a bookmark.");
+        return { kind: "bookmark", record: { ...result.record, clientUpdatedAt: clampedByServer } };
+      },
+      pull: async () => ({ bookmarks: [], notes: [], progress: null }),
+    };
+
+    await synchronizeWithAdapter(ownerId, adapter, true);
+
+    const stored = (await getOwnerOfflineData(ownerId)).bookmarks.find((bookmark) => bookmark.surahNumber === 3);
+    expect(stored?.clientUpdatedAt).toBe(clampedByServer);
+  });
 });

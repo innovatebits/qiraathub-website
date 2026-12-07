@@ -1,6 +1,6 @@
 # ADR-019: Offline personal-data synchronization: data lifecycle and conflict policy
 
-- Status: **Partially accepted.** Decision 3, the sign-out part only, was decided on 2026-12-08 (recorded below). Decisions 1, 2 and 4 and the account-deletion part of decision 3 remain **Proposed**: nothing in them is an implementation instruction until the product owner accepts or amends it (ADR-004). Recommendations are the author's, not decisions.
+- Status: **Partially accepted.** Decision 2 (client clock trust) and decision 3, the sign-out part only, were decided on 2026-12-08 (recorded below). Decisions 1 and 4 and the account-deletion part of decision 3 remain **Proposed**: nothing in them is an implementation instruction until the product owner accepts or amends it (ADR-004). Recommendations are the author's, not decisions.
 - Date proposed: 2026-12-08
 - Decision owner: product owner (not yet decided)
 - Governing issue: [#11 — validate offline reading, caching and personal-data synchronization](https://github.com/innovatebits/qiraathub-website/issues/11); related [#10](https://github.com/innovatebits/qiraathub-website/issues/10), ADR-012, `docs/OFFLINE_AND_SYNC.md`, `docs/SECURITY_ACCESS_CONTROL.md` (F1)
@@ -46,6 +46,21 @@ Not verified here: behavior on real devices, hosted-project data volume, and any
 **Recommendation.** Option 2. The tolerance is **the owner's choice** (it trades rejecting a skewed-but-honest clock against how long a bad clock can hold a record).
 
 **Needed from the owner:** option and tolerance.
+
+### Decision recorded: clock trust (2026-12-08)
+
+Recorded from the product owner's answers given in chat on 2026-12-08:
+
+1. **Option 2: clamp on the server (the recommendation).**
+2. **Tolerance: 5 minutes.** A client timestamp more than 5 minutes ahead of server time is stored at server time plus 5 minutes. Timestamps within the tolerance, and all past timestamps, are stored exactly as sent, so ordering still follows client edit time and offline edits keep their order.
+
+Implementation (migration `20261208000000_clamp_future_client_timestamps.sql`):
+
+- It is a `BEFORE INSERT OR UPDATE` trigger on `bookmarks`, `user_notes` and `reading_progress`, not a change inside the three sync RPCs, because authenticated users also hold direct INSERT/UPDATE on those tables (limited to their own rows by RLS) and a clamp inside the RPCs alone could be bypassed. The RPCs' conflict comparison sees the clamped value, and they return it, so the device stores what the server holds.
+- The trade-off stays as accepted: a record written beyond the tolerance is stored at the cap, so an honest edit made within the next few minutes can still lose to it. A pgTAP test pins this.
+- **Not done, and the owner's call:** rows that already hold a timestamp beyond the cap are not rewritten by the migration (the migration header has a read-only query to count them). Applying the migration to the hosted test project is the owner's step; it was not run from here and the hosted bootstrap SQL does not include it.
+- **Observed, not changed:** because users can write the three tables directly, a direct write can also set an *older* timestamp over a newer record, bypassing the RPCs' compare-and-set. This follows from the grants and was not tested; it affects only the writing user's own data and is not covered by this decision.
+- Six existing pgTAP assertions used far-future literals (2098 and 2099) to mean "newer" and "older"; both became the same capped value, so ordering fell to the tie-break. The fixtures were re-expressed inside the tolerance (now plus 2 minutes and now plus 1 minute); the assertions are unchanged.
 
 ## Decision 3: Pending changes on sign-out and account deletion (F1)
 
