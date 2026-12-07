@@ -21,7 +21,9 @@ Record results in the table at the end and link them from #10 and #94.
       enabled), the 6 expected functions, 0 anon/PUBLIC table grants, and anon able to execute only
       `submit_contact_report` and the `set_updated_at` trigger function. No migration history table exists on the
       hosted project; baseline it (`supabase migration repair`) before ever using `supabase db push`.
-- [ ] The exact redirect URL for the test origin is added by the owner and removed again after the run.
+- [x] The exact redirect URL for the test origin is added by the owner and removed again after the run.
+      Done 2026-12-07/08: `http://localhost:3000/auth/callback` was added for the run and removed afterwards by the owner;
+      the Site URL was left at the Supabase default (`http://localhost:3000`), which is fine for this test project only.
 
 ## 1. Configuration inspection (read-only dashboard review)
 
@@ -157,8 +159,9 @@ Findings to follow up:
   environment, redeploy, and confirm `connect-src` lists exactly the project host.
 - The email allowance on the built-in sender is small; testing email paths needs custom SMTP or a later window (#102).
 
-Owner follow-up: remove the `http://localhost:3000/auth/callback` redirect URL from the hosted project (listed in
-preconditions) and confirm SMTP, rate limits, OTP expiry and Site URL (section 1).
+Owner follow-up: confirm SMTP, rate limits, OTP expiry, JWT expiry and Site URL (section 1). The test redirect URL has
+already been removed (see preconditions). Before real use, set the Site URL to the production origin and add its
+`/auth/callback` to the redirect allow-list.
 
 ## Results
 
@@ -169,7 +172,7 @@ preconditions) and confirm SMTP, rate limits, OTP expiry and Site URL (section 1
 | 3 Authentication | 2026-12-07 | Hosted test project, dashboard-created users | Partial | Password sign-in, sign-out pass; email paths blocked by rate limit |
 | 4 Switching/offline | | | Not run | Covered by the local rehearsal only |
 | 5 Guest access | 2026-12-07 | Hosted test project | Pass | Export 401, gated pages, public reading |
-| 6 Clean-up | 2026-12-07 | Hosted test project | Partial | Both accounts deleted via the app; redirect URL removal pending (owner)
+| 6 Clean-up | 2026-12-07 | Hosted test project | Partial | Both accounts deleted via the app; test redirect URL removed by the owner; Site URL left at the default
 
 Limitations to restate in the report: results apply only to the tested project and date; provider
 availability and email deliverability can change; this run does not replace #92 (abuse protection) or #102 (email).
