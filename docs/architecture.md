@@ -122,7 +122,7 @@ Never expose a Supabase service-role key to browser code. Use only the publishab
 
 The PWA service worker caches the public application shell and selected public reader routes/assets only when the offline flag is enabled and each non-audio resource has reviewed `offlineCaching` permission. If the check fails, it does not cache and clears its prior application cache. It must never cache authenticated account responses, private study API responses or external audio streams.
 
-IndexedDB stores accessed public Surah content and owner-partitioned personal records with a durable outbox. Synchronization is performed only for the currently authenticated owner. Operation identifiers make retries idempotent; timestamps and stable operation IDs provide deterministic conflict ordering. Tombstones represent deletions so that offline deletes can propagate.
+IndexedDB stores owner-partitioned personal records with a durable outbox; it does not store public Surah content (the old `publicQuran` store is removed on upgrade, and public content is cached only by the service worker). See [`docs/OFFLINE_AND_SYNC.md`](OFFLINE_AND_SYNC.md) for the verified cache and sync matrices and known gaps. Synchronization is performed only for the currently authenticated owner. Operation identifiers make retries idempotent; timestamps and stable operation IDs provide deterministic conflict ordering. Tombstones represent deletions so that offline deletes can propagate.
 
 Account switching must never expose one user's local records to another. Guest device preferences are local-only unless the user explicitly signs in and requests synchronization. When enabled after rights review, offline reading works independently of Supabase availability.
 

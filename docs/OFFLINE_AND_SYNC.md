@@ -1,0 +1,100 @@
+# Offline reading and personal-data synchronization: verified behavior (issue #11)
+
+Status: **inventory only (phase 0).** This document records what the code does today, read from the source on
+2026-12-08 at `main` (see git history for the commit). It is not test evidence. Browser-level offline behavior has not
+been validated; nothing here claims it works. Gaps and undecided policy are listed explicitly at the end.
+Companion documents: `docs/architecture.md` (summary), `docs/SECURITY_ACCESS_CONTROL.md` (F1, F2),
+`docs/CAPABILITY_MATRIX.md` (offline is still "Needs validation").
+
+Two separate systems, by design (ADR-001, ADR-002): the **public-content cache** (service worker, no sign-in, no Supabase)
+and **personal-data sync** (IndexedDB plus an outbox, signed-in owner only).
+
+## 1. Public content: service-worker cache matrix
+
+Source: `apps/web/public/sw.js`, `PwaRegistrar.tsx`, `api/offline-availability/route.ts`, `next.config.ts`.
+
+Registration: the layout passes `NEXT_PUBLIC_FEATURE_OFFLINE` to `PwaRegistrar`. If the flag is off and no
+`/sw.js` worker exists, nothing is registered. If it is on, the page asks `/api/offline-availability` (no-store); the
+worker is registered as `/sw.js?offline=true` only when that answers `available: true` (flag plus rights check),
+otherwise as `?offline=false`.
+
+| Resource class | Offline on | Offline off or unavailable |
+|---|---|---|
+| Precache (`/offline.html`, `/icons/icon.svg`, `/manifest.webmanifest`, `/quran`, `/surah/1`) | Cached at install with `cache.addAll` | Not cached |
+| Public reader pages (navigation to `/quran`, `/surah/<n>`) | Network first. A response is cached only if it is OK, has header `X-Qiraathub-Cache: public`, no `private`/`no-store` and no `Set-Cookie`. On network failure: cached copy, else `/offline.html` | Not intercepted |
+| Other navigations (account, sign-in, anything not a public reader path) | Network only. On failure: `/offline.html`. **Never cached** | Not intercepted |
+| Static assets (`/_next/static/`, `/quran-data/`, `/icons/`, `/manifest.webmanifest`) | Cache first. Stored if OK, not `private`/`no-store`, no `Set-Cookie`. **Not revalidated once cached** | Not intercepted |
+| Public reader data (non-navigation GETs on reader paths) | Cache first, same header rule as reader pages | Not intercepted |
+| All other same-origin GETs (`/api/*`, `/account/export`, `/auth/*` and so on) | Not intercepted, so the browser's normal HTTP caching applies (the export sends `no-store, private`) | Not intercepted |
+| Non-GET requests and cross-origin requests (Supabase, audio CDN, analytics) | Not intercepted; **never stored by the worker** | Not intercepted |
+
+Cache lifecycle:
+
+- One cache, `qiraathub-public-v3`, capped at 256 entries; when exceeded the oldest entries by insertion order are deleted.
+- On `activate` every other cache starting `qiraathub-` or `muslim-ayat-` is deleted, and, when offline is off, the current
+  cache as well. The worker calls `skipWaiting` and `clients.claim`.
+- Storage or cache failures fall back to a plain network fetch (unit-tested), so online reading is not broken.
+- Versioning is by cache name only: changing public content or assets without bumping `CACHE_NAME` leaves cache-first
+  entries in place until eviction. (A hashed `/_next/static/` URL changes on deploy; reader data does not.)
+- Audio is cross-origin and therefore never cached by the worker.
+
+## 2. Personal data: IndexedDB model
+
+Source: `apps/web/src/lib/offline/repository.ts`, `sync.ts`, `components/quran/PersonalAyahControls.tsx`.
+
+- Database `qiraathub-offline-v1`, version 2. Stores: `bookmarks`, `notes`, `progress`, `outbox`. Records carry the
+  `ownerId` and are read through an owner index; progress is keyed by owner. The old `publicQuran` store is deleted on
+  upgrade, so **the database holds personal records only, not public Surah content**.
+- Records contain ids, positions, note text and timestamps. The module stores no passwords, OTPs or tokens.
+- The outbox is coalesced per record: a new edit replaces any queued operation for the same record and owner.
+- Guests: no IndexedDB personal records are loaded or written (status "local-only"). Reader preferences are stored in
+  `localStorage` (`ReaderPreferences`), and announcement dismissals in `localStorage`; neither is owner-partitioned.
+- The `offline` flag controls only the service worker. Personal capabilities follow their own flags
+  (bookmarks, notes, reading progress); the personal-data path does not depend on `offline`.
+
+## 3. Account and sync state-transition matrix
+
+| Transition | Behavior in the code | Tested by |
+|---|---|---|
+| Signed-in, online, load | Read the owner's local records, then sync | the sync run itself: `sync.test.ts`; the component that triggers it (`PersonalAyahControls`) has no unit test |
+| Signed-in, offline | Load local records, status "pending"; edits go to IndexedDB plus the outbox | storage and outbox: `repository.test.ts`, `sync.test.ts` ("leaves edits queued offline"); status handling is component logic, not unit-tested |
+| Browser `online` event | Sync the active owner | not unit-tested |
+| Sync run | Verify the session user with `auth.getUser()` and compare to the owner; replay outbox oldest first (time, then operation ID); acknowledge each operation after the RPC succeeds; then pull remote rows and merge | `sync.test.ts`, `account-isolation.test.ts` |
+| Failure part-way | Operations already acknowledged stay acknowledged; the failing operation and later ones remain queued | `account-isolation.test.ts` |
+| Replay of an already-synced queue | Idempotent | `account-isolation.test.ts` |
+| Session expired, revoked or refresh fails | Sync does not send; operations stay queued | `account-isolation.test.ts`; local rehearsal (manual) |
+| Sign-out | Auth state change clears in-memory state. **IndexedDB records and the outbox stay on the device** (F1) | local rehearsal (manual) |
+| User B signs in after A on the same browser | B loads only B's partition and syncs only B's outbox. A's queue is not replayed as B | `account-isolation.test.ts`; local rehearsal (manual) |
+| A signs back in | A's queue syncs under A | local rehearsal (manual) |
+| Account deletion | Server deletion, then `clearOwnerOfflineData(ownerId)` (errors are swallowed), then redirect | `repository.test.ts`; `e2e-account` (server side) |
+| Remote deletion | Arrives as a tombstone row (the pull selects all rows, including soft-deleted ones); the merge applies it when newer | no test targets this case |
+| Conflict between local and remote | The client-recorded timestamp decides (`compareRecordVersions`); ties are broken by operation ID | `sync.test.ts`; pgTAP for the server RPCs (older versus newer) |
+| Feature flag off (offline) | Worker does not cache and clears its cache; the online reader still works | `service-worker.test.ts`, `offline-availability/route.test.ts` |
+
+"Local rehearsal (manual)" means the manual run recorded in `docs/development/hosted-supabase-verification.md`; it is not
+automated. Test names above were read, not re-run for this document.
+
+## 4. Known gaps and undecided policy (not remediated here)
+
+Confirmed in the code on 2026-12-08:
+
+1. The remote pull reads bookmarks and notes with `.limit(1000)` and no paging (`sync.ts`): rows beyond 1,000 never reach
+   the local copy.
+2. No lock or multi-tab guard around a sync run, and no retry backoff.
+3. The outbox is read in full per run, with no batch bound.
+4. The merge only applies remote rows; a local record that is absent remotely is not reconciled.
+5. F1: sign-out leaves the previous owner's records on the device (owner-partitioned, not shown to another account).
+6. Cache-first entries are never revalidated (section 1).
+
+Client side, confirmed: the local merge compares the client-recorded timestamp (`compareRecordVersions`), so a record
+stamped with a far-future clock would win local comparisons. Stated in the issue's audit and not re-verified here (server
+SQL was not re-read in this pass): the server RPCs also use the client-supplied timestamp, and tombstones have no
+retention or compaction policy.
+
+Undecided and requiring owner review (do not implement without a decision, ADR-004): tombstone retention and
+compaction, client clock trust, what happens to pending changes on sign-out and account deletion, and which conflicts
+need user intervention.
+
+Not covered by any automated browser test: first visit online or offline, repeat visit offline, reconnect refresh,
+cache version change, Supabase unavailable while reading, real network loss, Cache Storage inspection in a normal
+browser, storage eviction, and the supported-browser matrix. These are the scope of the next phases of #11.
