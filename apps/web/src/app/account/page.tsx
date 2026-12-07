@@ -18,7 +18,24 @@ export const metadata: Metadata = {
   description: "Manage your account and the personal features currently available.",
 };
 
-export default async function AccountPage() {
+const accountErrorMessages: Record<string, string> = {
+  profile: "Your profile could not be saved. Use a language code such as en or ar.",
+  "feature-disabled": "That feature is not available right now.",
+  invalid: "That request could not be completed. Please try again.",
+};
+
+const accountNoticeMessages: Record<string, string> = {
+  "password-updated": "Your password has been updated.",
+};
+
+export default async function AccountPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; notice?: string }>;
+}) {
+  const params = await searchParams;
+  const errorMessage = params.error ? accountErrorMessages[params.error] : undefined;
+  const noticeMessage = params.notice ? accountNoticeMessages[params.notice] : undefined;
   const personalData = await getPersonalData();
   const features = getFeatureAvailability();
   const signInAvailable = hasEnabledAuthMethod(features);
@@ -32,6 +49,8 @@ export default async function AccountPage() {
 
       <section className="mt-10">
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--green)]">Your account</h1>
+        {errorMessage ? <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900" role="alert">{errorMessage}</p> : null}
+        {noticeMessage ? <p className="mt-4 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">{noticeMessage}</p> : null}
         {!personalData.configured ? (
           <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
             Account features are not available right now. Please try again later.
