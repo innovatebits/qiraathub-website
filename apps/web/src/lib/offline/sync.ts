@@ -87,34 +87,76 @@ function toOfflineProgress(
   };
 }
 
+/**
+ * TEMPORARY compatibility shim (ADR-020, step 1). The lineage parameters exist only once migration
+ * 20261209000000_sync_rpcs_accept_base_version.sql has been applied. A database without it answers a call that names
+ * them with PostgREST error PGRST202 ("function not found"); the call is then repeated without them, and the
+ * lineage is not sent again for this page session. Remove once the hosted project has the migration.
+ */
+let lineageParametersUnsupported = false;
+
+export function resetLineageSupportForTests() {
+  lineageParametersUnsupported = false;
+}
+
+function isFunctionNotFound(error: unknown) {
+  return typeof error === "object" && error !== null && "code" in error && (error as { code?: unknown }).code === "PGRST202";
+}
+
+async function callWithOptionalLineage<Result>(
+  call: (lineage: { p_base_operation_id?: string; p_supersedes?: string[] }) => PromiseLike<{ data: Result | null; error: unknown }>,
+  operation: PersonalSyncOperation,
+) {
+  const lineage: { p_base_operation_id?: string; p_supersedes?: string[] } = {};
+  if ("baseOperationId" in operation && operation.baseOperationId) lineage.p_base_operation_id = operation.baseOperationId;
+  if ("supersedes" in operation && operation.supersedes?.length) lineage.p_supersedes = operation.supersedes;
+
+  const hasLineage = Object.keys(lineage).length > 0;
+  if (!hasLineage || lineageParametersUnsupported) return call({});
+  const first = await call(lineage);
+  if (!isFunctionNotFound(first.error)) return first;
+  lineageParametersUnsupported = true;
+  return call({});
+}
+
 async function applyOperation(client: Client, operation: PersonalSyncOperation, ownerId: string) {
   if (operation.ownerId !== ownerId) throw new Error("Offline sync owner does not match the active account.");
 
   if (operation.type === "bookmark-upsert" || operation.type === "bookmark-delete") {
-    const { data, error } = await client.rpc("sync_bookmark", {
-      p_owner_id: ownerId,
-      p_surah_number: operation.surahNumber,
-      p_ayah_number: operation.ayahNumber,
-      p_client_updated_at: operation.changedAt,
-      p_sync_operation_id: operation.operationId,
-      p_is_deleted: operation.type === "bookmark-delete",
-    });
+    const { data, error } = await callWithOptionalLineage(
+      (lineage) =>
+        client.rpc("sync_bookmark", {
+          p_owner_id: ownerId,
+          p_surah_number: operation.surahNumber,
+          p_ayah_number: operation.ayahNumber,
+          p_client_updated_at: operation.changedAt,
+          p_sync_operation_id: operation.operationId,
+          p_is_deleted: operation.type === "bookmark-delete",
+          ...lineage,
+        }),
+      operation,
+    );
     if (error) throw error;
     if (!data) throw new Error("Bookmark sync returned no record.");
     return { kind: "bookmark" as const, record: toOfflineBookmark(ownerId, data) };
   }
 
   if (operation.type === "note-upsert" || operation.type === "note-delete") {
-    const { data, error } = await client.rpc("sync_note", {
-      p_owner_id: ownerId,
-      p_client_id: operation.clientId,
-      p_surah_number: operation.surahNumber,
-      p_ayah_number: operation.ayahNumber,
-      p_content: operation.type === "note-upsert" ? operation.content : "Deleted note",
-      p_client_updated_at: operation.changedAt,
-      p_sync_operation_id: operation.operationId,
-      p_is_deleted: operation.type === "note-delete",
-    });
+    const { data, error } = await callWithOptionalLineage(
+      (lineage) =>
+        client.rpc("sync_note", {
+          p_owner_id: ownerId,
+          p_client_id: operation.clientId,
+          p_surah_number: operation.surahNumber,
+          p_ayah_number: operation.ayahNumber,
+          p_content: operation.type === "note-upsert" ? operation.content : "Deleted note",
+          p_client_updated_at: operation.changedAt,
+          p_sync_operation_id: operation.operationId,
+          p_is_deleted: operation.type === "note-delete",
+          ...lineage,
+        }),
+      operation,
+    );
     if (error) throw error;
     if (!data) throw new Error("Note sync returned no record.");
     return { kind: "note" as const, record: toOfflineNote(ownerId, data) };

@@ -129,6 +129,8 @@ export type Database = {
           p_client_updated_at: string;
           p_sync_operation_id: string;
           p_is_deleted: boolean;
+          p_base_operation_id?: string | null;
+          p_supersedes?: string[] | null;
         };
         Returns: BookmarkRow;
       };
@@ -142,6 +144,8 @@ export type Database = {
           p_client_updated_at: string;
           p_sync_operation_id: string;
           p_is_deleted: boolean;
+          p_base_operation_id?: string | null;
+          p_supersedes?: string[] | null;
         };
         Returns: UserNoteRow;
       };

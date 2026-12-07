@@ -1,4 +1,5 @@
 import {
+  MAX_SUPERSEDED_OPERATIONS,
   PersonalSyncOperationSchema,
   type PersonalSyncOperation,
 } from "@qiraathub/shared";
@@ -140,16 +141,64 @@ function queueRecord<T>(
 ): Promise<T> {
   return runTransaction([store, "outbox"], "readwrite", (transaction, setResult) => {
     const outbox = transaction.objectStore("outbox");
+    const recordStore = transaction.objectStore(store);
     const queued = outbox.index("byRecordKey").getAll(recordKey);
-    queued.onsuccess = () => {
-      for (const previous of queued.result as OfflinePersonalSyncOperation[]) {
-        if (previous.ownerId === operation.ownerId) outbox.delete(previous.operationId);
-      }
-      outbox.put({ ...operation, recordKey } satisfies OfflinePersonalSyncOperation);
-      transaction.objectStore(store).put(record);
+    const existing = recordStore.get(recordKey);
+    let queuedReady = false;
+    let existingReady = false;
+    const proceed = () => {
+      if (!queuedReady || !existingReady) return;
+      const previous = (queued.result as OfflinePersonalSyncOperation[]).filter(
+        (queuedOperation) => queuedOperation.ownerId === operation.ownerId,
+      );
+      for (const old of previous) outbox.delete(old.operationId);
+      outbox.put({
+        ...withLineage(operation, previous, existing.result as { syncOperationId?: string } | undefined),
+        recordKey,
+      } satisfies OfflinePersonalSyncOperation);
+      recordStore.put(record);
       setResult(record);
     };
+    queued.onsuccess = () => {
+      queuedReady = true;
+      proceed();
+    };
+    existing.onsuccess = () => {
+      existingReady = true;
+      proceed();
+    };
   });
+}
+
+/**
+ * Adds the lineage of a bookmark or note edit (ADR-020, step 1): `baseOperationId`, the last server version the
+ * device saw, and `supersedes`, the queued operations this one replaces.
+ *
+ * The base needs no stored field. A record with no queued operation is, by construction, in the acknowledged state
+ * (every local save queues an operation in the same transaction; only server replies and snapshots store a record
+ * without one), so its `syncOperationId` is the server version. With an operation already queued, the OLDEST base is
+ * kept, because the first edit of a chain is the one made against a server version. Operations queued before this
+ * existed have no base, so they stay without one (treated as a create, as today). Reading progress carries no lineage.
+ */
+function withLineage<T extends PersonalSyncOperation>(
+  operation: T,
+  previous: OfflinePersonalSyncOperation[],
+  existing: { syncOperationId?: string } | undefined,
+): T {
+  if (operation.type === "progress-upsert") return operation;
+
+  const chain = [...previous].sort((left, right) => Date.parse(left.changedAt) - Date.parse(right.changedAt));
+  const oldest = chain[0];
+  const base =
+    oldest === undefined ? existing?.syncOperationId : "baseOperationId" in oldest ? oldest.baseOperationId : undefined;
+  const superseded = chain.flatMap((old) => [...(("supersedes" in old && old.supersedes) || []), old.operationId]);
+  const supersedes = superseded.slice(-MAX_SUPERSEDED_OPERATIONS);
+
+  return {
+    ...operation,
+    ...(base ? { baseOperationId: base } : {}),
+    ...(supersedes.length > 0 ? { supersedes } : {}),
+  };
 }
 
 export function saveLocalBookmark(
