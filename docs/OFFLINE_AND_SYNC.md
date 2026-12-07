@@ -84,7 +84,13 @@ Confirmed in the code on 2026-12-08:
    size cannot be mistaken for the end. Any page error, or exceeding 200 pages, throws, so a partial snapshot is never
    merged. Tested in `sync-paging.test.ts` (2,350 rows, exact multiples, row cap, owner isolation, mid-pull failure,
    ignored cursor). Reading progress is a single row and is not paged.
-2. No lock or multi-tab guard around a sync run, and no retry backoff.
+2. ~~No lock or multi-tab guard around a sync run.~~ **Fixed (phase 2).** Runs are serialized per owner
+   (`sync-lock.ts`): the Web Locks API lock `personal-sync:<ownerId>` gives exclusion across tabs of one browser profile.
+   A run that finds the lock held waits its turn instead of being skipped, so an edit saved during an earlier run is
+   still sent by the next one, which usually finds nothing left to send. Different owners never block each other, and a
+   failed run releases the lock. Where `navigator.locks` is missing, an in-memory queue serializes runs within one tab
+   only; **cross-tab exclusion is not provided in that case** (unit-tested with a fake lock manager and the fallback; not
+   yet tested with two real browser tabs). **Still open: no retry backoff.**
 3. The outbox is read in full per run, with no batch bound.
 4. The merge only applies remote rows; a local record that is absent remotely is not reconciled.
 5. F1: sign-out leaves the previous owner's records on the device (owner-partitioned, not shown to another account).

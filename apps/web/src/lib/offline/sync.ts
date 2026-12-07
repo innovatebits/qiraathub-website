@@ -4,6 +4,7 @@ import {
   type PersonalSyncOperation,
 } from "@qiraathub/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { runExclusivelyForOwner } from "./sync-lock";
 import {
   acknowledgeOutboxOperation,
   getOwnerBookmarks,
@@ -216,6 +217,10 @@ export async function synchronizeWithAdapter(
     return { status: "offline" as const, synced: 0 };
   }
 
+  return runExclusivelyForOwner(ownerId, () => runSynchronization(ownerId, adapter));
+}
+
+async function runSynchronization(ownerId: string, adapter: OfflineSyncAdapter) {
   if ((await adapter.getAuthenticatedUserId()) !== ownerId) {
     return { status: "different-user" as const, synced: 0 };
   }
