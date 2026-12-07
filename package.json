@@ -17,6 +17,7 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e --filter=@qiraathub/web",
+    "test:e2e:enabled": "bun run --cwd apps/web test:e2e:enabled",
     "test:cf-cookies": "bun run --cwd apps/web test:cf-cookies",
     "import:quran-data": "bun run scripts/import-qul-quran-data.ts",
     "import:quran-companions": "bun run scripts/import-qul-companions.ts",

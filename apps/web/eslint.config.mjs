@@ -8,6 +8,7 @@ const eslintConfig = [
     ignores: [
       ".next/**",
       ".next-playwright/**",
+      ".next-playwright-enabled/**",
       ".open-next/**",
       ".wrangler/**",
       "node_modules/**",
