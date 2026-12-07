@@ -135,14 +135,21 @@ describe("offline synchronization", () => {
     const ownerId = "00000000-0000-4000-8000-000000000501";
     await saveLocalBookmark(ownerId, 3, 3);
     const clampedByServer = "2020-01-01T00:00:00.000Z";
+    // Like the real server, the pull returns what apply stored (a record the server holds is in its snapshot).
+    let held: RemoteSyncRecord | undefined;
     const adapter: OfflineSyncAdapter = {
       getAuthenticatedUserId: async () => ownerId,
       apply: async (operation) => {
         const result = bookmarkResult(ownerId, operation);
         if (result.kind !== "bookmark") throw new Error("Expected a bookmark.");
-        return { kind: "bookmark", record: { ...result.record, clientUpdatedAt: clampedByServer } };
+        held = { kind: "bookmark", record: { ...result.record, clientUpdatedAt: clampedByServer } };
+        return held;
       },
-      pull: async () => ({ bookmarks: [], notes: [], progress: null }),
+      pull: async () => ({
+        bookmarks: held?.kind === "bookmark" ? [held.record] : [],
+        notes: [],
+        progress: null,
+      }),
     };
 
     await synchronizeWithAdapter(ownerId, adapter, true);
