@@ -90,3 +90,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) | Decided in direction; design notes outstanding | Tombstones: hard delete at once (a "90 days" answer applied only to the purge-window option; the owner confirmed hard delete was meant). Resurrection of a deleted record by an older queued write needs an explicit rule before any code. Conflicts: last writer wins for bookmarks and progress, both versions kept for notes; a permanently rejected operation is quarantined in a visible list, never dropped. Account deletion on other devices: nothing special until the phase 4 session check. |
+
+## 2026-12-08 — ADR-020 (base-version design)
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-020](ADR-020-offline-sync-base-version-design.md) | Accepted | Each queued bookmark or note edit carries the server version it was based on, so a hard-deleted record is not silently recreated by an older queued write and conflicting notes keep both versions. Four small steps; step 1 changes no behavior. The one-off removal of existing tombstones and the notice wording remain undecided. |
