@@ -1,7 +1,6 @@
 # Hosted Supabase verification runbook (issue #10, Layer 2)
 
-Status: **hosted verification not started; hosted schema applied and verified (see preconditions).** A local rehearsal was completed on 2026-12-07 (see below); it does not
-substitute for the hosted run. This is a runbook, not evidence of hosted behaviour.
+Status: **hosted verification partly completed on 2026-12-07 (single-user and cross-user read checks, deletion); email-confirmation paths, hosted write-side cross-user checks and offline/switching not run (see "Hosted run").** A local rehearsal was also completed (see below). This is a runbook; the hosted run section records only what was observed.
 Record results in the table at the end and link them from #10 and #94.
 
 ## Preconditions (all must hold before any hosted step)
@@ -107,16 +106,64 @@ Not covered by the rehearsal:
 Setup note: `next.config` builds the Content Security Policy at server start from `NEXT_PUBLIC_SUPABASE_URL`. After
 changing `.env.local`, restart the dev server, otherwise the browser blocks calls to the new Supabase URL.
 
+## Hosted run (2026-12-07)
+
+Environment: the owner's hosted Supabase **test project** (new prototype project, no real learner data), reached from a
+local dev server at `http://localhost:3000` (`NEXT_PUBLIC_APP_URL` set to that origin; its callback URL was added to the
+redirect allowlist for the run). Two synthetic accounts (`+u1`, `+u2` plus-addressed aliases of an owner-controlled
+mailbox) were created in the dashboard with Auto Confirm and **deleted through the app's own deletion flow** at the end.
+No passwords, keys or tokens are recorded here.
+
+| Check | Result |
+|---|---|
+| Sign-in through the real form as A reaches `/account` and shows A's email | Pass |
+| A inserts own bookmark and note; A reads exactly those rows | Pass |
+| Anonymous key reads bookmarks, notes, profiles, reading progress, contact reports | Refused on all (401, 42501) |
+| A inserts a bookmark with another user's id | Refused (403) |
+| A's export: 200, attachment, `no-store, private`, only A's email and note | Pass |
+| Profile row is created on first save (A had none before) | Pass |
+| Sign-out, then export returns 401; `/bookmarks` and `/account` show only a sign-in prompt; A's data absent | Pass |
+| Public reading while signed out (`/surah/1`) | Pass |
+| B signed in (manually): export has B's email only, 0 bookmarks, 0 notes; no A email or note on B's export or bookmarks page | Pass |
+| A's rows unchanged after B's session (1 bookmark, 1 note, 1 profile; note text intact) | Pass |
+| Account deletion through the app for B and for A: confirmation shown, export then 401, A's sign-in returns `invalid_credentials` | Pass (B's sign-in after deletion not re-tested) |
+
+Not run on hosted:
+
+- **B editing or deleting A's rows through the API** (no B token available). Covered locally by the pgTAP tests, not
+  observed on hosted beyond the 403 spoofed-insert refusal above.
+- **Email confirmation, magic link, OTP, recovery and the invalid, expired and replayed link cases.** Sign-up by email hit
+  the project's email rate limit (`429 over_email_send_rate_limit`), so accounts were created in the dashboard instead.
+- **Offline queue and account switching** (section 4) and **Cache Storage** inspection.
+- **Dashboard configuration (section 1):** only the public `/auth/v1/settings` values were read: email provider enabled;
+  Google, Azure and Facebook disabled; anonymous sign-ins off; sign-ups open; `mailer_autoconfirm` false. SMTP/sender,
+  rate-limit values, OTP expiry and the Site URL were **not** confirmed.
+
+Findings to follow up:
+
+- A hosted sign-up that hits the email rate limit shows only the generic `error=signup`; the cause is not visible to
+  the user or in the server log. Consider a distinct "try again later" message and logging the error code server-side.
+- A's browser session returned 401 on the export about an hour after sign-in; signing in again worked. Cause not
+  established (expiry versus another cause); not recorded as a pass.
+- Saving `enen` as the preferred language produced no row and no visible message. It is unknown whether the save was
+  rejected or not submitted; check client and server validation feedback.
+- While signed in as B the page tried to reach `http://127.0.0.1:54321` (the earlier local stack), which the CSP blocked.
+  Probably stale local offline-sync state in that browser (related to F1); unverified.
+- The email allowance on the built-in sender is small; testing email paths needs custom SMTP or a later window (#102).
+
+Owner follow-up: remove the `http://localhost:3000/auth/callback` redirect URL from the hosted project (listed in
+preconditions) and confirm SMTP, rate limits, OTP expiry and Site URL (section 1).
+
 ## Results
 
 | Section | Date | Environment (no secrets) | Outcome | Notes / evidence link |
 |---|---|---|---|---|
-| 1 Configuration | | | | |
-| 2 Database | | | | |
-| 3 Authentication | | | | |
-| 4 Switching/offline | | | | |
-| 5 Guest access | | | | |
-| 6 Clean-up | | | | |
+| 1 Configuration | 2026-12-07 | Hosted test project, public settings endpoint only | Partial | Dashboard values (SMTP, rate limits, OTP expiry, Site URL) not confirmed |
+| 2 Database | 2026-12-07 | Hosted test project | Partial | Read isolation, anon refusal and spoofed insert pass; B-writes-to-A not run on hosted |
+| 3 Authentication | 2026-12-07 | Hosted test project, dashboard-created users | Partial | Password sign-in, sign-out pass; email paths blocked by rate limit |
+| 4 Switching/offline | | | Not run | Covered by the local rehearsal only |
+| 5 Guest access | 2026-12-07 | Hosted test project | Pass | Export 401, gated pages, public reading |
+| 6 Clean-up | 2026-12-07 | Hosted test project | Partial | Both accounts deleted via the app; redirect URL removal pending (owner)
 
 Limitations to restate in the report: results apply only to the tested project and date; provider
 availability and email deliverability can change; this run does not replace #92 (abuse protection) or #102 (email).
