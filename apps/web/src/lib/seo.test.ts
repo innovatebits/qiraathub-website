@@ -30,3 +30,17 @@ describe("buildSitemapEntries", () => {
     }
   });
 });
+
+describe("Juz and sitemap shape", () => {
+  it("lists /juz once and never advertises per-Juz URLs (Juz open the surah reader, not their own page)", () => {
+    const urls = buildSitemapEntries(114, buildFeatureFlags({}), origin).map((entry) => entry.url);
+    expect(urls.filter((url) => url === `${origin}/juz`)).toHaveLength(1);
+    expect(urls.some((url) => url.includes("/juz/"))).toBe(false);
+  });
+
+  it("has no duplicate URLs and every URL is on the configured origin", () => {
+    const urls = buildSitemapEntries(114, buildFeatureFlags({ pageAbout: "true", pageFaq: "true" }), origin).map((entry) => entry.url);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls.every((url) => url.startsWith(`${origin}/`) || url === origin)).toBe(true);
+  });
+});
