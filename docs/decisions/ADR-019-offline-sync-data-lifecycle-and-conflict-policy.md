@@ -1,6 +1,6 @@
 # ADR-019: Offline personal-data synchronization: data lifecycle and conflict policy
 
-- Status: **Proposed.** Nothing here is an implementation instruction until the product owner accepts or amends it (ADR-004). Recommendations are the author's, not decisions.
+- Status: **Partially accepted.** Decision 3, the sign-out part only, was decided on 2026-12-08 (recorded below). Decisions 1, 2 and 4 and the account-deletion part of decision 3 remain **Proposed**: nothing in them is an implementation instruction until the product owner accepts or amends it (ADR-004). Recommendations are the author's, not decisions.
 - Date proposed: 2026-12-08
 - Decision owner: product owner (not yet decided)
 - Governing issue: [#11 — validate offline reading, caching and personal-data synchronization](https://github.com/innovatebits/qiraathub-website/issues/11); related [#10](https://github.com/innovatebits/qiraathub-website/issues/10), ADR-012, `docs/OFFLINE_AND_SYNC.md`, `docs/SECURITY_ACCESS_CONTROL.md` (F1)
@@ -61,6 +61,22 @@ Not verified here: behavior on real devices, hosted-project data volume, and any
 **Recommendation.** Option 2 for sign-out, implemented client-side before the sign-out form submits (as `DeleteAccountForm` does for deletion). For other devices after deletion, do nothing special until the invalid-session behavior is verified, because a revoked session and a deleted account cannot yet be told apart safely.
 
 **Needed from the owner:** option, and the wording the user should see when changes are pending.
+
+### Decision recorded: sign-out (2026-12-08)
+
+Recorded from the product owner's answers given in chat on 2026-12-08 to two questions, both taking the recommended option:
+
+1. **Sign-out clears local data when safe (option 2).** If the outbox for that owner is empty, sign-out clears that owner's local personal data on the device (bookmarks, notes, reading progress and the outbox). If changes are pending, the user is told how many and offered: sync now, sign out and keep them on this device, or sign out and discard them.
+2. **Signing out offline with changes pending: keep on device and tell the user.** Sign-out proceeds, the pending changes stay on the device, and the user is told they will sync the next time that account signs in online. Nothing is lost.
+
+Scope and what is still open:
+
+- The warning and confirmation wording is **not yet decided**; the implementing PR proposes strings for the owner's review.
+- Whether "discard" is also offered while offline is not stated in the answers. The default offline outcome is keep-and-tell; the implementing PR should show the owner the exact offline prompt.
+- Reader preferences and announcement dismissals live in `localStorage`, are not owner data, and are not cleared by this decision.
+- Public content cached by the service worker is not personal data and is unaffected.
+- The account-deletion part of decision 3 (another device's pending changes after the account is deleted) is **not decided** and still depends on the phase 4 manual check (section 6 of `docs/development/offline-manual-verification.md`).
+- Implementation is client-side, before the sign-out form submits (as `DeleteAccountForm` does for deletion), with tests. When it lands, F1 in `docs/SECURITY_ACCESS_CONTROL.md` is updated from the verified result, not before.
 
 ## Decision 4: Which conflicts need user intervention
 
