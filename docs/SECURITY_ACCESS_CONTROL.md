@@ -59,3 +59,62 @@ Run:
 bun run db:reset
 bun run db:test
 ```
+
+## Expired or revoked sessions
+
+An expired or revoked session reaches PostgreSQL as the `authenticated` role with no verified
+subject (`auth.uid()` is null), and reaches server code as a failed `auth.getUser()`.
+
+| Resource / operation | Expected result | Proving test |
+|---|---|---|
+| Table reads (`profiles`, `bookmarks`, `user_notes`, `reading_progress`) | Zero rows | `user-data-session-boundaries.test.sql` |
+| `sync_*` RPCs | `42501` owner mismatch | `user-data-session-boundaries.test.sql` |
+| `delete_my_account` | `28000 not_authenticated` (anon: `42501`) | `user-data-session-boundaries.test.sql` |
+| Personal server actions | Redirect to `/sign-in?error=auth`, no query issued | `app/actions/personal-data.test.ts` |
+| Offline sync | Outbox kept, nothing acknowledged, nothing sent to the RPC | `lib/offline/account-isolation.test.ts` |
+
+## Inventory conclusions
+
+- **Tables:** `profiles`, `bookmarks`, `user_notes`, `reading_progress` (user-owned, RLS forced) and
+  `contact_reports` (all direct table privileges revoked; insert only through the audited RPC).
+- **Views / materialized views / storage buckets and policies:** none exist in `supabase/migrations`.
+  Any future one needs a matrix row and a pgTAP test before merge.
+- **`SECURITY DEFINER` functions:** `delete_my_account` (acts only on `auth.uid()`, null rejected,
+  `search_path = ''`, execute revoked from `public`/`anon`) and `submit_contact_report`
+  (`search_path = ''`, execute grants limited by its migration). The three `sync_*` functions are
+  `SECURITY INVOKER`, so RLS applies to them as well as the explicit `auth.uid()` check.
+- **Service role:** no application code path uses a service-role key; only the publishable key is read
+  (`apps/web/src/lib/supabase/env.ts`).
+
+## Findings
+
+No P0 or P1 vulnerability was found. Severity is by this audit's judgement and needs human review.
+
+| # | Severity | Finding | Status |
+|---|---|---|---|
+| F1 | Low | Sign-out does not clear the previous owner's IndexedDB records. They stay owner-partitioned and are not readable by another account through the app, but remain on the shared device until deletion. | Open; tracked with #11/#88 (lifecycle) |
+| F2 | Low | `PersonalAyahControls` activates an owner from `auth.getSession()` (unverified local storage). Server writes still require a verified `auth.getUser()`, and sync re-verifies before every replay, so impact is limited to local display. | Accepted; noted |
+| F3 | Info | `/auth/callback` honours only `next=/reset-password` and otherwise lands on `/account`; arbitrary `next` values are ignored (no open redirect). | Covered by test |
+| F4 | Info | Hosted configuration (provider enablement, redirect allowlist, SMTP, session lifetime, email confirmation) cannot be established from source. | Open: Layer 2 verification |
+
+## Added regression coverage
+
+| Boundary | Test |
+|---|---|
+| Forged owner on insert/update, ownership transfer, cross-owner delete, expired session, definer grants | `supabase/tests/user-data-session-boundaries.test.sql` |
+| Anonymous/expired/revoked callers, flags off, malformed input, forged owner fields, non-enumeration | `apps/web/src/app/actions/personal-data.test.ts` |
+| Per-method flag fail-closed, provider allowlist, input validation, uniform errors, redirect origin, recovery | `apps/web/src/app/actions/auth.test.ts` |
+| Callback: replayed/invalid/missing code, cancelled consent, open redirect, unconfigured | `apps/web/src/app/auth/callback/route.test.ts` |
+| Account switch, sign-out, revoked session, expiry during sync, idempotent replay, owner partitioning | `apps/web/src/lib/offline/account-isolation.test.ts` |
+| Public routes independent of Supabase and session | `apps/web/src/lib/guest-access.test.ts` |
+
+## Limitations and Layer 2 (hosted) verification still required
+
+- The pgTAP files require the local Supabase stack (Docker). They were written but **not executed**
+  in the authoring environment; run `bun run db:reset && bun run db:test` before merge.
+- Application tests use mocked Supabase clients. They prove this code's authorization decisions, not
+  Supabase Auth's token handling (PKCE, expiry, replay), which needs hosted verification.
+- Before release, with two synthetic accounts in a designated hosted test project: verify email/password,
+  email OTP and magic-link delivery, exact redirect allowlist, session refresh/expiry, sign-out and
+  cross-account isolation. Do not use production data. Record the results in #10 and #94.
+- Register-vs-sign-in UI copy, resend cooldowns and rate limits are not changed here (#92, #102).
