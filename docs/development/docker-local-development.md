@@ -49,7 +49,7 @@ bun run supabase:start
 bun run supabase:status
 ```
 
-The repository scripts pin Supabase CLI **3.4.0** while the CLI is being moved into a lockfile-managed root devDependency. Do not replace the pinned version with an unversioned `bunx supabase` invocation. Review the CLI changelog and update the version deliberately; regenerate and commit `bun.lock` as part of that update.
+The repository pins Supabase CLI **3.4.0** as a root devDependency (exact version, `bun.lock` committed); the root scripts run that locked binary and CI installs the same version. Do not replace it with an unversioned `bunx supabase` invocation. Review the CLI changelog and update the version deliberately: change package.json, regenerate and commit `bun.lock`, and update both `version:` entries in `.github/workflows/ci.yml` in the same change.
 
 The first start downloads the local Supabase Docker images. It can take several minutes and requires network access to the image registries. The existing `supabase/config.toml` is already committed; **do not run `supabase init`** and do not overwrite it.
 
@@ -238,4 +238,4 @@ References:
 
 ## CLI version consistency note (2026-12-05)
 
-The current root scripts invoke the npm package wrapper `supabase@3.4.0`, while the GitHub Actions workflow currently installs Supabase CLI `2.108.0` through `supabase/setup-cli@v3`. These version strings may represent different packaging/release conventions; do not assume they are equivalent. Issue #104 owns verification of the actual binary versions and alignment of local/CI tooling. Until that is resolved, report the exact version printed by `bun run supabase:version` and the CI setup version separately. Do not hand-edit bun.lock.
+Local scripts and CI both use Supabase CLI `3.4.0` (root devDependency; `supabase/setup-cli@v3` with `version: 3.4.0` in CI). Check the local version with `bun run supabase:version`. When upgrading, change the three places together (package.json with a regenerated `bun.lock`, and both CI entries). Do not hand-edit bun.lock.

@@ -34,12 +34,12 @@
     "cf:preview": "bun run --cwd apps/web cf:preview",
     "cf:deploy": "bun run --cwd apps/web cf:deploy",
     "format": "prettier --write .",
-    "supabase:start": "bunx supabase@3.4.0 start",
-    "supabase:stop": "bunx supabase@3.4.0 stop",
-    "supabase:status": "bunx supabase@3.4.0 status",
-    "supabase:version": "bunx supabase@3.4.0 --version",
-    "db:reset": "bunx supabase@3.4.0 db reset",
-    "db:test": "bunx supabase@3.4.0 test db"
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:status": "supabase status",
+    "supabase:version": "supabase --version",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0",
@@ -49,6 +49,7 @@
     "fflate": "^0.8.3",
     "prettier": "^3.5.3",
     "sharp": "^0.35.5",
+    "supabase": "3.4.0",
     "turbo": "^2.5.0",
     "typescript": "^5.8.3",
     "vitest": "^3.1.2"

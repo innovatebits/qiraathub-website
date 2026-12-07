@@ -218,4 +218,4 @@ The selected account-enabled launch methods are recorded in [ADR-014](decisions/
 
 ## Local Supabase CLI version consistency
 
-The local root scripts currently invoke the npm package wrapper `supabase@3.4.0`, while CI installs the CLI version `2.108.0`. Verify actual binary versions and ensure local and CI migrations/pgTAP behavior are reproducible; #104 owns this reconciliation. Do not assume the package version string and CLI binary version are interchangeable.
+The Supabase CLI is pinned to exactly `3.4.0` as a root devDependency (`bun.lock` committed, frozen install enforced in CI). The root `supabase:*` and `db:*` scripts run that locked binary, and CI installs the same version through `supabase/setup-cli@v3`. Upgrade it deliberately in one change: package.json, `bun.lock` and both CI `version:` entries together (#104).
