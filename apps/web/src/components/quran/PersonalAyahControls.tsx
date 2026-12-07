@@ -14,6 +14,8 @@ import {
   type OfflineNoteRecord,
 } from "@/lib/offline/repository";
 import { synchronizeOfflineData } from "@/lib/offline/sync";
+import { getRetryDelayMs, resetSyncBackoff } from "@/lib/offline/sync-backoff";
+import { displayStatusForSyncRun } from "@/lib/offline/sync-status";
 import { featureFlags } from "@/lib/features";
 
 type OfflineStatus = "loading" | "local-only" | "pending" | "syncing" | "synced" | "error";
@@ -38,12 +40,24 @@ export function PersonalAyahControls({
   const loadedOwnerRef = useRef<string | null>(null);
   const authUserIdRef = useRef<string | null>(null);
   const clientRef = useRef<ReturnType<typeof createClient> | null>(null);
+  const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const syncOwnerDataRef = useRef<(activeOwnerId: string, userId: string) => Promise<void>>(async () => {});
 
   const refreshLocalData = useCallback(async (activeOwnerId: string) => {
     const data = await getOwnerOfflineData(activeOwnerId);
     if (activeOwnerRef.current !== activeOwnerId) return;
     setBookmarks(data.bookmarks);
     setNotes(data.notes);
+  }, []);
+
+  const scheduleRetry = useCallback((activeOwnerId: string, userId: string, delayMs: number) => {
+    if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
+    retryTimerRef.current = null;
+    if (delayMs <= 0) return;
+    retryTimerRef.current = setTimeout(() => {
+      retryTimerRef.current = null;
+      if (activeOwnerRef.current === activeOwnerId) void syncOwnerDataRef.current(activeOwnerId, userId);
+    }, delayMs);
   }, []);
 
   const syncOwnerData = useCallback(async (activeOwnerId: string, userId: string) => {
@@ -55,13 +69,22 @@ export function PersonalAyahControls({
 
     setStatus("syncing");
     try {
-      await synchronizeOfflineData(client, userId);
+      const outcome = await synchronizeOfflineData(client, userId);
       await refreshLocalData(activeOwnerId);
-      if (activeOwnerRef.current === activeOwnerId) setStatus("synced");
+      if (activeOwnerRef.current === activeOwnerId) setStatus(displayStatusForSyncRun(outcome));
+      // Retry once the backoff has passed; edits stay queued meanwhile.
+      if (outcome.status === "backoff") scheduleRetry(activeOwnerId, userId, outcome.retryAfterMs);
     } catch {
-      if (activeOwnerRef.current === activeOwnerId) setStatus("pending");
+      if (activeOwnerRef.current === activeOwnerId) {
+        setStatus("pending");
+        scheduleRetry(activeOwnerId, userId, getRetryDelayMs(userId));
+      }
     }
-  }, [refreshLocalData]);
+  }, [refreshLocalData, scheduleRetry]);
+
+  useEffect(() => {
+    syncOwnerDataRef.current = syncOwnerData;
+  }, [syncOwnerData]);
 
   async function saveAndSync(write: (activeOwnerId: string) => Promise<unknown>) {
     const activeOwnerId = activeOwnerRef.current;
@@ -137,13 +160,19 @@ export function PersonalAyahControls({
     const handleOnline = () => {
       const activeOwnerId = activeOwnerRef.current;
       const userId = authUserIdRef.current;
-      if (activeOwnerId && userId) void syncOwnerData(activeOwnerId, userId);
+      if (activeOwnerId && userId) {
+        // The network has just returned, so a delay earned while it was failing no longer applies.
+        resetSyncBackoff(userId);
+        void syncOwnerData(activeOwnerId, userId);
+      }
     };
     window.addEventListener("online", handleOnline);
 
     return () => {
       active = false;
       generation += 1;
+      if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
       window.removeEventListener("online", handleOnline);
       subscription?.unsubscribe();
       clientRef.current = null;
