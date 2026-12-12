@@ -101,7 +101,11 @@ Windows PowerShell:
 Copy-Item .env.example apps/web/.env.local
 ```
 
-Then run `bun run supabase:status` and copy the **local API URL** and **local publishable key** into `apps/web/.env.local`:
+Then **update `apps/web/.env.local` by hand**. This file is not tracked by Git, so a clone, a pull or a branch switch never changes it: you must edit it yourself, and it is easy to miss.
+
+1. Run `bun run supabase:status` and read the **local API URL** and **local publishable key** from its output.
+2. Open `apps/web/.env.local` and set all three values below.
+3. Restart the dev server. Next.js reads these values only at start, so an edit has no effect until then.
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54421
@@ -109,7 +113,16 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<local-publishable-key-from-status>
 NEXT_PUBLIC_APP_URL=http://localhost:3300
 ```
 
-Use the exact values printed by the local CLI; ports and key formats can change with local configuration. The URL above reflects the current `supabase/config.toml` API port.
+Both URLs must match this project's ports:
+
+| Variable | Correct value | Wrong value to watch for |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `http://127.0.0.1:54421` (API port) | `http://127.0.0.1:54321` (CLI default) |
+| `NEXT_PUBLIC_APP_URL` | `http://localhost:3300` (dev port) | `http://localhost:3000` |
+
+The root `.env.example` template sets `NEXT_PUBLIC_APP_URL=http://localhost:3300`, so a fresh copy already has the correct app URL. Check it anyway, because the file is untracked and may be old: if the app URL points at `3000`, sign-in callbacks and redirects go to the wrong port. If the API URL points at `54321`, the app talks to another project's local stack or to nothing at all.
+
+Use the exact key printed by the local CLI; ports and key formats can change with local configuration. The URLs above reflect the current `supabase/config.toml` API port and the port in the `dev` script of `apps/web/package.json`.
 
 Important:
 - The local publishable key is for local development only.
