@@ -72,11 +72,11 @@ export function ReaderSettings({ features }: { features: FeatureFlags }) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         {features.translations ? (
-        <label className="rounded-2xl border border-[var(--line)] bg-white/80 p-5">
+        <label className="panel p-5">
           <span className="block text-sm font-semibold text-[var(--green)]">Translation</span>
           <select
             aria-label="Translation"
-            className="mt-3 w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5 text-sm"
+            className="mt-3 w-full field px-3 py-2.5 text-sm"
             onChange={(event) =>
               updatePreference(
                 "translationId",
@@ -95,7 +95,7 @@ export function ReaderSettings({ features }: { features: FeatureFlags }) {
         ) : null}
 
         {features.transliteration ? (
-        <label className="flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-white/80 p-5">
+        <label className="flex items-start gap-3 panel p-5">
           <input
             checked={preferences.showTransliteration}
             className="mt-1"
@@ -114,10 +114,10 @@ export function ReaderSettings({ features }: { features: FeatureFlags }) {
         ) : null}
       </div>
 
-      <label className="block max-w-sm rounded-2xl border border-[var(--line)] bg-white/80 p-5">
+      <label className="block max-w-sm panel p-5">
         <span className="block text-sm font-semibold text-[var(--green)]">Arabic text size</span>
         <select
-          className="mt-3 w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5 text-sm"
+          className="mt-3 w-full field px-3 py-2.5 text-sm"
           onChange={(event) =>
             updatePreference(
               "arabicFontSize",

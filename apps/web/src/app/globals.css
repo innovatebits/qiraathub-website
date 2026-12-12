@@ -36,8 +36,23 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* ==========================================================================
+   Design tokens — "The Lamp Room"
+
+   The workbook identity stays: warm ivory, deep forest, muted gold, one
+   Arabic face. On top of it sit five material layers, each with one job:
+
+   - paper     skeuomorphic sheet edges, rules and a bound page
+   - clay      soft padded tiles for browsing surfaces
+   - glass     navigation and control bars (liquid glass: rim + specular)
+   - press     neumorphic carved fields and pressed controls
+   - plate     brutalist gold action, the one hard edge on the page
+   ========================================================================== */
+
 :root {
   color-scheme: light;
+
+  /* Base paper palette */
   --page: #f5f2e8;
   --paper: #fbf8ef;
   --surface: #fffefa;
@@ -50,8 +65,42 @@
   --line: #ded8c4;
   --line-strong: #b5aa88;
   --tint: #e8eee8;
-  --glass: rgb(251 248 239 / 92%);
+  --glass: rgb(251 248 239 / 90%);
   --selection: #d8dfcd;
+  --gold: #d9c27f;
+  --gold-hover: #e8d69e;
+
+  /* Clay material */
+  --clay: #efe9d9;
+  --clay-deep: #e2dac3;
+  --clay-light: #faf6ec;
+
+  /* Light, rim and shade */
+  --rim: rgb(255 255 255 / 82%);
+  --rim-soft: rgb(255 255 255 / 38%);
+  --shade: rgb(18 61 50 / 16%);
+  --shade-soft: rgb(18 61 50 / 8%);
+  --glow: rgb(232 214 158 / 60%);
+
+  /* Spatial depth scale */
+  --lift-1: 0 1px 2px rgb(18 61 50 / 8%), 0 1px 1px rgb(18 61 50 / 5%);
+  --lift-2: 0 4px 10px rgb(18 61 50 / 10%), 0 1px 2px rgb(18 61 50 / 6%);
+  --lift-3: 0 14px 30px rgb(18 61 50 / 12%), 0 4px 10px rgb(18 61 50 / 6%);
+  --lift-4: 0 26px 58px rgb(18 61 50 / 16%), 0 8px 20px rgb(18 61 50 / 8%);
+  --press: inset 0 2px 5px rgb(18 61 50 / 14%), inset 0 1px 1px rgb(18 61 50 / 10%);
+  --raise: inset 0 1px 0 var(--rim), inset 0 -2px 4px rgb(18 61 50 / 6%);
+
+  /* Shape scale */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 160ms;
 }
 
 * {
@@ -70,7 +119,10 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--page);
+  background:
+    radial-gradient(1100px 520px at 8% -14%, rgb(255 255 255 / 90%), rgb(255 255 255 / 0%) 68%),
+    radial-gradient(820px 620px at 96% 0%, rgb(232 238 232 / 95%), rgb(232 238 232 / 0%) 62%),
+    linear-gradient(180deg, #f8f5ec 0%, var(--page) 40%, #f0ecdf 100%);
   color: var(--ink);
   font-family: "Barlow Semi Condensed", Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -111,14 +163,36 @@ html {
   background: var(--line-strong);
 }
 
+/* --------------------------------------------------------------------------
+   Navigation — liquid glass: a thick sheet with a lit top edge
+   -------------------------------------------------------------------------- */
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 30;
-  border-color: var(--line);
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  border-color: var(--line-strong);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 62%), rgb(255 255 255 / 6%) 46%),
+    var(--glass);
+  box-shadow: 0 1px 0 var(--rim-soft), 0 10px 26px rgb(18 61 50 / 7%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+}
+
+.site-header::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 95%) 16%,
+    rgb(255 255 255 / 42%) 58%,
+    transparent
+  );
+  content: "";
+  pointer-events: none;
 }
 
 .site-header__inner {
@@ -136,19 +210,28 @@ html {
 }
 
 .site-brand__mark {
-  background: var(--brand);
-  color: var(--paper);
-  box-shadow: 0 2px 5px rgb(18 61 50 / 18%);
+  background:
+    radial-gradient(140% 120% at 22% 0%, rgb(255 255 255 / 26%), rgb(255 255 255 / 0%) 58%),
+    linear-gradient(160deg, #1d5747, var(--brand) 62%, #0a2821);
+  color: #f4f0e2;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 34%),
+    inset 0 -2px 5px rgb(0 0 0 / 26%),
+    0 2px 5px rgb(18 61 50 / 26%);
 }
 
 .site-nav {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  grid-column: 1 / -1;
   min-width: 0;
-  gap: 8px;
+  gap: 4px;
   overflow: visible;
-  padding: 2px 1px 5px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: rgb(255 254 250 / 62%);
+  box-shadow: var(--raise), var(--lift-1);
   white-space: normal;
 }
 
@@ -158,17 +241,25 @@ html {
 
 .site-nav__link {
   flex: 0 0 auto;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   padding: 8px 11px;
   color: var(--muted);
   text-decoration: none;
-  transition: background-color 140ms ease-out, color 140ms ease-out;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 
 .site-nav__link:hover,
 .site-nav__link:focus-visible {
-  background: var(--tint);
+  background: var(--surface);
   color: var(--brand);
+  box-shadow: var(--lift-1), inset 0 1px 0 var(--rim);
+}
+
+.site-nav__link:active {
+  box-shadow: var(--press);
 }
 
 .site-footer {
@@ -176,27 +267,48 @@ html {
   color: var(--muted);
 }
 
+/* --------------------------------------------------------------------------
+   Actions
+   -------------------------------------------------------------------------- */
+
 .button-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 46px;
   border: 1px solid var(--brand);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   padding: 11px 18px;
-  background: var(--brand);
+  background:
+    radial-gradient(120% 130% at 20% 0%, rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 62%),
+    linear-gradient(180deg, #1a5748, var(--brand) 58%, #0c2e25);
   color: white;
   font-size: 0.9375rem;
   font-weight: 650;
   text-decoration: none;
-  box-shadow: 0 5px 12px rgb(18 61 50 / 14%);
-  transition: background-color 140ms ease-out, box-shadow 140ms ease-out, transform 140ms ease-out;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 26%),
+    inset 0 -3px 6px rgb(0 0 0 / 22%),
+    0 5px 12px rgb(18 61 50 / 20%);
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .button-primary:hover {
-  background: #0e342b;
-  box-shadow: 0 7px 14px rgb(18 61 50 / 18%);
-  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    inset 0 -3px 6px rgb(0 0 0 / 22%),
+    0 8px 18px rgb(18 61 50 / 26%);
+  transform: translateY(-2px);
+}
+
+.button-primary:active {
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / 34%),
+    inset 0 -1px 0 rgb(255 255 255 / 12%);
+  transform: translateY(0);
 }
 
 .button-secondary {
@@ -205,18 +317,31 @@ html {
   justify-content: center;
   min-height: 42px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--r-md);
   padding: 9px 14px;
+  background: linear-gradient(180deg, var(--surface), var(--clay-light));
   color: var(--brand);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  box-shadow: var(--raise), var(--lift-1);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .button-secondary:hover {
   border-color: var(--brand);
-  background: var(--tint);
+  background: linear-gradient(180deg, var(--surface), var(--tint));
+  box-shadow: var(--raise), var(--lift-2);
+  transform: translateY(-1px);
+}
+
+.button-secondary:active {
+  box-shadow: var(--press);
+  transform: translateY(0);
 }
 
 .button-danger {
@@ -225,25 +350,44 @@ html {
   justify-content: center;
   min-height: 46px;
   border: 1px solid var(--danger);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   padding: 11px 18px;
-  background: var(--danger);
+  background:
+    radial-gradient(120% 130% at 20% 0%, rgb(255 255 255 / 18%), rgb(255 255 255 / 0%) 62%),
+    linear-gradient(180deg, #ad3d32, var(--danger) 60%, #832a21);
   color: white;
   font-size: 0.9375rem;
   font-weight: 650;
-  box-shadow: 0 5px 12px rgb(68 20 17 / 14%);
-  transition: background-color 140ms ease-out, box-shadow 140ms ease-out, transform 140ms ease-out;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 24%),
+    inset 0 -3px 6px rgb(0 0 0 / 24%),
+    0 5px 12px rgb(68 20 17 / 18%);
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .button-danger:hover:not(:disabled) {
-  background: #7f291f;
-  box-shadow: 0 7px 14px rgb(68 20 17 / 18%);
-  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    inset 0 -3px 6px rgb(0 0 0 / 24%),
+    0 8px 18px rgb(68 20 17 / 24%);
+  transform: translateY(-2px);
 }
+
+.button-danger:active:not(:disabled) {
+  box-shadow: inset 0 3px 8px rgb(0 0 0 / 32%);
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Home — a paper sheet with a green working board and a clay index pad
+   -------------------------------------------------------------------------- */
 
 .home-page {
   min-height: 60vh;
-  background: var(--page);
+  background: transparent;
 }
 
 .home-shell {
@@ -253,15 +397,21 @@ html {
 }
 
 .home-hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
   align-items: stretch;
   gap: 0;
   margin-top: clamp(20px, 3vw, 36px);
   border: 1px solid var(--line-strong);
+  border-radius: var(--r-xl);
   padding: 0;
   background: var(--paper);
-  box-shadow: 0 14px 32px rgb(18 61 50 / 10%);
+  box-shadow:
+    0 0 0 6px rgb(251 248 239 / 55%),
+    0 0 0 7px var(--line),
+    var(--lift-4);
+  overflow: hidden;
 }
 
 .home-hero__copy {
@@ -271,8 +421,16 @@ html {
   grid-column: auto;
   min-width: 0;
   padding: clamp(28px, 4.5vw, 60px);
-  background: var(--brand);
+  background:
+    radial-gradient(130% 90% at 0% 0%, rgb(255 255 255 / 11%), rgb(255 255 255 / 0%) 56%),
+    radial-gradient(120% 120% at 100% 104%, rgb(0 0 0 / 20%), rgb(0 0 0 / 0%) 62%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 3.5%) 0 2px, rgb(0 0 0 / 3.5%) 2px 4px),
+    linear-gradient(160deg, #175647, var(--brand) 58%, #0b2b23);
   color: white;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    inset -1px 0 0 rgb(181 170 136 / 45%),
+    inset 0 0 70px rgb(0 0 0 / 22%);
 }
 
 .home-hero__copy h1 {
@@ -284,12 +442,13 @@ html {
   letter-spacing: -0.035em;
   line-height: 1.04;
   text-wrap: balance;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 22%);
 }
 
 .home-hero__lead {
   max-width: 48ch;
   margin: 20px 0 0;
-  color: #e2ebe3;
+  color: #e4ece4;
   font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
   line-height: 1.7;
   text-wrap: pretty;
@@ -304,45 +463,70 @@ html {
 }
 
 .home-hero__copy .button-primary {
-  border-color: var(--paper);
-  background: var(--paper);
+  border-color: rgb(255 255 255 / 70%);
+  background:
+    radial-gradient(120% 130% at 20% 0%, rgb(255 255 255 / 90%), rgb(255 255 255 / 0%) 62%),
+    linear-gradient(180deg, #fffdf6, var(--paper) 58%, #eae2cd);
   color: var(--brand);
-  box-shadow: 0 5px 12px rgb(0 0 0 / 14%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -3px 6px rgb(181 170 136 / 30%),
+    0 6px 14px rgb(0 0 0 / 24%);
 }
 
 .home-hero__copy .button-primary:hover {
-  background: #f0e8d2;
-  box-shadow: 0 7px 14px rgb(0 0 0 / 18%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -3px 6px rgb(181 170 136 / 30%),
+    0 9px 20px rgb(0 0 0 / 30%);
 }
 
+.home-hero__copy .button-primary:active {
+  box-shadow: inset 0 3px 8px rgb(181 170 136 / 55%);
+  transform: translateY(0);
+}
+
+/* Brutalist plate: the one hard, offset edge on the page. */
 .button-home-learning {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  border: 1px solid #d9c27f;
+  border: 2px solid #1b2a22;
+  border-radius: 0;
   padding: 10px 16px;
-  background: #d9c27f;
-  color: #24372d;
+  background: var(--gold);
+  color: #1b2a22;
   font-size: 0.9375rem;
-  font-weight: 650;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  box-shadow: 5px 5px 0 rgb(7 21 15 / 70%);
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .button-home-learning:hover {
-  border-color: #e8d69e;
-  background: #e8d69e;
+  background: var(--gold-hover);
+  box-shadow: 7px 7px 0 rgb(7 21 15 / 70%);
+  transform: translate(-2px, -2px);
+}
+
+.button-home-learning:active {
+  box-shadow: 0 0 0 rgb(7 21 15 / 70%);
+  transform: translate(3px, 3px);
 }
 
 .home-hero__copy :focus-visible,
 .home-learning__action :focus-visible {
-  outline-color: #e8d69e;
+  outline-color: var(--gold-hover);
 }
 
 .home-hero__note {
   margin: 16px 0 0;
-  color: #e2ebe3;
+  color: #e4ece4;
   font-size: 0.9375rem;
   font-weight: 600;
 }
@@ -350,25 +534,48 @@ html {
 .home-hero__facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
   width: 100%;
   margin: auto 0 0;
   padding: 24px 0 0;
-  color: #e2ebe3;
+  color: #e4ece4;
   font-size: 0.875rem;
   list-style: none;
 }
 
 .home-hero__facts li {
-  border-top: 1px solid rgb(226 235 227 / 40%);
-  padding-top: 10px;
+  border: 0;
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  background: rgb(255 255 255 / 6%);
+  box-shadow:
+    inset 0 2px 6px rgb(3 16 12 / 60%),
+    inset 0 1px 0 rgb(255 255 255 / 9%),
+    0 1px 0 rgb(255 255 255 / 8%);
 }
 
 .home-hero__index {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   border-left: 1px solid var(--line-strong);
   padding: clamp(24px, 3vw, 38px);
-  background: var(--paper);
+  background:
+    radial-gradient(110% 80% at 104% -6%, var(--clay-light), rgb(250 246 236 / 0%) 72%),
+    linear-gradient(180deg, #fdfaf1, var(--clay) 86%);
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 0 -22px 34px rgb(181 170 136 / 20%);
+}
+
+.home-hero__index::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--line-strong), rgb(181 170 136 / 0%) 78%);
+  content: "";
+  pointer-events: none;
 }
 
 .home-hero__index-head {
@@ -404,23 +611,48 @@ html {
 }
 
 .home-surah-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   margin: 18px 0 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-strong);
   padding: 0;
   list-style: none;
 }
 
+.home-surah-list > li {
+  display: flex;
+  flex: 1 1 auto;
+}
+
 .home-surah-link {
   display: grid;
+  flex: 1 1 auto;
   grid-template-columns: 2rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  min-height: 58px;
-  border-top: 0;
+  min-height: 62px;
+  border: 0;
   border-bottom: 1px solid var(--line);
-  padding: 8px 2px;
+  border-radius: var(--r-sm);
+  padding: 8px 8px;
   color: var(--ink);
   text-decoration: none;
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.home-surah-link:hover {
+  background: var(--surface);
+  box-shadow: var(--raise), var(--lift-2);
+  transform: translateX(3px);
+}
+
+.home-surah-link:active {
+  box-shadow: var(--press);
+  transform: translateX(1px);
 }
 
 .home-surah-link:hover .home-surah-name {
@@ -430,16 +662,20 @@ html {
 }
 
 .home-surah-number {
-  display: block;
-  width: auto;
-  height: auto;
-  place-items: initial;
-  border-radius: 0;
-  background: transparent;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #fffdf5, var(--clay-deep));
   color: var(--accent);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 0 -1px 2px rgb(181 170 136 / 40%),
+    0 1px 3px rgb(18 61 50 / 14%);
 }
 
 .home-surah-name {
@@ -480,26 +716,51 @@ html {
   text-wrap: pretty;
 }
 
+/* Bento grid: one padded tile per job, unequal spans on purpose. */
 .home-explore {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
   margin-top: 22px;
+}
+
+.home-explore > * {
+  min-width: 0;
 }
 
 .home-explore__juz {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  grid-column: auto;
-  width: min(100%, 38rem);
-  min-height: 190px;
+  grid-column: span 4;
+  width: auto;
+  min-height: 208px;
   border: 1px solid var(--line-strong);
-  padding: clamp(22px, 3vw, 30px);
-  background: var(--tint);
+  border-radius: var(--r-xl);
+  padding: clamp(22px, 3vw, 32px);
+  background:
+    radial-gradient(120% 100% at 0% 0%, var(--clay-light), rgb(250 246 236 / 0%) 62%),
+    linear-gradient(160deg, var(--tint), #dde7de);
+  box-shadow: var(--lift-3), inset 0 1px 0 var(--rim), inset 0 -3px 6px rgb(181 170 136 / 26%);
+}
+
+.home-explore__index {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  grid-column: span 2;
+  min-height: 208px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  padding: clamp(22px, 3vw, 32px);
+  background:
+    radial-gradient(120% 100% at 100% 0%, var(--clay-light), rgb(250 246 236 / 0%) 62%),
+    linear-gradient(180deg, #fdfaf1, var(--clay) 92%);
+  box-shadow: var(--lift-3), inset 0 1px 0 var(--rim), inset 0 -3px 6px rgb(181 170 136 / 26%);
 }
 
 .home-explore__juz h3,
+.home-explore__index h3,
 .home-meaning__row h3 {
   margin: 0;
   color: var(--brand);
@@ -508,19 +769,22 @@ html {
   letter-spacing: -0.01em;
 }
 
-.home-explore__juz p {
+.home-explore__juz p,
+.home-explore__index p {
   max-width: 48ch;
   margin: 10px 0 0;
   color: var(--muted);
   line-height: 1.65;
 }
 
-.home-explore__juz .home-text-link {
+.home-explore__juz .home-text-link,
+.home-explore__index .home-text-link {
   margin-top: auto;
   padding-top: 14px;
 }
 
 .home-explore__recitation {
+  grid-column: span 6;
   min-width: 0;
 }
 
@@ -575,10 +839,13 @@ html {
   align-items: flex-start;
   grid-column: auto;
   border: 1px solid var(--brand);
-  border-radius: 0;
+  border-radius: var(--r-xl);
   padding: clamp(22px, 3vw, 30px);
-  background: var(--brand);
+  background:
+    radial-gradient(130% 90% at 0% 0%, rgb(255 255 255 / 10%), rgb(255 255 255 / 0%) 58%),
+    linear-gradient(160deg, #175647, var(--brand) 60%, #0b2b23);
   color: white;
+  box-shadow: var(--lift-3), inset 0 1px 0 rgb(255 255 255 / 14%);
 }
 
 .home-learning__action h3 {
@@ -590,7 +857,7 @@ html {
 
 .home-learning__action p {
   margin: 10px 0 20px;
-  color: #e2ebe3;
+  color: #e4ece4;
   line-height: 1.65;
 }
 
@@ -647,13 +914,17 @@ html {
 .home-principles__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 16px;
   margin-top: 24px;
 }
 
 .home-principles__grid article {
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--lift-2), inset 0 1px 0 var(--rim);
 }
 
 .home-principles__grid h3 {
@@ -670,6 +941,10 @@ html {
   font-size: 0.875rem;
   line-height: 1.7;
 }
+
+/* --------------------------------------------------------------------------
+   Index pages
+   -------------------------------------------------------------------------- */
 
 .quran-index__intro {
   padding: 46px 0 40px;
@@ -704,11 +979,19 @@ html {
   min-width: 0;
   min-height: 46px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--r-md);
   padding: 10px 14px;
   background: var(--surface);
   color: var(--ink);
   font-size: 0.9375rem;
+  box-shadow: var(--press);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.reader-search__input:focus {
+  border-color: var(--brand);
 }
 
 .reader-search__submit {
@@ -755,14 +1038,25 @@ html {
   align-items: center;
   gap: 14px;
   border-bottom: 1px solid var(--line);
+  border-radius: var(--r-sm);
   padding: 11px 10px;
   color: var(--ink);
   text-decoration: none;
-  transition: background-color 140ms ease-out;
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .surah-link:hover {
   background: var(--paper);
+  box-shadow: var(--raise), var(--lift-1);
+  transform: translateX(2px);
+}
+
+.surah-link:active {
+  box-shadow: var(--press);
+  transform: translateX(0);
 }
 
 .surah-link__number {
@@ -771,9 +1065,16 @@ html {
   height: 34px;
   flex: 0 0 auto;
   place-items: center;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #fffdf5, var(--clay-deep));
   color: var(--accent);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 0 -1px 2px rgb(181 170 136 / 40%),
+    0 1px 3px rgb(18 61 50 / 12%);
 }
 
 .surah-link__name {
@@ -820,28 +1121,65 @@ html {
   font-weight: 700;
 }
 
+/* Juz atlas: every tenth division becomes a wide chapter tile. */
 .juz-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  border-top: 1px solid var(--line-strong);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  border-top: 0;
+}
+
+.juz-grid > li {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.juz-grid > li:nth-child(10n + 1) {
+  grid-column: span 6;
 }
 
 .juz-link {
   display: flex;
   min-width: 0;
-  min-height: 112px;
+  min-height: 132px;
+  height: 100%;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
-  border-bottom: 1px solid var(--line);
-  padding: 18px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  background: linear-gradient(180deg, var(--surface), var(--paper) 88%);
   color: var(--ink);
   text-decoration: none;
-  transition: background-color 140ms ease-out;
+  box-shadow: var(--lift-2), inset 0 1px 0 var(--rim);
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
 
 .juz-link:hover {
-  background: var(--paper);
+  border-color: var(--line-strong);
+  box-shadow: var(--lift-3), inset 0 1px 0 var(--rim);
+  transform: translateY(-2px);
+}
+
+.juz-link:active {
+  box-shadow: var(--press);
+  transform: translateY(0);
+}
+
+.juz-grid > li:nth-child(10n + 1) .juz-link {
+  min-height: 118px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background:
+    radial-gradient(110% 120% at 0% 0%, var(--clay-light), rgb(250 246 236 / 0%) 58%),
+    linear-gradient(120deg, var(--tint), #dde7de);
 }
 
 .juz-link__title {
@@ -851,11 +1189,19 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
+.juz-grid > li:nth-child(10n + 1) .juz-link__title {
+  font-size: 1.375rem;
+}
+
 .juz-link__range {
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.65;
 }
+
+/* --------------------------------------------------------------------------
+   Notes and disclosures — a paper note with a gold spine
+   -------------------------------------------------------------------------- */
 
 .source-note {
   border-color: var(--line-strong);
@@ -868,9 +1214,54 @@ html {
 }
 
 .future-release-note {
-  border-color: var(--line-strong);
-  background: var(--tint);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--raise), var(--lift-1);
 }
+
+/* --------------------------------------------------------------------------
+   Shared page panels and carved fields
+
+   Account, sign-in, bookmarks, contact and settings pages use these instead
+   of a flat white card, so every page reads from the same material set.
+   -------------------------------------------------------------------------- */
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--raise), var(--lift-2);
+}
+
+.panel-tight {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--raise), var(--lift-1);
+}
+
+.field,
+main input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+main select,
+main textarea {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+  box-shadow: var(--press);
+}
+
+.field:focus-visible,
+main input:focus-visible,
+main select:focus-visible,
+main textarea:focus-visible {
+  border-color: var(--brand);
+}
+
+/* --------------------------------------------------------------------------
+   Reader — spatial planes: page, card, floating control bar
+   -------------------------------------------------------------------------- */
 
 .surah-reader {
   width: 100%;
@@ -915,9 +1306,13 @@ html {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 8px 16px;
+  background: rgb(255 254 250 / 72%);
+  box-shadow: var(--raise), var(--lift-1);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
 }
 
 .surah-navigation--bottom {
@@ -939,6 +1334,10 @@ html {
 
 .surah-navigation__link:hover {
   text-decoration: underline;
+}
+
+.surah-navigation__link:active {
+  color: var(--accent);
 }
 
 .reader-content--continuous {
@@ -971,9 +1370,10 @@ html {
 .personal-actions {
   margin-top: 18px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--surface), var(--paper));
   padding: 16px;
+  box-shadow: var(--raise), var(--lift-1);
 }
 
 .personal-actions__label {
@@ -986,25 +1386,38 @@ html {
 .personal-actions__button {
   min-height: 40px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--r-md);
   padding: 8px 13px;
+  background: linear-gradient(180deg, var(--surface), var(--clay-light));
   color: var(--brand);
   font-size: 0.875rem;
   font-weight: 600;
-  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  box-shadow: var(--raise), var(--lift-1);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .personal-actions__button:hover:not(:disabled) {
   border-color: var(--brand);
-  background: var(--tint);
+  background: linear-gradient(180deg, var(--surface), var(--tint));
+  transform: translateY(-1px);
+}
+
+.personal-actions__button:active:not(:disabled) {
+  box-shadow: var(--press);
+  transform: translateY(0);
 }
 
 .personal-actions__prompt,
 .preference-prompt {
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--tint);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--clay-light), var(--clay));
   padding: 16px;
+  box-shadow: var(--raise), var(--lift-2);
 }
 
 .reader-settings > h1 {
@@ -1018,6 +1431,8 @@ html {
 
 .reader-settings__fieldset {
   border-color: var(--line-strong);
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--raise), var(--lift-1);
 }
 
 .reader-settings__fieldset legend {
@@ -1025,14 +1440,24 @@ html {
 }
 
 .reader-settings__option {
-  border-color: var(--line);
-  background: var(--surface);
-  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--surface), var(--clay-light));
+  box-shadow: var(--raise), var(--lift-1);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.reader-settings__option:hover {
+  box-shadow: var(--raise), var(--lift-2);
 }
 
 .reader-settings__option:has(input:checked) {
   border-color: var(--brand);
-  background: var(--tint);
+  background: linear-gradient(180deg, #f4f8f4, var(--tint));
+  box-shadow: var(--press), inset 0 0 0 1px rgb(18 61 50 / 22%);
 }
 
 .search-results-section {
@@ -1057,9 +1482,12 @@ html {
 }
 
 .search-result {
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--r-md);
   padding: 14px 16px;
-  background: var(--paper);
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--raise), var(--lift-1);
 }
 
 .search-result .arabic {
@@ -1069,29 +1497,33 @@ html {
 
 .search-empty {
   margin-top: 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
   padding: 18px;
-  background: var(--paper);
+  background: linear-gradient(180deg, var(--paper), var(--clay-light));
   color: var(--muted);
   font-size: 0.9375rem;
+  box-shadow: var(--press);
 }
 
 .audio-player {
   border: 1px solid var(--line-strong);
-  border-radius: 14px;
+  border-radius: var(--r-xl);
   padding: clamp(16px, 2.5vw, 24px);
-  background: var(--paper);
-  box-shadow: 0 3px 10px rgb(28 54 68 / 8%);
+  background:
+    radial-gradient(120% 90% at 0% 0%, var(--clay-light), rgb(250 246 236 / 0%) 62%),
+    linear-gradient(180deg, #f7f2e5, var(--clay) 74%, var(--clay-deep));
+  box-shadow: var(--lift-3), inset 0 1px 0 var(--rim), inset 0 -3px 6px rgb(181 170 136 / 32%);
 }
 
 .audio-unavailable {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   padding: 14px 16px;
   background: var(--tint);
   color: var(--muted);
   font-size: 0.875rem;
+  box-shadow: var(--press);
 }
 
 .audio-player__heading {
@@ -1123,48 +1555,52 @@ html {
   overflow: hidden;
   border: 0;
   border-radius: 999px;
-  background: var(--line);
+  background: var(--clay-deep);
   color: var(--accent);
+  box-shadow: var(--press);
 }
 
 .audio-player__position progress::-webkit-progress-bar {
   border-radius: 999px;
-  background: var(--line);
+  background: var(--clay-deep);
+  box-shadow: inset 0 1px 3px rgb(18 61 50 / 18%);
 }
 
 .audio-player__position progress::-webkit-progress-value {
   border-radius: 999px;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--gold));
 }
 
 .audio-player__position progress::-moz-progress-bar {
   border-radius: 999px;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--gold));
 }
 
 .audio-player select {
   min-height: 44px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--r-md);
   background: var(--surface);
   color: var(--ink);
+  box-shadow: var(--press);
 }
 
 .audio-player button {
   min-height: 42px;
   border-color: var(--line-strong);
-  border-radius: 9px;
-  background: var(--surface);
-  box-shadow: 0 2px 0 rgb(28 54 68 / 12%);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--surface), var(--clay-light));
+  box-shadow: var(--raise), var(--lift-1);
 }
 
 .audio-player button:hover:not(:disabled) {
   border-color: var(--brand);
-  background: var(--tint);
+  background: linear-gradient(180deg, var(--surface), var(--tint));
 }
 
 .audio-player button:active:not(:disabled) {
-  box-shadow: inset 0 1px 3px rgb(28 54 68 / 14%);
+  box-shadow: var(--press);
+  transform: translateY(1px);
 }
 
 .audio-player audio {
@@ -1174,9 +1610,10 @@ html {
 .study-aid {
   margin-top: 18px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--tint);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--clay-light), var(--tint));
   padding: 14px 16px;
+  box-shadow: var(--raise);
 }
 
 .study-aid__toggle {
@@ -1195,8 +1632,10 @@ html {
 
 .source-collection,
 .rights-disclosure {
-  border-color: var(--line);
-  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--raise), var(--lift-1);
 }
 
 .source-collection summary,
@@ -1207,43 +1646,60 @@ html {
 .reader-select {
   min-height: 42px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--r-md);
   background: var(--surface);
   color: var(--ink);
+  box-shadow: var(--press);
 }
 
 .reader-tools-link {
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--r-md);
   background: var(--paper);
   color: var(--brand);
   text-decoration: none;
 }
 
+/* Mushaf: a bound sheet, with a spine shade on the binding side. */
 .mushaf-page {
   width: 100%;
   max-width: 48rem;
   margin-right: auto;
   margin-left: auto;
   border: 1px solid var(--line-strong);
-  border-radius: 14px;
+  border-radius: var(--r-lg);
   padding: clamp(20px, 4vw, 40px);
-  border-color: var(--line-strong);
-  background: var(--paper);
-  box-shadow: 0 4px 14px rgb(28 54 68 / 8%);
+  background:
+    linear-gradient(90deg, rgb(181 170 136 / 26%), rgb(255 255 255 / 0%) 5%, rgb(255 255 255 / 0%) 95%, rgb(181 170 136 / 18%)),
+    linear-gradient(180deg, #fffdf6, var(--paper));
+  box-shadow: var(--lift-3), inset 0 0 0 1px var(--rim);
 }
 
 .ayah-card {
   scroll-margin-top: 120px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #ffffff, var(--surface) 62%, #fdfcf6);
   padding: clamp(18px, 3vw, 28px);
+  box-shadow: var(--lift-2), inset 0 1px 0 var(--rim);
+  transition:
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.ayah-card:hover {
+  box-shadow: var(--lift-3), inset 0 1px 0 var(--rim);
+  transform: translateY(-2px);
 }
 
 .ayah-card[data-selected="true"]:not(.ayah-card--mushaf) {
   border-color: var(--accent);
-  background: var(--paper);
+  background: linear-gradient(180deg, #fffdf6, var(--paper));
+  box-shadow:
+    var(--lift-4),
+    0 0 0 3px var(--glow),
+    inset 0 1px 0 var(--rim);
 }
 
 .ayah-card--mushaf {
@@ -1253,16 +1709,27 @@ html {
   background: transparent;
   padding-right: 0;
   padding-left: 0;
+  box-shadow: none;
+}
+
+.ayah-card--mushaf:hover {
+  box-shadow: none;
+  transform: none;
 }
 
 .ayah-card--mushaf[data-selected="true"] {
   border-bottom-color: var(--accent);
+  box-shadow: none;
 }
 
 .ayah-number {
-  background: var(--tint);
+  background: linear-gradient(180deg, #fffdf5, var(--clay-deep));
   color: var(--brand);
   font-variant-numeric: tabular-nums;
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 0 -1px 2px rgb(181 170 136 / 40%),
+    0 1px 3px rgb(18 61 50 / 12%);
 }
 
 @media (min-width: 768px) {
@@ -1277,15 +1744,11 @@ html {
     justify-content: flex-end;
     gap: 4px;
     margin-left: auto;
-    padding: 0;
+    border-radius: var(--r-pill);
+    padding: 4px;
   }
 
   .surah-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 28px;
-  }
-
-  .juz-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 28px;
   }
@@ -1295,17 +1758,19 @@ html {
   .surah-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  .juz-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 900px) {
   .home-hero,
-  .home-explore,
   .home-learning__body {
     grid-template-columns: 1fr;
+  }
+
+  .home-hero {
+    box-shadow:
+      0 0 0 5px rgb(251 248 239 / 50%),
+      0 0 0 6px var(--line),
+      var(--lift-3);
   }
 
   .home-hero__index {
@@ -1313,14 +1778,37 @@ html {
     border-left: 0;
   }
 
+  .home-explore > * {
+    grid-column: span 6;
+  }
+
   .home-principles__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .juz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .juz-grid > li,
+  .juz-grid > li:nth-child(10n + 1) {
+    grid-column: span 1;
+  }
+
+  .juz-grid > li:nth-child(10n + 1) .juz-link {
+    min-height: 132px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
 @media (max-width: 640px) {
   .home-shell {
     padding: 0 1.25rem 3rem;
+  }
+
+  .home-hero {
+    border-radius: var(--r-lg);
   }
 
   .home-hero__copy {
@@ -1333,13 +1821,18 @@ html {
 
   .home-hero__facts {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 8px;
     margin-top: 24px;
     padding-top: 0;
   }
 
   .home-hero__facts li {
-    padding: 8px 0;
+    padding: 8px 10px;
+  }
+
+  .home-explore__juz,
+  .home-explore__index {
+    min-height: 172px;
   }
 
   .home-meaning__row {
@@ -1349,13 +1842,26 @@ html {
 
   .home-principles__grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 14px;
+  }
+
+  .surah-navigation {
+    border-radius: var(--r-lg);
+    padding: 8px 10px;
+  }
+
+  .juz-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-@supports not (backdrop-filter: blur(1px)) {
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header {
-    background: var(--page);
+    background: var(--paper);
+  }
+
+  .surah-navigation {
+    background: var(--surface);
   }
 }
 
@@ -1375,5 +1881,25 @@ html {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .home-surah-link:hover,
+  .surah-link:hover,
+  .juz-link:hover,
+  .ayah-card:hover,
+  .button-primary:hover,
+  .button-secondary:hover,
+  .button-danger:hover:not(:disabled),
+  .button-home-learning:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .button-primary,
+  .button-secondary,
+  .button-danger,
+  .button-home-learning {
+    border: 1px solid ButtonText;
   }
 }

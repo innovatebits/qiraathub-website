@@ -34,7 +34,7 @@ const errorMessages: Record<string, string> = {
   otp: "The verification code is invalid or expired. Request a new code and try again.",
 };
 
-const fieldClass = "mt-1 block w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5 text-sm";
+const fieldClass = "mt-1 block w-full field px-3 py-2.5 text-sm";
 const buttonClass = "button-primary";
 
 export default async function SignInPage({
@@ -62,11 +62,11 @@ export default async function SignInPage({
       </section>
 
       {errorMessage ? <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900" role="alert">{errorMessage}</p> : null}
-      {params.notice === "signed-out" ? <p className="mt-6 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">You have been signed out.</p> : null}
-      {params.notice === "account-deleted" ? <p className="mt-6 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">Your account and personal data have been deleted.</p> : null}
-      {params.notice === "check-email" ? <p className="mt-6 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">Check your email to confirm your account, then return here to sign in.</p> : null}
+      {params.notice === "signed-out" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">You have been signed out.</p> : null}
+      {params.notice === "account-deleted" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">Your account and personal data have been deleted.</p> : null}
+      {params.notice === "check-email" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">Check your email to confirm your account, then return here to sign in.</p> : null}
       {params.notice === "otp-sent" ? (
-        <section className="mt-6 rounded-xl border border-[var(--line)] bg-white p-5">
+        <section className="mt-6 panel-tight p-5">
           <p className="text-sm" role="status">A verification code has been sent. Enter it below.</p>
           <form action={verifyEmailOtpAction} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
             <label className="text-xs font-medium">Email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
@@ -75,8 +75,8 @@ export default async function SignInPage({
           </form>
         </section>
       ) : null}
-      {params.notice === "magic-link-sent" ? <p className="mt-6 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">Check your email for a sign-in link. Open it in this browser to finish signing in.</p> : null}
-      {params.notice === "password-reset-sent" ? <p className="mt-6 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">If an account exists for that address, a password reset email has been sent.</p> : null}
+      {params.notice === "magic-link-sent" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">Check your email for a sign-in link. Open it in this browser to finish signing in.</p> : null}
+      {params.notice === "password-reset-sent" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">If an account exists for that address, a password reset email has been sent.</p> : null}
 
       {!configured ? (
         <p className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
@@ -85,7 +85,7 @@ export default async function SignInPage({
       ) : (
         <div className="mt-8 space-y-6">
           {providers.length ? (
-            <section className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
+            <section className="panel p-5 sm:p-7">
               <h2 className="text-lg font-semibold text-[var(--green)]">Continue with a provider</h2>
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 {providers.map(({ id, name }) => (
@@ -99,7 +99,7 @@ export default async function SignInPage({
           ) : null}
 
           {emailPasswordEnabled ? (
-            <section className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
+            <section className="panel p-5 sm:p-7">
               <h2 className="text-lg font-semibold text-[var(--green)]">Email and password</h2>
               <form action={signInWithPasswordAction} className="mt-4 grid gap-3 sm:grid-cols-2">
                 <label className="text-xs font-medium">Email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
@@ -123,7 +123,7 @@ export default async function SignInPage({
           ) : null}
 
           {otpEnabled ? (
-            <section className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
+            <section className="panel p-5 sm:p-7">
               <h2 className="text-lg font-semibold text-[var(--green)]">Email one-time code</h2>
               <form action={sendEmailOtpAction} className="mt-4 flex flex-wrap gap-3">
                 <label className="min-w-0 flex-1 text-xs font-medium">Email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
@@ -133,7 +133,7 @@ export default async function SignInPage({
           ) : null}
 
           {magicLinkEnabled ? (
-            <section className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
+            <section className="panel p-5 sm:p-7">
               <h2 className="text-lg font-semibold text-[var(--green)]">Email magic link</h2>
               <form action={sendMagicLinkAction} className="mt-4 flex flex-wrap gap-3">
                 <label className="min-w-0 flex-1 text-xs font-medium">Email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
@@ -143,7 +143,7 @@ export default async function SignInPage({
           ) : null}
 
           {!providers.length && !emailPasswordEnabled && !otpEnabled && !magicLinkEnabled ? (
-            <p className="rounded-xl border border-[var(--line)] bg-white p-5 text-sm" role="status">All sign-in methods are disabled. Quran reading remains available without an account.</p>
+            <p className="panel-tight p-5 text-sm" role="status">All sign-in methods are disabled. Quran reading remains available without an account.</p>
           ) : null}
         </div>
       )}

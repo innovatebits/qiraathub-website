@@ -39,7 +39,10 @@ enabled = true
 site_url = "http://localhost:3300"
 additional_redirect_urls = ["http://127.0.0.1:3300", "http://localhost:3300/**", "http://127.0.0.1:3300/**"]
 [auth.email]
-enable_signup = true
+# `enabled` replaces the deprecated `enable_signup`, which CLI v4 removes. It controls both
+# email sign-in and sign-up, so `true` keeps today's behaviour. This project has no
+# "no new sign-ups" mode; do not add `[auth] enable_signup` without a reviewed decision.
+enabled = true
 enable_confirmations = true
 otp_length = 6
 otp_expiry = 3600

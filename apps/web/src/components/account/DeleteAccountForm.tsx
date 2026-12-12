@@ -45,7 +45,7 @@ export function DeleteAccountForm({ ownerId }: Readonly<{ ownerId: string }>) {
         Type {DELETE_CONFIRMATION_WORD} to confirm
         <input
           autoComplete="off"
-          className="mt-2 w-full max-w-xs rounded-xl border border-[var(--line)] bg-white px-3 py-2.5"
+          className="mt-2 w-full max-w-xs field px-3 py-2.5"
           id="delete-confirmation"
           name="confirmation"
           required

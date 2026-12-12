@@ -6,19 +6,255 @@
     <meta name="theme-color" content="#123d32" />
     <title>Offline · Qiraat Hub</title>
     <style>
-      :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; background: #f7f6ef; color: #1d2c26; }
-      body { display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 24px; }
-      main { max-width: 34rem; }
-      p { color: #65756d; line-height: 1.7; }
-      a { color: #123d32; }
+      /*
+        Self-contained copy of the "Lamp Room" tokens from src/app/globals.css.
+        This file must work with no network and no Next.js stylesheet, so it
+        repeats the small part of the design system it needs.
+        The interface face is served from hashed build URLs, so an offline load
+        falls back to the next face in the stack.
+      */
+      :root {
+        color-scheme: light;
+        --page: #f5f2e8;
+        --paper: #fbf8ef;
+        --surface: #fffefa;
+        --ink: #23332c;
+        --muted: #53665b;
+        --brand: #123d32;
+        --accent: #81672f;
+        --line: #ded8c4;
+        --line-strong: #b5aa88;
+        --clay: #efe9d9;
+        --clay-deep: #e2dac3;
+        --clay-light: #faf6ec;
+        --gold: #d9c27f;
+        --rim: rgb(255 255 255 / 82%);
+        --lift-3: 0 14px 30px rgb(18 61 50 / 12%), 0 4px 10px rgb(18 61 50 / 6%);
+        --raise: inset 0 1px 0 var(--rim), inset 0 -2px 4px rgb(18 61 50 / 6%);
+        --press: inset 0 2px 5px rgb(18 61 50 / 14%), inset 0 1px 1px rgb(18 61 50 / 10%);
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --dur: 160ms;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(20px, 5vw, 48px);
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(1100px 520px at 8% -14%, rgb(255 255 255 / 90%), rgb(255 255 255 / 0%) 68%),
+          radial-gradient(820px 620px at 96% 0%, rgb(232 238 232 / 95%), rgb(232 238 232 / 0%) 62%),
+          linear-gradient(180deg, #f8f5ec 0%, var(--page) 40%, #f0ecdf 100%);
+        color: var(--ink);
+        font-family: "Barlow Semi Condensed", Arial, Helvetica, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .offline {
+        width: 100%;
+        max-width: 34rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 18px;
+        padding: clamp(24px, 5vw, 40px);
+        background: linear-gradient(180deg, var(--surface), var(--paper));
+        box-shadow: 0 0 0 6px rgb(251 248 239 / 55%), 0 0 0 7px var(--line), var(--lift-3), var(--raise);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 clamp(20px, 4vw, 28px);
+      }
+
+      .brand__mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        flex: 0 0 auto;
+        border-radius: 12px;
+        background:
+          radial-gradient(140% 120% at 22% 0%, rgb(255 255 255 / 26%), rgb(255 255 255 / 0%) 58%),
+          linear-gradient(160deg, #1d5747, var(--brand) 62%, #0a2821);
+        color: #f4f0e2;
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 34%),
+          inset 0 -2px 5px rgb(0 0 0 / 26%),
+          0 2px 5px rgb(18 61 50 / 26%);
+      }
+
+      .brand__name {
+        color: var(--brand);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .brand__state {
+        margin-left: auto;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        padding: 4px 10px;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 18ch;
+        color: var(--brand);
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+        text-wrap: pretty;
+      }
+
+      .note {
+        margin: 20px 0 0;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--gold);
+        border-radius: 12px;
+        padding: 14px 16px;
+        background: linear-gradient(180deg, var(--clay-light), var(--clay));
+        box-shadow: var(--press);
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 24px 0 0;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid var(--brand);
+        border-radius: 12px;
+        padding: 11px 18px;
+        background:
+          radial-gradient(120% 130% at 20% 0%, rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 62%),
+          linear-gradient(180deg, #1a5748, var(--brand) 58%, #0c2e25);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: inherit;
+        text-decoration: none;
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 26%),
+          inset 0 -3px 6px rgb(0 0 0 / 22%),
+          0 5px 12px rgb(18 61 50 / 20%);
+        transition:
+          box-shadow var(--dur) var(--ease),
+          transform var(--dur) var(--ease);
+      }
+
+      .button:hover {
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 30%),
+          inset 0 -3px 6px rgb(0 0 0 / 22%),
+          0 8px 18px rgb(18 61 50 / 26%);
+        transform: translateY(-2px);
+      }
+
+      .button:active {
+        box-shadow: inset 0 3px 8px rgb(0 0 0 / 34%), inset 0 -1px 0 rgb(255 255 255 / 12%);
+        transform: translateY(0);
+      }
+
+      .button--quiet {
+        border-color: var(--line-strong);
+        background: linear-gradient(180deg, var(--surface), var(--clay-light));
+        color: var(--brand);
+        box-shadow: var(--raise), 0 1px 2px rgb(18 61 50 / 8%);
+      }
+
+      .button--quiet:hover {
+        background: linear-gradient(180deg, var(--surface), #e8eee8);
+        box-shadow: var(--raise), 0 4px 10px rgb(18 61 50 / 12%);
+      }
+
+      .button--quiet:active {
+        box-shadow: var(--press);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .button {
+          transition-duration: 0.01ms;
+        }
+
+        .button:hover {
+          transform: none;
+        }
+      }
+
+      @media (forced-colors: active) {
+        .button,
+        .brand__mark {
+          border: 1px solid ButtonText;
+        }
+      }
     </style>
   </head>
   <body>
-    <main>
-      <p>Qiraat Hub · Offline</p>
+    <main class="offline">
+      <p class="brand">
+        <span aria-hidden="true" class="brand__mark">
+          <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24">
+            <path d="M4 6.5c2.8-.9 5.5-.5 8 1.1v11c-2.5-1.6-5.2-2-8-1.1v-11Z" stroke="currentColor" stroke-width="1.5" />
+            <path d="M20 6.5c-2.8-.9-5.5-.5-8 1.1v11c2.5-1.6 5.2-2 8-1.1v-11Z" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12 7.6v11" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <span class="brand__name">Qiraat Hub</span>
+        <span class="brand__state">Offline</span>
+      </p>
+
       <h1>You’re offline right now.</h1>
-      <p>Reconnect to continue. Only public static assets are cached by this app; private account responses are never stored in the shared service-worker cache.</p>
-      <a href="/">Try again</a>
+      <p>Reconnect to continue. The Quran reader needs a connection for a first visit, and any cached pages stay available.</p>
+
+      <p class="note">
+        Only public static assets are cached by this app. Private account responses are never stored in the shared
+        service-worker cache.
+      </p>
+
+      <p class="actions">
+        <a class="button" href="/">
+          Try again
+          <svg aria-hidden="true" width="16" height="16" fill="none" viewBox="0 0 20 20">
+            <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
+          </svg>
+        </a>
+        <a class="button button--quiet" href="/quran">Open the Quran</a>
+      </p>
     </main>
   </body>
 </html>

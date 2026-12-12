@@ -33,7 +33,7 @@ export default async function ResetPasswordPage({
       <p className="mt-3 text-sm leading-6 text-[var(--muted)]">Use at least 8 characters. This form is available after opening a valid password reset email.</p>
       {error ? <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900" role="alert">{error === "reset" ? "The password could not be updated. Request a new reset link." : "The password must be at least 8 characters."}</p> : null}
       <form action={updatePasswordAction} className="mt-6 space-y-4">
-        <label className="block text-sm font-medium">New password<input autoComplete="new-password" className="mt-2 block w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5" minLength={8} name="password" required type="password" /></label>
+        <label className="block text-sm font-medium">New password<input autoComplete="new-password" className="mt-2 block w-full field px-3 py-2.5" minLength={8} name="password" required type="password" /></label>
         <button className="button-primary" type="submit">Update password</button>
       </form>
     </main>

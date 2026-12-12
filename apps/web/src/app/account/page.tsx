@@ -51,13 +51,13 @@ export default async function AccountPage({
       <section className="mt-10">
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--green)]">Your account</h1>
         {errorMessage ? <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900" role="alert">{errorMessage}</p> : null}
-        {noticeMessage ? <p className="mt-4 rounded-xl border border-[var(--line)] bg-white p-4 text-sm" role="status">{noticeMessage}</p> : null}
+        {noticeMessage ? <p className="mt-4 panel-tight p-4 text-sm" role="status">{noticeMessage}</p> : null}
         {!personalData.configured ? (
           <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
             Account features are not available right now. Please try again later.
           </p>
         ) : !personalData.user ? (
-          <div className="mt-4 rounded-2xl border border-[var(--line)] bg-white/80 p-5">
+          <div className="mt-4 panel p-5">
             {signInAvailable ? (
               <>
                 <p className="text-sm leading-6 text-[var(--muted)]">
@@ -76,7 +76,7 @@ export default async function AccountPage({
           </div>
         ) : (
           <div className="mt-6 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--line)] bg-white/80 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 panel p-5">
               <p className="text-sm text-[var(--muted)]">
                 Signed in as{" "}
                 <span className="font-medium text-[var(--ink)]">
@@ -89,13 +89,13 @@ export default async function AccountPage({
             <SyncAttention ownerId={personalData.user.id} />
 
             {features.accountProfile ? (
-            <form action={updateProfileAction} className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
+            <form action={updateProfileAction} className="panel p-5 sm:p-7">
               <h2 className="text-lg font-semibold text-[var(--green)]">Profile preferences</h2>
               <label className="mt-4 block max-w-sm text-sm font-medium text-[var(--ink)]" htmlFor="preferred-language">
                 Preferred language
                 <input
                   autoComplete="language"
-                  className="mt-2 w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5"
+                  className="mt-2 w-full field px-3 py-2.5"
                   defaultValue={personalData.profile?.preferred_language ?? "en"}
                   id="preferred-language"
                   maxLength={35}
@@ -112,7 +112,7 @@ export default async function AccountPage({
 
             <section className="grid gap-6 md:grid-cols-2">
               {featureFlags.readingProgress ? (
-              <article className="rounded-2xl border border-[var(--line)] bg-white/80 p-5">
+              <article className="panel p-5">
                 <h2 className="text-lg font-semibold text-[var(--green)]">Reading progress</h2>
                 {personalData.progress && progressSurah ? (
                   <Link
@@ -127,7 +127,7 @@ export default async function AccountPage({
               </article>
               ) : null}
               {featureFlags.bookmarks || featureFlags.notes ? (
-              <article className="rounded-2xl border border-[var(--line)] bg-white/80 p-5">
+              <article className="panel p-5">
                 <h2 className="text-lg font-semibold text-[var(--green)]">Personal items</h2>
                 <p className="mt-3 text-sm text-[var(--muted)]">
                   {featureFlags.bookmarks ? `${personalData.bookmarks.length} bookmarks` : null}{featureFlags.bookmarks && featureFlags.notes ? " · " : null}{featureFlags.notes ? `${personalData.notes.length} recent notes` : null}
@@ -139,7 +139,7 @@ export default async function AccountPage({
               ) : null}
             </section>
 
-            <section aria-labelledby="your-data" className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 sm:p-7">
+            <section aria-labelledby="your-data" className="panel p-5 sm:p-7">
               <h2 className="text-lg font-semibold text-[var(--green)]" id="your-data">Your data</h2>
               <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
                 Download a copy of your account data as a JSON file or permanently delete your account.
@@ -164,7 +164,7 @@ export default async function AccountPage({
             </section>
 
             {featureFlags.notes && personalData.notes.length ? (
-              <section className="rounded-2xl border border-[var(--line)] bg-white/80 p-5">
+              <section className="panel p-5">
                 <h2 className="text-lg font-semibold text-[var(--green)]">Recent notes</h2>
                 <ul className="mt-4 space-y-3">
                   {personalData.notes.slice(0, 5).map((note) => (

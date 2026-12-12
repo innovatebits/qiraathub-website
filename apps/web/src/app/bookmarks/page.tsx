@@ -31,7 +31,7 @@ export default async function BookmarksPage() {
             Bookmarks and notes are not available right now. Please try again later.
           </p>
         ) : !personalData.user ? (
-          <div className="mt-4 rounded-2xl border border-[var(--line)] bg-white/80 p-5">
+          <div className="mt-4 panel p-5">
             {signInAvailable ? (
               <>
                 <p className="text-sm text-[var(--muted)]">Your bookmarks and notes are private to your account.</p>
@@ -55,7 +55,7 @@ export default async function BookmarksPage() {
                   {personalData.bookmarks.map((bookmark) => {
                     const surah = surahs[bookmark.surah_number - 1];
                     return (
-                      <li key={bookmark.id} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-white/80 p-4">
+                      <li key={bookmark.id} className="flex items-center justify-between gap-3 panel-tight p-4">
                         <Link className="text-sm font-medium text-[var(--green)] hover:underline" href={`/surah/${bookmark.surah_number}#ayah-${bookmark.ayah_number}`}>
                           {surah?.nameTransliteration ?? `Surah ${bookmark.surah_number}`} · Ayah {bookmark.ayah_number}
                         </Link>
@@ -83,7 +83,7 @@ export default async function BookmarksPage() {
                   {personalData.notes.map((note) => {
                     const surah = surahs[note.surah_number - 1];
                     return (
-                      <li key={note.id} className="rounded-xl border border-[var(--line)] bg-white/80 p-4">
+                      <li key={note.id} className="panel-tight p-4">
                         <div className="flex items-start justify-between gap-3">
                           <Link className="text-sm font-medium text-[var(--green)] hover:underline" href={`/surah/${note.surah_number}#ayah-${note.ayah_number}`}>
                             {surah?.nameTransliteration ?? `Surah ${note.surah_number}`} · Ayah {note.ayah_number}

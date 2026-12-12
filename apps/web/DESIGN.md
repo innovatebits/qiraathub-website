@@ -1,6 +1,6 @@
 ---
 name: Qiraat Hub
-description: A guest-first Quran reading and learning workbook.
+description: A guest-first Quran reading and learning workbook, built from layered materials.
 colors:
   brand: "#123d32"
   page: "#f5f2e8"
@@ -16,7 +16,11 @@ colors:
   selection: "#d8dfcd"
   gold: "#d9c27f"
   gold-hover: "#e8d69e"
-  glass: "rgb(251 248 239 / 92%)"
+  clay: "#efe9d9"
+  clay-deep: "#e2dac3"
+  clay-light: "#faf6ec"
+  rim: "rgb(255 255 255 / 82%)"
+  glass: "rgb(251 248 239 / 90%)"
 typography:
   display:
     fontFamily: "Barlow Semi Condensed, Arial, Helvetica, sans-serif"
@@ -45,11 +49,12 @@ typography:
     fontSize: "1.875rem"
     lineHeight: 2.15
 rounded:
+  none: "0px"
   nav: "8px"
-  control: "9px"
-  action: "10px"
-  content: "12px"
-  panel: "14px"
+  control: "12px"
+  panel: "18px"
+  surface: "26px"
+  pill: "999px"
 spacing:
   xs: "8px"
   sm: "12px"
@@ -60,13 +65,13 @@ components:
   button-primary:
     backgroundColor: "{colors.brand}"
     textColor: "#ffffff"
-    rounded: "{rounded.action}"
+    rounded: "{rounded.control}"
     padding: "11px 18px"
     height: "46px"
   button-primary-on-green:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.brand}"
-    rounded: "{rounded.action}"
+    rounded: "{rounded.control}"
     padding: "11px 18px"
     height: "46px"
   button-secondary:
@@ -77,8 +82,8 @@ components:
     height: "42px"
   button-learning:
     backgroundColor: "{colors.gold}"
-    textColor: "{colors.ink}"
-    rounded: "0px"
+    textColor: "#1b2a22"
+    rounded: "{rounded.none}"
     padding: "10px 16px"
     height: "44px"
   site-header:
@@ -97,134 +102,172 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Grounded Quran Workbook"**
+**Creative North Star: "The Lamp Room"**
 
-Qiraat Hub presents Quran reading as an immediately usable, adult-facing workbook: warm ivory grounds, deep-green working columns, fine paper rules, and restrained muted-gold marks organize the page without turning scripture into decoration. The homepage is guest-first. The promise, public reading action, and real Surah index establish the task before account or learning features.
+The workbook stays. Qiraat Hub is still a warm ivory, deep-green study book for adults: the same palette, the same condensed Latin type, the same independent Arabic face, the same guest-first promise. What changes is the material. Each surface now belongs to a named physical layer, and each layer has one job. That single rule keeps ten visual languages from turning into noise.
 
-The Latin interface uses Barlow Semi Condensed with an attentive, printed-study rhythm. Arabic reading remains a separate high-legibility typographic system. The overall form is structured and open: ruled rows, restrained containers, and one strong green field on the first viewport. The user sees the same working vocabulary in navigation, indexes, recitation, source notes, and the reader.
+The page reads like a desk in a lamp-lit reading room. The navigation is a thick pane of glass. The hero is a paper sheet in a cloth-covered board. The index beside it is a pad of clay. Fields and active controls are carved into the material. One action is a hard printed plate. Depth is used to say which plane a thing lives on: page, card, or floating control.
 
 **Key Characteristics:**
-- Warm ivory and paper surfaces with deep-green ink and muted-gold functional accents.
-- Guest-first reading action, followed by a real first-three-Surah index and Juz entry.
-- Ruled, low-chrome workbook structure; restrained radius and minimal elevation.
-- Independent Arabic typography preserved across the Quran reader.
+- Warm ivory and paper surfaces, deep-green working board, muted-gold function accents.
+- Ten styles, each in a defined role, never mixed inside one element.
+- Unequal bento tiles for browsing; ruled rows for long indexes.
+- Layered depth: a page plane, a card plane, and a floating control plane.
+- Independent Arabic typography, untouched by any material treatment.
+
+## Materials
+
+Each material below is a rule, not a mood. One element gets one material.
+
+| Material | Style family | Used for | Never used for |
+| --- | --- | --- | --- |
+| Paper sheet | Skeuomorphism | Hero sheet, mushaf page, ayah cards, notes | Actions |
+| Clay pad | Claymorphism | Surah index pad, bento tiles, audio panel | Text areas or scripture |
+| Glass pane | Glassmorphism, Liquid Glass | Header, navigation rail, surah navigation bar | Large reading areas |
+| Carved field | Neumorphism | Inputs, pressed controls, selected radio cards, fact chips | Primary actions |
+| Printed plate | Brutalism | The gold learning action only | Anything else |
+| Bare rules | Minimalism | Section headings, long indexes, footnotes | — |
+| Dense atlas | Maximalism | The Juz atlas and the hero bento | Body copy |
+| Unequal grid | Bento grid | Explore, Learn, Juz | The 114-row Surah index |
+| Depth planes | Spatial UI | Ayah cards, floating control bars, focus lift | Decorative float on paper text |
+
+**The One Material Rule.** Never stack two style families inside one element. A clay tile holds a printed plate, not another clay tile.
 
 ## Colors
 
-The palette is warm and study-oriented, led by deep green against ivory paper with gold reserved for limited emphasis.
+The palette is unchanged and still leads with deep green against ivory paper. Gold is support, never a substitute for scripture.
 
 ### Primary
-- **Deep Forest** (`brand`): homepage reading panel, headings, active links, and primary interface marks.
+- **Deep Forest** (`brand`): the hero board, headings, primary actions, active links.
 
 ### Secondary
-- **Muted Gold** (`accent`): Surah numbers and limited attention states. It is not used as a Quran text substitute.
-- **Workbook Gold** (`gold`): optional learning actions and high-priority focus accents.
-- **Gold Highlight** (`gold-hover`): hover and focus compensation for the muted-gold learning language.
+- **Muted Gold** (`accent`): Surah numbers, focus outlines, note spines.
+- **Workbook Gold** (`gold`): the printed learning plate and the note spine only.
+- **Gold Highlight** (`gold-hover`): hover and focus compensation.
 
-### Tertiary
+### Material neutrals
+- **Clay** (`clay`), **Clay Deep** (`clay-deep`), **Clay Light** (`clay-light`): padded tiles, index pad, carved fields.
+- **Rim** (`rim`): the lit top edge of every raised surface.
 - **Deletion Red** (`danger`): destructive account actions only.
+- **Warm Page**, **Workbook Paper**, **Warm Surface**, **Forest Ink**, **Moss Muted**, **Paper Rule**, **Strong Paper Rule**, **Sage Tint**, **Soft Selection**: as before.
+- **Header Glass** (`glass`): translucent navigation only.
 
-### Neutral
-- **Warm Page** (`page`): broad canvas.
-- **Workbook Paper** (`paper`): the hero index and contained surfaces.
-- **Warm Surface** (`surface`): fields and controls.
-- **Forest Ink** (`ink`): primary prose and labels.
-- **Moss Muted** (`muted`): secondary metadata and supporting copy.
-- **Paper Rule** (`line`) and **Strong Paper Rule** (`line-strong`): dividers and borders.
-- **Sage Tint** (`tint`) and **Soft Selection** (`selection`): grouped context and selected-state surfaces.
-- **Header Glass** (`glass`): translucent sticky navigation only.
-
-**The Guest-First Color Rule.** Deep green is the strong working field and primary navigation color; gold and muted-gold accents assist, never replace, the reading action or scripture.
+**The Guest-First Color Rule.** Deep green is the strong working field and primary navigation color. Gold assists the reading action; it never replaces it.
 
 ## Typography
 
-**Display Font:** Barlow Semi Condensed (self-hosted, with Arial/Helvetica fallback)
-
-**Body Font:** Barlow Semi Condensed (with Arial/Helvetica fallback)
+**Display and Body Font:** Barlow Semi Condensed (self-hosted, Arial/Helvetica fallback)
 
 **Arabic Font:** Noto Naskh Arabic, Amiri, then a system serif fallback
 
-**Character:** Condensed Latin labels keep the workbook compact and legible. The hierarchy is direct rather than decorative: large promises, medium route heads, compact list names, and measured explanatory copy.
+No new typeface was added. Distinction comes from treatment: the display line is large, tight and heavy on a cloth-green board, so the promise is the loudest element on the page without a decorative font.
 
 ### Hierarchy
-- **Display** (600, responsive 2.75–4.5rem, 1.04 line-height): homepage promise and major route statements.
-- **Headline** (600, responsive 1.6–2.35rem, 1.15 line-height): section headings.
-- **Title** (650, 1.25rem, 1.2 line-height): panel and card headings.
-- **Body** (400, 1rem, 1.7 base line-height): interface copy and supporting prose; the hero lead uses 1.0625–1.2rem.
-- **Label** (600–650, 0.8125–0.9375rem): navigation, actions, counts, and source metadata.
-- **Arabic reading text** (Noto Naskh Arabic / Amiri, 1.875rem comfortable or larger, 2.15 line-height): verified Quran text with independent settings.
+- **Display** (600, 2.75–4.5rem, 1.04 line-height, −0.035em): the homepage promise. Carries a 1px dark text-shadow on the green board.
+- **Headline** (600, 1.6–2.35rem, 1.15): section headings.
+- **Title** (650, 1.25rem): tile and card headings.
+- **Body** (400, 1rem, 1.7): interface copy.
+- **Label** (600–700, 0.8125–0.9375rem): navigation, actions, counts, metadata.
+- **Arabic reading text** (Noto Naskh Arabic / Amiri, 1.875rem or larger, 2.15): verified Quran text.
 
-**The Two-Script Rule.** Interface typography never sets the Arabic Quran face, size, or language direction.
+**The Two-Script Rule.** No material, shadow, or interface style is applied to the Arabic Quran face, its size, or its direction.
 
 ## Layout
 
-The app uses a centered 80rem workspace with 32px horizontal padding on desktop and 20px on narrow screens. The homepage hero is a ruled two-column composition: the deep-green promise column is 1.15fr and the paper Surah index is 0.85fr. At 900px and below the two columns stack, with the index below the promise and its top rule becoming the divider.
+Centered 80rem workspace, 32px desktop padding, 20px on narrow screens. The hero stays a ruled two-column sheet: 1.15fr green board and 0.85fr clay index pad, stacked at 900px and below.
 
-The homepage begins with 20–36px of breathing room above the hero, then moves into the Explore section and optional low-chrome resource areas. Surah and Juz indexes use 1 column on narrow screens, 2 columns from 768px, and 3 columns from 1100px. The mobile layout uses 20px shell padding, 22–26px hero-copy padding, and one-column fact rules.
+The hero sheet sits on two extra paper edges (6px and 7px rings), so it reads as a sheet on a desk rather than a card on a page.
 
-**The First-View Rule.** The first viewport presents the guest reading promise and real first-three-Surah metadata without requiring account, learning, or browser state.
+**Bento grid.** Browsing sections use a 6-column grid with unequal spans: the Juz tile spans 4, the surah index tile spans 2, the recitation tile spans the full 6. On narrow screens every tile spans the full width. The Juz atlas uses the same 6-column grid: every tenth division becomes a full-width chapter tile, so the grid packs with no holes.
+
+**Long indexes stay ruled.** The 114-row Surah index keeps full-width rows, because a bento grid of 114 cards is a wall, not an index.
+
+**The First-View Rule.** The first viewport presents the guest reading promise and real first-three-Surah metadata without account, learning, or browser state.
 
 ## Elevation & Depth
 
-The system is flat and ruled by default. A subtle green-tinted hero shadow gives the workbook panel its only broad resting elevation. Actions may lift by 1–2px on hover; fields and scripture surfaces remain on tonal planes without decorative shadow.
+Depth is a scale, not a decoration. Each step names a plane:
 
-### Shadow Vocabulary
-- **Workbook lift** (`0 14px 32px rgb(18 61 50 / 10%)`): the home hero's resting panel depth only.
-- **Primary rest** (`0 5px 12px rgb(18 61 50 / 14%)`): standard primary action affordance.
-- **Primary hover** (`0 7px 14px rgb(18 61 50 / 18%)`): modest action hover lift.
-- **Audio press** (`inset 0 1px 3px rgb(28 54 68 / 14%)`): pressed native-style audio controls only.
+- **Lift 1** (`0 1px 2px` + `0 1px 1px`): resting controls and nav links.
+- **Lift 2** (`0 4px 10px` + `0 1px 2px`): ayah cards, Juz tiles, hover rows.
+- **Lift 3** (`0 14px 30px` + `0 4px 10px`): clay pads, audio panel, mushaf sheet.
+- **Lift 4** (`0 26px 58px` + `0 8px 20px`): the hero sheet and a selected ayah.
+- **Press** (`inset 0 2px 5px`): carved fields, pressed buttons, selected radio cards.
+- **Raise** (`inset 0 1px 0 rim` + `inset 0 -2px 4px`): the lit top edge of a raised surface.
+- **Printed plate** (`5px 5px 0` hard offset): the gold learning action only.
+- **Glow** (`0 0 0 3px rgb(232 214 158 / 60%)`): the selected ayah ring.
 
-**The Depth Is Functional Rule.** Elevation communicates an action or contained control; it is not used to make paper areas look theatrical.
+**The Depth Is Functional Rule.** Depth says which plane a thing lives on and answers a person's action. It is never used to make paper text theatrical.
 
 ## Shapes
 
-The workbook form favors square or nearly square panels, paper rules, and compact rounded controls. The main hero and Juz cards use fine borders; the Surah index uses full-width horizontal rules rather than repeated cards. Controls use 8–10px radii, content surfaces use 12px, and audio panels use 14px.
-
-Learning callouts use square corners at present. Preserve the ruled, low-chrome silhouette instead of replacing it with pill or card-heavy patterns.
+Two shape families, kept apart:
+- **Soft shapes** (8–26px, pill): every surface, control and tile.
+- **Hard shapes** (0px, 2px border, hard offset): the gold learning plate only. The contrast marks it as a real action.
 
 ## Components
 
 ### Buttons
-- **Primary:** deep green face on light surfaces, white text, 46px minimum height, 10px radius, 11px by 18px padding.
-- **Primary on green:** warm-paper face within the deep-green hero, deep-green text, matching 46px height and soft lift.
-- **Secondary:** warm surface, deep-green text, strong-paper border, 9px radius, 42px minimum height.
-- **Learning:** workbook gold face with forest-ink text, 44px minimum height, square corners.
-- **Hover / Focus:** 140ms ease-out state change, small lift where used, and a 3px gold focus outline with 3px offset.
-- **Danger:** oxide red, 46px minimum height, and destructive-account use only.
-
-### Cards / Containers
-- **Hero and Juz:** fine strong-rule border, paper or sage-tint background, and direct 22–60px internal padding.
-- **Surah index:** ruled rows in the paper column, 58px minimum row height, no row cards.
-- **Reader surfaces:** paper or warm white, fine rules, selected ayah tint or accent border. Mushaf mode removes card rounding and uses open ruled lines.
-- **Audio:** paper panel, 14px radius, progress treatment, native controls, and source-status copy.
-
-### Inputs / Fields
-- **Style:** warm surface or white field, strong-paper border, 9px corners, 42–46px control height.
-- **Focus:** 3px muted-gold outline with offset; preserve native semantics and browser zoom.
-- **Reader preferences:** selected reading mode changes border and tint, and remains visible through a native control or text state.
+- **Primary:** deep-green gradient face, lit top rim, dark bottom rim, 12px radius, 46px height, lift 5px. Hover raises 2px; press inverts to an inset shadow.
+- **Primary on green:** warm-paper face with a paper rim and a deep bottom shade, so it reads as a raised key on the green board.
+- **Secondary:** clay-raised surface, strong-paper border, 12px radius, 42px height.
+- **Learning:** brutalist gold plate, 2px ink border, square corners, 5px hard offset shadow. Hover moves it up-left; press moves it down-right and removes the shadow.
+- **Danger:** oxide-red gradient, same depth as primary, destructive-account use only.
+- **Focus:** 3px muted-gold outline, 3px offset, on every control.
 
 ### Navigation
-- **Desktop:** sticky translucent ivory header with deep-green brand mark and inline destinations.
-- **Mobile:** the header remains visible; at 640px and below the shell reflows and the homepage facts become a one-column ruled list.
-- **States:** muted navigation by default, sage tint and deep green on active or hover, and 3px gold focus outline.
+- Glass pane: 22px backdrop blur with 165% saturation, a lit 1px specular line across the top edge, and a soft drop shadow.
+- Links sit in a glass rail: 4px padding, 18px radius on small screens, pill above 768px. Hover lifts to a warm surface; press carves inward.
+- Falls back to opaque paper when `backdrop-filter` is unsupported.
+- Mobile: the rail wraps; the header stays sticky.
 
-### Surah Index Row
-- **Style:** three-column row for number, transliteration, and ayah count, separated by full-width paper rules.
-- **Home state:** exactly the first three Surah records supplied by the Quran-data package on the homepage.
-- **Hover:** deep-green name with underline and gold-dominant number remains unchanged.
+### Cards and containers
+- **Hero:** paper sheet with two edge rings, 26px radius, and a cloth-green board on the left with an inset spine line where board meets paper.
+- **Surah index pad:** clay gradient, lit top edge, an inset shade along the bottom, and a 3px gold-grey rule under the top edge.
+- **Surah rows:** ruled, 62px minimum, with a punched clay number disc. Hover lifts the row and shifts it 3px; press carves it.
+- **Bento tiles:** 26px radius, clay tint, lit rim, inset bottom shade, 208px minimum height.
+- **Juz tiles:** paper cards with lift 2; every tenth one becomes a wide sage chapter tile.
+- **Ayah cards:** white-to-paper gradient, lift 2, hover rise of 2px. Selected ayah: gold rim, glow ring, lift 4.
+- **Mushaf page:** bound sheet with a spine shade on both sides, 18px radius, lift 3.
+- **Audio:** clay device panel with a carved progress groove, raised buttons, and a gold-to-accent progress fill.
+
+### Inputs and fields
+- Carved field: warm surface, strong-paper border, 12px radius, inset press shadow.
+- Focus keeps the 3px gold outline.
+- Reader preference cards: clay-raised; the checked card becomes carved with a 1px brand inner ring.
+
+### Shared page classes
+- `panel` (18px radius, lift 2) and `panel-tight` (12px radius, lift 1): the paper card used on account, sign-in, bookmarks, settings, contact and the sponsor page.
+- `field`: the carved input, select and textarea surface. Every field inside `main` also gets this treatment without the class.
+- `about`, `contact`, `careers`, `internships`, `sponsor` and `changelog` are flag-gated. When a flag is off the route returns 404 by design.
+- `public/offline.html` is a static page that must load with no network. It repeats the tokens, the paper card, the note and the two action buttons inline, so it needs no stylesheet.
+
+### Notes
+- `future-release-note`, `search-result` and `source-note` read as paper notes with a 3px gold spine.
+
+## Motion
+
+All state change is 160ms `cubic-bezier(0.22, 0.61, 0.36, 1)`. Movement is limited to press and hover feedback: 1–2px lift, 3px row shift, 2px plate travel. Nothing animates on scroll or on load.
+
+Under `prefers-reduced-motion: reduce`, all transforms are removed and transitions fall to 0.01ms.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** keep public reading, search, Surah browsing, Juz browsing, and listening available without an account.
-- **Do** give the deep-green guest-reading action the strongest immediate position on the homepage.
-- **Do** use data-backed Surah names, counts, and routes; keep Arabic scripture independent and source-reviewed.
-- **Do** keep the Arabic Naskh/Amiri fallback and comfortable or large reader size independent from Latin interface type.
-- **Do** use ruled rows and low-chrome panels to organize indexes and explanations.
+- **Do** give the deep-green guest-reading action the strongest position on the homepage.
+- **Do** use data-backed Surah names, counts, and routes.
+- **Do** give each element one material from the Materials table.
+- **Do** keep the Arabic Naskh/Amiri face, its size and its direction free of material effects.
+- **Do** keep every raise and press paired with a visible focus outline.
+- **Do** fall back to opaque paper when `backdrop-filter` or `forced-colors` requires it.
 
 ### Don't:
 - **Don't** fabricate Surah text, Arabic decoration, listening progress, reading history, learning availability, or resource rights.
-- **Don't** place account-bound actions above guest reading or imply a learning journey is available when no approved destination exists.
-- **Don't** replace the deep-green and warm-ivory palette with the former cool blue-paper system.
-- **Don't** introduce hard offset shadows, glass page decoration, or decorative scripture-generated imagery.
-- **Don't** change Quran reader behavior or make the reader appearance control Arabic text selection.
+- **Don't** place account-bound actions above guest reading, or imply a learning journey exists when no approved destination is set.
+- **Don't** replace the deep-green and warm-ivory palette with a cool blue-paper system.
+- **Don't** use the brutalist plate for more than the one learning action.
+- **Don't** put more than one style family inside a single element.
+- **Don't** turn the 114-row Surah index into a card wall.
+- **Don't** animate page load, scroll, or every card hover.
+- **Don't** change Quran reader behavior, or let an appearance control change Arabic text selection.

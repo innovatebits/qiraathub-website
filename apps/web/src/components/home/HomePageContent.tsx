@@ -116,6 +116,13 @@ export function HomePageContent({
                 Explore the 30 Juz
               </Link>
             </article>
+            <article className="home-explore__index">
+              <h3>All 114 surahs</h3>
+              <p>The complete index, with Arabic names and ayah counts.</p>
+              <Link className="home-text-link" href="/quran">
+                Open the index
+              </Link>
+            </article>
             {features.audio && quickStartSurah ? (
               <div className="home-explore__recitation">
                 <HomeQuickRecitation audioEnabled={features.audio} surah={quickStartSurah} />

@@ -41,7 +41,7 @@ export default function SponsorPage() {
           <>
             <ul className="mt-4 space-y-3">
               {links.map((link) => (
-                <li className="rounded-2xl border border-[var(--line)] bg-white/80 p-4" key={link.href}>
+                <li className="panel p-4" key={link.href}>
                   <a
                     className="font-medium text-[var(--green)] underline underline-offset-2"
                     href={link.href}
