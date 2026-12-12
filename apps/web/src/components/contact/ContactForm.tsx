@@ -7,7 +7,7 @@ import { contactCategories, TURNSTILE_ACTION, type ContactFormState } from "@/li
 
 const initialState: ContactFormState = { status: "idle" };
 const fieldClass =
-  "mt-1 w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--green)]";
+  "mt-1 w-full field px-3 py-2.5 text-sm text-[var(--green)]";
 
 export function ContactForm({ turnstileSiteKey }: Readonly<{ turnstileSiteKey?: string }>) {
   const [state, formAction, pending] = useActionState(submitContactAction, initialState);
@@ -15,7 +15,7 @@ export function ContactForm({ turnstileSiteKey }: Readonly<{ turnstileSiteKey?: 
 
   if (state.status === "success") {
     return (
-      <p className="rounded-2xl border border-[var(--line)] bg-white/80 p-5 text-sm leading-6 text-[var(--green)]" role="status">
+      <p className="panel p-5 text-sm leading-6 text-[var(--green)]" role="status">
         Thank you. Your message has been received. If you included an email address, we may use it to reply.
       </p>
     );

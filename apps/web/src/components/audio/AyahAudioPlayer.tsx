@@ -74,7 +74,7 @@ export function AyahAudioPlayer({
         <label className="text-sm font-medium text-[var(--ink)]" htmlFor={`reciter-${surahNumber}`}>
           Reciter
           <select
-            className="mt-2 block w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5"
+            className="mt-2 block w-full field px-3 py-2.5"
             id={`reciter-${surahNumber}`}
             onChange={(event) => setReciterId(event.currentTarget.value)}
             value={reciter.identifier}
@@ -89,7 +89,7 @@ export function AyahAudioPlayer({
         <label className="text-sm font-medium text-[var(--ink)]" htmlFor={`playback-rate-${surahNumber}`}>
           Playback speed
           <select
-            className="mt-2 block w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5"
+            className="mt-2 block w-full field px-3 py-2.5"
             id={`playback-rate-${surahNumber}`}
             onChange={(event) => {
               const rate = Number(event.currentTarget.value);

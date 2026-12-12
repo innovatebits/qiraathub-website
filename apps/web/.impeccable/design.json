@@ -27,10 +27,14 @@
       "arabic": {"displayName": "Arabic Reading", "purpose": "Verified Quran text with independent font and size preferences."}
     },
     "shadows": [
-      {"name": "workbook-lift", "value": "0 14px 32px rgb(18 61 50 / 10%)", "purpose": "Resting elevation for the home hero workbook panel."},
-      {"name": "primary-rest", "value": "0 5px 12px rgb(18 61 50 / 14%)", "purpose": "Standard primary action resting affordance."},
-      {"name": "primary-hover", "value": "0 7px 14px rgb(18 61 50 / 18%)", "purpose": "Modest primary action hover lift."},
-      {"name": "audio-pressed", "value": "inset 0 1px 3px rgb(28 54 68 / 14%)", "purpose": "Pressed state for native-style audio controls."}
+      {"name": "lift-1", "value": "0 1px 2px rgb(18 61 50 / 8%), 0 1px 1px rgb(18 61 50 / 5%)", "purpose": "Resting controls and navigation links."},
+      {"name": "lift-2", "value": "0 4px 10px rgb(18 61 50 / 10%), 0 1px 2px rgb(18 61 50 / 6%)", "purpose": "Ayah cards, Juz tiles and hover rows."},
+      {"name": "lift-3", "value": "0 14px 30px rgb(18 61 50 / 12%), 0 4px 10px rgb(18 61 50 / 6%)", "purpose": "Clay pads, audio panel and mushaf sheet."},
+      {"name": "lift-4", "value": "0 26px 58px rgb(18 61 50 / 16%), 0 8px 20px rgb(18 61 50 / 8%)", "purpose": "The hero sheet and a selected ayah."},
+      {"name": "press", "value": "inset 0 2px 5px rgb(18 61 50 / 14%), inset 0 1px 1px rgb(18 61 50 / 10%)", "purpose": "Carved fields, pressed buttons and checked option cards."},
+      {"name": "raise", "value": "inset 0 1px 0 var(--rim), inset 0 -2px 4px rgb(18 61 50 / 6%)", "purpose": "The lit top edge of a raised surface."},
+      {"name": "printed-plate", "value": "5px 5px 0 rgb(7 21 15 / 70%)", "purpose": "Hard offset shadow for the gold learning action only."},
+      {"name": "glow", "value": "0 0 0 3px rgb(232 214 158 / 60%)", "purpose": "Ring around the selected ayah."}
     ],
     "motion": [
       {"name": "control-state", "value": "140ms ease-out", "purpose": "Color, border, shadow, and 1px position transitions."}
@@ -109,19 +113,22 @@
     }
   ],
   "narrative": {
-    "northStar": "The Grounded Quran Workbook",
+    "northStar": "The Lamp Room",
     "overview": "Qiraat Hub presents Quran reading as an immediately usable, adult-facing workbook: warm ivory grounds, deep-green working columns, fine paper rules, and restrained muted-gold marks organize the page without turning scripture into decoration. The homepage is guest-first. The promise, public reading action, and real Surah index establish the task before account or learning features.\n\nThe Latin interface uses Barlow Semi Condensed with an attentive, printed-study rhythm. Arabic reading remains a separate high-legibility typographic system. The overall form is structured and open: ruled rows, restrained containers, and one strong green field on the first viewport. The user sees the same working vocabulary in navigation, indexes, recitation, source notes, and the reader.",
     "keyCharacteristics": [
       "Warm ivory and paper surfaces with deep-green ink and muted-gold functional accents.",
       "Guest-first reading action, followed by a real first-three-Surah index and Juz entry.",
-      "Ruled, low-chrome workbook structure; restrained radius and minimal elevation.",
+      "Layered materials with one job each: paper sheets, clay pads, glass panes, carved fields and one printed plate.",
+      "Unequal bento tiles for browsing; ruled rows for long indexes.",
       "Independent Arabic typography preserved across the Quran reader."
     ],
     "rules": [
       {"name": "The Guest-First Color Rule", "body": "Deep green is the strong working field and primary navigation color; gold and muted-gold accents assist, never replace, the reading action or scripture.", "section": "colors"},
       {"name": "The Two-Script Rule", "body": "Interface typography never sets the Arabic Quran face, size, or language direction.", "section": "typography"},
       {"name": "The First-View Rule", "body": "The first viewport presents the guest reading promise and real first-three-Surah metadata without requiring account, learning, or browser state.", "section": "layout"},
-      {"name": "The Depth Is Functional Rule", "body": "Elevation communicates an action or contained control; it is not used to make paper areas look theatrical.", "section": "elevation"}
+      {"name": "The Depth Is Functional Rule", "body": "Elevation names the plane a surface lives on and answers a person's action; it is never used to make paper text theatrical.", "section": "elevation"},
+      {"name": "The One Material Rule", "body": "A surface carries exactly one material: paper, clay, glass, carved field or printed plate. Never stack two style families inside one element.", "section": "materials"},
+      {"name": "The Ruled Index Rule", "body": "Browsing sections use unequal bento tiles. The 114-row Surah index stays ruled, because a card wall is not an index.", "section": "layout"}
     ],
     "dos": [
       "Do keep public reading, search, Surah browsing, Juz browsing, and listening available without an account.",
@@ -134,7 +141,7 @@
       "Don't fabricate Surah text, Arabic decoration, listening progress, reading history, learning availability, or resource rights.",
       "Don't place account-bound actions above guest reading or imply a learning journey is available when no approved destination exists.",
       "Don't replace the deep-green and warm-ivory palette with the former cool blue-paper system.",
-      "Don't introduce hard offset shadows, glass page decoration, or decorative scripture-generated imagery.",
+      "Don't use the brutalist plate for more than the one gold learning action, or put two style families inside one element.",
       "Don't change Quran reader behavior or make the reader appearance control Arabic text selection."
     ]
   }
