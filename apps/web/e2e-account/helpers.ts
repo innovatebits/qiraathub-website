@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 /** Local Supabase only (enforced by playwright.account.config.ts). */
-export const SUPABASE_URL = process.env.SUPABASE_E2E_URL ?? "http://127.0.0.1:54321";
+export const SUPABASE_URL = process.env.SUPABASE_E2E_URL ?? "http://127.0.0.1:54421";
 const PUBLISHABLE_KEY = process.env.SUPABASE_E2E_PUBLISHABLE_KEY ?? "";
 const SECRET_KEY = process.env.SUPABASE_E2E_SECRET_KEY ?? "";
 
