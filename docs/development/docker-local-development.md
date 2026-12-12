@@ -16,6 +16,25 @@ Windows / macOS / Linux developer machine
 
 Do not create a second Docker Compose definition for Supabase Postgres, Auth, REST, Studio or other services. Supabase CLI already owns their images, networking, configuration and lifecycle. A custom Dockerfile/Compose service for Next.js is intentionally deferred; host-run Bun provides faster hot reload and avoids introducing container-to-host URL differences before they are needed.
 
+### Running beside another local project
+
+This project does **not** use the CLI default ports, so another local Supabase project can run at the same time:
+
+| Service | This project | CLI default (other projects) |
+|---|---|---|
+| API (Kong gateway) | `54421` | `54321` |
+| PostgreSQL | `54422` | `54322` |
+| Shadow database | `54420` | `54320` |
+| Studio | `54423` | `54323` |
+| Mailpit web UI | `54424` | `54324` |
+| Mailpit SMTP | `54425` | `54325` |
+| Analytics | `54427` / `54428` | `54327` / `54328` |
+| Connection pooler | `54429` | `54329` |
+
+The web app dev server uses port **`3300`** instead of `3000`. The ports live in `supabase/config.toml` (`project_id = "qiraathub"` keeps container names and volumes separate) and in the `dev` script of `apps/web/package.json`. The local auth `site_url` and redirect URLs in the same config point at port `3300`; change them together with the dev port, or sign-in redirects break. Auth email links that already exist in the local inbox keep the old port.
+
+If a port is taken, change the whole block in `supabase/config.toml`, run `bun run supabase:stop` and `bun run supabase:start`, then update `NEXT_PUBLIC_SUPABASE_URL` in `apps/web/.env.local` and restart the dev server. Local data survives a port change because containers and volumes are named by `project_id`, not by port.
+
 Local Supabase is disposable development infrastructure. It is not a backup of the hosted Supabase Free project and must never be treated as production data.
 
 ## Prerequisites
@@ -85,9 +104,9 @@ Copy-Item .env.example apps/web/.env.local
 Then run `bun run supabase:status` and copy the **local API URL** and **local publishable key** into `apps/web/.env.local`:
 
 ```dotenv
-NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54421
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<local-publishable-key-from-status>
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_URL=http://localhost:3300
 ```
 
 Use the exact values printed by the local CLI; ports and key formats can change with local configuration. The URL above reflects the current `supabase/config.toml` API port.
@@ -136,7 +155,7 @@ Playwright browser installation may be required on a new machine; follow the bro
 
 ## Authentication and local email
 
-The local Supabase stack includes a development email capture service. Use the Mailpit URL (`MAILPIT_URL`) printed by `bun run supabase:status` to inspect test messages. CLI v3 no longer prints `INBUCKET_URL`. The default local service commonly exposes its inbox UI at `http://127.0.0.1:54324`; the status output is authoritative.
+The local Supabase stack includes a development email capture service. Use the Mailpit URL (`MAILPIT_URL`) printed by `bun run supabase:status` to inspect test messages. CLI v3 no longer prints `INBUCKET_URL`. The local inbox UI is `http://127.0.0.1:54424` with this project's port block; the status output is authoritative.
 
 Use this inbox to test:
 - Email/password registration and confirmation.

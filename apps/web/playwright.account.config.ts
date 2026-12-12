@@ -11,9 +11,9 @@ import { featureFlagEnv } from "./playwright.flags";
  * Required environment (values come from `bun run supabase:status`; never use hosted keys):
  *   SUPABASE_E2E_PUBLISHABLE_KEY  local publishable key
  *   SUPABASE_E2E_SECRET_KEY       local secret key (used only to create and verify throwaway users)
- * Optional: SUPABASE_E2E_URL (default http://127.0.0.1:54321), PLAYWRIGHT_ACCOUNT_PORT (default 3102).
+ * Optional: SUPABASE_E2E_URL (default http://127.0.0.1:54421), PLAYWRIGHT_ACCOUNT_PORT (default 3102).
  */
-const supabaseUrl = process.env.SUPABASE_E2E_URL ?? "http://127.0.0.1:54321";
+const supabaseUrl = process.env.SUPABASE_E2E_URL ?? "http://127.0.0.1:54421";
 const loopback = new Set(["127.0.0.1", "localhost", "[::1]"]);
 if (!loopback.has(new URL(supabaseUrl).hostname)) {
   throw new Error("SUPABASE_E2E_URL must be a loopback address: account e2e tests run against local Supabase only.");

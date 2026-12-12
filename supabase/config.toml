@@ -1,24 +1,43 @@
+# Local port block: 5442x (this project).
+# Another local Supabase stack on the same machine uses the default 5432x block, so both can run
+# at the same time. Docker container names and volumes come from `project_id`, so local data stays
+# separate as well. Change ports only through reviewed edits to this file.
 project_id = "qiraathub"
 
 [api]
 enabled = true
-port = 54321
+port = 54421
 schemas = ["public", "graphql_public"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
 [db]
-port = 54322
+port = 54422
+shadow_port = 54420
 major_version = 15
+
+[db.pooler]
+port = 54429
 
 [studio]
 enabled = true
-port = 54323
+port = 54423
+
+# Local email testing (Mailpit). Web UI on 54424, SMTP on 54425.
+[local_smtp]
+enabled = true
+port = 54424
+smtp_port = 54425
+
+[analytics]
+enabled = true
+port = 54427
+vector_port = 54428
 
 [auth]
 enabled = true
-site_url = "http://localhost:3000"
-additional_redirect_urls = ["http://127.0.0.1:3000", "http://localhost:3000/**", "http://127.0.0.1:3000/**"]
+site_url = "http://localhost:3300"
+additional_redirect_urls = ["http://127.0.0.1:3300", "http://localhost:3300/**", "http://127.0.0.1:3300/**"]
 [auth.email]
 enable_signup = true
 enable_confirmations = true

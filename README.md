@@ -54,7 +54,7 @@ bun run db:reset
 bun run dev
 ```
 
-The app is available at `http://localhost:3000`; local Supabase Studio is normally at `http://127.0.0.1:54323`. Treat `supabase status` output as authoritative if ports or service URLs differ.
+The app is available at `http://localhost:3300`; local Supabase Studio is normally at `http://127.0.0.1:54423`. Treat `supabase status` output as authoritative if ports differ. This project uses its own local port block (5442x, API `54421`) and dev port `3300`, so it can run beside another local Supabase project that uses the default `5432x` ports.
 
 Stop the local Supabase stack when finished:
 
