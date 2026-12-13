@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { saveLastPosition } from "@/lib/last-position";
+import { recordAyahOpened } from "@/lib/use-reading-goal";
 import { AyahAudioPlayer } from "@/components/audio/AyahAudioPlayer";
 import type { QuranReaderSurah, QuranSurahDetails, QuranSurahSummary } from "@qiraathub/quran-data/reader";
 import type { FeatureFlags } from "@/lib/features";
@@ -48,6 +49,7 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
   // Device-local only: lets the home page offer "Continue reading".
   useEffect(() => {
     saveLastPosition({ surah: surah.number, ayah: selectedAyah });
+    recordAyahOpened({ surah: surah.number, ayah: selectedAyah });
   }, [surah.number, selectedAyah]);
   const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flowing = features.mushafLayout && preferences.readingMode === "mushaf";

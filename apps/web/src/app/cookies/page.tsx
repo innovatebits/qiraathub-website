@@ -29,6 +29,13 @@ export default function CookiesPage() {
           <li>
             <strong>Reader preferences (local storage):</strong> remembers layout, translation and font choices on your device.
           </li>
+          {features.readerV2 ? (
+            <li>
+              <strong>Theme, last reading position and daily goal (local storage):</strong> remember your light or
+              dark choice, where you stopped reading, and an optional daily ayah goal with its streak. They are saved
+              on your device only and are never sent to us.
+            </li>
+          ) : null}
           {announcementBannerActive ? (
             <li>
               <strong>Announcement dismissal (local storage):</strong> if you close the announcement banner, that

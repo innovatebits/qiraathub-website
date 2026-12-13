@@ -3434,3 +3434,41 @@ html[data-ui="quran"][data-theme="dark"] :is(.text-amber-950, .text-amber-900, .
 html[data-ui="quran"][data-theme="dark"] :is(.text-rose-900, .text-rose-800, .text-rose-700, .text-red-900, .text-red-800, .text-red-700) {
   color: #f4a8ad;
 }
+
+/* Daily reading goal (readerV2 home). Device-local. */
+html[data-ui="quran"] .hx-goal {
+  display: grid;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 16px 20px;
+  background: var(--tint);
+}
+
+html[data-ui="quran"] .hx-goal__text {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+html[data-ui="quran"] .hx-goal__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html[data-ui="quran"] .hx-goal__bar {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--brand-solid);
+}
+
+html[data-ui="quran"] .hx-goal__remove {
+  justify-self: start;
+  min-height: 40px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}

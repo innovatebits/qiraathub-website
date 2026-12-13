@@ -87,7 +87,9 @@ export default function PrivacyPage() {
 
       <LegalSection title="Storage on your device">
         <p>
-          The site stores reader preferences in your browser. {features.offline
+          The site stores reader preferences in your browser. {features.readerV2
+            ? "It also keeps your theme, last reading position and optional daily goal there; these are never sent to us. "
+            : ""}{features.offline
             ? "It also caches permitted public reading content for offline use. "
             : "Offline page caching is currently disabled. "}
           {features.bookmarks || features.notes || features.readingProgress
