@@ -3400,3 +3400,28 @@ html[data-ui="quran"] .qr-verse .study-aid ol > li {
   background: var(--surface);
   color: var(--ink);
 }
+
+/*
+ * Notice colours (readerV2, dark theme). Account, sign-in, bookmarks, contact and legal pages use
+ * fixed light palette classes for warnings and errors, which glare on the dark surface. Re-tone them
+ * as translucent tints with readable text; light theme keeps the original colours.
+ */
+html[data-ui="quran"][data-theme="dark"] :is(.bg-amber-50, .bg-rose-50, .bg-red-50) {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+html[data-ui="quran"][data-theme="dark"] .bg-amber-50 {
+  border-color: #b7791f;
+}
+
+html[data-ui="quran"][data-theme="dark"] :is(.bg-rose-50, .bg-red-50) {
+  border-color: #c2535b;
+}
+
+html[data-ui="quran"][data-theme="dark"] :is(.text-amber-950, .text-amber-900, .text-amber-800) {
+  color: #f6d58f;
+}
+
+html[data-ui="quran"][data-theme="dark"] :is(.text-rose-900, .text-rose-800, .text-rose-700, .text-red-900, .text-red-800, .text-red-700) {
+  color: #f4a8ad;
+}

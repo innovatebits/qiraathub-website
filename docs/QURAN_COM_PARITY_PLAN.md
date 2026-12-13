@@ -45,6 +45,7 @@ Each phase is its own branch-sized change: code, tests, browser check, commit. N
 - **Phase D: audio bar and word-by-word restyle (G6, G7).** Needs the audio and word-by-word flags to verify.
   Built: compact fixed audio bar (prev/next, native controls, reciter/speed/repeat under "Playback options"), play buttons autoplay and advance to the next ayah, and a themed word-by-word panel. Not done: per-word highlight while playing (no word timing data) and the hover word-by-word view in the Arabic text (needs word positions in the reader data).
 - **Phase E: account, 404 and error pages (G8, G9).**
+  Built (smaller than planned): the 404, error, account, sign-in, bookmarks, contact and legal pages already inherit the readerV2 tokens, so the one real defect was fixed: their hard-coded light warning/error colours glared in dark mode and are now re-toned. Not built: a "My Quran" hub (bookmarks, notes and history on one page) and a rebuilt 404/error layout; both are new features and need a product decision.
 - **Phase F: blocked items** are revisited when their decisions are made.
 
 ## Risks and rollback
