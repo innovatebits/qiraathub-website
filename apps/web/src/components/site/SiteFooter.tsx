@@ -1,10 +1,60 @@
 import Link from "next/link";
-import { footerNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
+import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
 
 export function SiteFooter({
   links = visibleLinks(footerNav),
+  // Reading settings is a drawer in the redesigned shell, so it is not an Explore destination.
+  exploreLinks = visibleLinks(primaryNav).filter((link) => link.href !== "/settings"),
   year = new Date().getFullYear(),
-}: Readonly<{ links?: readonly NavLink[]; year?: number }>) {
+  variant = "default",
+}: Readonly<{
+  links?: readonly NavLink[];
+  /** Links for the "Explore" column of the "quran" variant. */
+  exploreLinks?: readonly NavLink[];
+  year?: number;
+  /** "quran" is the redesigned footer (feature flag `readerV2`). */
+  variant?: "default" | "quran";
+}>) {
+  if (variant === "quran") {
+    return (
+      <footer className="site-footer site-footer--quran">
+        <div className="qf-inner">
+          <div className="qf-about">
+            <p className="qf-brand">{siteConfig.name}</p>
+            <p className="qf-tagline">Built with care. Rooted in reliable sources.</p>
+          </div>
+          {exploreLinks.length > 0 ? (
+            <nav aria-labelledby="qf-explore" className="qf-column">
+              <h2 id="qf-explore">Explore</h2>
+              <ul>
+                {exploreLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
+          {links.length > 0 ? (
+            <nav aria-labelledby="qf-about" className="qf-column">
+              <h2 id="qf-about">About</h2>
+              <ul>
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
+        </div>
+        <p className="qf-copyright">
+          © {year} {siteConfig.name}
+        </p>
+      </footer>
+    );
+  }
+
   return (
     <footer className="site-footer mt-8 border-t text-xs">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 sm:px-8 md:flex-row md:items-center md:justify-between">

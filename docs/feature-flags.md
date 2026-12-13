@@ -17,6 +17,7 @@ This inventory documents the build-time controls in `apps/web/src/lib/features.t
 | `NEXT_PUBLIC_FEATURE_SEARCH`          | Quran search page and controls                            | Arabic is the core indexed field; companion text is searchable when its own flag is enabled.                                                                                                                                          |
 | `NEXT_PUBLIC_FEATURE_AUDIO`           | Ayah recitation player                                    | Uses the recorded AlQuran Cloud provider and reciter names; source details are credited beside the player.                                                                                                    |
 | `NEXT_PUBLIC_FEATURE_OFFLINE`         | Public reader service-worker caching                      | Uses the normal feature flag and preserves the public source inventory; cache lifecycle still follows the PWA rules. |
+| `NEXT_PUBLIC_FEATURE_READER_V2`       | Redesigned shell and reader (quran.com-style layout, tokens, compact header, navigation drawer) | Visual only; sets `data-ui="quran"` on `<html>`. Does not enable any content capability. Glyph fonts/data are rights-unconfirmed and are not part of this flag until recorded. |
 
 ## Personal data and authentication
 

@@ -35,6 +35,7 @@ describe("feature flags", () => {
       "search",
       "audio",
       "offline",
+      "readerV2",
       "bookmarks",
       "notes",
       "readingProgress",

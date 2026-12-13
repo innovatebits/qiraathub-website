@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { analyticsToken } from "@/lib/analytics-env";
 import { announcement, getActiveAnnouncement } from "@/lib/announcement-config";
 import { featureFlags } from "@/lib/features";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { defaultOpenGraph } from "@/lib/seo";
 import { siteConfig, siteUrl } from "@/lib/site-config";
 import "./globals.css";
@@ -47,7 +48,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const activeAnnouncement = featureFlags.announcementBanner ? getActiveAnnouncement(announcement) : null;
   return (
-    <html lang={siteConfig.locale}>
+    <html data-ui={featureFlags.readerV2 ? "quran" : undefined} lang={siteConfig.locale} suppressHydrationWarning>
+      {featureFlags.readerV2 ? (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        </head>
+      ) : null}
       <body>
         <ReaderPreferencesProvider>
           <PwaRegistrar offlineRequested={featureFlags.offline} />
@@ -61,7 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {activeAnnouncement ? <AnnouncementBanner announcement={activeAnnouncement} /> : null}
           <SiteHeader />
           {children}
-          <SiteFooter />
+          <SiteFooter variant={featureFlags.readerV2 ? "quran" : "default"} />
         </ReaderPreferencesProvider>
       </body>
     </html>

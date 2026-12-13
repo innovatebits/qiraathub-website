@@ -18,17 +18,30 @@ import { synchronizeOfflineData } from "@/lib/offline/sync";
 import { getRetryDelayMs, resetSyncBackoff } from "@/lib/offline/sync-backoff";
 import { attentionCount, displayStatusForSyncRun } from "@/lib/offline/sync-status";
 import { featureFlags } from "@/lib/features";
+import {
+  clearPersonalAyahState,
+  PERSONAL_AYAH_COMMAND_EVENT,
+  setPersonalAyahState,
+  type PersonalAyahCommand,
+} from "@/lib/personal-ayah-store";
 
 type OfflineStatus = "loading" | "local-only" | "pending" | "syncing" | "synced" | "error";
 
 type PersonalAyahControlsProps = {
   surahNumber: number;
   ayahNumber: number;
+  /**
+   * Per-verse buttons own bookmark and note toggling (see `personal-ayah-store`), so hide the
+   * bookmark and notes buttons here. Reading position, the notes panel, status and the sign-in
+   * prompt stay.
+   */
+  compact?: boolean;
 };
 
 export function PersonalAyahControls({
   surahNumber,
   ayahNumber,
+  compact = false,
 }: PersonalAyahControlsProps) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [bookmarks, setBookmarks] = useState<OfflineBookmarkRecord[]>([]);
@@ -190,6 +203,55 @@ export function PersonalAyahControls({
     (item) => item.surahNumber === surahNumber && item.ayahNumber === ayahNumber,
   );
 
+  useEffect(() => {
+    setPersonalAyahState({
+      surahNumber,
+      bookmarkedAyahs: new Set(
+        bookmarks.filter((item) => item.surahNumber === surahNumber).map((item) => item.ayahNumber),
+      ),
+      noteCounts: notes
+        .filter((item) => item.surahNumber === surahNumber)
+        .reduce<Record<number, number>>((counts, item) => {
+          counts[item.ayahNumber] = (counts[item.ayahNumber] ?? 0) + 1;
+          return counts;
+        }, {}),
+    });
+  }, [bookmarks, notes, surahNumber]);
+
+  useEffect(() => clearPersonalAyahState, []);
+
+  // Latest-render closure so the listener below never acts on stale state.
+  const commandHandlerRef = useRef<(command: PersonalAyahCommand) => void>(() => {});
+  const handleCommand = (command: PersonalAyahCommand) => {
+    if (command.surahNumber !== surahNumber) return;
+    if (!isAuthenticated) {
+      setShowAccountPrompt(true);
+      return;
+    }
+    if (command.type === "toggle-bookmark" && featureFlags.bookmarks) {
+      const existing = bookmarks.some(
+        (item) => item.surahNumber === surahNumber && item.ayahNumber === command.ayahNumber,
+      );
+      void saveAndSync((activeOwnerId) =>
+        saveLocalBookmark(activeOwnerId, surahNumber, command.ayahNumber, existing),
+      );
+    } else if (command.type === "open-notes" && featureFlags.notes) {
+      setNotesOpen(true);
+    } else if (command.type === "save-progress" && featureFlags.readingProgress) {
+      void saveAndSync((activeOwnerId) => saveLocalProgress(activeOwnerId, surahNumber, command.ayahNumber));
+    }
+  };
+
+  useEffect(() => {
+    commandHandlerRef.current = handleCommand;
+  });
+
+  useEffect(() => {
+    const listener = (event: Event) => commandHandlerRef.current((event as CustomEvent<PersonalAyahCommand>).detail);
+    window.addEventListener(PERSONAL_AYAH_COMMAND_EVENT, listener);
+    return () => window.removeEventListener(PERSONAL_AYAH_COMMAND_EVENT, listener);
+  }, []);
+
   async function handleAddNote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const content = noteDraft;
@@ -207,31 +269,45 @@ export function PersonalAyahControls({
     error: "Could not save this change locally. Check browser storage availability and try again.",
   }[status];
 
+  const showNotesPanel = featureFlags.notes && isAuthenticated && notesOpen;
+  // Compact mode is a bottom sheet that only exists while there is something to show.
+  const sheetVisible =
+    showNotesPanel || showAccountPrompt || (isAuthenticated && needsAttention) || status === "error";
+  if (compact && !sheetVisible) return null;
+
   return (
-    <section aria-label={`Personal actions for ayah ${ayahNumber}`} className="personal-actions">
+    <section
+      aria-label={`Personal actions for ayah ${ayahNumber}`}
+      className={compact ? "personal-actions personal-actions--sheet" : "personal-actions"}
+    >
       <p className="personal-actions__label">
-        Personal actions · Ayah {ayahNumber}
+        {compact ? "Notes" : "Personal actions"} · Ayah {ayahNumber}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        {featureFlags.bookmarks ? (
+        {featureFlags.bookmarks && !compact ? (
           <button className="personal-actions__button disabled:opacity-50" disabled={status === "loading"} onClick={() => {
             if (!isAuthenticated) { setShowAccountPrompt(true); return; }
             void saveAndSync((activeOwnerId) => saveLocalBookmark(activeOwnerId, surahNumber, ayahNumber, Boolean(bookmark)));
           }} type="button">{bookmark ? "Remove bookmark" : "Save bookmark"}</button>
         ) : null}
-        {featureFlags.readingProgress ? (
+        {featureFlags.readingProgress && !compact ? (
           <button className="personal-actions__button disabled:opacity-50" disabled={status === "loading"} onClick={() => {
             if (!isAuthenticated) { setShowAccountPrompt(true); return; }
             void saveAndSync((activeOwnerId) => saveLocalProgress(activeOwnerId, surahNumber, ayahNumber));
           }} type="button">Save reading position</button>
         ) : null}
-        {featureFlags.notes ? (
+        {featureFlags.notes && !compact ? (
           <button aria-expanded={isAuthenticated && notesOpen} className="personal-actions__button" onClick={() => {
             if (!isAuthenticated) { setShowAccountPrompt(true); return; }
             setNotesOpen((open) => !open);
           }} type="button">Notes ({ayahNotes.length})</button>
         ) : null}
-        {featureFlags.notes && isAuthenticated && notesOpen ? (
+        {compact && showNotesPanel ? (
+          <button className="personal-actions__button" onClick={() => setNotesOpen(false)} type="button">
+            Close notes
+          </button>
+        ) : null}
+        {showNotesPanel ? (
           <div className="mt-3 w-full min-w-64 space-y-3">
             {ayahNotes.map((note) => (
               <div key={note.clientId} className="rounded-lg bg-[var(--paper)] p-3">
