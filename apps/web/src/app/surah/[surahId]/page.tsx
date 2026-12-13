@@ -4,8 +4,14 @@ import { SurahReader } from "@/components/quran/SurahReader";
 import { SurahReaderV2 } from "@/components/quran/SurahReaderV2";
 import { getSurah, getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/reader";
 import { buildSwitcherData } from "@/lib/switcher-data";
+import { buildAyahLocations } from "@/lib/ayah-locations";
 import { defaultOpenGraph } from "@/lib/seo";
 import { getFeatureAvailability } from "@/lib/feature-availability";
+import { getSurahGlyphs, glyphFontUrl, glyphPages } from "@/lib/glyph-data";
+import { getHizbForAyah } from "@qiraathub/quran-data/hizb";
+import { getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
+import { getTafsirLibrary } from "@qiraathub/quran-data/tafsir-library";
+import { getSurahInfo } from "@qiraathub/quran-data/surah-info";
 
 export const dynamic = "force-static";
 
@@ -44,6 +50,13 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
   });
   if (!surah) notFound();
 
+  const surahInfo = features.surahDescriptions ? getSurahInfo(surahNumber) : undefined;
+  const glyphs = getSurahGlyphs(surahNumber);
+  const locations = buildAyahLocations(surahNumber, surah.ayahCount, getHizbForAyah).map((location, index) => {
+    // The glyph layout knows the exact page a verse starts on; the page index only approximates it.
+    const exact = glyphs?.[index + 1]?.[0]?.page;
+    return exact ? { ...location, page: exact } : location;
+  });
   const surahs = getSurahIndex();
   const previousSurah = surahs[surahNumber - 2];
   const nextSurah = surahs[surahNumber];
@@ -55,10 +68,17 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
         <SurahReaderV2
           details={getSurahDetails(surahNumber)}
           features={features}
+          description={surahInfo?.shortText}
+          glyphFonts={glyphs ? glyphPages(glyphs).map((page) => ({ page, url: glyphFontUrl(page) })) : undefined}
+          glyphs={glyphs ?? undefined}
+          locations={locations}
           nextSurah={nextSurah}
           previousSurah={previousSurah}
           surah={surah}
           switcher={buildSwitcherData()}
+          translationChoices={features.translations ? getTranslationLibrary() : undefined}
+          tafsirSources={features.verseResources ? getTafsirLibrary() : undefined}
+          translatedName={surahInfo?.translatedName}
         />
       ) : (
         <SurahReader

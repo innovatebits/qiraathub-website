@@ -1,0 +1,210 @@
+{
+  "a-j-arberry": {
+    "name": "A. J. Arberry",
+    "language": "English"
+  },
+  "abdul-haleem": {
+    "name": "Abdul Haleem",
+    "language": "English"
+  },
+  "abdul-hameed-baqavi": {
+    "name": "Abdul Hameed Baqavi",
+    "language": "Tamil"
+  },
+  "abdul-hamid-haidar-kanhi-muhammad": {
+    "name": "Abdul-Hamid Haidar & Kanhi Muhammad",
+    "language": "Malayalam"
+  },
+  "abdul-hamid-silika": {
+    "name": "Abdul Hamid Silika",
+    "language": "Yau, Yuwana"
+  },
+  "abdul-majid-daryabadi": {
+    "name": "Abdul Majid Daryabadi",
+    "language": "English"
+  },
+  "abdullah-basamia": {
+    "name": "Abdullah Basamia",
+    "language": "Malay"
+  },
+  "abdullah-hassan-yacoub": {
+    "name": "Abdullah Hassan Yacoub",
+    "language": "Somali"
+  },
+  "abdullah-yusuf-ali": {
+    "name": "Abdullah Yusuf Ali",
+    "language": "English"
+  },
+  "abu-adel": {
+    "name": "Abu Adel",
+    "language": "Russian"
+  },
+  "abu-bakr-ibrahim-ali-bakurube": {
+    "name": "Abu Bakr Ibrahim Ali (Bakurube)",
+    "language": "Divehi, Dhivehi, Maldivian"
+  },
+  "abu-reda-muhammad-ibn-ahmad": {
+    "name": "Abu Reda Muhammad ibn Ahmad",
+    "language": "German"
+  },
+  "abubakar-mahmood-jummi": {
+    "name": "Abubakar Mahmood Jummi",
+    "language": "Hausa"
+  },
+  "abul-ala-maududi-roman-urdu": {
+    "name": "Abul Ala Maududi (Roman Urdu)",
+    "language": "Urdu"
+  },
+  "african-development-foundation": {
+    "name": "African Development Foundation",
+    "language": "Ganda"
+  },
+  "ahl-al-hadith-central-society-of-nepal": {
+    "name": "Ahl Al-Hadith Central Society of Nepal",
+    "language": "Nepali"
+  },
+  "alauddin-mansour": {
+    "name": "Alauddin Mansour",
+    "language": "Uzbek"
+  },
+  "albanian": {
+    "name": "Albanian",
+    "language": "Albanian"
+  },
+  "albanian-translation": {
+    "name": "Albanian Translation",
+    "language": "Albanian"
+  },
+  "ali-muhsin-al-barwani": {
+    "name": "Ali Muhsin Al-Barwani",
+    "language": "Swahili"
+  },
+  "alikhan-musayev": {
+    "name": "Alikhan Musayev",
+    "language": "Azeri"
+  },
+  "amharic-translation-zain": {
+    "name": "Amharic Translation - Zain",
+    "language": "Amharic"
+  },
+  "azerbaijani": {
+    "name": "Azerbaijani",
+    "language": "Azeri"
+  },
+  "baba-mamady-jani": {
+    "name": "Baba Mamady Jani",
+    "language": "Bambara"
+  },
+  "fatah-muhammad-jalandhari": {
+    "name": "Fatah Muhammad Jalandhari",
+    "language": "Urdu"
+  },
+  "hamza-roberto-piccardo": {
+    "name": "Hamza Roberto Piccardo",
+    "language": "Italian"
+  },
+  "hasan-efendi-nahi": {
+    "name": "Hasan Efendi Nahi",
+    "language": "Albanian"
+  },
+  "indonesian-islamic-affairs-ministry": {
+    "name": "Indonesian Islamic Affairs Ministry",
+    "language": "Indonesian"
+  },
+  "islamhouse-com": {
+    "name": "IslamHouse.com",
+    "language": "Persian"
+  },
+  "islamic-and-cultural-league": {
+    "name": "Islamic and Cultural League",
+    "language": "Romanian"
+  },
+  "khawaja-mirof-khawaja-mir": {
+    "name": "Khawaja Mirof & Khawaja Mir",
+    "language": "Tajik"
+  },
+  "king-fahad-quran-complex": {
+    "name": "King Fahad Quran Complex",
+    "language": "Indonesian"
+  },
+  "lithuanian-translation": {
+    "name": "Lithuanian Translation",
+    "language": "Lithuanian"
+  },
+  "macedonian-scholars": {
+    "name": "Macedonian Scholars",
+    "language": "Macedonian"
+  },
+  "magomed-magomedov": {
+    "name": "Magomed Magomedov",
+    "language": "Chechen"
+  },
+  "maulana-azizul-haque-al-umari": {
+    "name": "Maulana Azizul Haque al-Umari",
+    "language": "Hindi"
+  },
+  "maulana-muhammad-junagarhi": {
+    "name": "Maulana Muhammad Junagarhi",
+    "language": "Urdu"
+  },
+  "muhammad-hamidullah": {
+    "name": "Muhammad Hamidullah",
+    "language": "French"
+  },
+  "muhammad-sodiq-muhammad-yusuf-latin": {
+    "name": "Muhammad Sodiq Muhammad Yusuf (Latin)",
+    "language": "Uzbek"
+  },
+  "noor-international-center": {
+    "name": "Noor International Center",
+    "language": "Spanish"
+  },
+  "rashid-maash": {
+    "name": "Rashid Maash",
+    "language": "French"
+  },
+  "shaykh-abu-rahimah-mikael-aykyuni": {
+    "name": "Shaykh Abu Rahimah Mikael Aykyuni",
+    "language": "Yoruba"
+  },
+  "shaykh-al-hind-mahmud-al-hasan-with-tafsir-e-usmani": {
+    "name": "Shaykh al-Hind Mahmud al-Hasan (with Tafsir-e-Usmani)",
+    "language": "Urdu"
+  },
+  "shaykh-rafeequl-islam-habibur-rahman": {
+    "name": "Shaykh Rafeequl Islam Habibur-Rahman",
+    "language": "Assamese"
+  },
+  "sheikh-isa-garcia": {
+    "name": "Sheikh Isa Garcia",
+    "language": "Spanish"
+  },
+  "suliman-kanti": {
+    "name": "Suliman Kanti",
+    "language": "Bambara"
+  },
+  "tafheem-e-qur-an-syed-abu-ali-maududi": {
+    "name": "Tafheem-e-Qur'an (Syed Abu Ali Maududi)",
+    "language": "Urdu"
+  },
+  "the-rwanda-muslims-association-team": {
+    "name": "The Rwanda Muslims Association Team",
+    "language": "Kinyarwanda"
+  },
+  "the-sabiq-company": {
+    "name": "The Sabiq Company",
+    "language": "Indonesian"
+  },
+  "ruwwad-center-vietnamese": {
+    "name": "Ruwwad Center (Vietnamese)",
+    "language": "Vietnamese"
+  },
+  "montada-islamic-foundation-french": {
+    "name": "Montada Islamic Foundation (French)",
+    "language": "French"
+  },
+  "kannada-translation": {
+    "name": "Kannada Translation",
+    "language": "Kannada"
+  }
+}

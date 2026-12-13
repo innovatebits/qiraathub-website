@@ -102,4 +102,87 @@ describe("SurahReaderV2", () => {
     expect(on).toContain("Play ayah 1");
     expect(on).toContain("Verse by Verse");
   });
+
+  it("shows the page and juz of the selected ayah in the context bar when locations are given", () => {
+    const features = buildFeatureFlags({ readerV2: "true", readerPreferences: "true" });
+    const html = renderToStaticMarkup(
+      createElement(
+        ReaderPreferencesProvider,
+        null,
+        createElement(SurahReaderV2, {
+          surah: getSurah(2)!,
+          details: getSurahDetails(2),
+          features,
+          locations: [{ page: 2, juz: 1, hizb: 1 }],
+        }),
+      ),
+    );
+    expect(html).toContain("Page 2");
+    expect(html).toContain("Juz 1 / Hizb 1");
+    expect(html).toContain('aria-label="Reading settings"');
+  });
+
+  it("shows the translated name and description only when they are supplied", () => {
+    const features = buildFeatureFlags({ readerV2: "true" });
+    const html = renderToStaticMarkup(
+      createElement(
+        ReaderPreferencesProvider,
+        null,
+        createElement(SurahReaderV2, {
+          surah: getSurah(1)!,
+          details: getSurahDetails(1),
+          features,
+          translatedName: "The Opener",
+          description: "A short introduction.",
+        }),
+      ),
+    );
+    expect(html).toContain("The Opener");
+    expect(html).toContain("A short introduction.");
+    expect(markup).not.toContain("qr-surah-card__description");
+    expect(markup).not.toContain("qr-surah-card__translated");
+  });
+
+  it("shows the six resource tabs under each verse only when verseResources is on", () => {
+    expect(markup).not.toContain("qr-resources");
+    const on = render(1, { verseResources: "true" });
+    for (const label of ["Tafsirs", "Lessons", "Reflections", "Answers", "Hadith", "Related Content"]) {
+      expect(on).toContain(label);
+    }
+    expect(on.match(/qr-resources__tabs/gu)).toHaveLength(7);
+  });
+
+  it("draws the Arabic from per-page glyph fonts when glyph data is given, keeping the plain text for readers", () => {
+    const features = buildFeatureFlags({ readerV2: "true", mushafLayout: "true" });
+    const surah = getSurah(1)!;
+    const glyphs = Object.fromEntries(surah.ayahs.map((ayah) => [ayah.number, [{ glyph: "\uFB51", page: 1 }]]));
+    const html = renderToStaticMarkup(
+      createElement(
+        ReaderPreferencesProvider,
+        null,
+        createElement(SurahReaderV2, {
+          surah,
+          details: getSurahDetails(1),
+          features,
+          glyphs,
+          glyphFonts: [{ page: 1, url: "/api/dev/qpc-font/1" }],
+          locations: surah.ayahs.map(() => ({ page: 1, juz: 1 })),
+        }),
+      ),
+    );
+    expect(html).toContain("qr-glyphs");
+    expect(html).toContain("qpc-p1");
+    expect(html).toContain('@font-face{font-family:"qpc-p1"');
+    expect(html).toContain(surah.ayahs[0]!.textUthmani);
+    expect(html).toContain('href="/mushaf/1"');
+  });
+
+  it("falls back to Unicode text and the in-page Reading tab without glyph data", () => {
+    const on = render(1, { mushafLayout: "true" });
+    expect(on).not.toContain("qr-glyphs");
+    expect(on).not.toContain("@font-face");
+    expect(on).not.toContain("/mushaf/");
+    expect(on).toContain("Reading");
+  });
 });
+

@@ -3727,6 +3727,22 @@ html[data-ui="quran"] .surah-switcher__search:focus-visible {
   outline-offset: 1px;
 }
 
+html[data-ui="quran"] .surah-switcher__verse {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+html[data-ui="quran"] .surah-switcher__verse label {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .surah-switcher__verse .hx-quick__primary {
+  justify-content: center;
+  margin-top: 8px;
+}
+
 html[data-ui="quran"] .surah-switcher__empty {
   margin: 8px 0 0;
   min-height: 1.25rem;
@@ -3739,4 +3755,291 @@ html[data-ui="quran"] .surah-switcher .qx-tab {
   cursor: pointer;
   background: none;
   font-family: inherit;
+}
+
+/* Context bar and surah card, quran.com layout (readerV2): dropdown | page / juz / hizb | tabs + gear. */
+html[data-ui="quran"] .qr-context {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+}
+
+html[data-ui="quran"] .qr-context__dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 6px 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .qr-context__dropdown::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+html[data-ui="quran"] .qr-context__where {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+html[data-ui="quran"] .qr-context__page {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+html[data-ui="quran"] .qr-icon--small {
+  width: 14px;
+  height: 14px;
+}
+
+html[data-ui="quran"] .qr-context__end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+html[data-ui="quran"] .qr-context__gear {
+  color: var(--accent);
+}
+
+html[data-ui="quran"] .qr-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html[data-ui="quran"] .qr-tab .qr-icon {
+  width: 16px;
+  height: 16px;
+}
+
+html[data-ui="quran"] .qr-pill .qr-icon {
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 6px;
+}
+
+html[data-ui="quran"] .qr-pill__chevron {
+  width: 14px;
+  height: 14px;
+  margin-inline-start: 4px;
+}
+
+html[data-ui="quran"] .qr-surah-card__translated {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+html[data-ui="quran"] .qr-surah-card__description {
+  margin: 4px 0 0;
+  max-width: 62ch;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  html[data-ui="quran"] .qr-context {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  html[data-ui="quran"] .qr-context__where {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+}
+
+html[data-ui="quran"] .qr-verse__lead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+html[data-ui="quran"] .qr-verse__lead .qr-verse__ref {
+  margin-inline-end: 8px;
+  font-size: 1.125rem;
+}
+
+/* Surah card: calligraphy name | title and description | pill grid. */
+html[data-ui="quran"] .qr-surah-card__main {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: center;
+  flex: 1 1 360px;
+}
+
+html[data-ui="quran"] .qr-surah-card__main > * {
+  grid-column: 2;
+}
+
+html[data-ui="quran"] .qr-surah-card__main > .qr-surah-card__arabic {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  align-self: center;
+  color: var(--ink);
+  font-size: 2.75rem;
+  line-height: 1.2;
+}
+
+html[data-ui="quran"] .qr-surah-card__main > .qr-surah-card__art {
+  grid-column: 1 / -1;
+}
+
+html[data-ui="quran"] .qr-surah-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: min(100%, 360px);
+}
+
+html[data-ui="quran"] .qr-surah-card__actions > .qr-pill--select,
+html[data-ui="quran"] .qr-surah-card__actions > .qr-pill:last-child {
+  grid-column: 1 / -1;
+}
+
+/* With header artwork the calligraphy sits in the first column and the credit runs underneath. */
+html[data-ui="quran"] .qr-surah-card__main > .qr-surah-card__art {
+  display: contents;
+  margin: 0;
+}
+
+html[data-ui="quran"] .qr-surah-card__art img {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  align-self: center;
+  width: 180px;
+  max-width: 100%;
+}
+
+html[data-ui="quran"] .qr-surah-card__art figcaption {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  margin-top: 8px;
+}
+
+@media (max-width: 520px) {
+  html[data-ui="quran"] .qr-surah-card__art img {
+    width: 130px;
+  }
+}
+
+/* Verse resources row (Tafsirs, Lessons, Reflections, Answers, Hadith, Related Content). */
+html[data-ui="quran"] .qr-resources {
+  margin-top: 8px;
+}
+
+html[data-ui="quran"] .qr-resources__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 4px;
+  padding-inline: 4px;
+}
+
+html[data-ui="quran"] .qr-resources__tab {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .qr-resources__tab:hover,
+html[data-ui="quran"] .qr-resources__tab[aria-expanded="true"] {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+html[data-ui="quran"] .qr-resources__panel {
+  margin: 4px 4px 0;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 4px;
+}
+
+html[data-ui="quran"] .qr-resources__note,
+html[data-ui="quran"] .qr-resources__source {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .qr-resources__list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-ui="quran"] .qr-resources__list h3 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+html[data-ui="quran"] .qr-resources__body {
+  margin: 0 0 4px;
+  color: var(--ink);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+html[data-ui="quran"] .qr-resources__source a {
+  color: var(--accent);
+}
+
+/* QPC V2 glyph script: each word is one private-use character drawn from its page's own font. */
+html[data-ui="quran"] .qr-glyphs {
+  display: inline;
+  font-size: 1.15em;
+  word-spacing: 0.15em;
+  line-height: 2.2;
+}
+
+html[data-ui="quran"] .qr-verse__arabic--glyph {
+  line-height: 2.2;
+  font-feature-settings: "liga" 0;
+}
+
+html[data-ui="quran"] .qr-resources__picker select {
+  min-height: 36px;
+  max-width: 100%;
+  margin-bottom: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 4px 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
 }

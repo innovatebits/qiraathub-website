@@ -1,0 +1,120 @@
+{
+  "sources": [
+    {
+      "id": "abridged-explanation",
+      "name": "Abridged Explanation of the Quran",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abridged Explanation of the Quran",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/tafsir/english-al-mukhtasar",
+        "sha256": "bac32384ee752fb11e0e66f9d7071ae752e809147af49aac013668b06e443f12",
+        "verifiedAt": "2026-12-13T19:45:50.328Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "jalalayn",
+      "name": "Tafsir al-Jalalayn (English)",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Tafsir al-Jalalayn (English)",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/tafsir/english-tafsir-al-jalalayn",
+        "sha256": "cfd9a9003a936d025a922ffdb00dbf79fb74c0fadbbffeaac3e770bd3a141a1c",
+        "verifiedAt": "2026-12-13T19:45:50.591Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "ibn-kathir",
+      "name": "Tafsir Ibn Kathir (English)",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Tafsir Ibn Kathir (English)",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/tafsir/tafsir-ibn-kathir-english",
+        "sha256": "5a3f38ec88e80fa1b9fd26546b2bf6782297699efb00225acc701db3f8569a2f",
+        "verifiedAt": "2026-12-13T19:45:51.415Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "maarif-ul-quran",
+      "name": "Maarif-ul-Quran (English)",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Maarif-ul-Quran (English)",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/tafsir/maarif-ul-quran",
+        "sha256": "2e42a7bf2ebb770f1352764dfbf48c84d90918e1dd4ec0d806f9f4c4ffce1b64",
+        "verifiedAt": "2026-12-13T19:46:04.579Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    }
+  ]
+}

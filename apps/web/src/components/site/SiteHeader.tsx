@@ -4,6 +4,7 @@ import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from ".
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { NavDrawer } from "./NavDrawer";
 import { SearchDialog } from "./SearchDialog";
+import { getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
 import { SettingsDrawer } from "./SettingsDrawer";
 
 type SiteHeaderProps = Readonly<{
@@ -62,6 +63,11 @@ export function SiteHeader({
                   transliteration: featureFlags.transliteration,
                   mushafLayout: featureFlags.mushafLayout,
                 }}
+                translations={
+                  featureFlags.translations
+                    ? getTranslationLibrary().map(({ id, name, language }) => ({ id, name, language }))
+                    : undefined
+                }
               />
             ) : null}
             <NavDrawer links={links} secondaryLinks={visibleLinks(footerNav)} />

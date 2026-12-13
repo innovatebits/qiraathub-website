@@ -46,6 +46,7 @@ export function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
         <div className="hx-quick">
           <SurahSwitcher
             juz={switcher.juz}
+            pages={switcher.pages}
             surahs={switcher.surahs}
             trigger={{ label: "Surah List", className: "hx-quick__primary" }}
           />

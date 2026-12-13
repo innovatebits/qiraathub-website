@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
-import { SurahSwitcher, filterSurahs } from "./SurahSwitcher";
+import { SurahSwitcher, clampAyah, filterSurahs } from "./SurahSwitcher";
 
 const surahs = getSurahIndex().map((surah) => ({
   number: surah.number,
@@ -42,6 +42,33 @@ describe("SurahSwitcher", () => {
     expect(home).toContain("hx-quick__primary");
     expect(home).not.toContain('aria-current="page"');
     expect(home.match(/href="\/surah\/\d+"/gu)).toHaveLength(114);
+  });
+});
+
+describe("SurahSwitcher tabs", () => {
+  it("offers Surah, Verse and Juz, and adds Page only when page data is supplied", () => {
+    const without = renderToStaticMarkup(createElement(SurahSwitcher, { surahs, juz }));
+    expect(without).toContain(">Verse<");
+    expect(without).not.toContain(">Page<");
+    const pages = [{ number: 1, surah: 1, ayah: 1, meta: "Al-Fātiĥah 1:1" }];
+    const withPages = renderToStaticMarkup(createElement(SurahSwitcher, { surahs, juz, pages }));
+    expect(withPages).toContain(">Page<");
+    expect(withPages.indexOf(">Verse<")).toBeLessThan(withPages.indexOf(">Juz<"));
+    expect(withPages.indexOf(">Juz<")).toBeLessThan(withPages.indexOf(">Page<"));
+  });
+});
+
+describe("clampAyah", () => {
+  it("keeps a valid verse and clamps to 1..max", () => {
+    expect(clampAyah("5", 7)).toBe(5);
+    expect(clampAyah("99", 7)).toBe(7);
+    expect(clampAyah("0", 7)).toBe(1);
+    expect(clampAyah("-3", 7)).toBe(1);
+  });
+
+  it("falls back to 1 for empty or invalid input", () => {
+    expect(clampAyah("", 7)).toBe(1);
+    expect(clampAyah("abc", 7)).toBe(1);
   });
 });
 

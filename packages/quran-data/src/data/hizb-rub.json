@@ -1,0 +1,1231 @@
+{
+  "source": {
+    "source": "Quranic Universal Library (QUL)",
+    "edition": "Quran metadata: Hizb (resource 111) and Rub (resource 103)",
+    "license": null,
+    "url": "https://qul.tarteel.ai/resources/quran-metadata/hizb",
+    "sha256": "4e2e139ebffb1843c8b7fd95adb6284cf9d88070e893480d6af87272d14cb803",
+    "verifiedAt": "2026-12-13T19:45:49.836Z",
+    "rightsReview": {
+      "reviewStatus": "unreviewed",
+      "rightsHolder": null,
+      "evidence": [],
+      "attribution": {
+        "status": "unknown",
+        "text": null
+      },
+      "reviewerRole": null,
+      "reviewedAt": null,
+      "permissions": {
+        "publicDisplay": "unknown",
+        "redistribution": "unknown",
+        "offlineCaching": "unknown",
+        "commercialUse": "unknown"
+      }
+    }
+  },
+  "hizbs": [
+    {
+      "number": 1,
+      "start": "1:1"
+    },
+    {
+      "number": 2,
+      "start": "2:75"
+    },
+    {
+      "number": 3,
+      "start": "2:142"
+    },
+    {
+      "number": 4,
+      "start": "2:203"
+    },
+    {
+      "number": 5,
+      "start": "2:253"
+    },
+    {
+      "number": 6,
+      "start": "3:15"
+    },
+    {
+      "number": 7,
+      "start": "3:93"
+    },
+    {
+      "number": 8,
+      "start": "3:171"
+    },
+    {
+      "number": 9,
+      "start": "4:24"
+    },
+    {
+      "number": 10,
+      "start": "4:88"
+    },
+    {
+      "number": 11,
+      "start": "4:148"
+    },
+    {
+      "number": 12,
+      "start": "5:27"
+    },
+    {
+      "number": 13,
+      "start": "5:82"
+    },
+    {
+      "number": 14,
+      "start": "6:36"
+    },
+    {
+      "number": 15,
+      "start": "6:111"
+    },
+    {
+      "number": 16,
+      "start": "7:1"
+    },
+    {
+      "number": 17,
+      "start": "7:88"
+    },
+    {
+      "number": 18,
+      "start": "7:171"
+    },
+    {
+      "number": 19,
+      "start": "8:41"
+    },
+    {
+      "number": 20,
+      "start": "9:34"
+    },
+    {
+      "number": 21,
+      "start": "9:93"
+    },
+    {
+      "number": 22,
+      "start": "10:26"
+    },
+    {
+      "number": 23,
+      "start": "11:6"
+    },
+    {
+      "number": 24,
+      "start": "11:84"
+    },
+    {
+      "number": 25,
+      "start": "12:53"
+    },
+    {
+      "number": 26,
+      "start": "13:19"
+    },
+    {
+      "number": 27,
+      "start": "15:1"
+    },
+    {
+      "number": 28,
+      "start": "16:51"
+    },
+    {
+      "number": 29,
+      "start": "17:1"
+    },
+    {
+      "number": 30,
+      "start": "17:99"
+    },
+    {
+      "number": 31,
+      "start": "18:75"
+    },
+    {
+      "number": 32,
+      "start": "20:1"
+    },
+    {
+      "number": 33,
+      "start": "21:1"
+    },
+    {
+      "number": 34,
+      "start": "22:1"
+    },
+    {
+      "number": 35,
+      "start": "23:1"
+    },
+    {
+      "number": 36,
+      "start": "24:21"
+    },
+    {
+      "number": 37,
+      "start": "25:21"
+    },
+    {
+      "number": 38,
+      "start": "26:111"
+    },
+    {
+      "number": 39,
+      "start": "27:56"
+    },
+    {
+      "number": 40,
+      "start": "28:51"
+    },
+    {
+      "number": 41,
+      "start": "29:46"
+    },
+    {
+      "number": 42,
+      "start": "31:22"
+    },
+    {
+      "number": 43,
+      "start": "33:31"
+    },
+    {
+      "number": 44,
+      "start": "34:24"
+    },
+    {
+      "number": 45,
+      "start": "36:28"
+    },
+    {
+      "number": 46,
+      "start": "37:145"
+    },
+    {
+      "number": 47,
+      "start": "39:32"
+    },
+    {
+      "number": 48,
+      "start": "40:41"
+    },
+    {
+      "number": 49,
+      "start": "41:47"
+    },
+    {
+      "number": 50,
+      "start": "43:24"
+    },
+    {
+      "number": 51,
+      "start": "46:1"
+    },
+    {
+      "number": 52,
+      "start": "48:18"
+    },
+    {
+      "number": 53,
+      "start": "51:31"
+    },
+    {
+      "number": 54,
+      "start": "55:1"
+    },
+    {
+      "number": 55,
+      "start": "58:1"
+    },
+    {
+      "number": 56,
+      "start": "62:1"
+    },
+    {
+      "number": 57,
+      "start": "67:1"
+    },
+    {
+      "number": 58,
+      "start": "72:1"
+    },
+    {
+      "number": 59,
+      "start": "78:1"
+    },
+    {
+      "number": 60,
+      "start": "87:1"
+    }
+  ],
+  "rubs": [
+    {
+      "number": 1,
+      "start": "1:1"
+    },
+    {
+      "number": 2,
+      "start": "2:26"
+    },
+    {
+      "number": 3,
+      "start": "2:44"
+    },
+    {
+      "number": 4,
+      "start": "2:60"
+    },
+    {
+      "number": 5,
+      "start": "2:75"
+    },
+    {
+      "number": 6,
+      "start": "2:92"
+    },
+    {
+      "number": 7,
+      "start": "2:106"
+    },
+    {
+      "number": 8,
+      "start": "2:124"
+    },
+    {
+      "number": 9,
+      "start": "2:142"
+    },
+    {
+      "number": 10,
+      "start": "2:158"
+    },
+    {
+      "number": 11,
+      "start": "2:177"
+    },
+    {
+      "number": 12,
+      "start": "2:189"
+    },
+    {
+      "number": 13,
+      "start": "2:203"
+    },
+    {
+      "number": 14,
+      "start": "2:219"
+    },
+    {
+      "number": 15,
+      "start": "2:233"
+    },
+    {
+      "number": 16,
+      "start": "2:243"
+    },
+    {
+      "number": 17,
+      "start": "2:253"
+    },
+    {
+      "number": 18,
+      "start": "2:263"
+    },
+    {
+      "number": 19,
+      "start": "2:272"
+    },
+    {
+      "number": 20,
+      "start": "2:283"
+    },
+    {
+      "number": 21,
+      "start": "3:15"
+    },
+    {
+      "number": 22,
+      "start": "3:33"
+    },
+    {
+      "number": 23,
+      "start": "3:52"
+    },
+    {
+      "number": 24,
+      "start": "3:75"
+    },
+    {
+      "number": 25,
+      "start": "3:93"
+    },
+    {
+      "number": 26,
+      "start": "3:113"
+    },
+    {
+      "number": 27,
+      "start": "3:133"
+    },
+    {
+      "number": 28,
+      "start": "3:153"
+    },
+    {
+      "number": 29,
+      "start": "3:171"
+    },
+    {
+      "number": 30,
+      "start": "3:186"
+    },
+    {
+      "number": 31,
+      "start": "4:1"
+    },
+    {
+      "number": 32,
+      "start": "4:12"
+    },
+    {
+      "number": 33,
+      "start": "4:24"
+    },
+    {
+      "number": 34,
+      "start": "4:36"
+    },
+    {
+      "number": 35,
+      "start": "4:58"
+    },
+    {
+      "number": 36,
+      "start": "4:74"
+    },
+    {
+      "number": 37,
+      "start": "4:88"
+    },
+    {
+      "number": 38,
+      "start": "4:100"
+    },
+    {
+      "number": 39,
+      "start": "4:114"
+    },
+    {
+      "number": 40,
+      "start": "4:135"
+    },
+    {
+      "number": 41,
+      "start": "4:148"
+    },
+    {
+      "number": 42,
+      "start": "4:163"
+    },
+    {
+      "number": 43,
+      "start": "5:1"
+    },
+    {
+      "number": 44,
+      "start": "5:12"
+    },
+    {
+      "number": 45,
+      "start": "5:27"
+    },
+    {
+      "number": 46,
+      "start": "5:41"
+    },
+    {
+      "number": 47,
+      "start": "5:51"
+    },
+    {
+      "number": 48,
+      "start": "5:67"
+    },
+    {
+      "number": 49,
+      "start": "5:82"
+    },
+    {
+      "number": 50,
+      "start": "5:97"
+    },
+    {
+      "number": 51,
+      "start": "5:109"
+    },
+    {
+      "number": 52,
+      "start": "6:13"
+    },
+    {
+      "number": 53,
+      "start": "6:36"
+    },
+    {
+      "number": 54,
+      "start": "6:59"
+    },
+    {
+      "number": 55,
+      "start": "6:74"
+    },
+    {
+      "number": 56,
+      "start": "6:95"
+    },
+    {
+      "number": 57,
+      "start": "6:111"
+    },
+    {
+      "number": 58,
+      "start": "6:127"
+    },
+    {
+      "number": 59,
+      "start": "6:141"
+    },
+    {
+      "number": 60,
+      "start": "6:151"
+    },
+    {
+      "number": 61,
+      "start": "7:1"
+    },
+    {
+      "number": 62,
+      "start": "7:31"
+    },
+    {
+      "number": 63,
+      "start": "7:47"
+    },
+    {
+      "number": 64,
+      "start": "7:65"
+    },
+    {
+      "number": 65,
+      "start": "7:88"
+    },
+    {
+      "number": 66,
+      "start": "7:117"
+    },
+    {
+      "number": 67,
+      "start": "7:142"
+    },
+    {
+      "number": 68,
+      "start": "7:156"
+    },
+    {
+      "number": 69,
+      "start": "7:171"
+    },
+    {
+      "number": 70,
+      "start": "7:189"
+    },
+    {
+      "number": 71,
+      "start": "8:1"
+    },
+    {
+      "number": 72,
+      "start": "8:22"
+    },
+    {
+      "number": 73,
+      "start": "8:41"
+    },
+    {
+      "number": 74,
+      "start": "8:61"
+    },
+    {
+      "number": 75,
+      "start": "9:1"
+    },
+    {
+      "number": 76,
+      "start": "9:19"
+    },
+    {
+      "number": 77,
+      "start": "9:34"
+    },
+    {
+      "number": 78,
+      "start": "9:46"
+    },
+    {
+      "number": 79,
+      "start": "9:60"
+    },
+    {
+      "number": 80,
+      "start": "9:75"
+    },
+    {
+      "number": 81,
+      "start": "9:93"
+    },
+    {
+      "number": 82,
+      "start": "9:111"
+    },
+    {
+      "number": 83,
+      "start": "9:122"
+    },
+    {
+      "number": 84,
+      "start": "10:11"
+    },
+    {
+      "number": 85,
+      "start": "10:26"
+    },
+    {
+      "number": 86,
+      "start": "10:53"
+    },
+    {
+      "number": 87,
+      "start": "10:71"
+    },
+    {
+      "number": 88,
+      "start": "10:90"
+    },
+    {
+      "number": 89,
+      "start": "11:6"
+    },
+    {
+      "number": 90,
+      "start": "11:24"
+    },
+    {
+      "number": 91,
+      "start": "11:41"
+    },
+    {
+      "number": 92,
+      "start": "11:61"
+    },
+    {
+      "number": 93,
+      "start": "11:84"
+    },
+    {
+      "number": 94,
+      "start": "11:108"
+    },
+    {
+      "number": 95,
+      "start": "12:7"
+    },
+    {
+      "number": 96,
+      "start": "12:30"
+    },
+    {
+      "number": 97,
+      "start": "12:53"
+    },
+    {
+      "number": 98,
+      "start": "12:77"
+    },
+    {
+      "number": 99,
+      "start": "12:101"
+    },
+    {
+      "number": 100,
+      "start": "13:5"
+    },
+    {
+      "number": 101,
+      "start": "13:19"
+    },
+    {
+      "number": 102,
+      "start": "13:35"
+    },
+    {
+      "number": 103,
+      "start": "14:10"
+    },
+    {
+      "number": 104,
+      "start": "14:28"
+    },
+    {
+      "number": 105,
+      "start": "15:1"
+    },
+    {
+      "number": 106,
+      "start": "15:49"
+    },
+    {
+      "number": 107,
+      "start": "16:1"
+    },
+    {
+      "number": 108,
+      "start": "16:30"
+    },
+    {
+      "number": 109,
+      "start": "16:51"
+    },
+    {
+      "number": 110,
+      "start": "16:75"
+    },
+    {
+      "number": 111,
+      "start": "16:90"
+    },
+    {
+      "number": 112,
+      "start": "16:111"
+    },
+    {
+      "number": 113,
+      "start": "17:1"
+    },
+    {
+      "number": 114,
+      "start": "17:23"
+    },
+    {
+      "number": 115,
+      "start": "17:50"
+    },
+    {
+      "number": 116,
+      "start": "17:70"
+    },
+    {
+      "number": 117,
+      "start": "17:99"
+    },
+    {
+      "number": 118,
+      "start": "18:17"
+    },
+    {
+      "number": 119,
+      "start": "18:32"
+    },
+    {
+      "number": 120,
+      "start": "18:51"
+    },
+    {
+      "number": 121,
+      "start": "18:75"
+    },
+    {
+      "number": 122,
+      "start": "18:99"
+    },
+    {
+      "number": 123,
+      "start": "19:22"
+    },
+    {
+      "number": 124,
+      "start": "19:59"
+    },
+    {
+      "number": 125,
+      "start": "20:1"
+    },
+    {
+      "number": 126,
+      "start": "20:55"
+    },
+    {
+      "number": 127,
+      "start": "20:83"
+    },
+    {
+      "number": 128,
+      "start": "20:111"
+    },
+    {
+      "number": 129,
+      "start": "21:1"
+    },
+    {
+      "number": 130,
+      "start": "21:29"
+    },
+    {
+      "number": 131,
+      "start": "21:51"
+    },
+    {
+      "number": 132,
+      "start": "21:83"
+    },
+    {
+      "number": 133,
+      "start": "22:1"
+    },
+    {
+      "number": 134,
+      "start": "22:19"
+    },
+    {
+      "number": 135,
+      "start": "22:38"
+    },
+    {
+      "number": 136,
+      "start": "22:60"
+    },
+    {
+      "number": 137,
+      "start": "23:1"
+    },
+    {
+      "number": 138,
+      "start": "23:36"
+    },
+    {
+      "number": 139,
+      "start": "23:75"
+    },
+    {
+      "number": 140,
+      "start": "24:1"
+    },
+    {
+      "number": 141,
+      "start": "24:21"
+    },
+    {
+      "number": 142,
+      "start": "24:35"
+    },
+    {
+      "number": 143,
+      "start": "24:53"
+    },
+    {
+      "number": 144,
+      "start": "25:1"
+    },
+    {
+      "number": 145,
+      "start": "25:21"
+    },
+    {
+      "number": 146,
+      "start": "25:53"
+    },
+    {
+      "number": 147,
+      "start": "26:1"
+    },
+    {
+      "number": 148,
+      "start": "26:52"
+    },
+    {
+      "number": 149,
+      "start": "26:111"
+    },
+    {
+      "number": 150,
+      "start": "26:181"
+    },
+    {
+      "number": 151,
+      "start": "27:1"
+    },
+    {
+      "number": 152,
+      "start": "27:27"
+    },
+    {
+      "number": 153,
+      "start": "27:56"
+    },
+    {
+      "number": 154,
+      "start": "27:82"
+    },
+    {
+      "number": 155,
+      "start": "28:12"
+    },
+    {
+      "number": 156,
+      "start": "28:29"
+    },
+    {
+      "number": 157,
+      "start": "28:51"
+    },
+    {
+      "number": 158,
+      "start": "28:76"
+    },
+    {
+      "number": 159,
+      "start": "29:1"
+    },
+    {
+      "number": 160,
+      "start": "29:26"
+    },
+    {
+      "number": 161,
+      "start": "29:46"
+    },
+    {
+      "number": 162,
+      "start": "30:1"
+    },
+    {
+      "number": 163,
+      "start": "30:31"
+    },
+    {
+      "number": 164,
+      "start": "30:54"
+    },
+    {
+      "number": 165,
+      "start": "31:22"
+    },
+    {
+      "number": 166,
+      "start": "32:11"
+    },
+    {
+      "number": 167,
+      "start": "33:1"
+    },
+    {
+      "number": 168,
+      "start": "33:18"
+    },
+    {
+      "number": 169,
+      "start": "33:31"
+    },
+    {
+      "number": 170,
+      "start": "33:51"
+    },
+    {
+      "number": 171,
+      "start": "33:60"
+    },
+    {
+      "number": 172,
+      "start": "34:10"
+    },
+    {
+      "number": 173,
+      "start": "34:24"
+    },
+    {
+      "number": 174,
+      "start": "34:46"
+    },
+    {
+      "number": 175,
+      "start": "35:15"
+    },
+    {
+      "number": 176,
+      "start": "35:41"
+    },
+    {
+      "number": 177,
+      "start": "36:28"
+    },
+    {
+      "number": 178,
+      "start": "36:60"
+    },
+    {
+      "number": 179,
+      "start": "37:22"
+    },
+    {
+      "number": 180,
+      "start": "37:83"
+    },
+    {
+      "number": 181,
+      "start": "37:145"
+    },
+    {
+      "number": 182,
+      "start": "38:21"
+    },
+    {
+      "number": 183,
+      "start": "38:52"
+    },
+    {
+      "number": 184,
+      "start": "39:8"
+    },
+    {
+      "number": 185,
+      "start": "39:32"
+    },
+    {
+      "number": 186,
+      "start": "39:53"
+    },
+    {
+      "number": 187,
+      "start": "40:1"
+    },
+    {
+      "number": 188,
+      "start": "40:21"
+    },
+    {
+      "number": 189,
+      "start": "40:41"
+    },
+    {
+      "number": 190,
+      "start": "40:66"
+    },
+    {
+      "number": 191,
+      "start": "41:9"
+    },
+    {
+      "number": 192,
+      "start": "41:25"
+    },
+    {
+      "number": 193,
+      "start": "41:47"
+    },
+    {
+      "number": 194,
+      "start": "42:13"
+    },
+    {
+      "number": 195,
+      "start": "42:27"
+    },
+    {
+      "number": 196,
+      "start": "42:51"
+    },
+    {
+      "number": 197,
+      "start": "43:24"
+    },
+    {
+      "number": 198,
+      "start": "43:57"
+    },
+    {
+      "number": 199,
+      "start": "44:17"
+    },
+    {
+      "number": 200,
+      "start": "45:12"
+    },
+    {
+      "number": 201,
+      "start": "46:1"
+    },
+    {
+      "number": 202,
+      "start": "46:21"
+    },
+    {
+      "number": 203,
+      "start": "47:10"
+    },
+    {
+      "number": 204,
+      "start": "47:33"
+    },
+    {
+      "number": 205,
+      "start": "48:18"
+    },
+    {
+      "number": 206,
+      "start": "49:1"
+    },
+    {
+      "number": 207,
+      "start": "49:14"
+    },
+    {
+      "number": 208,
+      "start": "50:27"
+    },
+    {
+      "number": 209,
+      "start": "51:31"
+    },
+    {
+      "number": 210,
+      "start": "52:24"
+    },
+    {
+      "number": 211,
+      "start": "53:26"
+    },
+    {
+      "number": 212,
+      "start": "54:9"
+    },
+    {
+      "number": 213,
+      "start": "55:1"
+    },
+    {
+      "number": 214,
+      "start": "56:1"
+    },
+    {
+      "number": 215,
+      "start": "56:75"
+    },
+    {
+      "number": 216,
+      "start": "57:16"
+    },
+    {
+      "number": 217,
+      "start": "58:1"
+    },
+    {
+      "number": 218,
+      "start": "58:14"
+    },
+    {
+      "number": 219,
+      "start": "59:11"
+    },
+    {
+      "number": 220,
+      "start": "60:7"
+    },
+    {
+      "number": 221,
+      "start": "62:1"
+    },
+    {
+      "number": 222,
+      "start": "63:4"
+    },
+    {
+      "number": 223,
+      "start": "65:1"
+    },
+    {
+      "number": 224,
+      "start": "66:1"
+    },
+    {
+      "number": 225,
+      "start": "67:1"
+    },
+    {
+      "number": 226,
+      "start": "68:1"
+    },
+    {
+      "number": 227,
+      "start": "69:1"
+    },
+    {
+      "number": 228,
+      "start": "70:19"
+    },
+    {
+      "number": 229,
+      "start": "72:1"
+    },
+    {
+      "number": 230,
+      "start": "73:20"
+    },
+    {
+      "number": 231,
+      "start": "75:1"
+    },
+    {
+      "number": 232,
+      "start": "76:19"
+    },
+    {
+      "number": 233,
+      "start": "78:1"
+    },
+    {
+      "number": 234,
+      "start": "80:1"
+    },
+    {
+      "number": 235,
+      "start": "82:1"
+    },
+    {
+      "number": 236,
+      "start": "84:1"
+    },
+    {
+      "number": 237,
+      "start": "87:1"
+    },
+    {
+      "number": 238,
+      "start": "90:1"
+    },
+    {
+      "number": 239,
+      "start": "94:1"
+    },
+    {
+      "number": 240,
+      "start": "100:9"
+    }
+  ]
+}

@@ -8,6 +8,18 @@
         "value": "figtree",
         "createdAt": "2026-12-13T16:01:47.615Z",
         "reason": "Claude: Figtree is the UI face measured on the quran.com reference for the readerV2 parity work the product owner requested (match typography); owner has not separately confirmed the font. Only applied under html[data-ui=quran]; DESIGN.md update pending."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "qpc-p1\"')",
+        "createdAt": "2026-12-13T19:36:18.284Z",
+        "reason": "assistant decision: test assertion on the QPC V2 per-page glyph font-family name; a Quran script font, not UI typography"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "qpc-p1\\\"')",
+        "createdAt": "2026-12-13T19:48:03.124Z",
+        "reason": "assistant decision: test assertion on the QPC V2 per-page glyph font-family name (Quran script font, not UI typography); exact value as the detector prints it"
       }
     ]
   }

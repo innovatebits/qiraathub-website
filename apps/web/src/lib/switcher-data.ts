@@ -1,10 +1,12 @@
 import { getJuzIndex } from "@qiraathub/quran-data/juz";
+import { getPageIndex } from "@qiraathub/quran-data/pages";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
-import type { SwitcherJuz, SwitcherSurah } from "@/components/quran/SurahSwitcher";
+import type { SwitcherJuz, SwitcherPage, SwitcherSurah } from "@/components/quran/SurahSwitcher";
 
-/** Data for the Surah/Juz side panel, built once from the bundled corpus (reader and home share it). */
-export function buildSwitcherData(): { surahs: SwitcherSurah[]; juz: SwitcherJuz[] } {
+/** Data for the Surah/Verse/Juz/Page side panel, built once from the bundled corpus (reader and home share it). */
+export function buildSwitcherData(): { surahs: SwitcherSurah[]; juz: SwitcherJuz[]; pages: SwitcherPage[] } {
   const index = getSurahIndex();
+  const name = (surah: number) => index[surah - 1]?.nameTransliteration;
   return {
     surahs: index.map((surah) => ({
       number: surah.number,
@@ -16,7 +18,13 @@ export function buildSwitcherData(): { surahs: SwitcherSurah[]; juz: SwitcherJuz
       number: juz.number,
       surah: juz.start.surah,
       ayah: juz.start.ayah,
-      meta: `${index[juz.start.surah - 1]?.nameTransliteration} ${juz.start.surah}:${juz.start.ayah}`,
+      meta: `${name(juz.start.surah)} ${juz.start.surah}:${juz.start.ayah}`,
+    })),
+    pages: getPageIndex().map((start) => ({
+      number: start.page,
+      surah: start.surah,
+      ayah: start.ayah,
+      meta: `${name(start.surah)} ${start.surah}:${start.ayah}`,
     })),
   };
 }

@@ -120,7 +120,9 @@ These surfaces must not be hidden behind sign-in, email delivery, CAPTCHA or an 
 | Selected public pages | `pageAbout`, `pageFaq`, `pageHelp`, `pageContact` | Implemented, not verified | #65 | MVP only if approved | Disabled — content/config approval (#40); Turnstile and rate limits for contact (#92) |
 | Announcement banner | `announcementBanner` | Implemented, not verified | #65 | MVP optional | Disabled — requires a reviewed, current announcement |
 | Homepage sections | `homeLearningPaths`, `homeResourceDiscovery`, `homePersonalization`, `homeTrustContent` | Implemented, not verified | #110 | MVP conditional | Disabled — learning needs an approved destination; resource discovery needs cleared companion rights; personalization needs enabled auth/account features |
-| Study material | `tafsir`, `wordByWord` | Implemented, not verified | #67 | Post-MVP | Deferred — explicit #93 non-goal; rights (#9) |
+| Study material | `tafsir`, `wordByWord`, `verseResources` | Implemented, not verified | #67 | Post-MVP | Deferred — explicit #93 non-goal; rights (#9). `verseResources` is the Tafsirs/Lessons/Reflections/Answers/Hadith/Related Content row; every kind says "not added yet" until a data file is imported |
+| Surah introductions | `surahDescriptions` | Implemented, not verified | #67 | Post-MVP | Deferred — imported introduction text needs editorial review (parity plan B4) and a recorded licence |
+| Glyph script | `glyphScript` | Implemented, not verified | #9 | Post-MVP | Deferred — QPC V2 licence unconfirmed and 93 MB of fonts need a delivery decision; falls back to Unicode Uthmani |
 | Social OAuth | `authGoogle`, `authMicrosoft`, `authFacebook` | Implemented, not verified | #65 | Post-MVP unless separately approved | Deferred — not in the ADR-014 launch selection |
 | Post-MVP public pages | `pageSponsor`, `pageCareers`, `pageInternships`, `pageChangelog` | Implemented, not verified | #71 | Post-MVP | Deferred — outside MVP (#93) |
 | Analytics | `analytics` | Implemented, not verified | #65 | Post-MVP | Deferred — #106 approval and privacy review; not an MVP dependency |

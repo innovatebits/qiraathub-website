@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ReaderPreferencesProvider } from "../quran/ReaderPreferences";
-import { SettingsDrawer } from "./SettingsDrawer";
+import { SettingsDrawer, TranslationSelect } from "./SettingsDrawer";
 
 function render(features: { translations: boolean; transliteration: boolean; mushafLayout: boolean }) {
   return renderToStaticMarkup(
@@ -40,4 +40,26 @@ describe("SettingsDrawer", () => {
     expect(markup).toContain("Increase font size");
     expect(markup).toContain("not available yet");
   });
+
+  it("lists downloaded translations grouped by language after the bundled one", () => {
+    const markup = renderToStaticMarkup(
+      createElement(
+        ReaderPreferencesProvider,
+        null,
+        createElement(TranslationSelect, {
+          id: "t",
+          translations: [
+            { id: "abdul-haleem", name: "Abdul Haleem", language: "English" },
+            { id: "muhammad-hamidullah", name: "Muhammad Hamidullah", language: "French" },
+          ],
+        }),
+      ),
+    );
+    expect(markup).toContain('<optgroup label="English">');
+    expect(markup).toContain('<optgroup label="French">');
+    expect(markup).toContain('value="muhammad-hamidullah"');
+    expect(markup).toContain("Saheeh International (English)");
+    expect(markup).toContain("Arabic only");
+  });
 });
+

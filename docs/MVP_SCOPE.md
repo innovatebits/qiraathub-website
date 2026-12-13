@@ -124,7 +124,9 @@ Their own release evidence remains mandatory (#9, #13, #35, #40, #74, #78); "pro
 
 | Capability group              | Flags / issues                                                            | Reason                                                            |
 | ----------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Study material                | `tafsir`, `wordByWord`; #80/#90                                           | Explicit #93 non-goal; rights pending (#9)                        |
+| Study material                | `tafsir`, `wordByWord`, `verseResources`; #80/#90                         | Explicit #93 non-goal; rights pending (#9)                        |
+| Surah introductions           | `surahDescriptions`                                                       | Imported text needs editorial review and a recorded licence       |
+| Glyph script (QPC V2)         | `glyphScript`                                                             | Licence unconfirmed; font delivery undecided (#9)                 |
 | Social OAuth                  | `authGoogle`, `authMicrosoft`, `authFacebook`                             | Not in the ADR-014 launch selection; separate approval required   |
 | Post-MVP public pages         | `pageSponsor`, `pageCareers`, `pageInternships`, `pageChangelog`; #58/#59 | Outside MVP scope                                                 |
 | Analytics                     | `analytics`; #106                                                         | Not an MVP dependency; owner/privacy review required              |
