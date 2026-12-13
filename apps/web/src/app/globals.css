@@ -4630,6 +4630,7 @@ html[data-ui="quran"] .qr-resources__picker select {
 
 .account-tab {
   flex: 1;
+  white-space: nowrap;
   border-radius: var(--r-pill);
   padding: 8px 12px;
   color: var(--muted);

@@ -76,7 +76,7 @@ export default async function ReadingHistoryPage({
       <section aria-labelledby="stats-title" className="account-section">
         <div className="account-row">
           <h2 className="account-section__title" id="stats-title">My Stats</h2>
-          <nav aria-label="Stats range" className="account-tabs" style={{ marginBottom: 0 }}>
+          <nav aria-label="Stats range" className="account-tabs" style={{ marginBottom: 0, flexShrink: 0 }}>
             {(Object.keys(RANGE_LABEL) as StatsRange[]).map((key) => (
               <Link aria-current={key === range ? "page" : undefined} className="account-tab" href={`/reading-history?range=${key}`} key={key}>
                 {RANGE_LABEL[key]}
