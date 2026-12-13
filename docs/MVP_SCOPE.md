@@ -244,7 +244,7 @@ Learning implementation must not begin before curriculum, prototype, authoring w
 | Enablement authority | #94                                                                                                                                                                                         |
 | Go-live authority    | #74                                                                                                                                                                                         |
 | Assignment rule      | Only the tickets enumerated in sections 3–4, plus a separately documented prerequisite demonstrably required by an acceptance criterion. Do not assign every P0 issue or whole phase epics. |
-| Current membership   | 31 open, 3 closed (2026-12-06)                                                                                                                                                              |
+| Current membership   | 29 open, 7 closed (2026-12-13, verified via the GitHub milestones API)                                                                                                                                                              |
 | Phase epics          | #65–#72 remain workstreams, not release milestones                                                                                                                                          |
 
 When scope changes, update #93, this document and the milestone together. Do not create a duplicate MVP milestone. Do not infer milestone membership from phase labels or priority.
