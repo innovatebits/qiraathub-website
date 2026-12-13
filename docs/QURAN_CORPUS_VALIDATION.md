@@ -18,6 +18,7 @@ The product owner and qualified Quran-text reviewer must approve the exact refer
 ## Validation coverage
 
 ### Canonical Arabic text and structure
+
 - All 114 Surahs are present exactly once and in canonical order.
 - The reference corpus contains the expected 6,236 Ayahs for the selected canonical edition; per-Surah Ayah counts are compared to a pinned reference manifest, not inferred from the candidate files.
 - Every Ayah has a stable, unique canonical identifier and correct Surah/Ayah address.
@@ -26,13 +27,16 @@ The product owner and qualified Quran-text reviewer must approve the exact refer
 - Any known representation differences must be explicit, versioned and approved; no broad normalization is permitted.
 
 ### Quran metadata
+
 - Validate Surah names/numbers, Ayah counts and available revelation metadata.
 - Validate Juz boundaries and coverage, page mappings where present, Hizb/quarter markers, rub/el hizb, sajdah markers and other supplied structural metadata.
 - Validate ordering, range bounds, referential integrity and coverage against the pinned reference manifest.
 - Do not claim 604-page Mushaf fidelity or page-accurate pagination unless the exact edition and page mapping are separately verified (see #12).
 
 ### Companion resources
+
 Validate each translation, transliteration, word-by-word gloss, tafsir record and audio reference independently:
+
 - Stable source/resource identity, edition/version, language, provider/reciter metadata and provenance.
 - Valid Surah/Ayah/word references; no orphaned or duplicate identifiers.
 - Expected coverage and ordering against that resource's own pinned manifest.
@@ -49,6 +53,7 @@ Structural and canonical validation does not grant permission to display, redist
 ## CI contract
 
 Required CI checks must:
+
 1. Run the canonical corpus validator on every pull request to main and every push to main.
 2. Run companion-resource and metadata validators for all checked-in supported categories, including the categories selected in #13.
 3. Validate source manifests and generated artifacts deterministically; fail on drift where generated outputs are committed.
@@ -82,12 +87,12 @@ Use synthetic/minimal fixtures rather than altering real Quran text. Include val
 - No claim of page-accurate 604-page Mushaf mapping without separate edition evidence.
 - No requirement to block unrelated code changes on future, non-MVP datasets that are not shipped; all resources selected for a release must pass their applicable checks.
 
-
 ## Proposed reference candidate under review (2026-12-05)
 
 The product owner authorized evaluation of **Tanzil Quran Text (Uthmani, Version 1.1)** as the independent reference candidate. This is not final canonical-source or scholarly approval.
 
 Publisher documentation:
+
 - Download/terms: https://tanzil.net/pub/download/index.php
 - Version history: https://tanzil.net/docs/text_updates
 - Download format guidance: https://tanzil.net/docs/download
@@ -95,3 +100,15 @@ Publisher documentation:
 Tanzil identifies Version 1.1 as released 2021-02-12. Its terms permit verbatim copying/distribution and use in websites/apps with clear Tanzil attribution and a link to tanzil.net; changing the text is prohibited and the copyright notice must be retained in copies/substantial derived files. The selected exact output options and downloaded bytes must be pinned; a version label alone is not a reproducible reference.
 
 Before treating this as authoritative, record the exact artifact and SHA-256, retrieval date, output options, script/transmission/riwayah scope, reviewer identity/approval, and permitted validation use. In particular, do not infer the riwayah solely from “Uthmani”. Do not strip diacritics, pause marks or otherwise normalize the candidate to manufacture a match. Keep rights review under #9 separate from technical and scholarly approval. Until then, canonical equivalence remains unverified.
+
+## Implemented: structure-only cross-check (2026-12-13)
+
+`bun run validate:quran-data` also compares the corpus structure with an independently sourced manifest, [`tanzil-uthmani-1.1-structure.json`](../packages/quran-data/src/data/reference/tanzil-uthmani-1.1-structure.json), using `packages/quran-data/src/structure-reference.ts`.
+
+**What it checks (surah/ayah identity and counts only):** all 114 surahs present once and in ascending order; no surah outside the reference; every ayah `1..n` present exactly once, none out of range, in ascending order; per-surah and total counts (6,236); the hand-maintained `SURAH_AYAH_COUNTS` constants agree with the reference. Identity uses surah and ayah numbers, not array position. Each failure names the invariant and a stable `surah:ayah` identity.
+
+**What it does not do:** it never reads or compares Quran text, and it does not normalize or repair anything. A pass is not evidence of canonical text equivalence, scholarly approval or rights clearance.
+
+**Reference status:** the manifest is marked `candidate-structure-only`. It holds counts, retrieval metadata and the SHA-256 of the Tanzil XML export it was built from, and no Quran text. The export itself is not committed; its storage and redistribution are for #9 to review. Rebuild with `bun run scripts/build-structure-reference.ts <tanzil-uthmani.xml> <retrieved-yyyy-mm-dd>`.
+
+**Text comparison is still open.** On 2026-12-13 the Tanzil plain-text variants (`uthmani`, `uthmani-min`, `simple`, `simple-clean`, `simple-min`, `simple-plain`) were compared exactly with the QUL "Uthmani Simple" corpus (resource 82): 0 to 1 of 6,236 ayahs matched for five variants and 362 for `simple-clean`. They are different orthographic conventions, so Tanzil cannot serve as an exact text oracle for this corpus without an approved, versioned representation mapping or a different reference (ADR-015; owner and qualified reviewer decision). The Tanzil plain-text export has no surah boundaries, so structure comes from its XML export.
