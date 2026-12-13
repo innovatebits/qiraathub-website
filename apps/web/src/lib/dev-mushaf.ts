@@ -67,6 +67,17 @@ export function findSurahStartPage(layout: RawLayout, surah: number): number | n
   return null;
 }
 
+/** The surah:ayah at which each page begins, from its first ayah line. Pages without one are skipped. */
+export function getPageStarts(layout: RawLayout): Array<{ page: number; surah: number; ayah: number }> {
+  const starts: Array<{ page: number; surah: number; ayah: number }> = [];
+  for (const page of layout.pages) {
+    const line = page.lines.find((candidate) => candidate.type === "ayah" && candidate.firstWordId !== null);
+    const word = line?.firstWordId ? layout.words[line.firstWordId - 1] : undefined;
+    if (word && word.id === line?.firstWordId) starts.push({ page: page.page, surah: word.surah, ayah: word.ayah });
+  }
+  return starts;
+}
+
 function stagingRoot() {
   const candidates = [path.resolve(process.cwd(), "../../.staging"), path.resolve(process.cwd(), ".staging")];
   return candidates.find((candidate) => existsSync(candidate)) ?? null;

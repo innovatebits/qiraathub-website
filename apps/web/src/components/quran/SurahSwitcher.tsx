@@ -6,7 +6,19 @@ import { useRef, useState } from "react";
 export type SwitcherSurah = Readonly<{ number: number; name: string; arabic: string; ayahCount: number }>;
 export type SwitcherJuz = Readonly<{ number: number; surah: number; ayah: number; meta: string }>;
 
-type Tab = "surah" | "juz";
+/** First verse on a Mushaf page. Only supplied when reviewed page data is available. */
+export type SwitcherPage = Readonly<{ number: number; surah: number; ayah: number; meta: string }>;
+
+type Tab = "surah" | "verse" | "juz" | "page";
+
+const TAB_LABEL: Record<Tab, string> = { surah: "Surah", verse: "Verse", juz: "Juz", page: "Page" };
+
+/** Clamp a typed verse number to 1..max; empty or invalid input falls back to 1. */
+export function clampAyah(value: string, max: number): number {
+  const parsed = Number.parseInt(value, 10);
+  if (!Number.isFinite(parsed)) return 1;
+  return Math.min(Math.max(parsed, 1), max);
+}
 
 const DEFAULT_TRIGGER = { label: "Surahs", className: "qr-context__chip qr-context__button" } as const;
 
@@ -36,12 +48,15 @@ export function filterSurahs(surahs: readonly SwitcherSurah[], query: string): r
 export function SurahSwitcher({
   surahs,
   juz,
+  pages,
   currentSurah,
   currentJuz,
   trigger = DEFAULT_TRIGGER,
 }: Readonly<{
   surahs: readonly SwitcherSurah[];
   juz: readonly SwitcherJuz[];
+  /** Page index for the Page tab; the tab is hidden when absent or empty. */
+  pages?: readonly SwitcherPage[];
   currentSurah?: number;
   currentJuz?: number;
   /** The opener button; defaults to the reader's "Surahs" chip. */
@@ -51,6 +66,11 @@ export function SurahSwitcher({
   const [tab, setTab] = useState<Tab>("surah");
   const [query, setQuery] = useState("");
   const visible = filterSurahs(surahs, query);
+  const [verseSurah, setVerseSurah] = useState(currentSurah ?? 1);
+  const [verseAyah, setVerseAyah] = useState("1");
+  const tabs: Tab[] = pages && pages.length > 0 ? ["surah", "verse", "juz", "page"] : ["surah", "verse", "juz"];
+  const verseMax = surahs.find((surah) => surah.number === verseSurah)?.ayahCount ?? 1;
+  const verseTarget = clampAyah(verseAyah, verseMax);
 
   function close() {
     dialogRef.current?.close();
@@ -79,7 +99,7 @@ export function SurahSwitcher({
       >
         <div className="surah-switcher__head">
           <div aria-label="Index views" className="qx-tabs" role="tablist">
-            {(["surah", "juz"] as const).map((id) => (
+            {tabs.map((id) => (
               <button
                 aria-selected={tab === id}
                 className="qx-tab"
@@ -88,7 +108,7 @@ export function SurahSwitcher({
                 role="tab"
                 type="button"
               >
-                {id === "surah" ? "Surah" : "Juz"}
+                {TAB_LABEL[id]}
               </button>
             ))}
           </div>
@@ -134,6 +154,50 @@ export function SurahSwitcher({
             ))}
           </ol>
           </>
+        ) : tab === "verse" ? (
+          <div className="surah-switcher__verse">
+            <label htmlFor="switcher-verse-surah">Surah</label>
+            <select
+              className="surah-switcher__search"
+              id="switcher-verse-surah"
+              onChange={(event) => setVerseSurah(Number(event.target.value))}
+              value={verseSurah}
+            >
+              {surahs.map((surah) => (
+                <option key={surah.number} value={surah.number}>
+                  {surah.number}. {surah.name}
+                </option>
+              ))}
+            </select>
+            <label htmlFor="switcher-verse-ayah">Verse (1 to {verseMax})</label>
+            <input
+              className="surah-switcher__search"
+              id="switcher-verse-ayah"
+              inputMode="numeric"
+              max={verseMax}
+              min={1}
+              onChange={(event) => setVerseAyah(event.target.value)}
+              type="number"
+              value={verseAyah}
+            />
+            <Link className="hx-quick__primary" href={`/surah/${verseSurah}/${verseTarget}`} onClick={close}>
+              Go to {verseSurah}:{verseTarget}
+            </Link>
+          </div>
+        ) : tab === "page" && pages ? (
+          <ol aria-label="Pages" className="surah-switcher__list">
+            {pages.map((item) => (
+              <li key={item.number}>
+                <Link href={`/mushaf/${item.number}`} onClick={close}>
+                  <span className="search-suggest__num">{item.number}</span>
+                  <span className="search-suggest__name">
+                    Page {item.number}
+                    <small>{item.meta}</small>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         ) : (
           <ol aria-label="Juz" className="surah-switcher__list">
             {juz.map((item) => (

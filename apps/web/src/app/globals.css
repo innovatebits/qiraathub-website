@@ -3727,6 +3727,22 @@ html[data-ui="quran"] .surah-switcher__search:focus-visible {
   outline-offset: 1px;
 }
 
+html[data-ui="quran"] .surah-switcher__verse {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+html[data-ui="quran"] .surah-switcher__verse label {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .surah-switcher__verse .hx-quick__primary {
+  justify-content: center;
+  margin-top: 8px;
+}
+
 html[data-ui="quran"] .surah-switcher__empty {
   margin: 8px 0 0;
   min-height: 1.25rem;

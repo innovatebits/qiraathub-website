@@ -14,7 +14,7 @@ import { OPEN_SETTINGS_EVENT } from "@/components/site/SettingsDrawer";
 import { dispatchPersonalAyahCommand, usePersonalAyahState } from "@/lib/personal-ayah-store";
 import { useReaderPreferences } from "./ReaderPreferences";
 import { VerseMoreMenu } from "./VerseMoreMenu";
-import { SurahSwitcher, type SwitcherJuz, type SwitcherSurah } from "./SurahSwitcher";
+import { SurahSwitcher, type SwitcherJuz, type SwitcherPage, type SwitcherSurah } from "./SurahSwitcher";
 
 type SurahReaderV2Props = {
   surah: QuranReaderSurah;
@@ -23,7 +23,7 @@ type SurahReaderV2Props = {
   previousSurah?: QuranSurahSummary;
   nextSurah?: QuranSurahSummary;
   /** Data for the Surah/Juz side panel; the panel is omitted when not given. */
-  switcher?: { surahs: readonly SwitcherSurah[]; juz: readonly SwitcherJuz[] };
+  switcher?: { surahs: readonly SwitcherSurah[]; juz: readonly SwitcherJuz[]; pages?: readonly SwitcherPage[] };
 };
 
 type ActionStatus = { ayah: number; message: string } | null;
@@ -154,6 +154,7 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
               currentJuz={details?.startJuz ?? undefined}
               currentSurah={surah.number}
               juz={switcher.juz}
+              pages={switcher.pages}
               surahs={switcher.surahs}
             />
           ) : null}

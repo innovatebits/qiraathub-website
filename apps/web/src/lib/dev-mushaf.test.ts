@@ -3,6 +3,7 @@ import { GET } from "../app/api/dev/qpc-font/[page]/route";
 import {
   buildMushafPage,
   findSurahStartPage,
+  getPageStarts,
   isValidMushafPage,
   loadDevLayout,
   readDevFont,
@@ -26,6 +27,13 @@ const layout = {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("dev mushaf layout", () => {
+  it("lists the first verse on each page, skipping the surah-name line", () => {
+    expect(getPageStarts(layout)).toEqual([
+      { page: 1, surah: 1, ayah: 1 },
+      { page: 2, surah: 1, ayah: 2 },
+    ]);
+  });
+
   it("builds a page's lines with the right words per line", () => {
     const page = buildMushafPage(layout, 1)!;
     expect(page.lines.map((line) => line.kind)).toEqual(["surah_name", "ayah", "ayah"]);
