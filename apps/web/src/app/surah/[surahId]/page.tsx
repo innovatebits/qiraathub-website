@@ -9,6 +9,8 @@ import { defaultOpenGraph } from "@/lib/seo";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { getSurahGlyphs, glyphFontUrl, glyphPages } from "@/lib/glyph-data";
 import { getHizbForAyah } from "@qiraathub/quran-data/hizb";
+import { getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
+import { getTafsirLibrary } from "@qiraathub/quran-data/tafsir-library";
 import { getSurahInfo } from "@qiraathub/quran-data/surah-info";
 
 export const dynamic = "force-static";
@@ -74,6 +76,8 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
           previousSurah={previousSurah}
           surah={surah}
           switcher={buildSwitcherData()}
+          translationChoices={features.translations ? getTranslationLibrary() : undefined}
+          tafsirSources={features.verseResources ? getTafsirLibrary() : undefined}
           translatedName={surahInfo?.translatedName}
         />
       ) : (

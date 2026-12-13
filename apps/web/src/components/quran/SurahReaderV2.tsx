@@ -10,7 +10,8 @@ import type { QuranReaderSurah, QuranSurahDetails, QuranSurahSummary } from "@qi
 import type { FeatureFlags } from "@/lib/features";
 import { PersonalAyahControls } from "./PersonalAyahControls";
 import { StudyAid } from "./StudyAid";
-import { VerseResources } from "./VerseResources";
+import { VerseResources, type TafsirChoice } from "./VerseResources";
+import { loadTranslationFile, useExtraTranslationId } from "@/lib/extra-translation";
 import { OPEN_SETTINGS_EVENT } from "@/components/site/SettingsDrawer";
 import { dispatchPersonalAyahCommand, usePersonalAyahState } from "@/lib/personal-ayah-store";
 import { useReaderPreferences } from "./ReaderPreferences";
@@ -35,6 +36,10 @@ type SurahReaderV2Props = {
   description?: string;
   /** QPC V2 glyph words per ayah. When given, the Arabic is drawn from the per-page fonts in `glyphFonts`. */
   glyphs?: SurahGlyphs;
+  /** Downloaded translations the reader can switch to (device-local choice); omitted when none were imported. */
+  translationChoices?: readonly { id: string; name: string; rtl: boolean }[];
+  /** Tafsirs with per-surah files; the Tafsirs tab shows a picker over them when given. */
+  tafsirSources?: readonly TafsirChoice[];
   glyphFonts?: readonly { page: number; url: string }[];
 };
 
@@ -67,6 +72,8 @@ export function SurahReaderV2({
   description,
   glyphs,
   glyphFonts,
+  tafsirSources,
+  translationChoices,
 }: SurahReaderV2Props) {
   const { preferences, updatePreference } = useReaderPreferences();
   const [selectedAyah, setSelectedAyah] = useState(1);
@@ -88,7 +95,25 @@ export function SurahReaderV2({
   const flowing = features.mushafLayout && preferences.readingMode === "mushaf";
   const arabicSize = preferences.arabicFontSize === "large" ? "text-4xl" : "text-3xl";
   const showTranslation = features.translations && preferences.translationId !== "none";
+  const extraId = useExtraTranslationId();
+  const extra = translationChoices?.find((item) => item.id === extraId);
+  const [extraText, setExtraText] = useState<{ id: string; texts: Record<string, string> | null } | null>(null);
   const personal = usePersonalAyahState(surah.number);
+
+  useEffect(() => {
+    if (!extra || !showTranslation) return;
+    let active = true;
+    loadTranslationFile(extra.id, surah.number)
+      .then((texts) => active && setExtraText({ id: extra.id, texts }))
+      // A failed load leaves the verse without a translation rather than showing the wrong language.
+      .catch(() => active && setExtraText({ id: extra.id, texts: null }));
+    return () => {
+      active = false;
+    };
+  }, [extra, showTranslation, surah.number]);
+  const extraTexts = extra && extraText?.id === extra.id ? extraText.texts : undefined;
+  const translationFor = (ayah: { number: number; translation: string | null }) =>
+    extra ? (extraTexts?.[String(ayah.number)] ?? null) : ayah.translation;
 
   const selectAyah = useCallback((ayahNumber: number, scroll = true) => {
     setSelectedAyah(ayahNumber);
@@ -121,7 +146,7 @@ export function SurahReaderV2({
     const ayah = surah.ayahs[ayahNumber - 1];
     if (!ayah) return;
     const reference = `${surah.nameTransliteration} ${surah.number}:${ayah.number}`;
-    const text = [ayah.textUthmani, showTranslation ? ayah.translation : null, reference]
+    const text = [ayah.textUthmani, showTranslation ? translationFor(ayah) : null, reference]
       .filter(Boolean)
       .join("\n");
     try {
@@ -163,7 +188,7 @@ export function SurahReaderV2({
   };
   const placeLabel = details ? PLACE_LABEL[details.revelationPlace] : null;
   const translationLabel =
-    showTranslation && preferences.translationId === "saheeh-international" ? "Saheeh International" : null;
+    showTranslation && extra ? extra.name : showTranslation && preferences.translationId === "saheeh-international" ? "Saheeh International" : null;
 
   return (
     <div className="surah-reader qr-reader">
@@ -509,8 +534,13 @@ export function SurahReaderV2({
                 {ayah.transliteration}
               </p>
             ) : null}
-            {showTranslation && ayah.translation ? (
-              <p className="surah-reader__translation qr-verse__translation">{ayah.translation}</p>
+            {showTranslation && translationFor(ayah) ? (
+              <p
+                className="surah-reader__translation qr-verse__translation"
+                dir={extra?.rtl ? "rtl" : undefined}
+              >
+                {translationFor(ayah)}
+              </p>
             ) : null}
             {(features.tafsir && !features.verseResources) || features.wordByWord ? (
               <StudyAid
@@ -520,7 +550,7 @@ export function SurahReaderV2({
                 wordByWordEnabled={features.wordByWord}
               />
             ) : null}
-            {features.verseResources ? <VerseResources ayahNumber={ayah.number} surahNumber={surah.number} /> : null}
+            {features.verseResources ? <VerseResources ayahNumber={ayah.number} surahNumber={surah.number} tafsirSources={tafsirSources} /> : null}
             <p aria-live="polite" className="qr-verse__status" role="status">
               {status?.ayah === ayah.number ? status.message : ""}
             </p>

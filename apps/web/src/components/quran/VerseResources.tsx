@@ -8,7 +8,88 @@ import {
   type VerseResourceKind,
 } from "@/lib/verse-resource-types";
 
-type Props = { surahNumber: number; ayahNumber: number };
+export type TafsirChoice = Readonly<{ id: string; name: string; url: string }>;
+type Props = { surahNumber: number; ayahNumber: number; tafsirSources?: readonly TafsirChoice[] };
+type SurahTafsir = Record<string, string | number>;
+
+// One surah file per tafsir, shared by every verse row on the page.
+const tafsirFiles = new Map<string, Promise<SurahTafsir>>();
+
+function loadTafsirFile(id: string, surah: number): Promise<SurahTafsir> {
+  const key = `${id}/${surah}`;
+  let file = tafsirFiles.get(key);
+  if (!file) {
+    file = fetch(`/tafsir/${id}/${surah}.json`).then(async (response) => {
+      if (!response.ok) throw new Error("unavailable");
+      return (await response.json()) as SurahTafsir;
+    });
+    file.catch(() => tafsirFiles.delete(key));
+    tafsirFiles.set(key, file);
+  }
+  return file;
+}
+
+function pickTafsir(file: SurahTafsir, ayah: number): string | undefined {
+  const value = file[String(ayah)];
+  const resolved = typeof value === "number" ? file[String(value)] : value;
+  return typeof resolved === "string" ? resolved : undefined;
+}
+
+/** The Tafsirs tab when per-surah tafsir files exist: a picker over the imported tafsirs. */
+function TafsirPanel({ sources, surahNumber, ayahNumber }: { sources: readonly TafsirChoice[]; surahNumber: number; ayahNumber: number }) {
+  const [choice, setChoice] = useState(sources[0]!.id);
+  const [state, setState] = useState<{ id: string; text: string | null; failed: boolean } | null>(null);
+  const source = sources.find((item) => item.id === choice) ?? sources[0]!;
+
+  useEffect(() => {
+    let active = true;
+    loadTafsirFile(choice, surahNumber)
+      .then((file) => active && setState({ id: choice, text: pickTafsir(file, ayahNumber) ?? null, failed: false }))
+      .catch(() => active && setState({ id: choice, text: null, failed: true }));
+    return () => {
+      active = false;
+    };
+  }, [choice, surahNumber, ayahNumber]);
+
+  const current = state?.id === choice ? state : null;
+  return (
+    <div>
+      <label className="qr-resources__picker">
+        <span className="sr-only">Tafsir</span>
+        <select onChange={(event) => setChoice(event.currentTarget.value)} value={choice}>
+          {sources.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      {!current ? (
+        <p className="qr-resources__note" role="status">
+          Loading tafsir…
+        </p>
+      ) : current.failed ? (
+        <p className="qr-resources__note" role="status">
+          This tafsir is unavailable right now. Quran reading is not affected.
+        </p>
+      ) : current.text === null ? (
+        <p className="qr-resources__note" role="status">
+          This tafsir has no commentary for this verse.
+        </p>
+      ) : (
+        <>
+          <p className="qr-resources__body">{current.text}</p>
+          <p className="qr-resources__source">
+            Source:{" "}
+            <a href={source.url} rel="noreferrer" target="_blank">
+              {source.name}
+            </a>
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
 type Load = { status: "loading" } | { status: "error" } | { status: "ready"; data: PublicVerseResource };
 
 function isPublicVerseResource(value: unknown): value is PublicVerseResource {
@@ -21,13 +102,13 @@ function isPublicVerseResource(value: unknown): value is PublicVerseResource {
  * The row under each verse (Tafsirs, Lessons, Reflections, Answers, Hadith, Related Content). A tab loads
  * its content on first open. A kind with no imported data says so plainly. Bodies render as plain text.
  */
-export function VerseResources({ surahNumber, ayahNumber }: Props) {
+export function VerseResources({ surahNumber, ayahNumber, tafsirSources }: Props) {
   const [open, setOpen] = useState<VerseResourceKind | null>(null);
   const [loads, setLoads] = useState<Partial<Record<VerseResourceKind, Load>>>({});
   const panelId = `verse-resources-${surahNumber}-${ayahNumber}`;
 
   useEffect(() => {
-    if (!open || loads[open]) return;
+    if (!open || loads[open] || (open === "tafsir" && tafsirSources && tafsirSources.length > 0)) return;
     const kind = open;
     const controller = new AbortController();
     void fetch(`/api/verse-resources/${surahNumber}/${ayahNumber}/${kind}`, { signal: controller.signal })
@@ -66,7 +147,9 @@ export function VerseResources({ surahNumber, ayahNumber }: Props) {
       </div>
       {open ? (
         <div className="qr-resources__panel" id={panelId} role="region" aria-label={VERSE_RESOURCE_LABELS[open]}>
-          {!load || load.status === "loading" ? (
+          {open === "tafsir" && tafsirSources && tafsirSources.length > 0 ? (
+            <TafsirPanel ayahNumber={ayahNumber} sources={tafsirSources} surahNumber={surahNumber} />
+          ) : !load || load.status === "loading" ? (
             <p className="qr-resources__note" role="status">
               Loading {VERSE_RESOURCE_LABELS[open].toLowerCase()}…
             </p>

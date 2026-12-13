@@ -5,8 +5,14 @@ import { getSurahInfo, SurahInfoResourceSchema } from "./surah-info";
 const source = structuredClone(tafsirMetadata.source);
 
 describe("surah info", () => {
-  it("ships empty, so the surah card shows no invented introduction", () => {
-    expect(getSurahInfo(1)).toBeUndefined();
+  it("has an imported introduction for every surah and no translated names", () => {
+    for (let surah = 1; surah <= 114; surah += 1) {
+      const info = getSurahInfo(surah);
+      expect(info?.shortText.length ?? 0, `surah ${surah}`).toBeGreaterThan(20);
+      expect(info?.shortText).not.toMatch(/</u);
+      expect(info?.translatedName).toBeUndefined();
+    }
+    expect(getSurahInfo(115)).toBeUndefined();
   });
 
   it("accepts imported entries and requires a source", () => {

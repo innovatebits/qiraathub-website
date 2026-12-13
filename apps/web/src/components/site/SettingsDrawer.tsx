@@ -5,8 +5,11 @@ import type { ReaderPreferences } from "@qiraathub/shared";
 import { useReaderPreferences } from "@/components/quran/ReaderPreferences";
 import { setThemePreference, THEME_PREFERENCES, type ThemePreference } from "@/lib/theme";
 import { useThemePreference } from "@/lib/use-theme";
+import { setExtraTranslationId, useExtraTranslationId } from "@/lib/extra-translation";
 
 export const OPEN_SETTINGS_EVENT = "reader-settings:open";
+
+export type DrawerTranslation = Readonly<{ id: string; name: string; language: string }>;
 
 type DrawerFeatures = Readonly<{
   translations: boolean;
@@ -21,12 +24,58 @@ const THEME_LABEL: Record<ThemePreference, string> = { light: "Light", dark: "Da
 const FONT_SIZES: readonly ReaderPreferences["arabicFontSize"][] = ["comfortable", "large"];
 const FONT_SIZE_LABEL = { comfortable: "Comfortable", large: "Large" } as const;
 
+/** The translation choice: the bundled Saheeh International, Arabic only, and the downloaded translations by language. */
+export function TranslationSelect({ id, translations }: Readonly<{ id: string; translations: readonly DrawerTranslation[] }>) {
+  const { preferences, updatePreference } = useReaderPreferences();
+  const extraTranslation = useExtraTranslationId();
+  const languages = [...new Set(translations.map((item) => item.language))];
+  const value =
+    preferences.translationId === "none"
+      ? "none"
+      : (translations.find((item) => item.id === extraTranslation)?.id ?? "saheeh-international");
+  return (
+    <select
+      className="qr-pill qr-pill--select settings-drawer__select"
+      id={id}
+      onChange={(event) => {
+        const next = event.currentTarget.value;
+        if (next === "none" || next === "saheeh-international") {
+          setExtraTranslationId(null);
+          updatePreference("translationId", next);
+        } else {
+          // Other translations are device-local; keep the synced choice on a value the database allows.
+          setExtraTranslationId(next);
+          updatePreference("translationId", "saheeh-international");
+        }
+      }}
+      value={value}
+    >
+      <option value="saheeh-international">Saheeh International (English)</option>
+      {languages.map((language) => (
+        <optgroup key={language} label={language}>
+          {translations
+            .filter((item) => item.language === language)
+            .map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+        </optgroup>
+      ))}
+      <option value="none">Arabic only</option>
+    </select>
+  );
+}
+
 /**
  * Reader settings drawer (feature flag `readerV2`). Changes apply immediately to the page behind the
  * drawer and are stored with the existing reader preferences (device-local, synced when signed in).
  * Native modal <dialog>: focus trap, Escape and inert background come from the platform.
  */
-export function SettingsDrawer({ features }: Readonly<{ features: DrawerFeatures }>) {
+export function SettingsDrawer({
+  features,
+  translations = [],
+}: Readonly<{ features: DrawerFeatures; translations?: readonly DrawerTranslation[] }>) {
   const { preferences, updatePreference, resetPreferences } = useReaderPreferences();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const baseId = useId();
@@ -147,17 +196,7 @@ export function SettingsDrawer({ features }: Readonly<{ features: DrawerFeatures
                   <label className="settings-drawer__label" htmlFor={`${baseId}-translation`}>
                     Translation
                   </label>
-                  <select
-                    className="qr-pill qr-pill--select settings-drawer__select"
-                    id={`${baseId}-translation`}
-                    onChange={(event) =>
-                      updatePreference("translationId", event.currentTarget.value as ReaderPreferences["translationId"])
-                    }
-                    value={preferences.translationId}
-                  >
-                    <option value="saheeh-international">Saheeh International</option>
-                    <option value="none">Arabic only</option>
-                  </select>
+                  <TranslationSelect id={`${baseId}-translation`} translations={translations} />
                 </>
               ) : null}
               {features.transliteration ? (

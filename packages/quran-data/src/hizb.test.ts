@@ -28,10 +28,16 @@ function fixture() {
 }
 
 describe("hizb data", () => {
-  it("ships empty, so the reader omits Hizb instead of guessing", () => {
-    expect(hasHizbData()).toBe(false);
-    expect(getHizbForAyah(1, 1)).toBeUndefined();
-    expect(getRubForAyah(2, 255)).toBeUndefined();
+  it("has the imported QUL hizb and rub data and places known verses", () => {
+    expect(hasHizbData()).toBe(true);
+    expect(getHizbForAyah(1, 1)).toBe(1);
+    expect(getHizbForAyah(2, 74)).toBe(1);
+    expect(getHizbForAyah(2, 75)).toBe(2);
+    expect(getHizbForAyah(114, 6)).toBe(60);
+    expect(getRubForAyah(1, 1)).toBe(1);
+    expect(getRubForAyah(2, 26)).toBe(2);
+    expect(getRubForAyah(114, 6)).toBe(240);
+    expect(getHizbForAyah(1, 8)).toBeUndefined();
   });
 
   it("accepts 60 hizbs and 240 rubs that run forward from 1:1", () => {

@@ -18,6 +18,9 @@
     "./glyph": "./src/glyph.ts",
     "./verse-resources": "./src/verse-resources.ts",
     "./hizb": "./src/hizb.ts",
+    "./translation-library": "./src/translation-library.ts",
+    "./tafsir-text": "./src/tafsir-text.ts",
+    "./tafsir-library": "./src/tafsir-library.ts",
     "./surah-info": "./src/surah-info.ts"
   },
   "scripts": {

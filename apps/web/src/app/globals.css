@@ -3853,6 +3853,11 @@ html[data-ui="quran"] .qr-surah-card__translated {
 html[data-ui="quran"] .qr-surah-card__description {
   margin: 4px 0 0;
   max-width: 62ch;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
   color: var(--muted);
   font-size: 0.75rem;
   line-height: 1.4;
@@ -4024,4 +4029,17 @@ html[data-ui="quran"] .qr-glyphs {
 html[data-ui="quran"] .qr-verse__arabic--glyph {
   line-height: 2.2;
   font-feature-settings: "liga" 0;
+}
+
+html[data-ui="quran"] .qr-resources__picker select {
+  min-height: 36px;
+  max-width: 100%;
+  margin-bottom: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 4px 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
 }

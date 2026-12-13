@@ -27,11 +27,11 @@ try {
 
   const surahs = rows.map((row, index) => {
     const number = Number(row.surah_number ?? index + 1);
-    const shortText = clean(row.short_text) ?? clean(row.text);
+    const shortText = clean(row.short_text);
     if (!Number.isInteger(number) || !shortText) throw new Error(`Row ${index + 1} has no surah number or text.`);
     const name = trust ? clean(row.surah_name) : undefined;
-    const text = clean(row.text);
-    return { number, ...(name ? { translatedName: name } : {}), shortText, ...(text ? { text } : {}) };
+    // `text` is a long HTML essay; only the plain `short_text` is stored.
+    return { number, ...(name ? { translatedName: name } : {}), shortText };
   });
   if (surahs.length !== 114) throw new Error(`Expected 114 surahs, received ${surahs.length}.`);
 

@@ -1,0 +1,1474 @@
+{
+  "sources": [
+    {
+      "id": "a-j-arberry",
+      "name": "A. J. Arberry",
+      "language": "English",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "A. J. Arberry (English), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/a-j-arberry",
+        "sha256": "c4c17df10b3518830824a99efa7d26b2108cd0d35d07f539cbec99680401dab6",
+        "verifiedAt": "2026-12-13T20:01:52.706Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abdul-haleem",
+      "name": "Abdul Haleem",
+      "language": "English",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abdul Haleem (English), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abdul-haleem",
+        "sha256": "6c6e3a8fe652b953f15d1d6bed11e3c404c65753be66fa703164290fae1af435",
+        "verifiedAt": "2026-12-13T20:01:52.810Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abdul-hameed-baqavi",
+      "name": "Abdul Hameed Baqavi",
+      "language": "Tamil",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abdul Hameed Baqavi (Tamil), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abdul-hameed-baqavi",
+        "sha256": "1b1eb2de9a298ba8541fadd085d25bf65d1a4b58c1e6fa9f389e3ed049bbc69a",
+        "verifiedAt": "2026-12-13T20:01:52.965Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abdul-hamid-haidar-kanhi-muhammad",
+      "name": "Abdul-Hamid Haidar & Kanhi Muhammad",
+      "language": "Malayalam",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abdul-Hamid Haidar & Kanhi Muhammad (Malayalam), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abdul-hamid-haidar-kanhi-muhammad",
+        "sha256": "b99f9cd69617c517adafe700c95e7ab897a9950554394bc4abc6223de1d53234",
+        "verifiedAt": "2026-12-13T20:01:53.083Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abdul-hamid-silika",
+      "name": "Abdul Hamid Silika",
+      "language": "Yau, Yuwana",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abdul Hamid Silika (Yau, Yuwana), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abdul-hamid-silika",
+        "sha256": "5a117b88b044bcdc156968756c24ab3008fe5b843ec3ee1935ed754fdeb73cee",
+        "verifiedAt": "2026-12-13T20:01:53.175Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abdul-majid-daryabadi",
+      "name": "Abdul Majid Daryabadi",
+      "language": "English",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abdul Majid Daryabadi (English), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abdul-majid-daryabadi",
+        "sha256": "11e974dccb934015e04ee389de0d2d3b366b60d7642da7787effa4eed0bec5cb",
+        "verifiedAt": "2026-12-13T20:01:53.251Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abdullah-basamia",
+      "name": "Abdullah Basamia",
+      "language": "Malay",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abdullah Basamia (Malay), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abdullah-basamia",
+        "sha256": "09b9eef0d3a6206c04c9b1b2538437bb01fb8ad83c9a113933b2c059b92fa0e9",
+        "verifiedAt": "2026-12-13T20:01:53.359Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abdullah-hassan-yacoub",
+      "name": "Abdullah Hassan Yacoub",
+      "language": "Somali",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abdullah Hassan Yacoub (Somali), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abdullah-hassan-yacoub",
+        "sha256": "968ec1228291daff2113e3b46f85ac9596a452ae90f40df775f4737529a570e4",
+        "verifiedAt": "2026-12-13T20:01:53.438Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abdullah-yusuf-ali",
+      "name": "Abdullah Yusuf Ali",
+      "language": "English",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abdullah Yusuf Ali (English), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abdullah-yusuf-ali",
+        "sha256": "54ea7f8e3e82ee29619592c292e68190864273221960b32b94657ebe1eaa9882",
+        "verifiedAt": "2026-12-13T20:01:53.521Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abu-adel",
+      "name": "Abu Adel",
+      "language": "Russian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abu Adel (Russian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abu-adel",
+        "sha256": "92d72d2dcfdafaefc2304cb6b1a1f35d83f71fd7aa0dbf181963d533fd659748",
+        "verifiedAt": "2026-12-13T20:01:53.674Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abu-bakr-ibrahim-ali-bakurube",
+      "name": "Abu Bakr Ibrahim Ali (Bakurube)",
+      "language": "Divehi, Dhivehi, Maldivian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abu Bakr Ibrahim Ali (Bakurube) (Divehi, Dhivehi, Maldivian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abu-bakr-ibrahim-ali-bakurube",
+        "sha256": "e9a7b774cf43d6f8906f67602c71425ced1db87b791544f5372210b48717835b",
+        "verifiedAt": "2026-12-13T20:01:53.850Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abu-reda-muhammad-ibn-ahmad",
+      "name": "Abu Reda Muhammad ibn Ahmad",
+      "language": "German",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abu Reda Muhammad ibn Ahmad (German), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abu-reda-muhammad-ibn-ahmad",
+        "sha256": "c8370a848fa7947af91edcbe23f6f30a7bed2756f06730327567ae4c8b85daa9",
+        "verifiedAt": "2026-12-13T20:01:53.955Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abubakar-mahmood-jummi",
+      "name": "Abubakar Mahmood Jummi",
+      "language": "Hausa",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abubakar Mahmood Jummi (Hausa), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abubakar-mahmood-jummi",
+        "sha256": "f81164d7bc59be2c116c4861428c52cbb6bf01b8aba460118c72c6d2a1f33bd5",
+        "verifiedAt": "2026-12-13T20:01:54.047Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "abul-ala-maududi-roman-urdu",
+      "name": "Abul Ala Maududi (Roman Urdu)",
+      "language": "Urdu",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Abul Ala Maududi (Roman Urdu) (Urdu), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/abul-ala-maududi-roman-urdu",
+        "sha256": "b2de3b985bf08cf64719bf14926fbec5224276ee343a55b8c1d100d7f637485f",
+        "verifiedAt": "2026-12-13T20:01:54.139Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "ahl-al-hadith-central-society-of-nepal",
+      "name": "Ahl Al-Hadith Central Society of Nepal",
+      "language": "Nepali",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Ahl Al-Hadith Central Society of Nepal (Nepali), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/ahl-al-hadith-central-society-of-nepal",
+        "sha256": "e1a1af43369dbd212427b4050e37196368471b76b3f3e48efdac29b65ef1aa64",
+        "verifiedAt": "2026-12-13T20:01:54.270Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "alauddin-mansour",
+      "name": "Alauddin Mansour",
+      "language": "Uzbek",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Alauddin Mansour (Uzbek), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/alauddin-mansour",
+        "sha256": "9f95f99cce3e28cf34be324d0e37b909cb8e23a9308aef385898adff320f4196",
+        "verifiedAt": "2026-12-13T20:01:54.529Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "albanian",
+      "name": "Albanian",
+      "language": "Albanian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Albanian (Albanian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/albanian",
+        "sha256": "74033c117b1717a9b26474c443fa58740ac98d7976412a7f8c9ed08576882926",
+        "verifiedAt": "2026-12-13T20:01:54.738Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "albanian-translation",
+      "name": "Albanian Translation",
+      "language": "Albanian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Albanian Translation (Albanian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/albanian-translation",
+        "sha256": "5c7f9d52ee3ab234f75fdc12968bc5d981bc3252521a8d417dbeae7e28540d2b",
+        "verifiedAt": "2026-12-13T20:01:55.020Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "ali-muhsin-al-barwani",
+      "name": "Ali Muhsin Al-Barwani",
+      "language": "Swahili",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Ali Muhsin Al-Barwani (Swahili), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/ali-muhsin-al-barwani",
+        "sha256": "fe3c6eeabba278fbb78facb36ed50d798b99b3cb416f3dc9c7320cbc8c2c0748",
+        "verifiedAt": "2026-12-13T20:01:55.286Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "alikhan-musayev",
+      "name": "Alikhan Musayev",
+      "language": "Azeri",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Alikhan Musayev (Azeri), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/alikhan-musayev",
+        "sha256": "c52209e718c7f6e5cc6bd25b7bd6595525be30670b3f8da94981856e10c9faa6",
+        "verifiedAt": "2026-12-13T20:01:55.566Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "amharic-translation-zain",
+      "name": "Amharic Translation - Zain",
+      "language": "Amharic",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Amharic Translation - Zain (Amharic), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/amharic-translation-zain",
+        "sha256": "c4fa570cf3ec2efd3483e70a67bb7bb61eb084bbe7008929c8f8b99907017ad9",
+        "verifiedAt": "2026-12-13T20:01:55.838Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "azerbaijani",
+      "name": "Azerbaijani",
+      "language": "Azeri",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Azerbaijani (Azeri), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/azerbaijani",
+        "sha256": "539071d406086323cc84bf244b5ea5017449aa64258641d2071d926d6cf620ad",
+        "verifiedAt": "2026-12-13T20:01:56.053Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "baba-mamady-jani",
+      "name": "Baba Mamady Jani",
+      "language": "Bambara",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Baba Mamady Jani (Bambara), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/baba-mamady-jani",
+        "sha256": "2eef0fdc7d3889382ec55b0f50da096910dc66d963b00cc05c42d6313c3cdb94",
+        "verifiedAt": "2026-12-13T20:01:56.354Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "fatah-muhammad-jalandhari",
+      "name": "Fatah Muhammad Jalandhari",
+      "language": "Urdu",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Fatah Muhammad Jalandhari (Urdu), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/fatah-muhammad-jalandhari",
+        "sha256": "cbd04a348cb081c8d7ad6a553ab5e2623944df9edd10d156f5413946b592e511",
+        "verifiedAt": "2026-12-13T20:01:56.648Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "hamza-roberto-piccardo",
+      "name": "Hamza Roberto Piccardo",
+      "language": "Italian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Hamza Roberto Piccardo (Italian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/hamza-roberto-piccardo",
+        "sha256": "ecbde0548faaed5c1b976ae0d52847484ff6d3c98963829b939ee69ffb708667",
+        "verifiedAt": "2026-12-13T20:01:56.946Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "hasan-efendi-nahi",
+      "name": "Hasan Efendi Nahi",
+      "language": "Albanian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Hasan Efendi Nahi (Albanian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/hasan-efendi-nahi",
+        "sha256": "64fd603e81b339e03e1bba3e27ade801f6f305bbc3a0aa03c71acaac7861b595",
+        "verifiedAt": "2026-12-13T20:01:57.173Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "indonesian-islamic-affairs-ministry",
+      "name": "Indonesian Islamic Affairs Ministry",
+      "language": "Indonesian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Indonesian Islamic Affairs Ministry (Indonesian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/indonesian-islamic-affairs-ministry",
+        "sha256": "569df80ef4f804da15ef25df71f7740f030a2ee771ab367f5b005246911e6e06",
+        "verifiedAt": "2026-12-13T20:01:57.421Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "islamhouse-com",
+      "name": "IslamHouse.com",
+      "language": "Persian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "IslamHouse.com (Persian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/islamhouse-com",
+        "sha256": "de84cb4c12f3458b000b782d169900abe75de9dbcb1ff1a8ed55d005cd0c810d",
+        "verifiedAt": "2026-12-13T20:01:57.704Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "islamic-and-cultural-league",
+      "name": "Islamic and Cultural League",
+      "language": "Romanian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Islamic and Cultural League (Romanian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/islamic-and-cultural-league",
+        "sha256": "a30353f717e511861ba8417f099a305f692e1bf1387aeb7be456a23d3948a364",
+        "verifiedAt": "2026-12-13T20:01:58.099Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "khawaja-mirof-khawaja-mir",
+      "name": "Khawaja Mirof & Khawaja Mir",
+      "language": "Tajik",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Khawaja Mirof & Khawaja Mir (Tajik), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/khawaja-mirof-khawaja-mir",
+        "sha256": "59d4eb7a7f83392324d0e11f411be1f4ee37d9f3a678bf69b4270acc0a3151c3",
+        "verifiedAt": "2026-12-13T20:01:58.661Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "king-fahad-quran-complex",
+      "name": "King Fahad Quran Complex",
+      "language": "Indonesian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "King Fahad Quran Complex (Indonesian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/king-fahad-quran-complex",
+        "sha256": "e1b3e989d5aea214036fec0cfd4f534d9e69c4757dec6724dd320147aedaea9b",
+        "verifiedAt": "2026-12-13T20:01:58.870Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "lithuanian-translation",
+      "name": "Lithuanian Translation",
+      "language": "Lithuanian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Lithuanian Translation (Lithuanian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/lithuanian-translation",
+        "sha256": "c4b2136d3d8a39d521f3d64c39d0c7b9cb1253560dfe97efafe34126813a1215",
+        "verifiedAt": "2026-12-13T20:01:59.138Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "macedonian-scholars",
+      "name": "Macedonian Scholars",
+      "language": "Macedonian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Macedonian Scholars (Macedonian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/macedonian-scholars",
+        "sha256": "0ead67bf2e07156216b51f9887797e8f0ec89a1c0c3972954eef924cf54cefe4",
+        "verifiedAt": "2026-12-13T20:01:59.533Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "maulana-azizul-haque-al-umari",
+      "name": "Maulana Azizul Haque al-Umari",
+      "language": "Hindi",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Maulana Azizul Haque al-Umari (Hindi), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/maulana-azizul-haque-al-umari",
+        "sha256": "56116fa150dc51dd2d49414748bc98fe47680fc56d83141777139f24c5602a6e",
+        "verifiedAt": "2026-12-13T20:01:59.979Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "maulana-muhammad-junagarhi",
+      "name": "Maulana Muhammad Junagarhi",
+      "language": "Urdu",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Maulana Muhammad Junagarhi (Urdu), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/maulana-muhammad-junagarhi",
+        "sha256": "508588c0f5a64d95a65428175fb4c97dbcadeb22707c140a69aea006006f4e15",
+        "verifiedAt": "2026-12-13T20:02:00.254Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "montada-islamic-foundation-french",
+      "name": "Montada Islamic Foundation (French)",
+      "language": "French",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Montada Islamic Foundation (French) (French), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/montada-islamic-foundation-french",
+        "sha256": "b60183dc955abc8a3d857df4d3799eb5fe0271bafd8d8e53224f04c122110531",
+        "verifiedAt": "2026-12-13T20:02:00.542Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "muhammad-hamidullah",
+      "name": "Muhammad Hamidullah",
+      "language": "French",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Muhammad Hamidullah (French), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/muhammad-hamidullah",
+        "sha256": "63dc20c78cc0172e715997d87262f9552a4746451bc43026cfc5ecfc30246d99",
+        "verifiedAt": "2026-12-13T20:02:00.812Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "muhammad-sodiq-muhammad-yusuf-latin",
+      "name": "Muhammad Sodiq Muhammad Yusuf (Latin)",
+      "language": "Uzbek",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Muhammad Sodiq Muhammad Yusuf (Latin) (Uzbek), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/muhammad-sodiq-muhammad-yusuf-latin",
+        "sha256": "549e3a520ad4badcc157c3af4f40dd890a00f4aeec22061680b6869b9d55f4c1",
+        "verifiedAt": "2026-12-13T20:02:01.026Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "noor-international-center",
+      "name": "Noor International Center",
+      "language": "Spanish",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Noor International Center (Spanish), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/noor-international-center",
+        "sha256": "cad6a955ed8df44aa6bd76ae8b33e3dfc086bf7d63794640cade1dfd75e96de0",
+        "verifiedAt": "2026-12-13T20:02:01.224Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "rashid-maash",
+      "name": "Rashid Maash",
+      "language": "French",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Rashid Maash (French), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/rashid-maash",
+        "sha256": "9027cae3729e66703c0afb9b6cbbfaeae6cc9ff703e3e16065d35d1d2622d558",
+        "verifiedAt": "2026-12-13T20:02:01.476Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "ruwwad-center-vietnamese",
+      "name": "Ruwwad Center (Vietnamese)",
+      "language": "Vietnamese",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Ruwwad Center (Vietnamese) (Vietnamese), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/ruwwad-center-vietnamese",
+        "sha256": "dd3caf7464d0398680ae07cfbc8ec96b586578ec7db113201d5b2e16bd786a60",
+        "verifiedAt": "2026-12-13T20:02:01.745Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "shaykh-abu-rahimah-mikael-aykyuni",
+      "name": "Shaykh Abu Rahimah Mikael Aykyuni",
+      "language": "Yoruba",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Shaykh Abu Rahimah Mikael Aykyuni (Yoruba), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/shaykh-abu-rahimah-mikael-aykyuni",
+        "sha256": "6503585b70c024054dd2ff2f3f3ed329cec5e4a52580ba301ee1ad662feb6c07",
+        "verifiedAt": "2026-12-13T20:02:02.021Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "shaykh-al-hind-mahmud-al-hasan-with-tafsir-e-usmani",
+      "name": "Shaykh al-Hind Mahmud al-Hasan (with Tafsir-e-Usmani)",
+      "language": "Urdu",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Shaykh al-Hind Mahmud al-Hasan (with Tafsir-e-Usmani) (Urdu), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/shaykh-al-hind-mahmud-al-hasan-with-tafsir-e-usmani",
+        "sha256": "5cf5f0c082c8fcf91c0a5d169298f275d34431643fdd55b2a30792920c551801",
+        "verifiedAt": "2026-12-13T20:02:02.208Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "shaykh-rafeequl-islam-habibur-rahman",
+      "name": "Shaykh Rafeequl Islam Habibur-Rahman",
+      "language": "Assamese",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Shaykh Rafeequl Islam Habibur-Rahman (Assamese), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/shaykh-rafeequl-islam-habibur-rahman",
+        "sha256": "3bca645ed96a2b93722d143efd425c89801465652c4c1a1af247d81b13ddbf8e",
+        "verifiedAt": "2026-12-13T20:02:02.431Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "sheikh-isa-garcia",
+      "name": "Sheikh Isa Garcia",
+      "language": "Spanish",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Sheikh Isa Garcia (Spanish), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/sheikh-isa-garcia",
+        "sha256": "92f4ab5b802224dff7609fc212c8c343f032319e090015615af1f85ec7c82a08",
+        "verifiedAt": "2026-12-13T20:02:02.684Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "suliman-kanti",
+      "name": "Suliman Kanti",
+      "language": "Bambara",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Suliman Kanti (Bambara), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/suliman-kanti",
+        "sha256": "2131822d85c1140d72496f6988485bfb21e12facc26d050eda824ed7fafdb76a",
+        "verifiedAt": "2026-12-13T20:02:02.999Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "tafheem-e-qur-an-syed-abu-ali-maududi",
+      "name": "Tafheem-e-Qur'an (Syed Abu Ali Maududi)",
+      "language": "Urdu",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Tafheem-e-Qur'an (Syed Abu Ali Maududi) (Urdu), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/tafheem-e-qur-an-syed-abu-ali-maududi",
+        "sha256": "4e66bf7292dd4a71bc0e6ae8f0711a0023063c33f1866cf0af68d9ccc69959d5",
+        "verifiedAt": "2026-12-13T20:02:03.281Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "the-rwanda-muslims-association-team",
+      "name": "The Rwanda Muslims Association Team",
+      "language": "Kinyarwanda",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "The Rwanda Muslims Association Team (Kinyarwanda), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/the-rwanda-muslims-association-team",
+        "sha256": "e79b6edd5b7f1d3e7993551464a00587d74257fa19a3f2bb74a3bd0e1ac04eba",
+        "verifiedAt": "2026-12-13T20:02:03.458Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "the-sabiq-company",
+      "name": "The Sabiq Company",
+      "language": "Indonesian",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "The Sabiq Company (Indonesian), simple JSON",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/translation/the-sabiq-company",
+        "sha256": "6f7f9f243dadabbf3669caed19093a48c31afbe4933427d1a04a3cb66357adc4",
+        "verifiedAt": "2026-12-13T20:02:03.715Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    }
+  ]
+}
