@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { QuranIndex, parseQuranIndexView } from "@/components/quran/QuranIndex";
-import { ContentSources } from "@/components/quran/ContentSources";
 import { FutureReleaseNote } from "@/components/quran/FutureReleaseNote";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { featureFlags } from "@/lib/features";
@@ -106,7 +105,6 @@ export default async function QuranPage({
 
       <div className="mt-8 grid gap-6">
         <FutureReleaseNote />
-        <ContentSources />
       </div>
     </main>
   );

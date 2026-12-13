@@ -135,12 +135,7 @@ test("reader lists surahs and guides users to future resources", async ({ page }
   await expect(page.getByRole("heading", { name: "The Quran" })).toBeVisible();
   await expect(page.locator('a[href="/surah/1"]')).toBeVisible();
   await expect(page.getByRole("heading", { name: "Study resources and future additions" })).toBeVisible();
-  await page.getByText("Content editions and sources", { exact: true }).click();
-  const sourceLinks = page.getByRole("link", { name: "View source catalogue" });
-  await expect(sourceLinks).toHaveCount(1);
-  const quranSource = sourceLinks.first().locator("xpath=..");
-  await expect(quranSource).toContainText("QUL Uthmani Simple");
-  await expect(quranSource).not.toContainText(/rights review|unreviewed|unknown/iu);
+  await expect(page.getByText("Content editions and sources")).toHaveCount(0);
 });
 
 test("surah reader keeps Arabic available while unapproved companions stay hidden", async ({ page }) => {

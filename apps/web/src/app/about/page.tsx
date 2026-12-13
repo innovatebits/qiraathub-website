@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContentSources } from "@/components/quran/ContentSources";
 import { getCredits } from "@/lib/credits";
 import { hasEnabledAuthMethod, isFeatureEnabled } from "@/lib/features";
 import { getFeatureAvailability } from "@/lib/feature-availability";
@@ -113,9 +112,6 @@ export default function AboutPage() {
           </Link>
           .
         </p>
-        <div className="mt-5">
-          <ContentSources />
-        </div>
       </section>
 
       <section aria-labelledby="credits-heading" className="mt-10">
