@@ -1,0 +1,6 @@
+{
+  "english-transliteration-rtf-updated": { "name": "English transliteration (RTF, updated)", "language": "English", "file": "en-transliteration-rtf.json.zip" },
+  "syllables-transliteration": { "name": "English syllables transliteration", "language": "English", "file": "en-syllables-transliteration.json.zip" },
+  "syllables-transliteration-2": { "name": "English syllables transliteration 2", "language": "English", "file": "en-syllables-transliteration-2.json.zip" },
+  "turkish-transliteration": { "name": "Turkish transliteration", "language": "Turkish", "file": "tr-transliteration.json.zip" }
+}

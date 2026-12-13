@@ -1,0 +1,124 @@
+{
+  "sources": [
+    {
+      "id": "english-transliteration-rtf-updated",
+      "name": "English transliteration (RTF, updated)",
+      "language": "English",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "English transliteration (RTF, updated)",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/transliteration/english-transliteration-rtf-updated",
+        "sha256": "80ca421cda2c58cc2e3883c6c3700055a1663469a76f423e10c657f51e0f9541",
+        "verifiedAt": "2026-12-13T20:10:26.936Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "syllables-transliteration",
+      "name": "English syllables transliteration",
+      "language": "English",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "English syllables transliteration",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/transliteration/syllables-transliteration",
+        "sha256": "34cfa25708eefcbc5244588b335bdabcc77b2609be0d146d2244ff00d58162b0",
+        "verifiedAt": "2026-12-13T20:10:27.025Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "syllables-transliteration-2",
+      "name": "English syllables transliteration 2",
+      "language": "English",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "English syllables transliteration 2",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/transliteration/syllables-transliteration-2",
+        "sha256": "c41866aaccac02ca13ee0dfcca83a8e04445519821ed54ad7e57a3d92e251a90",
+        "verifiedAt": "2026-12-13T20:10:27.093Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "turkish-transliteration",
+      "name": "Turkish transliteration",
+      "language": "Turkish",
+      "source": {
+        "source": "Quranic Universal Library (QUL)",
+        "edition": "Turkish transliteration",
+        "license": null,
+        "url": "https://qul.tarteel.ai/resources/transliteration/turkish-transliteration",
+        "sha256": "69deb6b7b687117badf7f25bb7cbd8a44f51c1d5c888ebe50d12808faa5a370b",
+        "verifiedAt": "2026-12-13T20:10:27.160Z",
+        "rightsReview": {
+          "reviewStatus": "unreviewed",
+          "rightsHolder": null,
+          "evidence": [],
+          "attribution": {
+            "status": "unknown",
+            "text": null
+          },
+          "reviewerRole": null,
+          "reviewedAt": null,
+          "permissions": {
+            "publicDisplay": "unknown",
+            "redistribution": "unknown",
+            "offlineCaching": "unknown",
+            "commercialUse": "unknown"
+          }
+        }
+      }
+    }
+  ]
+}

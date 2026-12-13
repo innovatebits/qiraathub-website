@@ -27,6 +27,7 @@
     "import:quran-metadata": "bun run scripts/import-qul-surah-metadata.ts",
     "import:quran-surah-headers": "bun run scripts/import-qul-surah-headers.ts",
     "import:quran-study": "bun run scripts/import-qul-study.ts",
+    "import:transliterations": "bun run scripts/import-qul-transliterations.ts",
     "import:translations": "bun run scripts/import-qul-translations.ts",
     "import:tafsirs": "bun run scripts/import-qul-tafsirs.ts",
     "import:quran-hizb": "bun run scripts/import-qul-hizb.ts",

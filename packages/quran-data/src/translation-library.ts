@@ -1,5 +1,6 @@
 import { z } from "zod";
 import libraryJson from "./data/translation-library.json";
+import transliterationJson from "./data/transliteration-library.json";
 import { EXPECTED_AYAH_COUNT, QuranSourceSchema, SURAH_AYAH_COUNTS } from "./index";
 
 /** Languages written right to left, so a translation in one is shown with `dir="rtl"`. */
@@ -31,28 +32,33 @@ export const TranslationLibrarySchema = z
 export type TranslationLibrary = z.infer<typeof TranslationLibrarySchema>;
 
 /** Builds `{ surah: { ayah: text } }` from QUL "simple" JSON (`{"1:1":{"t":"..."}}`), requiring every ayah to have text. */
-export function buildTranslationBySurah(input: unknown): Record<number, Record<string, string>> {
+export function buildTranslationBySurah(
+  input: unknown,
+  clean?: (text: string) => string,
+): Record<number, Record<string, string>> {
   if (!input || typeof input !== "object") throw new Error("Translation file must be an object keyed by verse.");
-  const entries = Object.entries(input as Record<string, { t?: unknown }>);
+  const entries = Object.entries(input as Record<string, { t?: unknown } | string>);
   if (entries.length !== EXPECTED_AYAH_COUNT) throw new Error(`Expected ${EXPECTED_AYAH_COUNT} verses, received ${entries.length}.`);
   const result: Record<number, Record<string, string>> = {};
   for (const [key, value] of entries) {
     const [surah, ayah] = key.split(":").map(Number) as [number, number];
     const count = SURAH_AYAH_COUNTS[surah - 1];
     if (count === undefined || !Number.isInteger(ayah) || ayah < 1 || ayah > count) throw new Error(`Unknown verse ${key}.`);
-    if (typeof value?.t !== "string" || value.t.trim() === "") throw new Error(`Verse ${key} has no translation text.`);
-    ((result[surah] ??= {})[String(ayah)] = value.t.trim());
+    // QUL "simple" files wrap the text as {"t": "..."}; some other files give the text directly.
+    const text = typeof value === "string" ? value : value?.t;
+    if (typeof text !== "string" || text.trim() === "") throw new Error(`Verse ${key} has no translation text.`);
+    (result[surah] ??= {})[String(ayah)] = clean ? clean(text) : text.trim();
   }
   return result;
 }
 
 const library = TranslationLibrarySchema.parse(libraryJson as unknown);
+const transliterationLibrary = TranslationLibrarySchema.parse(transliterationJson as unknown);
 
 export type TranslationChoice = { id: string; name: string; language: string; rtl: boolean; url: string };
 
-/** Translations whose per-surah files were generated into `apps/web/public/translations/<id>/<surah>.json`. */
-export function getTranslationLibrary(): TranslationChoice[] {
-  return library.sources
+function toChoices(source: TranslationLibrary): TranslationChoice[] {
+  return source.sources
     .map((entry) => ({
       id: entry.id,
       name: entry.name,
@@ -61,4 +67,14 @@ export function getTranslationLibrary(): TranslationChoice[] {
       url: entry.source.url,
     }))
     .sort((a, b) => a.language.localeCompare(b.language) || a.name.localeCompare(b.name));
+}
+
+/** Transliterations whose per-surah files were generated into `apps/web/public/transliterations/<id>/<surah>.json`. */
+export function getTransliterationLibrary(): TranslationChoice[] {
+  return toChoices(transliterationLibrary);
+}
+
+/** Translations whose per-surah files were generated into `apps/web/public/translations/<id>/<surah>.json`. */
+export function getTranslationLibrary(): TranslationChoice[] {
+  return toChoices(library);
 }
