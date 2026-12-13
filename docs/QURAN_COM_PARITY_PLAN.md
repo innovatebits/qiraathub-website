@@ -1,6 +1,6 @@
 # quran.com parity: gap analysis and phased plan
 
-**Status:** plan, written 2026-12-13 after PRs #185 and #186. Observations of quran.com were made in a browser pane on the same day; nothing is copied from quran.com (no code, copy or assets). Everything ships behind `NEXT_PUBLIC_FEATURE_READER_V2` and leaves the legacy design untouched when it is off. Rights statements here are assumptions to verify, not clearances.
+**Status:** plan, written 2026-12-13 after PRs #185 and #186. Observations of quran.com were made in a browser pane on the same day; nothing is copied from quran.com (no code, copy or assets). Everything ships behind `readerV2` and leaves the legacy design untouched when it is off. Rights statements here are assumptions to verify, not clearances.
 
 ## What is already built (surah page and shell)
 Header, navigation drawer, footer, theme (light/dark/device), settings drawer, search dialog, surah page with per-verse actions, surah Info page, development-only Reading view. See `docs/QURAN_COM_PARITY_SPEC.md`.
@@ -51,9 +51,11 @@ Each phase is its own branch-sized change: code, tests, browser check, commit. N
   Held by decision: language switcher (waits for translated UI strings). Still blocked: newsletter and donate (provider, URL, consent), glyph/QPC V2 script and production Reading view (QUL rights), page/Hizb links, tafsirs/lessons/reflections/answers/hadith, translated surah names, default translation.
   Follow-up: surah header artwork now shows in the readerV2 surah card (surahs 2 to 114) when both `mushafLayout` and `surahHeaders` are on, with the creator credit; artwork rights remain unverified. Flags regrouped so `readerV2` has its own Interface group in docs and env files.
 
+- **Phase G: search and navigation follow-up (2026-12-14). Built.** Popular links and the surah list now also show in the search dialog and on `/search` when the box is empty (shared `lib/popular.ts`); typed surah names, numbers and `surah:ayah` references add a "Go to" result above ayah matches (`lib/surah-search.ts`); the reader has a Surah/Juz side panel (`SurahSwitcher`); voice search is a mic button behind the new `searchVoice` flag (default off), using the browser Web Speech API, so the browser vendor may process the audio. Not done: voice search is unit-tested only for its helpers and has not been tried on real devices; Privacy page wording for voice is not written; recitation matching (identify an ayah from recited audio) is not built.
+
 ## Risks and rollback
 - Phases touch pages that tests and e2e suites assert on; run the unit suite every phase and flag that Playwright has not been run.
-- Rollback: leave `NEXT_PUBLIC_FEATURE_READER_V2` off, or revert the phase's commit.
+- Rollback: leave `readerV2` off, or revert the phase's commit.
 - Verse of the day and Continue Reading must not store anything off-device or send reading data anywhere.
 
 ## Release blockers (status as of 2026-12-13)

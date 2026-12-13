@@ -46,6 +46,28 @@ describe("SurahReaderV2", () => {
     expect(render(2)).not.toContain("surah-headers");
   });
 
+  it("omits the surah switcher unless its data is passed, and includes it when it is", () => {
+    expect(markup).not.toContain("surah-switcher");
+    const index = getSurahIndex();
+    const features = buildFeatureFlags({ readerV2: "true" });
+    const withSwitcher = renderToStaticMarkup(
+      createElement(
+        ReaderPreferencesProvider,
+        null,
+        createElement(SurahReaderV2, {
+          surah: getSurah(1)!,
+          details: getSurahDetails(1),
+          features,
+          switcher: {
+            surahs: index.map((s) => ({ number: s.number, name: s.nameTransliteration, arabic: s.nameArabic, ayahCount: s.ayahCount })),
+            juz: [],
+          },
+        }),
+      ),
+    );
+    expect(withSwitcher).toContain("surah-switcher");
+  });
+
   it("links the surah card to its info page", () => {
     expect(markup).toContain('href="/surah/1/info"');
     expect(render(114)).toContain('href="/surah/114/info"');

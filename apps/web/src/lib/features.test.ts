@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   buildFeatureFlags,
+  featureConfig,
   featureFlags,
   isFeatureEnabled,
   parseFlag,
+  parseTestFeatureOverrides,
   protectedCapabilities,
 } from "./features";
 
@@ -64,6 +66,7 @@ describe("feature flags", () => {
       "pageInternships",
       "pageChangelog",
       "announcementBanner",
+      "searchVoice",
       "homeLearningPaths",
       "homeResourceDiscovery",
       "homePersonalization",
@@ -93,5 +96,24 @@ describe("feature flags", () => {
   it("exposes a typed lookup for application gates", () => {
     expect(isFeatureEnabled("search")).toBe(featureFlags.search);
     expect(isFeatureEnabled("authEmailOtp")).toBe(featureFlags.authEmailOtp);
+  });
+
+  it("manages flags in code: featureConfig is the source of truth for the live flag set", () => {
+    expect(Object.keys(featureConfig).sort()).toEqual(Object.keys(featureFlags).sort());
+    for (const value of Object.values(featureConfig)) expect(typeof value).toBe("boolean");
+    expect(Object.keys(buildFeatureFlags({})).sort()).toEqual(Object.keys(featureConfig).sort());
+  });
+
+  it("does not read per-flag environment variables", async () => {
+    const fs = await import("node:fs");
+    const source = fs.readFileSync(new URL("./features.ts", import.meta.url), "utf8");
+    expect(source).not.toMatch(/process\.env\.NEXT_PUBLIC_FEATURE_/);
+  });
+});
+
+describe("parseTestFeatureOverrides", () => {
+  it("turns flags on, or off with a leading minus, and ignores unknown names", () => {
+    expect(parseTestFeatureOverrides("audio, -search ,nope,,-alsoNope")).toEqual({ audio: true, search: false });
+    expect(parseTestFeatureOverrides(undefined)).toEqual({});
   });
 });

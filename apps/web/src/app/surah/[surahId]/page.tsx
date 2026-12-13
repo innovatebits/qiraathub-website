@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SurahReader } from "@/components/quran/SurahReader";
 import { SurahReaderV2 } from "@/components/quran/SurahReaderV2";
+import { getJuzIndex } from "@qiraathub/quran-data/juz";
 import { getSurah, getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/reader";
 import { defaultOpenGraph } from "@/lib/seo";
 import { getFeatureAvailability } from "@/lib/feature-availability";
@@ -57,6 +58,20 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
           nextSurah={nextSurah}
           previousSurah={previousSurah}
           surah={surah}
+          switcher={{
+            surahs: surahs.map((item) => ({
+              number: item.number,
+              name: item.nameTransliteration,
+              arabic: item.nameArabic,
+              ayahCount: item.ayahCount,
+            })),
+            juz: getJuzIndex().map((juz) => ({
+              number: juz.number,
+              surah: juz.start.surah,
+              ayah: juz.start.ayah,
+              meta: `${surahs[juz.start.surah - 1]?.nameTransliteration} ${juz.start.surah}:${juz.start.ayah}`,
+            })),
+          }}
         />
       ) : (
         <SurahReader

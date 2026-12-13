@@ -1,12 +1,16 @@
 /**
  * Central feature-flag registry.
  *
- * - Flags are build-time public configuration (`NEXT_PUBLIC_FEATURE_*`). Changing one requires a rebuild
- *   and redeploy. They are product availability switches, not authorization; Supabase RLS still applies.
- * - Each env var MUST be read as a static `process.env.NEXT_PUBLIC_*` member expression: Next.js only
- *   inlines statically referenced variables into client bundles. Do not build the names dynamically.
+ * - Flags are managed IN CODE, in `featureConfig` below. Set a flag to `true` when the capability is fully
+ *   functional and approved for release (see docs/FEATURE_READINESS.md); keep it `false` otherwise.
+ *   Changing a flag is a normal reviewed code change that ships with the next build and deploy.
+ * - Flags are NOT environment variables. Environment variables are for secrets and per-environment
+ *   configuration (Supabase keys, Turnstile secret, analytics token, app URL).
+ * - Flags are product availability switches, not authorization; Supabase RLS still applies.
  * - Core Quran reading, Arabic text and legal pages are not flags. See `protectedCapabilities`.
- * - Never put secrets in a `NEXT_PUBLIC_*` variable.
+ * - The only environment hook is `NEXT_PUBLIC_TEST_FEATURES`, used by the Playwright harness and unit tests
+ *   to flip flags without editing code. It is a comma-separated list of flag names: `audio` turns a flag on and
+ *   `-audio` turns it off. next.config.ts only forwards it into Playwright builds, so deploys ignore it.
  */
 
 const TRUE_VALUES = new Set(["true", "1", "yes", "on"]);
@@ -16,7 +20,8 @@ const FALSE_VALUES = new Set(["false", "0", "no", "off"]);
  * Parses a flag value. Unset, empty or unrecognised values fall back to the default so a typo can
  * never silently flip a capability.
  */
-export function parseFlag(value: string | undefined, defaultValue: boolean): boolean {
+export function parseFlag(value: string | boolean | undefined, defaultValue: boolean): boolean {
+  if (typeof value === "boolean") return value;
   if (value === undefined) return defaultValue;
   const normalized = value.trim().toLowerCase();
   if (TRUE_VALUES.has(normalized)) return true;
@@ -35,103 +40,101 @@ export const protectedCapabilities = [
 
 export type ProtectedCapability = (typeof protectedCapabilities)[number];
 
-export function buildFeatureFlags(env: Record<string, string | undefined>) {
-  return {
-    // Optional capabilities stay off until their rights and release-readiness evidence is complete.
-    translations: parseFlag(env.translations, false),
-    mushafLayout: parseFlag(env.mushafLayout, false),
-    surahHeaders: parseFlag(env.surahHeaders, false),
-    transliteration: parseFlag(env.transliteration, false),
-    tafsir: parseFlag(env.tafsir, false),
-    wordByWord: parseFlag(env.wordByWord, false),
-    search: parseFlag(env.search, false),
-    audio: parseFlag(env.audio, false),
-    offline: parseFlag(env.offline, false),
+/**
+ * THE source of truth for which optional capabilities are live. Edit this table to enable or disable a
+ * feature. Every optional capability stays `false` until its readiness evidence is complete.
+ */
+export const featureConfig = {
+  // Optional capabilities stay off until their rights and release-readiness evidence is complete.
+  translations: true,
+  mushafLayout: true,
+  surahHeaders: true,
+  transliteration: true,
+  tafsir: false,
+  wordByWord: true,
+  search: true,
+  // Microphone button in search. Uses the browser speech API, so the browser vendor may process the audio.
+  searchVoice: false,
+  audio: true,
+  offline: false,
 
-    // Interface. Visual only; enables no content capability. Default OFF; the existing design stays live.
-    readerV2: parseFlag(env.readerV2, false),
+  // Interface. Visual only; enables no content capability. Default OFF; the existing design stays live.
+  readerV2: true,
 
-    // Personalisation.
-    bookmarks: parseFlag(env.bookmarks, false),
-    notes: parseFlag(env.notes, false),
-    readingProgress: parseFlag(env.readingProgress, false),
-    readerPreferences: parseFlag(env.readerPreferences, false),
-    accountProfile: parseFlag(env.accountProfile, false),
+  // Personalisation.
+  bookmarks: false,
+  notes: false,
+  readingProgress: false,
+  readerPreferences: true,
+  accountProfile: false,
 
-    // Authentication methods and providers.
-    authEmailPassword: parseFlag(env.authEmailPassword, false),
-    authPasswordReset: parseFlag(env.authPasswordReset, false),
-    authEmailOtp: parseFlag(env.authEmailOtp, false),
-    authMagicLink: parseFlag(env.authMagicLink, false),
-    authGoogle: parseFlag(env.authGoogle, false),
-    authMicrosoft: parseFlag(env.authMicrosoft, false),
-    authFacebook: parseFlag(env.authFacebook, false),
+  // Authentication methods and providers.
+  authEmailPassword: false,
+  authPasswordReset: false,
+  authEmailOtp: false,
+  authMagicLink: false,
+  authGoogle: false,
+  authMicrosoft: false,
+  authFacebook: false,
 
-    // Public site pages. Default OFF until each page ships, so navigation never links to a missing route.
-    pageAbout: parseFlag(env.pageAbout, false),
-    pageFaq: parseFlag(env.pageFaq, false),
-    pageHelp: parseFlag(env.pageHelp, false),
-    pageContact: parseFlag(env.pageContact, false),
-    pageSponsor: parseFlag(env.pageSponsor, false),
-    pageCareers: parseFlag(env.pageCareers, false),
-    pageInternships: parseFlag(env.pageInternships, false),
-    pageChangelog: parseFlag(env.pageChangelog, false),
-    // Site-wide announcement banner. Default OFF; also needs an announcement in announcement-config.ts.
-    announcementBanner: parseFlag(env.announcementBanner, false),
+  // Public site pages. Default OFF until each page ships, so navigation never links to a missing route.
+  pageAbout: true,
+  pageFaq: true,
+  pageHelp: true,
+  pageContact: true,
+  pageSponsor: true,
+  pageCareers: true,
+  pageInternships: true,
+  pageChangelog: true,
+  // Site-wide announcement banner. Default OFF; also needs an announcement in announcement-config.ts.
+  announcementBanner: true,
 
-    // Optional homepage sections. OFF until the linked capability and destination are approved.
-    // Core reading, surah/juz navigation and quick recitation availability are never controlled here.
-    homeLearningPaths: parseFlag(env.homeLearningPaths, false),
-    homeResourceDiscovery: parseFlag(env.homeResourceDiscovery, false),
-    homePersonalization: parseFlag(env.homePersonalization, false),
-    homeTrustContent: parseFlag(env.homeTrustContent, false),
+  // Optional homepage sections. OFF until the linked capability and destination are approved.
+  // Core reading, surah/juz navigation and quick recitation availability are never controlled here.
+  homeLearningPaths: true,
+  homeResourceDiscovery: true,
+  homePersonalization: false,
+  homeTrustContent: true,
 
-    // Cookieless analytics. Default OFF; also requires a valid public token.
-    analytics: parseFlag(env.analytics, false),
-  } as const;
+  // Cookieless analytics. Default OFF; also requires a valid public token.
+  analytics: false,
+} as const satisfies Record<string, boolean>;
+
+export type FeatureFlag = keyof typeof featureConfig;
+export type FeatureFlags = { readonly [K in FeatureFlag]: boolean };
+
+/**
+ * Builds a flag set from an ALL-OFF baseline plus explicit overrides ("true"/"false" strings or booleans).
+ * It deliberately ignores `featureConfig`, so tests that call it stay stable when a flag is enabled in code.
+ */
+export function buildFeatureFlags(
+  overrides: Partial<Record<FeatureFlag, string | boolean | undefined>> = {},
+): FeatureFlags {
+  const flags = {} as Record<FeatureFlag, boolean>;
+  for (const key of Object.keys(featureConfig) as FeatureFlag[]) {
+    flags[key] = parseFlag(overrides[key], false);
+  }
+  return flags;
 }
 
-export const featureFlags = buildFeatureFlags({
-  translations: process.env.NEXT_PUBLIC_FEATURE_TRANSLATIONS,
-  mushafLayout: process.env.NEXT_PUBLIC_FEATURE_MUSHAF_LAYOUT,
-  surahHeaders: process.env.NEXT_PUBLIC_FEATURE_SURAH_HEADERS,
-  transliteration: process.env.NEXT_PUBLIC_FEATURE_TRANSLITERATION,
-  tafsir: process.env.NEXT_PUBLIC_FEATURE_TAFSIR,
-  wordByWord: process.env.NEXT_PUBLIC_FEATURE_WORD_BY_WORD,
-  search: process.env.NEXT_PUBLIC_FEATURE_SEARCH,
-  audio: process.env.NEXT_PUBLIC_FEATURE_AUDIO,
-  offline: process.env.NEXT_PUBLIC_FEATURE_OFFLINE,
-  readerV2: process.env.NEXT_PUBLIC_FEATURE_READER_V2,
-  bookmarks: process.env.NEXT_PUBLIC_FEATURE_BOOKMARKS,
-  notes: process.env.NEXT_PUBLIC_FEATURE_NOTES,
-  readingProgress: process.env.NEXT_PUBLIC_FEATURE_READING_PROGRESS,
-  readerPreferences: process.env.NEXT_PUBLIC_FEATURE_READER_PREFERENCES,
-  accountProfile: process.env.NEXT_PUBLIC_FEATURE_ACCOUNT_PROFILE,
-  authEmailPassword: process.env.NEXT_PUBLIC_FEATURE_AUTH_EMAIL_PASSWORD,
-  authPasswordReset: process.env.NEXT_PUBLIC_FEATURE_AUTH_PASSWORD_RESET,
-  authEmailOtp: process.env.NEXT_PUBLIC_FEATURE_AUTH_EMAIL_OTP,
-  authMagicLink: process.env.NEXT_PUBLIC_FEATURE_AUTH_MAGIC_LINK,
-  authGoogle: process.env.NEXT_PUBLIC_FEATURE_AUTH_GOOGLE,
-  authMicrosoft: process.env.NEXT_PUBLIC_FEATURE_AUTH_MICROSOFT,
-  authFacebook: process.env.NEXT_PUBLIC_FEATURE_AUTH_FACEBOOK,
-  pageAbout: process.env.NEXT_PUBLIC_FEATURE_PAGE_ABOUT,
-  pageFaq: process.env.NEXT_PUBLIC_FEATURE_PAGE_FAQ,
-  pageHelp: process.env.NEXT_PUBLIC_FEATURE_PAGE_HELP,
-  pageContact: process.env.NEXT_PUBLIC_FEATURE_PAGE_CONTACT,
-  pageSponsor: process.env.NEXT_PUBLIC_FEATURE_PAGE_SPONSOR,
-  pageCareers: process.env.NEXT_PUBLIC_FEATURE_PAGE_CAREERS,
-  pageInternships: process.env.NEXT_PUBLIC_FEATURE_PAGE_INTERNSHIPS,
-  pageChangelog: process.env.NEXT_PUBLIC_FEATURE_PAGE_CHANGELOG,
-  announcementBanner: process.env.NEXT_PUBLIC_FEATURE_ANNOUNCEMENT_BANNER,
-  homeLearningPaths: process.env.NEXT_PUBLIC_FEATURE_HOME_LEARNING_PATHS,
-  homeResourceDiscovery: process.env.NEXT_PUBLIC_FEATURE_HOME_RESOURCE_DISCOVERY,
-  homePersonalization: process.env.NEXT_PUBLIC_FEATURE_HOME_PERSONALIZATION,
-  homeTrustContent: process.env.NEXT_PUBLIC_FEATURE_HOME_TRUST_CONTENT,
-  analytics: process.env.NEXT_PUBLIC_FEATURE_ANALYTICS,
-});
+/** Parses `NEXT_PUBLIC_TEST_FEATURES` ("audio,-search"). Unknown names are ignored. */
+export function parseTestFeatureOverrides(value: string | undefined): Partial<Record<FeatureFlag, boolean>> {
+  const overrides: Partial<Record<FeatureFlag, boolean>> = {};
+  for (const token of (value ?? "").split(",")) {
+    const trimmed = token.trim();
+    if (!trimmed) continue;
+    const enabled = !trimmed.startsWith("-");
+    const name = (enabled ? trimmed : trimmed.slice(1)) as FeatureFlag;
+    if (name in featureConfig) overrides[name] = enabled;
+  }
+  return overrides;
+}
 
-export type FeatureFlag = keyof typeof featureFlags;
-export type FeatureFlags = typeof featureFlags;
+// Static member expression so Next.js can inline it into client bundles (Playwright builds only).
+export const featureFlags: FeatureFlags = buildFeatureFlags({
+  ...featureConfig,
+  ...parseTestFeatureOverrides(process.env.NEXT_PUBLIC_TEST_FEATURES),
+});
 
 export function hasEnabledAuthMethod(flags: FeatureFlags = featureFlags) {
   return (

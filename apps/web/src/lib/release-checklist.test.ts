@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { featureConfig } from "./features";
 
 const REPO_ROOT = path.resolve(__dirname, "../../../..");
 const checklist = fs.readFileSync(
@@ -46,19 +47,13 @@ describe("release checklist (#74)", () => {
   });
 
   it("lists every non-flag environment variable from .env.example", () => {
-    const names = [...envExample.matchAll(/^([A-Z][A-Z0-9_]+)=/gm)]
-      .map((match) => match[1]!)
-      .filter((name) => !name.startsWith("NEXT_PUBLIC_FEATURE_"));
+    const names = [...envExample.matchAll(/^([A-Z][A-Z0-9_]+)=/gm)].map((match) => match[1]!);
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) expect(checklist).toContain(`\`${name}\``);
   });
 
-  it("counts the feature flags it points to", () => {
-    const flags = new Set(
-      envExample.match(/^NEXT_PUBLIC_FEATURE_[A-Z_]+(?==)/gm),
-    );
-    expect(checklist).toContain(
-      `${flags.size} \`NEXT_PUBLIC_FEATURE_*\` flags`,
-    );
+  it("keeps feature flags out of .env.example and counts the code-level flags it points to", () => {
+    expect(envExample).not.toMatch(/^NEXT_PUBLIC_FEATURE_/m);
+    expect(checklist).toContain(`${Object.keys(featureConfig).length} code-level feature flags`);
   });
 });

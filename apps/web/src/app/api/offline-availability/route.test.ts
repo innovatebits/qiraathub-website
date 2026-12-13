@@ -7,7 +7,7 @@ describe("offline availability API", () => {
   });
 
   it("allows offline availability when the feature flag is on", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_OFFLINE", "true");
+    vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", "offline");
     vi.resetModules();
     const { GET } = await import("./route");
 
@@ -18,7 +18,7 @@ describe("offline availability API", () => {
   }, 10_000);
 
   it("keeps offline caching unavailable when the feature flag is off", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_OFFLINE", "false");
+    vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", "-offline");
     vi.resetModules();
     const { GET } = await import("./route");
 

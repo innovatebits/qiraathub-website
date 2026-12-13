@@ -110,6 +110,7 @@ These surfaces must not be hidden behind sign-in, email delivery, CAPTCHA or an 
 | --- | --- | --- | --- | --- | --- |
 | Companion reading text | `translations`, `transliteration` | Implemented, not verified | #66, #67 | MVP conditional | Disabled — edition/source coverage and QA (#9, #81, #17) |
 | Search | `search` | Implemented, not verified | #66 | MVP only if quality passes | Disabled — quality review (#14), companion source coverage (#9) |
+| Voice search | `searchVoice` | Implemented, not verified | none yet | Optional | Disabled — privacy wording review (audio is processed by the browser vendor), manual check on real devices and browsers |
 | Recitation audio | `audio` | Implemented, not verified | #66 | MVP conditional | Disabled — provider source credit and quality (#9, #14) |
 | Offline/PWA caching | `offline` | Implemented, not verified | #66 | MVP only if lifecycle passes | Disabled — lifecycle QA (#11, #79), source inventory (#9) |
 | Reader and shell redesign (quran.com-style) | `readerV2` | Implemented, not verified | #78, #96 | Post-MVP until parity phases and rights record pass | Disabled — visual parity (docs/QURAN_COM_PARITY_SPEC.md), glyph font/data rights unconfirmed (#9) |

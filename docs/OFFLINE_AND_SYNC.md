@@ -14,7 +14,7 @@ and **personal-data sync** (IndexedDB plus an outbox, signed-in owner only).
 
 Source: `apps/web/public/sw.js`, `PwaRegistrar.tsx`, `api/offline-availability/route.ts`, `next.config.ts`.
 
-Registration: the layout passes `NEXT_PUBLIC_FEATURE_OFFLINE` to `PwaRegistrar`. If the flag is off and no
+Registration: the layout passes `offline` to `PwaRegistrar`. If the flag is off and no
 `/sw.js` worker exists, nothing is registered. If it is on, the page asks `/api/offline-availability` (no-store); the
 worker is registered as `/sw.js?offline=true` only when that answers `available: true` (flag plus rights check),
 otherwise as `?offline=false`.

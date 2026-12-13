@@ -109,8 +109,8 @@ body:
     id: feature_flag
     attributes:
       label: Feature flag
-      description: The exact `NEXT_PUBLIC_FEATURE_*` variable, or "None — protected capability".
-      placeholder: NEXT_PUBLIC_FEATURE_EXAMPLE
+      description: The exact `featureConfig` key in `apps/web/src/lib/features.ts`, or "None — protected capability".
+      placeholder: exampleFeature
     validations:
       required: true
 
