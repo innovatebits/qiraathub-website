@@ -1,7 +1,13 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ContentSources } from "./ContentSources";
+
+// These tests describe the minimal (all optional features off) reader, independent of featureConfig.
+vi.mock("../../lib/feature-availability", async () => {
+  const { buildFeatureFlags } = await import("../../lib/features");
+  return { getFeatureAvailability: () => buildFeatureFlags({}) };
+});
 
 describe("ContentSources", () => {
   it("shows only the editions currently used by the learner-facing Quran reader", () => {

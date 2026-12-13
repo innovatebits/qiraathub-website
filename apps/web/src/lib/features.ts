@@ -46,24 +46,24 @@ export type ProtectedCapability = (typeof protectedCapabilities)[number];
  */
 export const featureConfig = {
   // Optional capabilities stay off until their rights and release-readiness evidence is complete.
-  translations: false,
-  mushafLayout: false,
-  surahHeaders: false,
-  transliteration: false,
+  translations: true,
+  mushafLayout: true,
+  surahHeaders: true,
+  transliteration: true,
   tafsir: false,
-  wordByWord: false,
-  search: false,
-  audio: false,
+  wordByWord: true,
+  search: true,
+  audio: true,
   offline: false,
 
   // Interface. Visual only; enables no content capability. Default OFF; the existing design stays live.
-  readerV2: false,
+  readerV2: true,
 
   // Personalisation.
   bookmarks: false,
   notes: false,
   readingProgress: false,
-  readerPreferences: false,
+  readerPreferences: true,
   accountProfile: false,
 
   // Authentication methods and providers.
