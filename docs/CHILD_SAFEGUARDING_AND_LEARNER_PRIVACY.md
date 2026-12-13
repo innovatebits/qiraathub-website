@@ -88,8 +88,8 @@ All must be recorded with evidence; none is done.
 
 ## 5. Decisions needed
 
-1. **Owner and counsel:** fix the privacy page's Children wording or add the consent mechanism it implies (section 1).
-2. **Owner:** are accounts for children in scope at all, or is the first release adult and guest only? (R-03 proposes the latter.)
+1. **Owner and counsel:** fix the privacy page's Children wording or add the consent mechanism it implies (section 1). **Decided by the owner in chat, 2026-12-13; not yet reflected in the issue or ADR text.** The owner chose to reword the page to match the product (no age screening, general audience); counsel must still confirm the wording, and the page is not yet changed.
+2. **Owner:** are accounts for children in scope at all, or is the first release adult and guest only? (R-03 proposes the latter.) **Decided by the owner in chat, 2026-12-13; not yet reflected in the issue or ADR text.** The first release is adult and guest only; no child accounts or guardian flows.
 3. **Counsel:** which jurisdictions apply and what they require before collecting any data from minors.
 4. **Owner and privacy review:** retention for `contact_reports`, and whether a user-facing deletion route is required.
 5. **Educators and safeguarding reviewer:** intended age bands, if any, and review criteria. None are assumed here.

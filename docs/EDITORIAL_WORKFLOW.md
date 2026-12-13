@@ -85,7 +85,7 @@ Rules enforced by `validateTransition` and `publicationBlockers` (tested, not wi
 ## 7. Decisions for the owner
 
 1. Approve or change the review kinds and thresholds in section 2.
-2. Confirm the rights rule for release (see the finding in section 1).
+2. Confirm the rights rule for release (see the finding in section 1). **Decided by the owner in chat, 2026-12-13; not yet reflected in the issue or ADR text.** The owner chose provenance and visible credit (ADR-017), so rights are not a runtime gate and the removed gate is not restored.
 3. Decide who may propose, approve, publish and suspend each class (names or roles).
-4. Decide whether per-resource withdrawal without a redeploy is required.
+4. Decide whether per-resource withdrawal without a redeploy is required. **Decided by the owner in chat, 2026-12-13; not yet reflected in the issue or ADR text.** Not required for MVP: withdraw by setting the flag to `false`, redeploying and bumping the service-worker cache.
 5. Decide where version and state live (data files, or a separate register).
