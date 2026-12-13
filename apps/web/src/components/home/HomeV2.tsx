@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
 import { QuranIndex } from "@/components/quran/QuranIndex";
+import { SurahSwitcher } from "@/components/quran/SurahSwitcher";
+import { buildSwitcherData } from "@/lib/switcher-data";
 import { featureFlags } from "@/lib/features";
 import { siteConfig } from "@/lib/site-config";
 import { POPULAR_LINKS, popularHref } from "@/lib/popular";
@@ -15,6 +17,7 @@ import { ReadingGoal } from "./ReadingGoal";
  */
 export function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
   const surahs = getSurahIndex();
+  const switcher = buildSwitcherData();
   const verse = verseOfTheDay(date);
   const verseSurah = getSurah(verse.surah, { translations: featureFlags.translations });
   const verseAyah = verseSurah?.ayahs.find((ayah) => ayah.number === verse.ayah);
@@ -40,6 +43,16 @@ export function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
             <button type="submit">Search</button>
           </form>
         ) : null}
+        <div className="hx-quick">
+          <SurahSwitcher
+            juz={switcher.juz}
+            surahs={switcher.surahs}
+            trigger={{ label: "Surah List", className: "hx-quick__primary" }}
+          />
+          <a className="hx-quick__secondary" href="#hx-popular">
+            Popular
+          </a>
+        </div>
       </section>
 
       <ContinueReading
