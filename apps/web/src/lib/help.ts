@@ -17,7 +17,7 @@ export function getHelpTopics(features: FeatureFlags): HelpTopic[] {
       id: "reading",
       title: "Reading the Quran",
       steps: [
-        "Open Quran from the menu to choose a surah, or Browse by Juz to start from a juz.",
+        "Open Quran from the menu to choose a surah, or Juz to start from a juz.",
         ...(features.readerV2
           ? ["The Quran page also has tabs for Surah, Juz and Revelation order."]
           : []),

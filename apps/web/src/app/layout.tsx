@@ -4,6 +4,7 @@ import { AnnouncementBanner } from "@/components/site/AnnouncementBanner";
 import { Analytics } from "@/components/analytics/Analytics";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
 import { ReaderPreferencesProvider } from "@/components/quran/ReaderPreferences";
+import { BackToTop } from "@/components/site/BackToTop";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { analyticsToken } from "@/lib/analytics-env";
@@ -58,8 +59,13 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <ReaderPreferencesProvider>
           <PwaRegistrar offlineRequested={featureFlags.offline} />
           {analyticsToken ? <Analytics token={analyticsToken} /> : null}
+          {/*
+            A full-width bar, placed in the flow, not an overlay: an absolutely positioned skip link
+            covers the brand link, which fails WCAG 2.2 target size (2.5.8) as a partly obscured target.
+            The bar is 44px tall while focused.
+          */}
           <a
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--green)]"
+            className="sr-only focus:not-sr-only focus:static focus:block focus:w-full focus:bg-[var(--surface)] focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-[var(--brand)] focus:underline"
             href="#main-content"
           >
             Skip to content
@@ -68,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <SiteHeader />
           {children}
           <SiteFooter variant={featureFlags.readerV2 ? "quran" : "default"} />
+          <BackToTop />
         </ReaderPreferencesProvider>
       </body>
     </html>

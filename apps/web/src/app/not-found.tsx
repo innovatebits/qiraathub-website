@@ -13,7 +13,7 @@ export default function NotFound() {
           Open the Quran
         </Link>
         <Link className="button-secondary" href="/juz">
-          Browse by Juz
+          Juz
         </Link>
         <Link className="button-secondary" href="/">
           Go home

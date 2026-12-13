@@ -12,7 +12,7 @@ export default function SurahNotFound() {
           Browse all 114 surahs
         </Link>
         <Link className="button-secondary" href="/juz">
-          Browse by Juz
+          Juz
         </Link>
         <Link className="button-secondary" href="/">
           Go home

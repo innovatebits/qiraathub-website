@@ -110,7 +110,7 @@ export function HomePageContent({
           </div>
           <div className="home-explore">
             <article className="home-explore__juz">
-              <h3>Browse by Juz</h3>
+              <h3>Juz</h3>
               <p>Choose one of the Quran&apos;s 30 reading divisions and open its first ayah.</p>
               <Link className="home-text-link" href="/juz">
                 Explore the 30 Juz

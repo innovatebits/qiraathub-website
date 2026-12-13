@@ -91,6 +91,12 @@ Each new ADR must state status, decision date, owner where known, context, decis
 |---|---|---|
 | [ADR-019](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) | Decided in direction; design notes outstanding | Tombstones: hard delete at once (a "90 days" answer applied only to the purge-window option; the owner confirmed hard delete was meant). Resurrection of a deleted record by an older queued write needs an explicit rule before any code. Conflicts: last writer wins for bookmarks and progress, both versions kept for notes; a permanently rejected operation is quarantined in a visible list, never dropped. Account deletion on other devices: nothing special until the phase 4 session check. |
 
+## 2026-12-13 — ADR-021 (material language for the reader shell)
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-021](ADR-021-material-language-for-the-reader-shell.md) | Accepted — implemented | The live shell (`readerV2`) adopts the workbook palette and the ten materials, each with one role. The near-white and teal shell palette is retired; structure and behaviour stay. Tokens are contrast-tested (`--line-strong` 3.92:1 light, `--line-strong` dark 4.25:1, `--accent-ink` for small accent text, gold as fill only). All controls are 44px with one 3px focus ring, glass falls back under reduced transparency and missing blur support, and the shell gets its own axe run (`playwright.reader-v2.config.ts`). |
+
 ## 2026-12-08 — ADR-020 (base-version design)
 
 | ADR | Status | Decision summary |

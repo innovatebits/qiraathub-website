@@ -19,87 +19,123 @@ export function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
   const surahs = getSurahIndex();
   const switcher = buildSwitcherData();
   const verse = verseOfTheDay(date);
-  const verseSurah = getSurah(verse.surah, { translations: featureFlags.translations });
-  const verseAyah = verseSurah?.ayahs.find((ayah) => ayah.number === verse.ayah);
+  const verseSurah = getSurah(verse.surah, {
+    translations: featureFlags.translations,
+  });
+  const verseAyah = verseSurah?.ayahs.find(
+    (ayah) => ayah.number === verse.ayah,
+  );
 
   return (
     <main className="hx" id="main-content">
       <section className="hx-hero">
-        <h1>Read and study the Quran</h1>
-        <p>Open any surah in Arabic without an account. {siteConfig.name} keeps reading simple and your place on your device.</p>
-        {featureFlags.search && featureFlags.searchVoice ? (
-          <VoiceSearchForm
-            formClassName="hx-search"
-            inputId="hx-search-input"
-            label="Search the Quran"
-            placeholder="Search the Quran"
-          />
-        ) : featureFlags.search ? (
-          <form action="/search" className="hx-search" method="get" role="search">
-            <label className="sr-only" htmlFor="hx-search-input">
-              Search the Quran
-            </label>
-            <input id="hx-search-input" maxLength={100} name="q" placeholder="Search the Quran" type="search" />
-            <button type="submit">Search</button>
-          </form>
-        ) : null}
-        <div className="hx-quick">
-          <SurahSwitcher
-            juz={switcher.juz}
-            pages={switcher.pages}
-            surahs={switcher.surahs}
-            trigger={{ label: "Surah List", className: "hx-quick__primary" }}
-          />
-          <a className="hx-quick__secondary" href="#hx-popular">
-            Popular
-          </a>
+        <div className="hx-hero__board">
+          <h1>Read and study the Quran</h1>
+          <p>
+            Open any surah in Arabic without an account. {siteConfig.name} keeps
+            reading simple and your place on your device.
+          </p>
+          {featureFlags.search && featureFlags.searchVoice ? (
+            <VoiceSearchForm
+              formClassName="hx-search"
+              inputId="hx-search-input"
+              label="Search the Quran"
+              placeholder="Search the Quran"
+            />
+          ) : featureFlags.search ? (
+            <form
+              action="/search"
+              className="hx-search"
+              method="get"
+              role="search"
+            >
+              <label className="sr-only" htmlFor="hx-search-input">
+                Search the Quran
+              </label>
+              <input
+                id="hx-search-input"
+                maxLength={100}
+                name="q"
+                placeholder="Search the Quran"
+                type="search"
+              />
+              <button type="submit">Search</button>
+            </form>
+          ) : null}
+        </div>
+        <div className="hx-hero__pad">
+          <div className="hx-quick">
+            <SurahSwitcher
+              juz={switcher.juz}
+              pages={switcher.pages}
+              surahs={switcher.surahs}
+              trigger={{ label: "Surah List", className: "hx-quick__primary" }}
+            />
+            <a className="hx-quick__secondary" href="#hx-popular">
+              Popular
+            </a>
+          </div>
         </div>
       </section>
 
-      <ContinueReading
-        surahs={surahs.map((surah) => ({
-          number: surah.number,
-          name: surah.nameTransliteration,
-          arabic: surah.nameArabic,
-          ayahCount: surah.ayahCount,
-        }))}
-      />
+      <div className="hx-bento">
+        <ContinueReading
+          surahs={surahs.map((surah) => ({
+            number: surah.number,
+            name: surah.nameTransliteration,
+            arabic: surah.nameArabic,
+            ayahCount: surah.ayahCount,
+          }))}
+        />
 
-      <ReadingGoal />
+        <ReadingGoal />
+      </div>
 
-      {verseSurah && verseAyah ? (
-        <section aria-labelledby="hx-votd" className="hx-section">
-          <h2 className="hx-section__title" id="hx-votd">
-            Verse of the day
+      <div className="hx-bento hx-bento--pair">
+        {verseSurah && verseAyah ? (
+          <section aria-labelledby="hx-votd" className="hx-section">
+            <h2 className="hx-section__title" id="hx-votd">
+              Verse of the day
+            </h2>
+            <Link
+              className="hx-votd"
+              href={`/surah/${verse.surah}#ayah-${verse.ayah}`}
+            >
+              <span className="hx-votd__arabic" dir="rtl" lang="ar">
+                {verseAyah.textUthmani}
+              </span>
+              {verseAyah.translation ? (
+                <span className="hx-votd__translation">
+                  {verseAyah.translation}
+                </span>
+              ) : null}
+              <span className="hx-votd__ref">
+                {verseSurah.nameTransliteration} {verse.surah}:{verse.ayah}
+              </span>
+            </Link>
+          </section>
+        ) : null}
+
+        <section aria-labelledby="hx-popular" className="hx-section">
+          <h2 className="hx-section__title" id="hx-popular">
+            Popular
           </h2>
-          <Link className="hx-votd" href={`/surah/${verse.surah}#ayah-${verse.ayah}`}>
-            <span className="hx-votd__arabic" dir="rtl" lang="ar">
-              {verseAyah.textUthmani}
-            </span>
-            {verseAyah.translation ? <span className="hx-votd__translation">{verseAyah.translation}</span> : null}
-            <span className="hx-votd__ref">
-              {verseSurah.nameTransliteration} {verse.surah}:{verse.ayah}
-            </span>
-          </Link>
+          <ul className="hx-chips">
+            {POPULAR_LINKS.map((item) => (
+              <li key={item.label}>
+                <Link className="hx-chip" href={popularHref(item)}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
-      ) : null}
+      </div>
 
-      <section aria-labelledby="hx-popular" className="hx-section">
-        <h2 className="hx-section__title" id="hx-popular">
-          Popular
-        </h2>
-        <ul className="hx-chips">
-          {POPULAR_LINKS.map((item) => (
-            <li key={item.label}>
-              <Link className="hx-chip" href={popularHref(item)}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="hx-index" className="hx-section">
+      <section
+        aria-labelledby="hx-index"
+        className="hx-section hx-section--index"
+      >
         <h2 className="sr-only" id="hx-index">
           Browse the Quran
         </h2>

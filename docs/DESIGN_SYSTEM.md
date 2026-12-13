@@ -22,48 +22,53 @@ Design for a global audience across desktop and mobile, different levels of Qura
 
 ## Existing foundation
 
-The app currently uses Tailwind CSS 4 and a small CSS-variable foundation in `apps/web/src/app/globals.css`. The current palette is light-only and uses these legacy variables:
+The app uses Tailwind CSS 4 and a CSS-variable foundation in `apps/web/src/app/globals.css`. Two layers exist:
 
-- `--page`: `#f7f6ef`
-- `--ink`: `#1d2c26`
-- `--muted`: `#65756d`
-- `--green`: `#123d32`
-- `--line`: `#e5e6dc`
+- **Live reader shell** (`readerV2`, on): material tokens under `html[data-ui="quran"]`, in a light and a dark theme.
+- **Pre-v2 pages** (legal, contact, search, account, and the flag-off test run): the workbook variables on the same palette.
 
-Treat these as the starting palette, not a fully specified system. Migrate page styles to semantic tokens incrementally; avoid a disruptive all-at-once rewrite.
+The palette is warm ivory and deep forest with muted gold. See `apps/web/DESIGN.md` and ADR-021 for the full token table and the contrast ratios. Do not hard-code a colour that is not a token.
 
 ## Semantic design tokens
 
 Use semantic names so components do not hard-code palette values. Initial light values below retain the current visual direction; validate them against actual text sizes and states before calling them accessible.
 
-| Token | Purpose | Initial light value |
-|---|---|---|
-| `--color-page` | Main app canvas | `#f7f6ef` |
-| `--color-surface` | Cards, menus, reader controls | `#ffffff` |
-| `--color-surface-muted` | Quiet panels and grouped areas | `#edf0e7` |
-| `--color-text` | Primary text | `#1d2c26` |
-| `--color-text-muted` | Supporting text | `#52665c` |
-| `--color-brand` | Primary brand/action | `#123d32` |
-| `--color-brand-hover` | Hover/active brand state | Validate a darker/lighter accessible value |
-| `--color-border` | Dividers and control outlines | `#dfe5da` |
-| `--color-focus` | Visible keyboard focus | `#356b55` |
-| `--color-selection` | Selected text background | `#d3e2d7` |
-| `--color-danger` | Errors/destructive actions | Select and contrast-test before use |
-| `--color-success` | Confirmed/success states | Select and contrast-test before use |
+The implemented token names are short (`--page`, `--surface`, `--ink`). Material tokens sit beside them, in both themes.
 
-Legacy variables may temporarily alias the semantic tokens to avoid breaking existing screens. Do not use color alone to communicate status.
+| Token | Purpose | Light | Dark |
+|---|---|---|---|
+| `--page` | App canvas | `#f5f2e8` | `#0e1713` |
+| `--paper` / `--surface` | Cards, sheets, controls | `#fbf8ef` / `#fffefa` | `#121d18` / `#16221c` |
+| `--ink` | Primary text | `#23332c` | `#ece7d8` |
+| `--muted` | Supporting text | `#53665b` (5.48:1) | `#b9c4b8` (9.55:1) |
+| `--brand` / `--brand-solid` | Text brand / filled action | `#123d32` / `#123d32` | `#ece7d8` / `#2b6b57` |
+| `--on-brand` | Label on a filled action | `#ffffff` | `#ffffff` |
+| `--accent` | Focus ring and large accents | `#81672f` (5.05:1) | `#e0bb7c` |
+| `--accent-ink` | Small accent text | `#6b5423` | `#e6c68e` |
+| `--gold` / `--gold-hover` | Plate fill and spines, never text | `#d9c27f` | `#e2af56` |
+| `--line` | Decoration between text blocks | `#ded8c4` | `#2b3a33` |
+| `--line-strong` | Field and card edges, 3:1 or more | `#8a8058` (3.92:1) | `#6f8377` (4.25:1) |
+| `--clay` / `--clay-deep` / `--clay-light` | Padded tiles and pads | `#efe9d9` / `#e2dac3` / `#faf6ec` | dark equivalents |
+| `--glass` / `--glass-solid` | Glass tint / opaque fallback | paper tint / `#fbf8ef` | dark tint / `#121d18` |
+| `--lift-1..4`, `--press`, `--raise`, `--glow` | Depth planes | see `DESIGN.md` | deeper shadows |
+| `--plate-fill` / `--plate-ink` / `--plate-edge` | The one brutalist action | gold / ink / ink | gold / ink / gold |
+| `--target` | Minimum control size | `44px` | `44px` |
+| `--focus-ring` / `--focus-width` | Focus indicator | `#81672f` / `3px` | `#e0bb7c` / `3px` |
+| `--danger` | Errors and destructive actions | `#9a3329` | `#9a3329` |
+
+Do not use color alone to communicate status. Gold is never a text colour. `--line` is never a control edge.
 
 ### Theme behavior
 
-- Light is the default and must remain fully supported.
-- Add dark mode only as a complete semantic token set; do not invert colors mechanically.
+- Light is the default. Dark ships as a complete token set for the reader shell (`reader-theme` device preference); do not invert colors mechanically.
+- Every material (clay, glass, plate, paper) must be defined in both themes.
 - Consider sepia only after reader testing demonstrates a distinct benefit.
 - Theme choice is a device-level reader preference when signed out. If the user signs in, optional sync follows the existing authenticated preference-sync contract.
 - Verify theme before expanding the number of themes; a small, legible set is better than many inconsistent palettes.
 
 ## Typography
 
-- **Interface text:** use a modern, readable system sans-serif stack. Avoid decorative display fonts for navigation, controls, metadata, or long-form explanations.
+- **Interface text:** the live shell uses self-hosted Figtree, with Helvetica and Arial fallbacks. The pre-v2 pages use Barlow Semi Condensed. Do not add a decorative display font for navigation, controls, metadata or long-form explanations.
 - **Arabic Quran text:** retain the dedicated Arabic font stack and ensure the actual font files are available/licensed before relying on a specific face. The current CSS references Noto Naskh Arabic, Amiri, and Times New Roman as fallbacks.
 - **Arabic layout:** use `lang="ar"` and `dir="rtl"` on the correct content container. Do not set the entire page RTL.
 - **Reading rhythm:** prioritize comfortable line-height, clear ayah separation, enough horizontal room for Arabic, and predictable translation placement.
@@ -80,6 +85,24 @@ Use a consistent spacing scale based on 4px increments. Prefer a small number of
 - **Mobile:** prioritize the reading content and essential actions; move secondary settings into a clearly labelled sheet or section rather than compressing controls.
 
 Use consistent page gutters, vertical section spacing, card padding, border radii, and control heights. Avoid excessive nested cards, large empty hero areas, and decorative gradients that compete with content.
+
+## Materials
+
+One element gets one material. The full table is in `apps/web/DESIGN.md`.
+
+| Material | Style family | Role |
+|---|---|---|
+| Paper sheet | Skeuomorphism | Hero sheet, surah card, verse cards, notes |
+| Clay pad | Claymorphism | Bento tiles, continue-reading pad, audio bar, chips |
+| Glass pane | Glassmorphism, Liquid Glass | Header, drawers, search dialog, reader bar, index tabs |
+| Carved field | Neumorphism | Search fields, selects, pressed controls |
+| Printed plate | Brutalism | The one "Surah List" action per page |
+| Bare rules | Minimalism | Section labels, long indexes |
+| Dense atlas | Maximalism | Juz atlas and browse tiles |
+| Unequal grid | Bento grid | Home tiles, Quran index, Juz atlas |
+| Depth planes | Spatial UI | Cards, floating bars, focus lift |
+
+Glass keeps an opaque fallback without `backdrop-filter` and under `prefers-reduced-transparency: reduce`. `prefers-contrast: more` and `forced-colors: active` must keep every control usable. No material, shadow or transform is applied to Quran text.
 
 ## Components and interaction patterns
 

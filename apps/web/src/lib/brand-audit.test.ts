@@ -15,6 +15,7 @@ const ALLOWED_TECHNICAL_PATTERNS: readonly RegExp[] = [
   /qiraathub-contact/g,
   /qiraathub-reader-preferences-v1/g,
   /qiraathub-reader-preferences-change/g,
+  // Device-local reader display keys: stable technical identifiers, not user-facing copy.
   /qiraathub-reader-display-v1/g,
   /qiraathub-reader-display-change/g,
   /qiraathub-account-export-v1/g,

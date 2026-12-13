@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import type { NavLink } from "../../lib/site-config";
+import { wrapDialogFocus } from "../../lib/dialog-focus";
 import { useAuthSession } from "../../lib/use-auth-session";
 
 /**
@@ -13,7 +14,11 @@ export function NavDrawer({
   links,
   secondaryLinks = [],
   accountLinks = [],
-}: Readonly<{ links: readonly NavLink[]; secondaryLinks?: readonly NavLink[]; accountLinks?: readonly NavLink[] }>) {
+}: Readonly<{
+  links: readonly NavLink[];
+  secondaryLinks?: readonly NavLink[];
+  accountLinks?: readonly NavLink[];
+}>) {
   const session = useAuthSession();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -32,13 +37,19 @@ export function NavDrawer({
         type="button"
       >
         <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeWidth="1.8"
+          />
         </svg>
       </button>
       <dialog
         aria-label="Navigation"
         className="nav-drawer"
         id="nav-drawer"
+        onKeyDown={wrapDialogFocus}
         onClick={(event) => {
           // A click on the backdrop targets the dialog element itself.
           if (event.target === event.currentTarget) close();
@@ -47,9 +58,19 @@ export function NavDrawer({
       >
         <div className="nav-drawer__header">
           <span className="nav-drawer__title">Menu</span>
-          <button aria-label="Close navigation menu" className="qh-icon-button" onClick={close} type="button">
+          <button
+            aria-label="Close navigation menu"
+            className="qh-icon-button"
+            onClick={close}
+            type="button"
+          >
             <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+              <path
+                d="m6 6 12 12M18 6 6 18"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="1.8"
+              />
             </svg>
           </button>
         </div>
@@ -57,17 +78,28 @@ export function NavDrawer({
           <ul className="nav-drawer__list">
             {links.map((link) => (
               <li key={link.href}>
-                <Link className="nav-drawer__link" href={link.href} onClick={close}>
+                <Link
+                  className="nav-drawer__link"
+                  href={link.href}
+                  onClick={close}
+                >
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
           {session.status === "in" && accountLinks.length > 0 ? (
-            <ul aria-label="Account" className="nav-drawer__list nav-drawer__list--secondary">
+            <ul
+              aria-label="Account"
+              className="nav-drawer__list nav-drawer__list--secondary"
+            >
               {accountLinks.map((link) => (
                 <li key={link.href}>
-                  <Link className="nav-drawer__link" href={link.href} onClick={close}>
+                  <Link
+                    className="nav-drawer__link"
+                    href={link.href}
+                    onClick={close}
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -78,7 +110,11 @@ export function NavDrawer({
             <ul className="nav-drawer__list nav-drawer__list--secondary">
               {secondaryLinks.map((link) => (
                 <li key={link.href}>
-                  <Link className="nav-drawer__link" href={link.href} onClick={close}>
+                  <Link
+                    className="nav-drawer__link"
+                    href={link.href}
+                    onClick={close}
+                  >
                     {link.label}
                   </Link>
                 </li>

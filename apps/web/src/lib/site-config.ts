@@ -17,7 +17,7 @@ export type NavLink = {
 
 export const primaryNav: readonly NavLink[] = [
   { label: "Quran", href: "/quran" },
-  { label: "Browse by Juz", href: "/juz" },
+  { label: "Juz", href: "/juz" },
   { label: "Search", href: "/search", anyOf: ["search"] },
   { label: "Bookmarks", href: "/bookmarks", anyOf: ["bookmarks", "notes"] },
   { label: "Reading settings", href: "/settings", anyOf: ["readerPreferences"] },

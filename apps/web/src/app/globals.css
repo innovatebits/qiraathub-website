@@ -1935,83 +1935,127 @@ main textarea:focus-visible {
    ========================================================================== */
 
 html[data-ui="quran"] {
-  --page: #ffffff;
-  --paper: #ffffff;
-  --surface: #ffffff;
-  --ink: #00163d;
-  --muted: #5a6577;
-  --brand: #00163d;
-  --accent: #1c7f86;
-  --accent-brand: #2ca4ab;
-  --line: #ebeef0;
-  --line-strong: #cdd4da;
-  --tint: #f4f5f6;
-  --glass: #ffffff;
-  --selection: #e6ecf3;
-  --gold: #e2af56;
-  --gold-hover: #eac07a;
-
-  --clay: #f4f5f6;
-  --clay-deep: #ebeef0;
-  --clay-light: #ffffff;
-
-  --rim: rgb(255 255 255 / 0%);
-  --rim-soft: rgb(255 255 255 / 0%);
-  --shade: rgb(0 22 61 / 10%);
-  --shade-soft: rgb(0 22 61 / 5%);
-  --glow: rgb(44 164 171 / 25%);
-
-  --lift-1: none;
-  --lift-2: 0 1px 2px rgb(0 22 61 / 6%);
-  --lift-3: 0 4px 12px rgb(0 22 61 / 8%);
-  --lift-4: 0 8px 24px rgb(0 22 61 / 10%);
-  --press: none;
-  --raise: none;
-
-  --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 10px;
-  --brand-solid: #00163d;
+  /* Workbook identity, carried into the live shell. Every value below is contrast-tested;
+     the ratios in the comments are against --surface unless stated otherwise. */
+  --page: #f5f2e8;
+  --paper: #fbf8ef;
+  --surface: #fffefa;
+  --ink: #23332c;
+  --muted: #53665b; /* 5.48:1 on --page, 5.07:1 on --clay */
+  --brand: #123d32;
+  --brand-solid: #123d32;
   --on-brand: #ffffff;
-  --announce: #00163d;
+  --accent: #81672f; /* 5.05:1; also the focus ring colour */
+  --accent-brand: #d9c27f;
+  --accent-ink: #6b5423; /* 7.13:1 on --surface, 5.94:1 on --clay: small accent text */
+  --line: #ded8c4;
+  --line-strong: #8a8058; /* 3.92:1: non-text contrast for field and card edges */
+  --tint: #e8eee8;
+  --glass: rgb(251 248 239 / 78%);
+  --glass-tint: rgb(251 248 239 / 76%);
+  --glass-blur: 18px;
+  --glass-solid: #fbf8ef;
+  --selection: #d8dfcd;
+  --gold: #d9c27f;
+  --gold-hover: #e8d69e;
+  --plate-fill: #d9c27f;
+  --plate-ink: #1b2a22;
+  --plate-edge: #1b2a22;
+
+  --clay: #efe9d9;
+  --clay-deep: #e2dac3;
+  --clay-light: #faf6ec;
+
+  --rim: rgb(255 255 255 / 82%);
+  --rim-soft: rgb(255 255 255 / 38%);
+  --shade: rgb(18 61 50 / 16%);
+  --shade-soft: rgb(18 61 50 / 8%);
+  --glow: rgb(129 103 47 / 34%);
+
+  --lift-1: 0 1px 2px rgb(18 61 50 / 8%), 0 1px 1px rgb(18 61 50 / 5%);
+  --lift-2: 0 4px 10px rgb(18 61 50 / 10%), 0 1px 2px rgb(18 61 50 / 6%);
+  --lift-3: 0 14px 30px rgb(18 61 50 / 12%), 0 4px 10px rgb(18 61 50 / 6%);
+  --lift-4: 0 26px 58px rgb(18 61 50 / 16%), 0 8px 20px rgb(18 61 50 / 8%);
+  --press: inset 0 2px 5px rgb(18 61 50 / 14%), inset 0 1px 1px rgb(18 61 50 / 10%);
+  --raise: inset 0 1px 0 var(--rim), inset 0 -2px 4px rgb(18 61 50 / 6%);
+
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  --target: 44px;
+  --focus-ring: #81672f;
+  --focus-width: 3px;
+  --dur: 160ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --announce: #123d32;
 }
 
 /* Dark theme (readerV2). Text and focus colours are lightened to keep contrast on the dark surface;
    --brand-solid is a filled-control colour that keeps white text legible. */
 html[data-ui="quran"][data-theme="dark"] {
   color-scheme: dark;
-  --page: #0b1526;
-  --paper: #0b1526;
-  --surface: #0b1526;
-  --ink: #e6ebf2;
-  --muted: #a3b0c4;
-  --brand: #e6ebf2;
-  --brand-solid: #1c7f86;
+  --page: #0e1713;
+  --paper: #121d18;
+  --surface: #16221c;
+  --ink: #ece7d8;
+  --muted: #b9c4b8; /* 9.55:1 on --surface */
+  --brand: #ece7d8;
+  --brand-solid: #2b6b57; /* 6.28:1 with white label text */
   --on-brand: #ffffff;
-  --accent: #66c6cd;
-  --accent-brand: #66c6cd;
-  --line: #243247;
-  --line-strong: #3a4a63;
-  --tint: #15233b;
-  --glass: #0b1526;
-  --selection: #1d3253;
+  --accent: #e0bb7c;
+  --accent-brand: #e0bb7c;
+  --accent-ink: #e6c68e;
+  --line: #2b3a33;
+  --line-strong: #6f8377; /* 4.25:1: non-text contrast */
+  --tint: #1c2822;
+  --glass: rgb(18 29 24 / 80%);
+  --glass-tint: rgb(18 29 24 / 76%);
+  --glass-solid: #121d18;
+  --selection: #26402f;
   --gold: #e2af56;
   --gold-hover: #eac07a;
-  --announce: #12305f;
+  --plate-fill: #e2af56;
+  --plate-ink: #1b2a22;
+  --plate-edge: #e2af56;
+  --focus-ring: #e0bb7c;
+  --announce: #1c2822;
 
-  --clay: #15233b;
-  --clay-deep: #243247;
-  --clay-light: #0b1526;
+  --clay: #1a2620;
+  --clay-deep: #22312a;
+  --clay-light: #16221c;
 
-  --shade: rgb(0 0 0 / 40%);
-  --shade-soft: rgb(0 0 0 / 25%);
-  --glow: rgb(102 198 205 / 25%);
+  --rim: rgb(255 255 255 / 8%);
+  --rim-soft: rgb(255 255 255 / 5%);
+  --shade: rgb(0 0 0 / 46%);
+  --shade-soft: rgb(0 0 0 / 28%);
+  --glow: rgb(224 187 124 / 30%);
+
+  --lift-1: 0 1px 2px rgb(0 0 0 / 34%), 0 1px 1px rgb(0 0 0 / 22%);
+  --lift-2: 0 4px 10px rgb(0 0 0 / 38%), 0 1px 2px rgb(0 0 0 / 24%);
+  --lift-3: 0 14px 30px rgb(0 0 0 / 44%), 0 4px 10px rgb(0 0 0 / 26%);
+  --lift-4: 0 26px 58px rgb(0 0 0 / 52%), 0 8px 20px rgb(0 0 0 / 30%);
+  --press: inset 0 2px 5px rgb(0 0 0 / 46%), inset 0 1px 1px rgb(0 0 0 / 34%);
+  --raise: inset 0 1px 0 var(--rim), inset 0 -2px 4px rgb(0 0 0 / 26%);
 }
 
 html[data-ui="quran"] body {
-  background: var(--surface);
+  background:
+    radial-gradient(1100px 520px at 8% -14%, rgb(255 255 255 / 70%), rgb(255 255 255 / 0%) 68%),
+    radial-gradient(820px 620px at 96% 0%, rgb(232 238 232 / 70%), rgb(232 238 232 / 0%) 62%),
+    linear-gradient(180deg, #f8f5ec 0%, var(--page) 40%, #f0ecdf 100%);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: Figtree, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+html[data-ui="quran"][data-theme="dark"] body {
+  background:
+    radial-gradient(900px 460px at 10% -12%, rgb(43 107 87 / 18%), rgb(43 107 87 / 0%) 66%),
+    linear-gradient(180deg, #101a15 0%, var(--page) 46%, #0b1310 100%);
 }
 
 html[data-ui="quran"] .site-header--quran {
@@ -2949,6 +2993,13 @@ html[data-ui="quran"] .qf-inner {
   margin: 0 auto;
 }
 
+html[data-ui="quran"] .qf-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+  flex: 1 1 320px;
+}
+
 html[data-ui="quran"] .qf-about {
   flex: 1 1 280px;
   max-width: 400px;
@@ -3003,6 +3054,72 @@ html[data-ui="quran"] .qf-copyright {
   html[data-ui="quran"] .qf-inner,
   html[data-ui="quran"] .qf-copyright {
     width: 100%;
+  }
+}
+
+/* Back to top: a fixed round control that appears after the page scrolls. It sits below the
+   header (z-index 30) and above page content, and clears the fixed reader audio bar. */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--raise), var(--lift-2);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--clay-light);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* "Top" stays readable but does not widen the round control. */
+.back-to-top__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The surah reader has a fixed audio bar at the bottom; keep the control above it. */
+body:has(.audio-bar) .back-to-top {
+  bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 640px) {
+  .back-to-top {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(.audio-bar) .back-to-top {
+    bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
   }
 }
 
@@ -4698,4 +4815,975 @@ html[data-ui="quran"] .qr-resources__picker select {
   display: block;
   height: 100%;
   background: var(--brand);
+}
+
+/* ==========================================================================
+   Material layer — "The Lamp Room" on the live shell (readerV2)
+
+   The pre-v2 block above still serves the legal, contact, search and account
+   pages. This block gives the live shell the same materials, one per element:
+
+   paper  skeuomorphic sheet edges, ruled rows, notes
+   clay   padded tiles, reading pads, audio panel
+   glass  header, drawers, dialogs, sticky bars
+   press  carved fields (neumorphism)
+   plate  one brutalist gold action per page
+   bento  unequal browsing grids
+   space  lift, press and raise, so depth says which plane a thing is on
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Glass — navigation, drawers, dialogs, sticky bars
+   -------------------------------------------------------------------------- */
+
+html[data-ui="quran"] .site-header--quran {
+  border-bottom: 1px solid var(--line-strong);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 0%) 62%),
+    var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  box-shadow: 0 1px 0 var(--rim-soft), var(--lift-2);
+}
+
+html[data-ui="quran"][data-theme="dark"] .site-header--quran {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 0%) 62%),
+    var(--glass);
+}
+
+html[data-ui="quran"] .site-header--quran::after {
+  display: block;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 92%) 22%,
+    rgb(255 255 255 / 34%) 62%,
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+}
+
+html[data-ui="quran"][data-theme="dark"] .site-header--quran::after {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 22%) 24%, transparent);
+}
+
+/* Drawers read as a thick glass pane: blurred, but opaque enough for long lists. */
+html[data-ui="quran"] .nav-drawer,
+html[data-ui="quran"] .surah-switcher {
+  border-left: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, var(--clay-light), var(--paper) 62%);
+  box-shadow: var(--lift-4), inset 1px 0 0 var(--rim);
+}
+
+html[data-ui="quran"] .search-dialog {
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 62%), rgb(255 255 255 / 0%) 58%),
+    var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: var(--lift-4), inset 0 1px 0 var(--rim);
+}
+
+html[data-ui="quran"][data-theme="dark"] .search-dialog {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 0%) 58%),
+    var(--glass);
+}
+
+html[data-ui="quran"] .search-dialog__input,
+html[data-ui="quran"] .voice-search__language {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--press);
+}
+
+/* The reader context bar becomes a floating glass plane over the page. */
+html[data-ui="quran"] .qr-context {
+  margin-inline: -12px;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 52%), rgb(255 255 255 / 0%) 62%),
+    var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  box-shadow: 0 1px 0 var(--rim-soft), var(--lift-1);
+}
+
+/* --------------------------------------------------------------------------
+   Shape and reach — one control size for every action
+   -------------------------------------------------------------------------- */
+
+html[data-ui="quran"] :is(
+  .qh-icon-button,
+  .qr-icon-button,
+  .qr-pill,
+  .qx-tab,
+  .qr-tab,
+  .hx-chip,
+  .hx-quick__primary,
+  .hx-quick__secondary,
+  .hx-search button,
+  .nav-drawer__link,
+  .settings-drawer__tab,
+  .settings-drawer__chip,
+  .settings-drawer__segment,
+  .qr-more__item,
+  .qr-resources__tab,
+  .study-aid__toggle,
+  .account-menu__item
+) {
+  min-height: var(--target);
+}
+
+html[data-ui="quran"] :is(.qh-icon-button, .qr-icon-button) {
+  width: var(--target);
+  height: var(--target);
+}
+
+html[data-ui="quran"] :is(.qh-icon-button, .qr-icon-button):hover {
+  background: var(--clay-light);
+  box-shadow: var(--raise);
+}
+
+html[data-ui="quran"] .qr-pill {
+  min-width: var(--target);
+  border-color: var(--line-strong);
+  background: linear-gradient(180deg, var(--surface), var(--clay-light));
+  box-shadow: var(--raise), var(--lift-1);
+}
+
+html[data-ui="quran"] .qr-pill:hover {
+  border-color: var(--brand);
+  background: linear-gradient(180deg, var(--surface), var(--tint));
+  box-shadow: var(--raise), var(--lift-2);
+}
+
+html[data-ui="quran"] .qr-pill:active {
+  box-shadow: var(--press);
+}
+
+html[data-ui="quran"] .qr-pill--primary {
+  border-color: var(--brand-solid);
+  background: var(--brand-solid);
+  color: var(--on-brand);
+}
+
+html[data-ui="quran"] .settings-drawer__stepper .qr-pill {
+  min-width: var(--target);
+  min-height: var(--target);
+}
+
+html[data-ui="quran"] .audio-bar__options summary {
+  min-height: var(--target);
+}
+
+/* --------------------------------------------------------------------------
+   Home — a paper sheet with a green working board and a clay pad
+   -------------------------------------------------------------------------- */
+
+html[data-ui="quran"] .hx {
+  width: min(100% - 40px, 1040px);
+  padding: 28px 0 64px;
+}
+
+html[data-ui="quran"] .hx-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(17rem, 0.7fr);
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 6px rgb(251 248 239 / 55%),
+    0 0 0 7px var(--line),
+    var(--lift-4);
+}
+
+html[data-ui="quran"][data-theme="dark"] .hx-hero {
+  box-shadow: 0 0 0 1px var(--line), var(--lift-4);
+}
+
+html[data-ui="quran"] .hx-hero__board {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 44px);
+  /* Fixed greens: --brand turns light in the dark theme, so it cannot carry this board. */
+  background:
+    radial-gradient(130% 90% at 0% 0%, rgb(255 255 255 / 11%), rgb(255 255 255 / 0%) 56%),
+    radial-gradient(120% 120% at 100% 104%, rgb(0 0 0 / 20%), rgb(0 0 0 / 0%) 62%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 3.5%) 0 2px, rgb(0 0 0 / 3.5%) 2px 4px),
+    linear-gradient(160deg, #175647, #123d32 58%, #0b2b23);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    inset -1px 0 0 rgb(181 170 136 / 45%),
+    inset 0 0 70px rgb(0 0 0 / 22%);
+}
+
+html[data-ui="quran"] .hx-hero__board h1 {
+  max-width: 16ch;
+  color: #fdfbf3;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 22%);
+}
+
+html[data-ui="quran"] .hx-hero__board p {
+  max-width: 46ch;
+  margin: 14px 0 0;
+  color: #e6ece2; /* 10.04:1 on the green board */
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+html[data-ui="quran"] .hx-hero__board :is(a, button, input):focus-visible {
+  outline-color: var(--gold-hover);
+}
+
+html[data-ui="quran"] .hx-hero__pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 12px;
+  border-left: 1px solid var(--line-strong);
+  padding: clamp(22px, 3vw, 32px);
+  background:
+    radial-gradient(110% 80% at 104% -6%, var(--clay-light), rgb(250 246 236 / 0%) 72%),
+    linear-gradient(180deg, #fdfaf1, var(--clay) 86%);
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 0 -22px 34px rgb(181 170 136 / 20%);
+}
+
+html[data-ui="quran"][data-theme="dark"] .hx-hero__pad {
+  border-left-color: var(--line);
+  background: linear-gradient(180deg, var(--clay-light), var(--clay));
+  box-shadow: inset 0 1px 0 var(--rim);
+}
+
+html[data-ui="quran"] .hx-hero__pad::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--line-strong), rgb(181 170 136 / 0%) 78%);
+  content: "";
+  pointer-events: none;
+}
+
+/* Carved field: the search input is pressed into the board. */
+html[data-ui="quran"] .hx-search {
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 22px;
+  gap: 10px;
+}
+
+/* The field is a light carved face on the green board in both themes, so it needs one more class
+   than the generic `main input` surface rule. */
+html[data-ui="quran"] .hx-hero__board .hx-search input[type="search"],
+html[data-ui="quran"] .hx-hero__board .hx-search input {
+  min-height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 0 16px;
+  background-color: #fdfbf3;
+  background-image: none;
+  color: #23332c;
+  box-shadow:
+    inset 0 2px 6px rgb(3 16 12 / 26%),
+    inset 0 1px 1px rgb(3 16 12 / 18%),
+    0 1px 0 rgb(255 255 255 / 22%);
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search input::placeholder {
+  color: #53665b;
+  opacity: 1;
+}
+
+html[data-ui="quran"] .hx-search button {
+  min-height: 48px;
+  border: 1px solid var(--brand-solid);
+  border-radius: var(--r-md);
+  padding: 0 20px;
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  box-shadow: var(--raise), var(--lift-2);
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+html[data-ui="quran"] .hx-search button:hover {
+  box-shadow: var(--raise), var(--lift-3);
+  transform: translateY(-1px);
+}
+
+html[data-ui="quran"] .hx-search button:active {
+  box-shadow: var(--press);
+  transform: translateY(0);
+}
+
+html[data-ui="quran"] .hx-quick {
+  width: 100%;
+  margin-top: 0;
+}
+
+/* Brutalist plate: the one hard, offset edge on the page, on the way into reading. */
+html[data-ui="quran"] .hx-quick__primary {
+  border: 2px solid var(--plate-edge);
+  border-radius: 0;
+  padding: 0 18px;
+  background: var(--plate-fill);
+  color: var(--plate-ink);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 5px 5px 0 var(--plate-edge);
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+html[data-ui="quran"] .hx-quick__primary:hover {
+  background: var(--gold-hover);
+  box-shadow: 7px 7px 0 var(--plate-edge);
+  transform: translate(-2px, -2px);
+}
+
+html[data-ui="quran"] .hx-quick__primary:active {
+  box-shadow: 0 0 0 var(--plate-edge);
+  transform: translate(3px, 3px);
+}
+
+html[data-ui="quran"] .hx-quick__secondary {
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, var(--surface), var(--clay-light));
+  color: var(--brand);
+  box-shadow: var(--raise), var(--lift-1);
+}
+
+html[data-ui="quran"] .hx-quick__secondary:hover {
+  border-color: var(--brand);
+  background: linear-gradient(180deg, var(--surface), var(--tint));
+}
+
+/* Bento: two unequal tiles side by side, full width when a tile is alone. */
+html[data-ui="quran"] .hx-bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+html[data-ui="quran"] .hx-bento > * {
+  min-width: 0;
+  margin-top: 0;
+  grid-column: span 6;
+}
+
+html[data-ui="quran"] .hx-bento > *:has(+ *) {
+  grid-column: span 4;
+}
+
+html[data-ui="quran"] .hx-bento > * + * {
+  grid-column: span 2;
+}
+
+html[data-ui="quran"] .hx-bento--pair > * {
+  grid-column: span 3;
+}
+
+html[data-ui="quran"] .hx-bento--pair > *:only-child {
+  grid-column: span 6;
+}
+
+html[data-ui="quran"] .hx-bento > .hx-section > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-ui="quran"] .hx-bento .hx-votd,
+html[data-ui="quran"] .hx-bento .hx-continue {
+  flex: 1 1 auto;
+}
+
+html[data-ui="quran"] .hx-section--index {
+  margin-top: 32px;
+  border-top: 1px solid var(--line-strong);
+  padding-top: 28px;
+}
+
+html[data-ui="quran"] .hx-bento > .hx-section {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  background: linear-gradient(180deg, var(--clay-light), var(--clay));
+  box-shadow: var(--lift-2), inset 0 1px 0 var(--rim), inset 0 -3px 6px rgb(181 170 136 / 22%);
+}
+
+html[data-ui="quran"][data-theme="dark"] .hx-bento > .hx-section {
+  background: linear-gradient(180deg, var(--clay-light), var(--clay));
+  box-shadow: var(--lift-2), inset 0 1px 0 var(--rim);
+}
+
+html[data-ui="quran"] .hx-section {
+  margin-top: 28px;
+}
+
+html[data-ui="quran"] .hx-section__title {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Clay pad for the reading position. */
+html[data-ui="quran"] .hx-continue {
+  max-width: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  background: linear-gradient(180deg, var(--surface), var(--clay-light));
+  box-shadow: var(--raise), var(--lift-1);
+  transition:
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+html[data-ui="quran"] .hx-continue:hover {
+  border-color: var(--brand);
+  box-shadow: var(--raise), var(--lift-3);
+  transform: translateY(-2px);
+}
+
+html[data-ui="quran"] .hx-continue:active {
+  box-shadow: var(--press);
+  transform: translateY(0);
+}
+
+html[data-ui="quran"] .hx-goal__bar {
+  accent-color: var(--brand-solid);
+}
+
+html[data-ui="quran"] .hx-chip {
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, var(--surface), var(--clay-light));
+  box-shadow: var(--raise), var(--lift-1);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .hx-chip:hover {
+  border-color: var(--brand);
+  background: linear-gradient(180deg, var(--surface), var(--tint));
+}
+
+html[data-ui="quran"] .hx-chip:active {
+  box-shadow: var(--press);
+}
+
+/* Verse of the day and popular links sit in the bento pair. */
+html[data-ui="quran"] .hx-votd {
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--raise), var(--lift-1);
+  transition:
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+html[data-ui="quran"] .hx-votd:hover {
+  border-color: var(--brand);
+  border-left-color: var(--gold);
+  box-shadow: var(--raise), var(--lift-2);
+  transform: translateY(-1px);
+}
+
+html[data-ui="quran"] .hx-chips {
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  html[data-ui="quran"] .hx-hero {
+    grid-template-columns: minmax(0, 1fr);
+    box-shadow: 0 0 0 5px rgb(251 248 239 / 50%), 0 0 0 6px var(--line), var(--lift-3);
+  }
+
+  html[data-ui="quran"][data-theme="dark"] .hx-hero {
+    box-shadow: 0 0 0 1px var(--line), var(--lift-3);
+  }
+
+  html[data-ui="quran"] .hx-hero__pad {
+    border-top: 1px solid var(--line-strong);
+    border-left: 0;
+  }
+
+  html[data-ui="quran"] .hx-bento > *,
+  html[data-ui="quran"] .hx-bento--pair > * {
+    grid-column: span 6;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Quran index — bento tiles, one wide tile, glass tab rail
+   -------------------------------------------------------------------------- */
+
+html[data-ui="quran"] .qx-tabs {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  padding: 4px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 58%), rgb(255 255 255 / 0%) 62%), var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: var(--raise), var(--lift-1);
+}
+
+html[data-ui="quran"] .qx-tab {
+  border-radius: var(--r-pill);
+  padding: 0 16px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .qx-tab:hover {
+  background: rgb(255 255 255 / 46%);
+  color: var(--brand);
+}
+
+html[data-ui="quran"] .qx-tab[aria-current="page"],
+html[data-ui="quran"] .qx-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--raise), var(--lift-1);
+}
+
+@media (min-width: 861px) {
+  html[data-ui="quran"] .qx-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(64px, auto);
+    gap: 14px;
+  }
+
+  html[data-ui="quran"] .qx-grid > li {
+    grid-column: span 2;
+  }
+
+  /* The first tile is the wide one: two columns by two rows. */
+  html[data-ui="quran"] .qx-grid > li:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  html[data-ui="quran"] .qx-grid > li:first-child .qx-card {
+    height: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  html[data-ui="quran"] .qx-grid > li:first-child .qx-card__number {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+}
+
+html[data-ui="quran"] .qx-card {
+  min-height: 64px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--raise), var(--lift-1);
+  transition:
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+html[data-ui="quran"] .qx-card:hover {
+  border-color: var(--brand);
+  background: linear-gradient(180deg, var(--surface), var(--clay-light));
+  box-shadow: var(--raise), var(--lift-2);
+  transform: translateY(-1px);
+}
+
+html[data-ui="quran"] .qx-card:active {
+  box-shadow: var(--press);
+  transform: translateY(0);
+}
+
+html[data-ui="quran"] .qx-card__number {
+  border-radius: var(--r-sm);
+  background: linear-gradient(180deg, var(--clay-light), var(--clay-deep));
+  box-shadow: inset 0 1px 0 var(--rim), inset 0 -1px 2px rgb(181 170 136 / 40%);
+  color: var(--accent-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Reader — paper verses on a page plane, gold rim on the selected verse
+   -------------------------------------------------------------------------- */
+
+html[data-ui="quran"] .qr-surah-card {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(110% 90% at 0% 0%, var(--clay-light), rgb(250 246 236 / 0%) 62%),
+    linear-gradient(180deg, #fdfaf1, var(--clay) 92%);
+  box-shadow: var(--lift-2), inset 0 1px 0 var(--rim), inset 0 -3px 6px rgb(181 170 136 / 24%);
+}
+
+html[data-ui="quran"][data-theme="dark"] .qr-surah-card {
+  background: linear-gradient(180deg, var(--clay-light), var(--clay));
+  box-shadow: var(--lift-2), inset 0 1px 0 var(--rim);
+}
+
+html[data-ui="quran"] .qr-bismillah {
+  color: var(--brand);
+}
+
+/* Selected ayah on narrow screens: a gold spine and inner ring, because the card lift only starts at 641px. */
+html[data-ui="quran"] .qr-verse[data-selected="true"]:not(.ayah-card--mushaf) {
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  padding-left: 12px;
+  background: linear-gradient(90deg, var(--glow), rgb(0 0 0 / 0%) 46%), var(--paper);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+@media (min-width: 641px) {
+  html[data-ui="quran"] .qr-verse {
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 16px 20px 20px;
+    background: linear-gradient(180deg, var(--surface), var(--paper));
+    box-shadow: var(--lift-1), inset 0 1px 0 var(--rim);
+    transition:
+      box-shadow var(--dur) var(--ease),
+      transform var(--dur) var(--ease),
+      border-color var(--dur) var(--ease);
+  }
+
+  html[data-ui="quran"] .qr-verse:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--lift-2), inset 0 1px 0 var(--rim);
+    transform: translateY(-1px);
+  }
+
+  html[data-ui="quran"] .qr-verse[data-selected="true"]:not(.ayah-card--mushaf) {
+    border: 1px solid var(--accent);
+    background: linear-gradient(180deg, #fffdf6, var(--paper));
+    box-shadow: var(--lift-3), 0 0 0 3px var(--glow), inset 0 1px 0 var(--rim);
+  }
+
+  html[data-ui="quran"][data-theme="dark"] .qr-verse[data-selected="true"]:not(.ayah-card--mushaf) {
+    background: linear-gradient(180deg, var(--clay-light), var(--paper));
+  }
+}
+
+/* Keep the verse text free of every material treatment. */
+html[data-ui="quran"] .qr-verse__arabic,
+html[data-ui="quran"] .qr-bismillah,
+html[data-ui="quran"] .qv-arabic,
+html[data-ui="quran"] .hx-votd__arabic,
+html[data-ui="quran"] .hx-continue__arabic,
+html[data-ui="quran"] .qx-card__arabic,
+html[data-ui="quran"] .qr-surah-card__arabic {
+  text-shadow: none;
+  filter: none;
+  -webkit-text-stroke: 0;
+}
+
+html[data-ui="quran"] .qv-card {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: var(--lift-2), inset 0 1px 0 var(--rim);
+}
+
+/* --------------------------------------------------------------------------
+   Audio — a clay device with a carved progress groove
+   -------------------------------------------------------------------------- */
+
+html[data-ui="quran"] .audio-bar {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding: 10px 14px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, var(--clay-light), rgb(250 246 236 / 0%) 62%),
+    linear-gradient(180deg, #f7f2e5, var(--clay) 74%, var(--clay-deep));
+  box-shadow: 0 -10px 26px var(--shade), inset 0 1px 0 var(--rim), inset 0 -3px 6px rgb(181 170 136 / 30%);
+}
+
+html[data-ui="quran"][data-theme="dark"] .audio-bar {
+  background: linear-gradient(180deg, var(--clay-light), var(--clay));
+  box-shadow: 0 -10px 26px var(--shade), inset 0 1px 0 var(--rim);
+}
+
+/* The native controls sit in a carved groove: a recessed rail with a lit lower lip. */
+html[data-ui="quran"] .audio-bar__audio {
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  padding: 2px 4px;
+  background: linear-gradient(180deg, var(--clay-deep), var(--clay-light));
+  box-shadow:
+    inset 0 2px 5px rgb(18 61 50 / 26%),
+    inset 0 -1px 0 var(--rim),
+    0 1px 0 var(--rim-soft);
+  accent-color: var(--brand-solid);
+}
+
+html[data-ui="quran"][data-theme="dark"] .audio-bar__audio {
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 52%),
+    inset 0 -1px 0 var(--rim),
+    0 1px 0 var(--rim);
+}
+
+html[data-ui="quran"] .settings-drawer__check {
+  min-height: var(--target);
+  padding: 4px 0;
+}
+
+html[data-ui="quran"] .settings-drawer__card {
+  min-height: var(--target);
+}
+
+/* Narrow drawers: wrap the section tabs instead of hiding part of a scroll strip. */
+@media (max-width: 460px) {
+  html[data-ui="quran"] .settings-drawer__tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
+html[data-ui="quran"] .audio-bar__fields select,
+html[data-ui="quran"] .qr-resources__picker select {
+  min-height: var(--target);
+}
+
+html[data-ui="quran"] .audio-bar__fields select {
+  box-shadow: var(--press);
+}
+
+/* --------------------------------------------------------------------------
+   Focus — one ring on every control, both themes
+   -------------------------------------------------------------------------- */
+
+html[data-ui="quran"] :is(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex]
+):focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Replace every 2px ring in the shell with the 3px ring. */
+html[data-ui="quran"] .hx-search input:focus-visible,
+html[data-ui="quran"] .hx-search button:focus-visible,
+html[data-ui="quran"] .hx-quick__primary:focus-visible,
+html[data-ui="quran"] .hx-quick__secondary:focus-visible,
+html[data-ui="quran"] .hx-continue:focus-visible,
+html[data-ui="quran"] .hx-votd:focus-visible,
+html[data-ui="quran"] .hx-chip:focus-visible,
+html[data-ui="quran"] .qx-tab:focus-visible,
+html[data-ui="quran"] .qx-card:focus-visible,
+html[data-ui="quran"] .qr-tab:focus-visible,
+html[data-ui="quran"] .search-dialog__input:focus-visible,
+html[data-ui="quran"] .surah-switcher__search:focus-visible,
+html[data-ui="quran"] .qr-context__dropdown:focus-visible,
+html[data-ui="quran"] .qr-more__item:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll offset — anchors clear the sticky header and context bar
+   -------------------------------------------------------------------------- */
+
+html[data-ui="quran"] :is(.qr-verse, .ayah-card, [id^="ayah-"]) {
+  scroll-margin-top: 140px;
+}
+
+/* --------------------------------------------------------------------------
+   Fallbacks and preferences
+   -------------------------------------------------------------------------- */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-ui="quran"] .site-header--quran,
+  html[data-ui="quran"] .search-dialog,
+  html[data-ui="quran"] .qr-context,
+  html[data-ui="quran"] .qx-tabs {
+    background: var(--glass-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-ui="quran"] .site-header--quran,
+  html[data-ui="quran"] .search-dialog,
+  html[data-ui="quran"] .qr-context,
+  html[data-ui="quran"] .qx-tabs,
+  html[data-ui="quran"] .nav-drawer,
+  html[data-ui="quran"] .surah-switcher,
+  html[data-ui="quran"] .settings-drawer {
+    background: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  html[data-ui="quran"] :is(
+    .site-header--quran,
+    .hx-hero,
+    .hx-bento > .hx-section,
+    .hx-continue,
+    .hx-votd,
+    .hx-chip,
+    .hx-quick__secondary,
+    .hx-search input,
+    .qx-tab,
+    .qx-card,
+    .qr-surah-card,
+    .qr-verse,
+    .qr-pill,
+    .qr-context,
+    .audio-bar
+  ) {
+    border-color: var(--ink);
+    box-shadow: none;
+  }
+
+  html[data-ui="quran"] :is(
+    .site-header--quran,
+    .search-dialog,
+    .qr-context,
+    .qx-tabs,
+    .nav-drawer,
+    .surah-switcher,
+    .settings-drawer
+  ) {
+    background: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html[data-ui="quran"] .hx-quick__primary {
+    box-shadow: 4px 4px 0 var(--plate-edge);
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-ui="quran"] :is(
+    .site-header--quran,
+    .hx-hero,
+    .hx-hero__board,
+    .hx-hero__pad,
+    .hx-bento > .hx-section,
+    .hx-continue,
+    .hx-votd,
+    .hx-chip,
+    .hx-quick__secondary,
+    .hx-search input,
+    .qx-tab,
+    .qx-tabs,
+    .qx-card,
+    .qr-surah-card,
+    .qr-verse,
+    .qr-pill,
+    .qr-context,
+    .qr-icon-button,
+    .qh-icon-button,
+    .audio-bar,
+    .search-dialog,
+    .nav-drawer,
+    .settings-drawer,
+    .surah-switcher,
+    .back-to-top
+  ) {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    color: CanvasText;
+  }
+
+  /* The hero board keeps its own light text for the green board, so forced colors must reset it. */
+  html[data-ui="quran"] .hx-hero__board :is(h1, p) {
+    color: CanvasText;
+    text-shadow: none;
+  }
+
+  html[data-ui="quran"] .hx-hero__board :is(.hx-search input) {
+    background: Field;
+    color: FieldText;
+    border: 1px solid CanvasText;
+  }
+
+  html[data-ui="quran"] :is(.hx-quick__primary, .qr-pill--primary, .hx-search button) {
+    border: 2px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    box-shadow: none;
+  }
+
+  html[data-ui="quran"] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui="quran"] :is(
+    .hx-continue,
+    .hx-continue:hover,
+    .hx-votd,
+    .hx-votd:hover,
+    .hx-search button,
+    .hx-search button:hover,
+    .hx-quick__primary,
+    .hx-quick__primary:hover,
+    .hx-quick__primary:active,
+    .hx-quick__secondary,
+    .hx-chip,
+    .qx-card,
+    .qx-card:hover,
+    .qr-verse,
+    .qr-verse:hover
+  ) {
+    transform: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }

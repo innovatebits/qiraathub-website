@@ -8,7 +8,7 @@ import { getSurahIndex } from "@qiraathub/quran-data/reader";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Browse by Juz",
+  title: "Juz",
   description: "Browse the Quran by its 30 Juz reading divisions and open any Juz in the public reader.",
 };
 
@@ -30,7 +30,7 @@ export default function JuzPage() {
 
       <section className="quran-index__intro juz-index__intro">
         <div className="juz-index__heading">
-          <h1>Browse by Juz</h1>
+          <h1>Juz</h1>
           <span>30 reading divisions</span>
         </div>
         <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)]">
