@@ -2876,3 +2876,552 @@ html[data-ui="quran"] .qr-info__row dd {
   font-weight: 600;
   text-align: end;
 }
+
+/* Quran index (readerV2): tabbed Surah / Juz / Revelation Order grid. */
+html[data-ui="quran"] .qx-page {
+  width: min(100% - 40px, 1000px);
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 24px 0 64px;
+}
+
+html[data-ui="quran"] .qx-heading {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+html[data-ui="quran"] .qx-tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  padding: 4px;
+  background: var(--tint);
+}
+
+html[data-ui="quran"] .qx-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  border-radius: 6px;
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .qx-tab[aria-current="page"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--lift-2);
+}
+
+html[data-ui="quran"] .qx-tab:focus-visible,
+html[data-ui="quran"] .qx-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html[data-ui="quran"] .qx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-ui="quran"] .qx-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .qx-card:hover {
+  border-color: var(--line-strong);
+  background: var(--tint);
+}
+
+html[data-ui="quran"] .qx-card__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--tint);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+html[data-ui="quran"] .qx-card__body {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+html[data-ui="quran"] .qx-card__title {
+  font-weight: 600;
+}
+
+html[data-ui="quran"] .qx-card__meta {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+html[data-ui="quran"] .qx-card__arabic {
+  flex: none;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 860px) {
+  html[data-ui="quran"] .qx-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  html[data-ui="quran"] .qx-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Home page (readerV2): search hero, continue reading, verse of the day, popular, index. */
+html[data-ui="quran"] .hx {
+  width: min(100% - 40px, 1000px);
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+html[data-ui="quran"] .hx-hero h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+html[data-ui="quran"] .hx-hero p {
+  max-width: 560px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+html[data-ui="quran"] .hx-search {
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+  margin-top: 20px;
+}
+
+html[data-ui="quran"] .hx-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+html[data-ui="quran"] .hx-search input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+html[data-ui="quran"] .hx-search button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 20px;
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .hx-section {
+  margin-top: 36px;
+}
+
+html[data-ui="quran"] .hx-section__title {
+  margin: 0 0 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html[data-ui="quran"] .hx-continue,
+html[data-ui="quran"] .hx-votd {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  background: var(--tint);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .hx-continue {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  max-width: 480px;
+}
+
+html[data-ui="quran"] .hx-continue__name {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+html[data-ui="quran"] .hx-continue__meta {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .hx-continue__arabic {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 1.5rem;
+}
+
+html[data-ui="quran"] .hx-votd__arabic {
+  font-size: 1.75rem;
+  line-height: 2;
+}
+
+html[data-ui="quran"] .hx-votd__translation {
+  line-height: 1.6;
+}
+
+html[data-ui="quran"] .hx-votd__ref {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .hx-continue:hover,
+html[data-ui="quran"] .hx-votd:hover {
+  border-color: var(--line-strong);
+}
+
+html[data-ui="quran"] .hx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-ui="quran"] .hx-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .hx-chip:hover {
+  background: var(--tint);
+}
+
+html[data-ui="quran"] .hx-continue:focus-visible,
+html[data-ui="quran"] .hx-votd:focus-visible,
+html[data-ui="quran"] .hx-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Verse "More" menu and the single-verse page (readerV2). */
+html[data-ui="quran"] .qr-more {
+  position: relative;
+}
+
+html[data-ui="quran"] .qr-more__menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  display: grid;
+  min-width: 180px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px;
+  background: var(--surface);
+  box-shadow: var(--lift-3);
+}
+
+html[data-ui="quran"] .qr-more__item {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .qr-more__item:hover,
+html[data-ui="quran"] .qr-more__item:focus-visible {
+  background: var(--tint);
+}
+
+html[data-ui="quran"] .qv {
+  width: min(100% - 40px, 812px);
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 24px 0 64px;
+}
+
+html[data-ui="quran"] .qv-back a,
+html[data-ui="quran"] .qv-nav a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .qv-card {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--tint);
+}
+
+html[data-ui="quran"] .qv-ref {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .qv-arabic {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 2.1;
+}
+
+html[data-ui="quran"] .qv-translation,
+html[data-ui="quran"] .qv-transliteration {
+  margin: 0;
+  line-height: 1.7;
+}
+
+html[data-ui="quran"] .qv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-ui="quran"] .qv-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .qv-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+/* Audio bar (readerV2): compact sticky player; the native <audio> controls stay for accessibility. */
+html[data-ui="quran"] .audio-bar {
+  /* Fixed, not sticky: a bottom-sticky element scrolls away once its natural position is passed. */
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 24;
+  width: min(100% - 24px, 812px);
+  max-height: 70vh;
+  margin-inline: auto;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  padding: 8px 12px;
+  background: var(--surface);
+  box-shadow: 0 -4px 16px var(--shade-soft);
+}
+
+html[data-ui="quran"] .audio-bar__main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-ui="quran"] .audio-bar__label {
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+html[data-ui="quran"] .audio-bar__of {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+html[data-ui="quran"] .audio-bar__audio {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+}
+
+html[data-ui="quran"] .audio-bar__offline {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .audio-bar__options {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .audio-bar__options summary {
+  display: inline-block;
+  min-height: 32px;
+  padding: 4px 2px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .audio-bar__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+html[data-ui="quran"] .audio-bar__fields label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+}
+
+html[data-ui="quran"] .audio-bar__fields select {
+  min-height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 0 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+html[data-ui="quran"] .audio-bar__check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+}
+
+html[data-ui="quran"] .audio-bar__status {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+html[data-ui="quran"] .audio-bar__status a {
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  html[data-ui="quran"] .audio-bar__label {
+    display: none;
+  }
+}
+
+/* Leave room so the fixed audio bar never covers the last verse or the surah navigation. */
+html[data-ui="quran"] .qr-reader:has(.audio-bar) {
+  padding-bottom: 96px;
+}
+
+/* Word-by-word and tafsir panel (readerV2): quiet toggle, gloss chips on theme tokens. */
+html[data-ui="quran"] .qr-verse .study-aid {
+  margin-top: 12px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  background: none;
+}
+
+html[data-ui="quran"] .qr-verse .study-aid__toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+html[data-ui="quran"] .qr-verse .study-aid__content {
+  padding: 4px 0 12px;
+}
+
+html[data-ui="quran"] .qr-verse .study-aid h3 {
+  color: var(--ink);
+}
+
+html[data-ui="quran"] .qr-verse .study-aid ol > li {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/*
+ * Notice colours (readerV2, dark theme). Account, sign-in, bookmarks, contact and legal pages use
+ * fixed light palette classes for warnings and errors, which glare on the dark surface. Re-tone them
+ * as translucent tints with readable text; light theme keeps the original colours.
+ */
+html[data-ui="quran"][data-theme="dark"] :is(.bg-amber-50, .bg-rose-50, .bg-red-50) {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+html[data-ui="quran"][data-theme="dark"] .bg-amber-50 {
+  border-color: #b7791f;
+}
+
+html[data-ui="quran"][data-theme="dark"] :is(.bg-rose-50, .bg-red-50) {
+  border-color: #c2535b;
+}
+
+html[data-ui="quran"][data-theme="dark"] :is(.text-amber-950, .text-amber-900, .text-amber-800) {
+  color: #f6d58f;
+}
+
+html[data-ui="quran"][data-theme="dark"] :is(.text-rose-900, .text-rose-800, .text-rose-700, .text-red-900, .text-red-800, .text-red-700) {
+  color: #f4a8ad;
+}

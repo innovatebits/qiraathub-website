@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { saveLastPosition } from "@/lib/last-position";
 import { AyahAudioPlayer } from "@/components/audio/AyahAudioPlayer";
 import type { QuranReaderSurah, QuranSurahDetails, QuranSurahSummary } from "@qiraathub/quran-data/reader";
 import type { FeatureFlags } from "@/lib/features";
@@ -10,6 +11,7 @@ import { StudyAid } from "./StudyAid";
 import { OPEN_SETTINGS_EVENT } from "@/components/site/SettingsDrawer";
 import { dispatchPersonalAyahCommand, usePersonalAyahState } from "@/lib/personal-ayah-store";
 import { useReaderPreferences } from "./ReaderPreferences";
+import { VerseMoreMenu } from "./VerseMoreMenu";
 
 type SurahReaderV2Props = {
   surah: QuranReaderSurah;
@@ -40,6 +42,13 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
   const { preferences, updatePreference } = useReaderPreferences();
   const [selectedAyah, setSelectedAyah] = useState(1);
   const [status, setStatus] = useState<ActionStatus>(null);
+  // Above zero = the audio bar plays on its own; each play request bumps it so the same ayah restarts.
+  const [playNonce, setPlayNonce] = useState(0);
+
+  // Device-local only: lets the home page offer "Continue reading".
+  useEffect(() => {
+    saveLastPosition({ surah: surah.number, ayah: selectedAyah });
+  }, [surah.number, selectedAyah]);
   const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flowing = features.mushafLayout && preferences.readingMode === "mushaf";
   const arabicSize = preferences.arabicFontSize === "large" ? "text-4xl" : "text-3xl";
@@ -83,6 +92,15 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
     try {
       await navigator.clipboard.writeText(text);
       announce(ayahNumber, "Verse copied");
+    } catch {
+      announce(ayahNumber, "Copy is unavailable in this browser");
+    }
+  }
+
+  async function copyVerseLink(ayahNumber: number, path: string) {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}${path}`);
+      announce(ayahNumber, "Link copied");
     } catch {
       announce(ayahNumber, "Copy is unavailable in this browser");
     }
@@ -162,7 +180,14 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
         </div>
         <div className="qr-surah-card__actions">
           {features.audio ? (
-            <button className="qr-pill" onClick={() => selectAyah(1)} type="button">
+            <button
+              className="qr-pill"
+              onClick={() => {
+                selectAyah(1);
+                setPlayNonce((value) => value + 1);
+              }}
+              type="button"
+            >
               Listen
             </button>
           ) : null}
@@ -201,8 +226,10 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
           ayahCount={surah.ayahCount}
           ayahNumber={selectedAyah}
           audioEnabled={features.audio}
+          autoPlayNonce={playNonce}
           onAyahChange={selectAyah}
           surahNumber={surah.number}
+          variant="bar"
         />
       ) : null}
 
@@ -237,7 +264,10 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
                   <button
                     aria-label={`Play ayah ${ayah.number}`}
                     className="qr-icon-button"
-                    onClick={() => selectAyah(ayah.number, false)}
+                    onClick={() => {
+                      selectAyah(ayah.number, false);
+                      setPlayNonce((value) => value + 1);
+                    }}
                     type="button"
                   >
                     <Icon>
@@ -320,6 +350,11 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
                     <path d="M12 15V4m0 0L8 8m4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
                   </Icon>
                 </button>
+                <VerseMoreMenu
+                  ayahNumber={ayah.number}
+                  onCopyLink={(path) => void copyVerseLink(ayah.number, path)}
+                  surahNumber={surah.number}
+                />
               </div>
             </div>
             <p

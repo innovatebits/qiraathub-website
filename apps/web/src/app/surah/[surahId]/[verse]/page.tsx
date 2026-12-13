@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
+import { VerseActions } from "@/components/quran/VerseActions";
+import { getFeatureAvailability } from "@/lib/feature-availability";
+import { defaultOpenGraph } from "@/lib/seo";
+import { neighbouringVerses, versePath } from "@/lib/verse-nav";
+
+// 6,236 verse pages are rendered on first request and then cached, not at build time.
+export const dynamicParams = true;
+export function generateStaticParams() {
+  return [];
+}
+
+type Params = Promise<{ surahId: string; verse: string }>;
+
+function parse(surahId: string, verse: string) {
+  if (!/^\d+$/u.test(surahId) || !/^\d+$/u.test(verse)) return null;
+  return { surah: Number(surahId), ayah: Number(verse) };
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { surahId, verse } = await params;
+  const ref = parse(surahId, verse);
+  const surah = ref ? getSurah(ref.surah) : undefined;
+  if (!ref || !surah || ref.ayah < 1 || ref.ayah > surah.ayahCount) return { title: "Verse" };
+  const title = `${surah.nameTransliteration} ${ref.surah}:${ref.ayah}`;
+  const description = `Read ${surah.nameTransliteration}, verse ${ref.ayah}, in Arabic.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: versePath(ref) },
+    openGraph: { ...defaultOpenGraph, title, description, url: versePath(ref) },
+  };
+}
+
+/** A single verse with its translation, neighbours and a link back to its place in the surah. */
+export default async function VersePage({ params }: { params: Params }) {
+  const features = getFeatureAvailability();
+  const { surahId, verse } = await params;
+  const ref = parse(surahId, verse);
+  if (!features.readerV2 || !ref) notFound();
+
+  const surah = getSurah(ref.surah, { translations: features.translations, transliteration: features.transliteration });
+  const ayah = surah?.ayahs.find((item) => item.number === ref.ayah);
+  if (!surah || !ayah) notFound();
+
+  const counts = getSurahIndex().map((item) => item.ayahCount);
+  const { previous, next } = neighbouringVerses(ref, counts);
+  const label = `${surah.nameTransliteration} ${ref.surah}:${ref.ayah}`;
+  const copyText = [ayah.textUthmani, ayah.translation, label].filter(Boolean).join("\n");
+
+  return (
+    <main className="qv" id="main-content">
+      <nav aria-label="Breadcrumb" className="qv-back">
+        <Link href={`/surah/${surah.number}#ayah-${ref.ayah}`}>← {surah.nameTransliteration}, in context</Link>
+      </nav>
+      <article aria-label={label} className="qv-card">
+        <p className="qv-ref">{label}</p>
+        <p className="arabic qv-arabic" dir="rtl" lang="ar">
+          {ayah.textUthmani}
+        </p>
+        {features.transliteration && ayah.transliteration ? (
+          <p className="qv-transliteration" lang="en-Latn">
+            {ayah.transliteration}
+          </p>
+        ) : null}
+        {ayah.translation ? <p className="qv-translation">{ayah.translation}</p> : null}
+        <VerseActions copyText={copyText} path={versePath(ref)} />
+      </article>
+      <nav aria-label="Verse navigation" className="qv-nav">
+        {previous ? <Link href={versePath(previous)}>← {previous.surah}:{previous.ayah}</Link> : <span />}
+        {next ? <Link href={versePath(next)}>{next.surah}:{next.ayah} →</Link> : <span />}
+      </nav>
+    </main>
+  );
+}

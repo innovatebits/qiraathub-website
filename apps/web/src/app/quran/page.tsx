@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { QuranIndex, parseQuranIndexView } from "@/components/quran/QuranIndex";
 import { ContentSources } from "@/components/quran/ContentSources";
 import { FutureReleaseNote } from "@/components/quran/FutureReleaseNote";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
@@ -11,7 +12,21 @@ export const metadata: Metadata = {
   description: "Browse the Quran in Arabic, with any currently available companion resources.",
 };
 
-export default function QuranPage() {
+export default async function QuranPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string | string[] }>;
+}) {
+  if (featureFlags.readerV2) {
+    const { view } = await searchParams;
+    return (
+      <main className="qx-page" id="main-content">
+        <h1 className="qx-heading">The Quran</h1>
+        <QuranIndex view={parseQuranIndexView(view)} />
+      </main>
+    );
+  }
+
   const surahs = getSurahIndex();
   const features = getFeatureAvailability();
 
