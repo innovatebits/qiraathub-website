@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentSources } from "@/components/quran/ContentSources";
+import { getCredits } from "@/lib/credits";
 import { hasEnabledAuthMethod, isFeatureEnabled } from "@/lib/features";
 import { getFeatureAvailability } from "@/lib/feature-availability";
+import { isPlaceholder, legalConfig } from "@/lib/legal-config";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -35,6 +37,10 @@ export default function AboutPage() {
   const faqEnabled = isFeatureEnabled("pageFaq");
   const features = getFeatureAvailability();
   const signInAvailable = hasEnabledAuthMethod(features);
+  const credits = getCredits(features);
+  const operator = isPlaceholder(legalConfig.entityName) ? null : legalConfig.entityName;
+  const helpEnabled = isFeatureEnabled("pageHelp");
+  const feedbackEnabled = isFeatureEnabled("pageContact");
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8" id="main-content">
@@ -44,6 +50,15 @@ export default function AboutPage() {
         on any device, with careful sourcing and clear attribution, and to add study tools gradually and only after
         they meet our quality and source-credit checks.
       </p>
+
+      <section className="mt-10">
+        <h2 className="text-2xl font-semibold tracking-tight text-[var(--green)]">Our mission</h2>
+        <p className="mt-3 text-[15px] leading-7 text-[var(--muted)]">
+          The Quran is meant to be read, understood and reflected upon. We want reading it to be free, fast and
+          clear on any device, and we want every translation, recitation and study aid to show who produced it.
+          Where a source or a feature is not ready, we leave it out and say so instead of guessing.
+        </p>
+      </section>
 
       <section className="mt-10">
         <h2 className="text-2xl font-semibold tracking-tight text-[var(--green)]">What you can do today</h2>
@@ -77,6 +92,16 @@ export default function AboutPage() {
         </dl>
       </section>
 
+      {operator ? (
+        <section className="mt-10">
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--green)]">Who we are</h2>
+          <p className="mt-3 text-[15px] leading-7 text-[var(--muted)]">
+            {siteConfig.name} is operated by {operator}. It is an independent project: it is not published by, or
+            affiliated with, any of the projects credited below.
+          </p>
+        </section>
+      ) : null}
+
       <section className="mt-10">
         <h2 className="text-2xl font-semibold tracking-tight text-[var(--green)]">Content sources</h2>
         <p className="mt-3 text-[15px] leading-7 text-[var(--muted)]">
@@ -93,6 +118,36 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section aria-labelledby="credits-heading" className="mt-10">
+        <h2 className="text-2xl font-semibold tracking-tight text-[var(--green)]" id="credits-heading">
+          Credits
+        </h2>
+        <p className="mt-3 text-[15px] leading-7 text-[var(--muted)]">
+          We are grateful to the people and projects whose work this site builds on. The list follows what is
+          switched on today. Each work remains under its own terms; crediting it here is attribution, not a claim
+          about its licence.
+        </p>
+        <ul className="mt-5 space-y-4">
+          {credits.map((credit) => (
+            <li key={credit.id}>
+              <a
+                className="font-medium text-[var(--green)] underline underline-offset-2"
+                href={credit.url}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {credit.name}
+              </a>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[15px] leading-7 text-[var(--muted)]">
+                {credit.provides.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mt-10 text-[15px] leading-7 text-[var(--muted)]">
         <p>
           Questions? {faqEnabled ? (
@@ -102,6 +157,24 @@ export default function AboutPage() {
                 FAQ
               </Link>
               .{" "}
+            </>
+          ) : null}
+          {helpEnabled ? (
+            <>
+              Need a hand? Visit{" "}
+              <Link className="underline" href="/help">
+                Help
+              </Link>
+              .{" "}
+            </>
+          ) : null}
+          {feedbackEnabled ? (
+            <>
+              Tell us what you think on the{" "}
+              <Link className="underline" href="/feedback">
+                Feedback
+              </Link>{" "}
+              page.{" "}
             </>
           ) : null}
           See how we handle data in the{" "}

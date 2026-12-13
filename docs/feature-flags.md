@@ -49,6 +49,7 @@ The requested account-enabled launch methods are email/password, email OTP and m
 | ----------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_FEATURE_PAGE_ABOUT`          | About page                          | Build-time page flag; off until page content is approved.                                                        |
 | `NEXT_PUBLIC_FEATURE_PAGE_FAQ`            | FAQ page                            | Build-time page flag; feature-dependent answers are filtered by effective availability.                          |
+| `NEXT_PUBLIC_FEATURE_PAGE_HELP`           | Help page                           | Build-time page flag; topics are filtered by effective feature availability; off until the page is enabled.      |
 | `NEXT_PUBLIC_FEATURE_PAGE_CONTACT`        | Contact/report form                 | Also requires the public Turnstile site key and a server-only `TURNSTILE_SECRET_KEY`; verification fails closed. |
 | `NEXT_PUBLIC_FEATURE_PAGE_SPONSOR`        | Sponsor page                        | Build-time page flag; off until page content and claims are approved.                                            |
 | `NEXT_PUBLIC_FEATURE_PAGE_CAREERS`        | Careers page                        | Build-time page flag; off until page content and claims are approved.                                            |

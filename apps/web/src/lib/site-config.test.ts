@@ -76,6 +76,13 @@ describe("navigation visibility", () => {
     const hrefs = visibleLinks(footerNav, buildFeatureFlags({ pageAbout: "true", pageContact: "1" })).map(
       (l) => l.href,
     );
-    expect(hrefs).toEqual(["/privacy", "/terms", "/cookies", "/disclaimer", "/about", "/contact"]);
+    expect(hrefs).toEqual(["/privacy", "/terms", "/cookies", "/disclaimer", "/about", "/contact", "/feedback"]);
+  });
+
+  it("shows Help only when its own flag is on", () => {
+    const hrefs = (flags: Record<string, string>) => visibleLinks(footerNav, buildFeatureFlags(flags)).map((l) => l.href);
+    expect(hrefs({})).not.toContain("/help");
+    expect(hrefs({ pageHelp: "true" })).toContain("/help");
+    expect(hrefs({ pageFaq: "true" })).not.toContain("/help");
   });
 });
