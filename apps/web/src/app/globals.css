@@ -2493,3 +2493,42 @@ html[data-ui="quran"] .qr-pill--primary {
   background: var(--brand);
   color: #ffffff;
 }
+
+/* Per-verse bookmark/note buttons and the notes bottom sheet (readerV2). */
+html[data-ui="quran"] .qr-icon-button {
+  position: relative;
+}
+
+html[data-ui="quran"] .qr-badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 16px;
+  border-radius: 8px;
+  padding: 0 4px;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 0.6875rem;
+  line-height: 16px;
+  text-align: center;
+}
+
+html[data-ui="quran"] .qr-icon-button[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+html[data-ui="quran"] .personal-actions--sheet {
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  width: 100%;
+  max-width: 812px;
+  max-height: 60vh;
+  margin: 0 auto;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px 10px 0 0;
+  padding: 16px 20px;
+  background: #ffffff;
+  box-shadow: 0 -4px 16px rgb(0 22 61 / 8%);
+}

@@ -8,6 +8,7 @@ import type { FeatureFlags } from "@/lib/features";
 import { PersonalAyahControls } from "./PersonalAyahControls";
 import { StudyAid } from "./StudyAid";
 import { OPEN_SETTINGS_EVENT } from "@/components/site/SettingsDrawer";
+import { dispatchPersonalAyahCommand, usePersonalAyahState } from "@/lib/personal-ayah-store";
 import { useReaderPreferences } from "./ReaderPreferences";
 
 type SurahReaderV2Props = {
@@ -43,6 +44,7 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
   const flowing = features.mushafLayout && preferences.readingMode === "mushaf";
   const arabicSize = preferences.arabicFontSize === "large" ? "text-4xl" : "text-3xl";
   const showTranslation = features.translations && preferences.translationId !== "none";
+  const personal = usePersonalAyahState(surah.number);
 
   const selectAyah = useCallback((ayahNumber: number, scroll = true) => {
     setSelectedAyah(ayahNumber);
@@ -200,9 +202,6 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
           surahNumber={surah.number}
         />
       ) : null}
-      {features.bookmarks || features.notes || features.readingProgress ? (
-        <PersonalAyahControls ayahNumber={selectedAyah} surahNumber={surah.number} />
-      ) : null}
 
       <div
         className={flowing ? "reader-content qr-verses qr-verses--flowing" : "reader-content qr-verses"}
@@ -240,6 +239,60 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
                   >
                     <Icon>
                       <path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor" />
+                    </Icon>
+                  </button>
+                ) : null}
+                {features.bookmarks ? (
+                  <button
+                    aria-label={personal.bookmarkedAyahs.has(ayah.number) ? `Remove bookmark from ayah ${ayah.number}` : `Bookmark ayah ${ayah.number}`}
+                    aria-pressed={personal.bookmarkedAyahs.has(ayah.number)}
+                    className="qr-icon-button"
+                    onClick={() => {
+                      setSelectedAyah(ayah.number);
+                      dispatchPersonalAyahCommand({ type: "toggle-bookmark", surahNumber: surah.number, ayahNumber: ayah.number });
+                    }}
+                    type="button"
+                  >
+                    <Icon>
+                      <path
+                        d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V5.5a1 1 0 0 1 1-1Z"
+                        fill={personal.bookmarkedAyahs.has(ayah.number) ? "currentColor" : "none"}
+                        stroke="currentColor"
+                        strokeLinejoin="round"
+                        strokeWidth="1.7"
+                      />
+                    </Icon>
+                  </button>
+                ) : null}
+                {features.notes ? (
+                  <button
+                    aria-label={`Notes for ayah ${ayah.number}${personal.noteCounts[ayah.number] ? ` (${personal.noteCounts[ayah.number]})` : ""}`}
+                    className="qr-icon-button"
+                    onClick={() => {
+                      setSelectedAyah(ayah.number);
+                      dispatchPersonalAyahCommand({ type: "open-notes", surahNumber: surah.number, ayahNumber: ayah.number });
+                    }}
+                    type="button"
+                  >
+                    <Icon>
+                      <path d="M5 19h4l10-10a2.1 2.1 0 0 0-3-3L6 16v3Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
+                    </Icon>
+                    {personal.noteCounts[ayah.number] ? <span className="qr-badge">{personal.noteCounts[ayah.number]}</span> : null}
+                  </button>
+                ) : null}
+                {features.readingProgress ? (
+                  <button
+                    aria-label={`Save reading position at ayah ${ayah.number}`}
+                    className="qr-icon-button"
+                    onClick={() => {
+                      setSelectedAyah(ayah.number);
+                      dispatchPersonalAyahCommand({ type: "save-progress", surahNumber: surah.number, ayahNumber: ayah.number });
+                    }}
+                    type="button"
+                  >
+                    <Icon>
+                      <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
+                      <circle cx="12" cy="11" r="2" stroke="currentColor" strokeWidth="1.7" />
                     </Icon>
                   </button>
                 ) : null}
@@ -295,6 +348,10 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
           </article>
         ))}
       </div>
+
+      {features.bookmarks || features.notes || features.readingProgress ? (
+        <PersonalAyahControls ayahNumber={selectedAyah} compact surahNumber={surah.number} />
+      ) : null}
 
       <nav aria-label="Surah navigation" className="qr-surah-nav">
         {previousSurah ? (
