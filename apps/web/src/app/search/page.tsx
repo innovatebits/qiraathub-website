@@ -3,8 +3,11 @@ import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featureFlags } from "@/lib/features";
-import { searchQuran } from "@qiraathub/quran-data/reader";
+import { getSurahIndex, searchQuran } from "@qiraathub/quran-data/reader";
 import { getFeatureAvailability } from "@/lib/feature-availability";
+import { SearchSuggestions, SurahMatchList } from "@/components/site/SearchSuggestions";
+import { VoiceSearchForm } from "@/components/site/VoiceSearchForm";
+import { matchSurahs } from "@/lib/surah-search";
 
 export const metadata: Metadata = {
   robots: noIndex,
@@ -21,6 +24,8 @@ export default async function SearchPage({
   const features = getFeatureAvailability();
   const params = await searchParams;
   const query = typeof params.q === "string" ? params.q.trim() : "";
+  const surahIndex = getSurahIndex();
+  const surahMatches = query ? matchSurahs(query, surahIndex) : [];
   const results = query
     ? searchQuran(query, 50, {
         translations: features.translations,
@@ -38,6 +43,17 @@ export default async function SearchPage({
           Search Arabic Quran text{features.translations ? ", translation" : ""}
           {features.transliteration ? " and transliteration" : ""}. Results link directly to the ayah.
         </p>
+        {featureFlags.searchVoice ? (
+          <VoiceSearchForm
+            defaultValue={query}
+            formClassName="reader-search"
+            inputClassName="reader-search__input"
+            inputId="search-query"
+            label={`Search Arabic${features.translations ? ", translation" : ""}${features.transliteration ? ", or transliteration" : ""}`}
+            placeholder="Enter a word or phrase"
+            submitClassName="button-primary reader-search__submit"
+          />
+        ) : (
         <form action="/search" className="reader-search" method="get" role="search">
           <label className="sr-only" htmlFor="search-query">
             Search Arabic{features.translations ? ", translation" : ""}
@@ -58,10 +74,22 @@ export default async function SearchPage({
             Search
           </button>
         </form>
+        )}
       </section>
+
+      {query ? null : (
+        <SearchSuggestions
+          surahs={surahIndex.map((surah) => ({
+            number: surah.number,
+            name: surah.nameTransliteration,
+            arabic: surah.nameArabic,
+          }))}
+        />
+      )}
 
       {query ? (
         <section aria-live="polite" className="search-results-section">
+          <SurahMatchList matches={surahMatches} />
           <h2 className="search-results__heading">
             {results.length} {results.length === 1 ? "result" : "results"} for “{query}”
           </h2>

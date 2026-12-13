@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { featureFlags, hasEnabledAuthMethod } from "../../lib/features";
 import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
+import { getSurahIndex } from "@qiraathub/quran-data/reader";
 import { NavDrawer } from "./NavDrawer";
 import { SearchDialog } from "./SearchDialog";
 import { SettingsDrawer } from "./SettingsDrawer";
@@ -43,7 +44,17 @@ export function SiteHeader({
                 Sign in
               </Link>
             ) : null}
-            {searchLink ? <SearchDialog href={searchLink.href} /> : null}
+            {searchLink ? (
+              <SearchDialog
+                href={searchLink.href}
+                surahs={getSurahIndex().map((surah) => ({
+                  number: surah.number,
+                  name: surah.nameTransliteration,
+                  arabic: surah.nameArabic,
+                }))}
+                voice={featureFlags.searchVoice}
+              />
+            ) : null}
             {settingsLink ? (
               <SettingsDrawer
                 features={{

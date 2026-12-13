@@ -53,6 +53,8 @@ export const featureConfig = {
   tafsir: false,
   wordByWord: true,
   search: true,
+  // Microphone button in search. Uses the browser speech API, so the browser vendor may process the audio.
+  searchVoice: false,
   audio: true,
   offline: false,
 

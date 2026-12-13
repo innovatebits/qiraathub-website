@@ -66,6 +66,7 @@ describe("feature flags", () => {
       "pageInternships",
       "pageChangelog",
       "announcementBanner",
+      "searchVoice",
       "homeLearningPaths",
       "homeResourceDiscovery",
       "homePersonalization",

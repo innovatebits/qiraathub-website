@@ -14,6 +14,7 @@ import { OPEN_SETTINGS_EVENT } from "@/components/site/SettingsDrawer";
 import { dispatchPersonalAyahCommand, usePersonalAyahState } from "@/lib/personal-ayah-store";
 import { useReaderPreferences } from "./ReaderPreferences";
 import { VerseMoreMenu } from "./VerseMoreMenu";
+import { SurahSwitcher, type SwitcherJuz, type SwitcherSurah } from "./SurahSwitcher";
 
 type SurahReaderV2Props = {
   surah: QuranReaderSurah;
@@ -21,6 +22,8 @@ type SurahReaderV2Props = {
   features: FeatureFlags;
   previousSurah?: QuranSurahSummary;
   nextSurah?: QuranSurahSummary;
+  /** Data for the Surah/Juz side panel; the panel is omitted when not given. */
+  switcher?: { surahs: readonly SwitcherSurah[]; juz: readonly SwitcherJuz[] };
 };
 
 type ActionStatus = { ayah: number; message: string } | null;
@@ -40,7 +43,7 @@ function Icon({ children }: Readonly<{ children: React.ReactNode }>) {
  * Text is the canonical Unicode Uthmani corpus. Page-accurate glyph rendering is a later phase
  * and is blocked on recording the rights for the QPC V2 fonts and data.
  */
-export function SurahReaderV2({ surah, details, features, previousSurah, nextSurah }: SurahReaderV2Props) {
+export function SurahReaderV2({ surah, details, features, previousSurah, nextSurah, switcher }: SurahReaderV2Props) {
   const { preferences, updatePreference } = useReaderPreferences();
   const [selectedAyah, setSelectedAyah] = useState(1);
   const [status, setStatus] = useState<ActionStatus>(null);
@@ -145,6 +148,14 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
             <Link className="qr-context__chip" href="/juz">
               Juz {details.startJuz}
             </Link>
+          ) : null}
+          {switcher ? (
+            <SurahSwitcher
+              currentJuz={details?.startJuz ?? undefined}
+              currentSurah={surah.number}
+              juz={switcher.juz}
+              surahs={switcher.surahs}
+            />
           ) : null}
         </div>
         {features.mushafLayout ? (

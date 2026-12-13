@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import type { SurahMatch } from "@/lib/surah-search";
+import { SearchSuggestions, SurahMatchList, type SuggestedSurah } from "./SearchSuggestions";
+import { VoiceSearchButton } from "./VoiceSearchButton";
 
 type SearchHit = {
   surahNumber: number;
@@ -14,7 +17,7 @@ type SearchHit = {
 type SearchState =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "done"; query: string; results: SearchHit[] }
+  | { kind: "done"; query: string; results: SearchHit[]; surahs: SurahMatch[] }
   | { kind: "error" };
 
 const DEBOUNCE_MS = 250;
@@ -23,11 +26,16 @@ const DEBOUNCE_MS = 250;
  * Header search as a modal dialog with live results (quran.com-style). It is a real link to
  * `/search`, so it still works if JavaScript has not loaded; with JavaScript it opens the dialog.
  */
-export function SearchDialog({ href }: Readonly<{ href: string }>) {
+export function SearchDialog({
+  href,
+  surahs = [],
+  voice = false,
+}: Readonly<{ href: string; surahs?: readonly SuggestedSurah[]; voice?: boolean }>) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [state, setState] = useState<SearchState>({ kind: "idle" });
+  const [voiceMessage, setVoiceMessage] = useState("");
   const statusId = useId();
 
   useEffect(() => {
@@ -40,8 +48,8 @@ export function SearchDialog({ href }: Readonly<{ href: string }>) {
       try {
         const response = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, { signal: controller.signal });
         if (!response.ok) throw new Error("search failed");
-        const data = (await response.json()) as { results: SearchHit[] };
-        setState({ kind: "done", query: trimmed, results: data.results });
+        const data = (await response.json()) as { results: SearchHit[]; surahs?: SurahMatch[] };
+        setState({ kind: "done", query: trimmed, results: data.results, surahs: data.surahs ?? [] });
       } catch (error) {
         if ((error as Error).name !== "AbortError") setState({ kind: "error" });
       }
@@ -65,10 +73,11 @@ export function SearchDialog({ href }: Readonly<{ href: string }>) {
       : visibleState.kind === "error"
         ? "Search is unavailable right now. Try again in a moment."
         : visibleState.kind === "done"
-          ? visibleState.results.length === 0
-            ? `No matching ayahs for “${visibleState.query}”.`
-            : `${visibleState.results.length} quick ${visibleState.results.length === 1 ? "result" : "results"}`
+          ? visibleState.results.length === 0 && visibleState.surahs.length === 0
+            ? `No matching surahs or ayahs for “${visibleState.query}”.`
+            : `${visibleState.surahs.length + visibleState.results.length} quick ${visibleState.surahs.length + visibleState.results.length === 1 ? "result" : "results"}`
           : "";
+  const statusMessage = voiceMessage && visibleState.kind !== "done" ? voiceMessage : message;
 
   return (
     <>
@@ -104,12 +113,24 @@ export function SearchDialog({ href }: Readonly<{ href: string }>) {
             className="search-dialog__input"
             maxLength={100}
             name="q"
-            onChange={(event) => setQuery(event.currentTarget.value)}
+            onChange={(event) => {
+              setVoiceMessage("");
+              setQuery(event.currentTarget.value);
+            }}
             placeholder="Search the Quran"
             ref={inputRef}
             type="search"
             value={query}
           />
+          {voice ? (
+            <VoiceSearchButton
+              onStatus={setVoiceMessage}
+              onTranscript={(text, final) => {
+                setQuery(text);
+                if (final) setVoiceMessage("");
+              }}
+            />
+          ) : null}
           <button aria-label="Close search" className="qh-icon-button" onClick={close} type="button">
             <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
               <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
@@ -117,8 +138,12 @@ export function SearchDialog({ href }: Readonly<{ href: string }>) {
           </button>
         </form>
         <p aria-live="polite" className="search-dialog__status" id={statusId} role="status">
-          {message}
+          {statusMessage}
         </p>
+        {visibleState.kind === "idle" && surahs.length > 0 ? <SearchSuggestions onNavigate={close} surahs={surahs} /> : null}
+        {visibleState.kind === "done" && visibleState.surahs.length > 0 ? (
+          <SurahMatchList matches={visibleState.surahs} onNavigate={close} />
+        ) : null}
         {visibleState.kind === "done" && visibleState.results.length > 0 ? (
           <>
             <ul className="search-dialog__results">

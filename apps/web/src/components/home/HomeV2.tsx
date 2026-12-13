@@ -3,20 +3,11 @@ import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
 import { QuranIndex } from "@/components/quran/QuranIndex";
 import { featureFlags } from "@/lib/features";
 import { siteConfig } from "@/lib/site-config";
+import { POPULAR_LINKS, popularHref } from "@/lib/popular";
 import { verseOfTheDay } from "@/lib/verse-of-the-day";
+import { VoiceSearchForm } from "@/components/site/VoiceSearchForm";
 import { ContinueReading } from "./ContinueReading";
 import { ReadingGoal } from "./ReadingGoal";
-
-/** Frequently opened surahs and verses, as plain links (no tracking, no personalization). */
-const POPULAR: readonly { label: string; surah: number; ayah?: number }[] = [
-  { label: "Ayatul Kursi", surah: 2, ayah: 255 },
-  { label: "Yaseen", surah: 36 },
-  { label: "Al-Mulk", surah: 67 },
-  { label: "Ar-Rahman", surah: 55 },
-  { label: "Al-Waqi'ah", surah: 56 },
-  { label: "Al-Kahf", surah: 18 },
-  { label: "Al-Muzzammil", surah: 73 },
-];
 
 /**
  * Home page for the redesigned shell (feature flag `readerV2`): search, continue reading, verse of the
@@ -33,7 +24,14 @@ export function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
       <section className="hx-hero">
         <h1>Read and study the Quran</h1>
         <p>Open any surah in Arabic without an account. {siteConfig.name} keeps reading simple and your place on your device.</p>
-        {featureFlags.search ? (
+        {featureFlags.search && featureFlags.searchVoice ? (
+          <VoiceSearchForm
+            formClassName="hx-search"
+            inputId="hx-search-input"
+            label="Search the Quran"
+            placeholder="Search the Quran"
+          />
+        ) : featureFlags.search ? (
           <form action="/search" className="hx-search" method="get" role="search">
             <label className="sr-only" htmlFor="hx-search-input">
               Search the Quran
@@ -77,9 +75,9 @@ export function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
           Popular
         </h2>
         <ul className="hx-chips">
-          {POPULAR.map((item) => (
+          {POPULAR_LINKS.map((item) => (
             <li key={item.label}>
-              <Link className="hx-chip" href={`/surah/${item.surah}${item.ayah ? `#ayah-${item.ayah}` : ""}`}>
+              <Link className="hx-chip" href={popularHref(item)}>
                 {item.label}
               </Link>
             </li>
