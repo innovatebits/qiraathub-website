@@ -40,7 +40,7 @@ export default async function MushafPage({ params }: { params: Promise<{ page: s
         <span className="mushaf-view__title">{surahLabel}</span>
         <span className="mushaf-view__page">Page {pageNumber}</span>
       </header>
-      <article aria-label={`Mushaf page ${pageNumber}`} className="mushaf-sheet" data-page={pageNumber} style={{ "--mushaf-font": `"${fontFamily}"` } as React.CSSProperties}>
+      <article aria-label={`Mushaf page ${pageNumber}`} className="reading-sheet" data-page={pageNumber} style={{ "--mushaf-font": `"${fontFamily}"` } as React.CSSProperties}>
         {mushafPage.lines.map((line, index) => {
           if (line.kind === "surah_name") {
             const surah = getSurah(line.surah);

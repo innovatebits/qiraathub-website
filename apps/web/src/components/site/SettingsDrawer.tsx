@@ -3,6 +3,8 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { ReaderPreferences } from "@qiraathub/shared";
 import { useReaderPreferences } from "@/components/quran/ReaderPreferences";
+import { setThemePreference, THEME_PREFERENCES, type ThemePreference } from "@/lib/theme";
+import { useThemePreference } from "@/lib/use-theme";
 
 export const OPEN_SETTINGS_EVENT = "reader-settings:open";
 
@@ -12,7 +14,9 @@ type DrawerFeatures = Readonly<{
   mushafLayout: boolean;
 }>;
 
-type TabId = "arabic" | "translation" | "reading";
+type TabId = "arabic" | "translation" | "reading" | "theme";
+
+const THEME_LABEL: Record<ThemePreference, string> = { light: "Light", dark: "Dark", system: "Match device" };
 
 const FONT_SIZES: readonly ReaderPreferences["arabicFontSize"][] = ["comfortable", "large"];
 const FONT_SIZE_LABEL = { comfortable: "Comfortable", large: "Large" } as const;
@@ -29,6 +33,8 @@ export function SettingsDrawer({ features }: Readonly<{ features: DrawerFeatures
   const tabs: { id: TabId; label: string }[] = [{ id: "arabic", label: "Arabic" }];
   if (features.translations || features.transliteration) tabs.push({ id: "translation", label: "Translation" });
   if (features.mushafLayout) tabs.push({ id: "reading", label: "Reading" });
+  tabs.push({ id: "theme", label: "Theme" });
+  const theme = useThemePreference();
   const [activeTab, setActiveTab] = useState<TabId>("arabic");
 
   useEffect(() => {
@@ -192,10 +198,29 @@ export function SettingsDrawer({ features }: Readonly<{ features: DrawerFeatures
               </fieldset>
             </section>
           ) : null}
+
+          {activeTab === "theme" ? (
+            <section aria-labelledby={`${baseId}-tab-theme`} id={`${baseId}-panel-theme`} role="tabpanel">
+              <fieldset className="settings-drawer__fieldset">
+                <legend className="settings-drawer__label">Colour theme</legend>
+                {THEME_PREFERENCES.map((option) => (
+                  <label className="settings-drawer__check" key={option}>
+                    <input
+                      checked={theme === option}
+                      name={`${baseId}-theme`}
+                      onChange={() => setThemePreference(option)}
+                      type="radio"
+                    />
+                    <span>{THEME_LABEL[option]}</span>
+                  </label>
+                ))}
+              </fieldset>
+            </section>
+          ) : null}
         </div>
 
         <div className="settings-drawer__footer">
-          <button className="qr-pill" onClick={resetPreferences} type="button">
+          <button className="qr-pill" onClick={() => { resetPreferences(); setThemePreference("system"); }} type="button">
             Reset
           </button>
           <button className="qr-pill qr-pill--primary" onClick={close} type="button">

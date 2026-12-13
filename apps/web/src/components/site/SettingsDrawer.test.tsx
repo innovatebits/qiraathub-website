@@ -25,6 +25,8 @@ describe("SettingsDrawer", () => {
     const none = render({ translations: false, transliteration: false, mushafLayout: false });
     expect(none).not.toContain(">Translation<");
     expect(none).not.toContain(">Reading<");
+    // Theme does not depend on any reader feature.
+    expect(none).toContain(">Theme<");
 
     const all = render({ translations: true, transliteration: true, mushafLayout: true });
     expect(all).toContain(">Translation<");

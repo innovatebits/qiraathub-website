@@ -1661,7 +1661,7 @@ main textarea:focus-visible {
 }
 
 /* Mushaf: a bound sheet, with a spine shade on the binding side. */
-.mushaf-sheet {
+.mushaf-page {
   width: 100%;
   max-width: 48rem;
   margin-right: auto;
@@ -1952,10 +1952,45 @@ html[data-ui="quran"] {
   --r-sm: 6px;
   --r-md: 8px;
   --r-lg: 10px;
+  --brand-solid: #00163d;
+  --on-brand: #ffffff;
+  --announce: #00163d;
+}
+
+/* Dark theme (readerV2). Text and focus colours are lightened to keep contrast on the dark surface;
+   --brand-solid is a filled-control colour that keeps white text legible. */
+html[data-ui="quran"][data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b1526;
+  --paper: #0b1526;
+  --surface: #0b1526;
+  --ink: #e6ebf2;
+  --muted: #a3b0c4;
+  --brand: #e6ebf2;
+  --brand-solid: #1c7f86;
+  --on-brand: #ffffff;
+  --accent: #66c6cd;
+  --accent-brand: #66c6cd;
+  --line: #243247;
+  --line-strong: #3a4a63;
+  --tint: #15233b;
+  --glass: #0b1526;
+  --selection: #1d3253;
+  --gold: #e2af56;
+  --gold-hover: #eac07a;
+  --announce: #12305f;
+
+  --clay: #15233b;
+  --clay-deep: #243247;
+  --clay-light: #0b1526;
+
+  --shade: rgb(0 0 0 / 40%);
+  --shade-soft: rgb(0 0 0 / 25%);
+  --glow: rgb(102 198 205 / 25%);
 }
 
 html[data-ui="quran"] body {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   font-family: Figtree, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -1965,7 +2000,7 @@ html[data-ui="quran"] .site-header--quran {
   top: 0;
   z-index: 30;
   border-bottom: 1px solid var(--line);
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -2022,9 +2057,9 @@ html[data-ui="quran"] .qh-icon-button:hover {
 }
 
 html[data-ui="quran"] .site-brand__mark {
-  background: var(--brand);
+  background: var(--brand-solid);
   box-shadow: none;
-  color: #ffffff;
+  color: var(--on-brand);
 }
 
 /* Navigation drawer (right-hand, 384px like the reference). */
@@ -2039,7 +2074,7 @@ html[data-ui="quran"] .site-brand__mark {
   border: 0;
   border-left: 1px solid var(--line);
   padding: 0;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -2088,7 +2123,7 @@ html[data-ui="quran"] .site-brand__mark {
 /* Announcement: dark bar with gold link, as on the reference. */
 html[data-ui="quran"] section[aria-label="Announcement"] {
   border: 0;
-  background: #00163d;
+  background: var(--announce);
 }
 
 html[data-ui="quran"] section[aria-label="Announcement"] a {
@@ -2100,7 +2135,7 @@ html[data-ui="quran"] section[aria-label="Announcement"] a {
 html[data-ui="quran"] .site-footer {
   margin-top: 0;
   border-top: 1px solid var(--line);
-  background: #ffffff;
+  background: var(--surface);
   color: var(--muted);
 }
 
@@ -2127,7 +2162,7 @@ html[data-ui="quran"] .qr-context {
   margin-inline: -20px;
   border-bottom: 1px solid var(--line);
   padding: 10px 20px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 html[data-ui="quran"] .qr-context__trail {
@@ -2161,7 +2196,7 @@ html[data-ui="quran"] .qr-tabs {
   flex-shrink: 0;
   border-radius: 15px;
   padding: 1px;
-  background: #f4f5f6;
+  background: var(--tint);
 }
 
 html[data-ui="quran"] .qr-tab {
@@ -2176,7 +2211,7 @@ html[data-ui="quran"] .qr-tab {
 }
 
 html[data-ui="quran"] .qr-tab[aria-selected="true"] {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   font-weight: 600;
   box-shadow: 0 0 0 1px var(--line);
@@ -2190,7 +2225,7 @@ html[data-ui="quran"] .qr-surah-card {
   gap: 20px;
   border-radius: 15px;
   padding: 20px 30px;
-  background: #f4f5f6;
+  background: var(--tint);
 }
 
 html[data-ui="quran"] .qr-surah-card__main {
@@ -2235,7 +2270,7 @@ html[data-ui="quran"] .qr-pill {
   border: 1px solid transparent;
   border-radius: 320px;
   padding: 1px 12px;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-size: 0.875rem;
@@ -2283,7 +2318,7 @@ html[data-ui="quran"] .qr-verse:hover {
 html[data-ui="quran"] .qr-verse[data-selected="true"]:not(.ayah-card--mushaf) {
   border: 0;
   border-bottom: 1px solid var(--line);
-  background: #f4f5f6;
+  background: var(--tint);
   box-shadow: none;
 }
 
@@ -2323,7 +2358,7 @@ html[data-ui="quran"] .qr-icon-button {
 }
 
 html[data-ui="quran"] .qr-icon-button:hover {
-  background: #f4f5f6;
+  background: var(--tint);
 }
 
 html[data-ui="quran"] .qr-icon {
@@ -2433,7 +2468,7 @@ html[data-ui="quran"] .qr-surah-nav {
   gap: 12px;
   border-radius: 10px;
   padding: 10px 14px;
-  background: #f4f5f6;
+  background: var(--tint);
 }
 
 .settings-drawer__stepper .qr-pill {
@@ -2489,9 +2524,9 @@ html[data-ui="quran"] .qr-surah-nav {
 }
 
 html[data-ui="quran"] .qr-pill--primary {
-  border-color: var(--brand);
-  background: var(--brand);
-  color: #ffffff;
+  border-color: var(--brand-solid);
+  background: var(--brand-solid);
+  color: var(--on-brand);
 }
 
 /* Per-verse bookmark/note buttons and the notes bottom sheet (readerV2). */
@@ -2506,8 +2541,8 @@ html[data-ui="quran"] .qr-badge {
   min-width: 16px;
   border-radius: 8px;
   padding: 0 4px;
-  background: var(--brand);
-  color: #ffffff;
+  background: var(--brand-solid);
+  color: var(--on-brand);
   font-size: 0.6875rem;
   line-height: 16px;
   text-align: center;
@@ -2529,7 +2564,7 @@ html[data-ui="quran"] .personal-actions--sheet {
   border: 1px solid var(--line);
   border-radius: 10px 10px 0 0;
   padding: 16px 20px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 -4px 16px rgb(0 22 61 / 8%);
 }
 
@@ -2549,7 +2584,7 @@ html[data-ui="quran"] .mushaf-view__bar {
   color: var(--muted);
 }
 
-html[data-ui="quran"] .mushaf-sheet {
+html[data-ui="quran"] .reading-sheet {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -2584,7 +2619,7 @@ html[data-ui="quran"] .mushaf-line--basmallah {
   font-size: 1.125rem;
   font-weight: 600;
   padding: 6px 0;
-  background: #f4f5f6;
+  background: var(--tint);
   border-radius: 8px;
 }
 
@@ -2613,7 +2648,7 @@ html[data-ui="quran"] .site-footer--quran {
   margin-top: 40px;
   border-top: 1px solid var(--line);
   padding: 32px 20px 24px;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   font-size: 1rem;
 }
@@ -2691,7 +2726,7 @@ html[data-ui="quran"] .search-dialog {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px 16px 16px;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   overflow-y: auto;
 }
@@ -2746,7 +2781,7 @@ html[data-ui="quran"] .search-dialog__results a {
 
 html[data-ui="quran"] .search-dialog__results a:hover,
 html[data-ui="quran"] .search-dialog__results a:focus-visible {
-  background: #f4f5f6;
+  background: var(--tint);
 }
 
 html[data-ui="quran"] .search-dialog__ref {
@@ -2769,4 +2804,17 @@ html[data-ui="quran"] .search-dialog__all {
   margin-top: 8px;
   color: var(--accent-ink, var(--accent));
   font-weight: 500;
+}
+
+/* Filled buttons use the theme's solid brand colour so white text stays legible in both themes. */
+html[data-ui="quran"] .button-primary {
+  border-color: var(--brand-solid);
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  box-shadow: none;
+}
+
+html[data-ui="quran"] .button-primary:hover {
+  box-shadow: none;
+  filter: brightness(1.12);
 }
