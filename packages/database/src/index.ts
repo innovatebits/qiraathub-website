@@ -49,6 +49,27 @@ type UserNoteRow = {
   is_deleted: boolean;
 };
 
+type ReadingDayRow = {
+  user_id: string;
+  day: string;
+  ayahs_read: number;
+  seconds_read: number;
+  created_at: string;
+  updated_at: string;
+};
+
+type LearningPlanEnrollmentRow = {
+  id: string;
+  user_id: string;
+  plan_slug: string;
+  started_at: string;
+  current_day: number;
+  completed_at: string | null;
+  updated_at: string;
+};
+
+export type { ReadingDayRow, LearningPlanEnrollmentRow };
+
 export type Database = {
   public: {
     Tables: {
@@ -102,9 +123,33 @@ export type Database = {
           is_deleted?: boolean;
         }
       >;
+      reading_days: Table<
+        ReadingDayRow,
+        {
+          user_id: string;
+          day: string;
+          ayahs_read?: number;
+          seconds_read?: number;
+        }
+      >;
+      learning_plan_enrollments: Table<
+        LearningPlanEnrollmentRow,
+        {
+          id?: string;
+          user_id: string;
+          plan_slug: string;
+          started_at?: string;
+          current_day?: number;
+          completed_at?: string | null;
+        }
+      >;
     };
     Views: Record<string, never>;
     Functions: {
+      record_reading: {
+        Args: { p_day: string; p_ayahs: number; p_seconds: number };
+        Returns: ReadingDayRow;
+      };
       delete_my_account: {
         Args: Record<string, never>;
         Returns: undefined;

@@ -54,7 +54,7 @@ test.describe("changes that need attention", () => {
     expect(await api.rows<BookmarkRow>("bookmarks")).toHaveLength(0);
 
     await page.getByRole("link", { name: "See what happened" }).first().click();
-    await page.waitForURL(/\/account/u);
+    await page.waitForURL(/\/profile/u);
     const section = page.getByRole("region", { name: "Needs your attention" });
     await expect(section).toBeVisible();
     await expect(section.getByRole("button", { name: "Try again" })).toBeVisible();
@@ -87,7 +87,7 @@ test.describe("changes that need attention", () => {
   test("a device with nothing to report shows no section at all", async ({ page }) => {
     await signInThroughUi(page, user.email, user.password);
     await page.goto("/account");
-    await expect(page.getByRole("heading", { name: "Profile preferences" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Edit details" })).toBeVisible();
     await expect(page.getByRole("region", { name: "Needs your attention" })).toHaveCount(0);
   });
 });

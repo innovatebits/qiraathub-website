@@ -16,8 +16,8 @@ export async function signInThroughUi(page: Page, email: string, password: strin
   await page.getByLabel("Email", { exact: true }).first().fill(email);
   await page.getByLabel("Password", { exact: true }).first().fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await page.waitForURL(/\/account/u);
-  await expect(page.getByText(email)).toBeVisible();
+  await page.waitForURL(/\/profile/u);
+  await expect(page.getByRole("main").getByText(email)).toBeVisible();
 }
 
 function adminHeaders() {

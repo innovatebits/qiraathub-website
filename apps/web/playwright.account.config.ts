@@ -49,7 +49,7 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: process.env.PLAYWRIGHT_REUSE_SERVER === "1",
     env: {
-      ...featureFlagEnv(["AUTH_EMAIL_PASSWORD", "ACCOUNT_PROFILE", "BOOKMARKS", "NOTES"]),
+      ...featureFlagEnv(["AUTH_EMAIL_PASSWORD", "ACCOUNT_PROFILE", "BOOKMARKS", "NOTES", "READING_PROGRESS", "ACCOUNT_HUB", "READING_HISTORY", "LEARNING_PLANS"]),
       NEXT_PUBLIC_APP_URL: baseURL,
       NEXT_PUBLIC_SUPABASE_URL: supabaseUrl,
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: publishableKey,

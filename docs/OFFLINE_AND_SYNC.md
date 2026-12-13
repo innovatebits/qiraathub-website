@@ -174,3 +174,7 @@ Two findings from writing these:
   fails only if both are removed (checked by temporarily editing the worker, then restoring it).
 - The worker registers asynchronously after the page loads, so a test (or a very quick offline switch) before it controls
   the page gets no offline support. Tests wait for control and for the precache to exist.
+
+## Reading history and learning plans (online-only)
+
+`reading_days` (written through `record_reading()`) and `learning_plan_enrollments` are **not** part of the offline outbox. Reading activity is batched in the browser and sent while online; if a send fails it is dropped, and the guest reader and signed-in reading are never blocked by it. Enrolment changes are plain server actions. Both tables are removed with the account (`ON DELETE CASCADE`).

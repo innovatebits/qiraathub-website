@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { saveLastPosition } from "@/lib/last-position";
 import { recordAyahOpened } from "@/lib/use-reading-goal";
+import { useRecordReading } from "@/lib/use-record-reading";
 import { AyahAudioPlayer } from "@/components/audio/AyahAudioPlayer";
 import type {
   QuranReaderSurah,
@@ -123,6 +124,8 @@ export function SurahReaderV2({
     saveLastPosition({ surah: surah.number, ayah: selectedAyah });
     recordAyahOpened({ surah: surah.number, ayah: selectedAyah });
   }, [surah.number, selectedAyah]);
+  // Signed-in readers only (and only with `readingHistory` on): adds to the day totals shown in Reading History.
+  useRecordReading({ surah: surah.number, ayah: selectedAyah });
   const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Header artwork exists for surahs 2 to 114 only, and is shown only when both flags allow it.
   const headerImage =

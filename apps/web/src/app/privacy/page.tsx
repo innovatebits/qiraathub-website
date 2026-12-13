@@ -34,6 +34,8 @@ export default function PrivacyPage() {
           <li>Sign-in details: your email address and, if you use a social provider, the identifier that provider returns.</li>
           <li>Profile data: your preferred language and synced reader preferences.</li>
           <li>Personal reading data: bookmarks, reading progress and notes you write. Notes may be up to 10,000 characters.</li>
+          {features.readingHistory ? <li>Reading history: for each day you read while signed in, the date, the number of ayahs and the time spent. It is used only to show you your own streak and totals.</li> : null}
+          {features.learningPlans ? <li>Learning plans: which reading plans you joined and your progress in them.</li> : null}
         </ul>
         <p>
           These details apply only while the corresponding account features are enabled. Any account data that is

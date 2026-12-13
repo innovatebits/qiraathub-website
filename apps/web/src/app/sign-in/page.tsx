@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { noIndex } from "@/lib/seo";
-import {
-  sendEmailOtpAction,
-  sendMagicLinkAction,
-  sendPasswordResetAction,
-  signInWithPasswordAction,
-  signInWithProviderAction,
-  signUpWithPasswordAction,
-  verifyEmailOtpAction,
-} from "@/app/actions/auth";
+import { verifyEmailOtpAction } from "@/app/actions/auth";
+import { SignInCard } from "@/components/auth/SignInCard";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { featureFlags } from "@/lib/features";
 import { siteConfig } from "@/lib/site-config";
@@ -34,8 +28,12 @@ const errorMessages: Record<string, string> = {
   otp: "The verification code is invalid or expired. Request a new code and try again.",
 };
 
-const fieldClass = "mt-1 block w-full field px-3 py-2.5 text-sm";
-const buttonClass = "button-primary";
+const noticeMessages: Record<string, string> = {
+  "signed-out": "You have been signed out.",
+  "account-deleted": "Your account and personal data have been deleted.",
+  "check-email": "Check your email to confirm your account, then return here to sign in.",
+  "password-reset-sent": "If an account exists for that address, a password reset email has been sent.",
+};
 
 export default async function SignInPage({
   searchParams,
@@ -46,108 +44,46 @@ export default async function SignInPage({
   const configured = isSupabaseConfigured();
   const providers = getEnabledSocialAuthProviders();
   const errorMessage = params.error ? errorMessages[params.error] : undefined;
-  const emailPasswordEnabled = featureFlags.authEmailPassword;
-  const otpEnabled = featureFlags.authEmailOtp;
-  const magicLinkEnabled = featureFlags.authMagicLink;
-  const passwordResetEnabled = featureFlags.authPasswordReset;
+  const noticeMessage = params.notice ? noticeMessages[params.notice] : undefined;
+  const methods = {
+    magicLink: featureFlags.authMagicLink,
+    otp: featureFlags.authEmailOtp,
+    password: featureFlags.authEmailPassword,
+    passwordReset: featureFlags.authPasswordReset && featureFlags.authEmailPassword,
+  };
+  const anyMethod = providers.length > 0 || methods.magicLink || methods.otp || methods.password;
 
   return (
-    <main id="main-content" className="mx-auto min-h-[60vh] max-w-4xl px-5 pb-16 pt-6 sm:px-8">
+    <main id="main-content" className="auth-page">
+      <div className="auth-stack">
+        {errorMessage ? <p className="auth-banner auth-banner--error" role="alert">{errorMessage}</p> : null}
+        {noticeMessage ? <p className="auth-banner" role="status">{noticeMessage}</p> : null}
 
-      <section className="mt-10">
-        <h1 className="text-3xl font-semibold tracking-tight text-[var(--green)]">Your account</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-          Sign in to keep bookmarks, notes, profile preferences and reading progress in your own account.
-        </p>
-      </section>
-
-      {errorMessage ? <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900" role="alert">{errorMessage}</p> : null}
-      {params.notice === "signed-out" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">You have been signed out.</p> : null}
-      {params.notice === "account-deleted" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">Your account and personal data have been deleted.</p> : null}
-      {params.notice === "check-email" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">Check your email to confirm your account, then return here to sign in.</p> : null}
-      {params.notice === "otp-sent" ? (
-        <section className="mt-6 panel-tight p-5">
-          <p className="text-sm" role="status">A verification code has been sent. Enter it below.</p>
-          <form action={verifyEmailOtpAction} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
-            <label className="text-xs font-medium">Email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
-            <label className="text-xs font-medium">Email code<input autoComplete="one-time-code" className={fieldClass} inputMode="numeric" maxLength={8} minLength={6} name="token" required /></label>
-            <button className={buttonClass + " self-end"} type="submit">Verify code</button>
-          </form>
-        </section>
-      ) : null}
-      {params.notice === "magic-link-sent" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">Check your email for a sign-in link. Open it in this browser to finish signing in.</p> : null}
-      {params.notice === "password-reset-sent" ? <p className="mt-6 panel-tight p-4 text-sm" role="status">If an account exists for that address, a password reset email has been sent.</p> : null}
-
-      {!configured ? (
-        <p className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
-          Sign-in is not available right now. Please try again later.
-        </p>
-      ) : (
-        <div className="mt-8 space-y-6">
-          {providers.length ? (
-            <section className="panel p-5 sm:p-7">
-              <h2 className="text-lg font-semibold text-[var(--green)]">Continue with a provider</h2>
-              <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                {providers.map(({ id, name }) => (
-                  <form action={signInWithProviderAction} key={id}>
-                    <input name="provider" type="hidden" value={id} />
-                    <button className="button-secondary w-full" type="submit">Continue with {name}</button>
-                  </form>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {emailPasswordEnabled ? (
-            <section className="panel p-5 sm:p-7">
-              <h2 className="text-lg font-semibold text-[var(--green)]">Email and password</h2>
-              <form action={signInWithPasswordAction} className="mt-4 grid gap-3 sm:grid-cols-2">
-                <label className="text-xs font-medium">Email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
-                <label className="text-xs font-medium">Password<input autoComplete="current-password" className={fieldClass} name="password" required type="password" /></label>
-                <button className={buttonClass + " sm:col-span-2"} type="submit">Sign in</button>
-              </form>
-              {passwordResetEnabled ? (
-                <form action={sendPasswordResetAction} className="mt-3 flex flex-wrap items-end gap-3">
-                  <label className="min-w-0 flex-1 text-xs font-medium">Forgot password? Enter your email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
-                  <button className="button-secondary" type="submit">Send reset link</button>
-                </form>
-              ) : null}
-              <div className="my-5 border-t border-[var(--line)]" />
-              <h3 className="text-sm font-semibold text-[var(--green)]">Create an account</h3>
-              <form action={signUpWithPasswordAction} className="mt-3 grid gap-3 sm:grid-cols-2">
-                <label className="text-xs font-medium">Email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
-                <label className="text-xs font-medium">Password (at least 8 characters)<input autoComplete="new-password" className={fieldClass} minLength={8} name="password" required type="password" /></label>
-                <button className={buttonClass + " sm:col-span-2"} type="submit">Create account</button>
-              </form>
-            </section>
-          ) : null}
-
-          {otpEnabled ? (
-            <section className="panel p-5 sm:p-7">
-              <h2 className="text-lg font-semibold text-[var(--green)]">Email one-time code</h2>
-              <form action={sendEmailOtpAction} className="mt-4 flex flex-wrap gap-3">
-                <label className="min-w-0 flex-1 text-xs font-medium">Email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
-                <button className={buttonClass + " self-end"} type="submit">Send code</button>
-              </form>
-            </section>
-          ) : null}
-
-          {magicLinkEnabled ? (
-            <section className="panel p-5 sm:p-7">
-              <h2 className="text-lg font-semibold text-[var(--green)]">Email magic link</h2>
-              <form action={sendMagicLinkAction} className="mt-4 flex flex-wrap gap-3">
-                <label className="min-w-0 flex-1 text-xs font-medium">Email<input autoComplete="email" className={fieldClass} name="email" required type="email" /></label>
-                <button className={buttonClass + " self-end"} type="submit">Email me a sign-in link</button>
-              </form>
-            </section>
-          ) : null}
-
-          {!providers.length && !emailPasswordEnabled && !otpEnabled && !magicLinkEnabled ? (
-            <p className="panel-tight p-5 text-sm" role="status">All sign-in methods are disabled. Quran reading remains available without an account.</p>
-          ) : null}
-        </div>
-      )}
-      <p className="mt-5 text-xs leading-5 text-[var(--muted)]">You can read the Quran and browse public content without signing in.</p>
+        {!configured ? (
+          <p className="auth-banner auth-banner--warn" role="status">Sign-in is not available right now. Please try again later.</p>
+        ) : params.notice === "magic-link-sent" ? (
+          <section className="auth-card panel" aria-labelledby="auth-check-title">
+            <h1 className="auth-card__title" id="auth-check-title">Check your email</h1>
+            <p className="auth-card__lead">We sent you a sign-in link. Open it in this browser to finish signing in. It can take a minute to arrive, so check your spam folder too.</p>
+            <Link className="button-secondary" href="/sign-in">Use a different email</Link>
+          </section>
+        ) : params.notice === "otp-sent" ? (
+          <section className="auth-card panel" aria-labelledby="auth-code-title">
+            <h1 className="auth-card__title" id="auth-code-title">Enter your code</h1>
+            <p className="auth-card__lead" role="status">A verification code has been sent to your email. Enter it below.</p>
+            <form action={verifyEmailOtpAction} className="auth-form">
+              <div className="auth-field"><label htmlFor="otp-email">Email</label><input autoComplete="email" id="otp-email" name="email" required type="email" /></div>
+              <div className="auth-field"><label htmlFor="otp-token">Email code</label><input autoComplete="one-time-code" id="otp-token" inputMode="numeric" maxLength={8} minLength={6} name="token" required /></div>
+              <button className="button-primary" type="submit">Verify code</button>
+              <div className="auth-links"><Link className="auth-link" href="/sign-in">Send a new code</Link></div>
+            </form>
+          </section>
+        ) : anyMethod ? (
+          <SignInCard methods={methods} providers={providers.map(({ id, name }) => ({ id, name }))} />
+        ) : (
+          <p className="auth-banner" role="status">All sign-in methods are disabled. Quran reading remains available without an account.</p>
+        )}
+      </div>
     </main>
   );
 }

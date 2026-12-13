@@ -89,7 +89,7 @@ test.describe("sign-out and local data", () => {
     await expect(page.getByText(/1 change hasn.t been saved to your account/u)).toBeVisible();
     await page.getByRole("button", { name: "Cancel" }).click();
     await expect(page.getByRole("button", { name: "Sign out", exact: true })).toBeVisible();
-    expect(page.url()).toContain("/account");
+    expect(page.url()).toContain("/profile");
     expect((await localCounts(page, userId)).outbox).toBe(1);
   });
 
@@ -156,7 +156,7 @@ test.describe("sign-out and local data", () => {
     await page.getByRole("button", { name: "Sync now, then sign out" }).click();
 
     await expect(page.getByText("We couldn’t save everything right now. Nothing was lost.")).toBeVisible();
-    expect(page.url()).toContain("/account");
+    expect(page.url()).toContain("/profile");
     expect((await localCounts(page, userId)).outbox).toBe(1);
   });
 
@@ -171,7 +171,7 @@ test.describe("sign-out and local data", () => {
     await expect(page.getByText("You’re offline, so you can’t sign out right now.")).toBeVisible();
     await expect(page.getByText(/safe on this device and will sync when you.re back online/u)).toBeVisible();
     await page.getByRole("button", { name: "OK" }).click();
-    expect(page.url()).toContain("/account");
+    expect(page.url()).toContain("/profile");
     expect((await localCounts(page, userId)).outbox).toBe(1);
 
     // Back online the same button works, and the change is offered as usual.
