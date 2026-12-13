@@ -1,4 +1,4 @@
-# Reader parity spec: quran.com/al-fatihah (Phase 0, in progress)
+# Reader parity spec: quran.com/al-fatihah (Phases 0-3 done; glyph script and Reading view pending)
 
 **Status:** draft. Observations only; no quran.com code or assets are copied. Measured on 2026-12-13 in a 1024 px-wide browser pane. 375 px and 768 px measurements, the settings drawer, navigation drawer, search modal and Reading view are **not yet captured**.
 
@@ -39,3 +39,16 @@
 1. Someone with a QUL account must download the QPC V2 woff2 files, word-by-word script and layout JSON (account download; I did not sign in or download).
 2. Capture the remaining viewports and components listed above.
 3. Decide font delivery: 93 MB is too large to bundle in the Worker; plan object storage/CDN with per-page lazy loading, and an offline strategy in `public/sw.js`.
+
+## Implementation status (2026-12-13)
+Everything below is behind `NEXT_PUBLIC_FEATURE_READER_V2` and does not change the existing design when off.
+
+| Area | State |
+| --- | --- |
+| Glyph layout importer (`packages/quran-data/src/glyph.ts`) | Done; output git-ignored (rights unconfirmed) |
+| Header, navigation drawer, tokens | Done (Phase 2); Figtree font file not yet added |
+| Surah page: context bar, surah card, verse rows, copy/share | Done (Phase 3) |
+| Checked at 375, 768 and 1024 px | No horizontal overflow; icon buttons are 35 px (matches reference, below the 44 px touch guideline) |
+| Glyph (QPC V2) script rendering | Not started: needs rights record and font delivery decision |
+| Reading (page) view, per-row bookmark/note, Tafsirs/Lessons/Reflections/Answers tabs, Surah Info, Page/Hizb links, settings drawer, search modal | Not started |
+
