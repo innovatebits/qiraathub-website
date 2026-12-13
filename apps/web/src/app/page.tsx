@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { HomePageContent } from "@/components/home/HomePageContent";
+import { HomeV2 } from "@/components/home/HomeV2";
+import { featureFlags } from "@/lib/features";
 import { defaultOpenGraph } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
@@ -21,7 +23,12 @@ export const metadata: Metadata = {
   },
 };
 
+// The verse of the day changes daily, so refresh the static page at least hourly.
+export const revalidate = 3600;
+
 export default function HomePage() {
+  if (featureFlags.readerV2) return <HomeV2 />;
+
   const surahs = getSurahIndex();
   const features = getFeatureAvailability();
 

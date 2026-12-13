@@ -39,7 +39,8 @@ Blocked (need a decision, content or data):
 Each phase is its own branch-sized change: code, tests, browser check, commit. No phase changes the legacy design.
 
 - **Phase A: index pages (G1, G2).** One shared tabbed index component (Surah, Juz, Revelation Order) used by `/quran` and `/juz`. Tabs are links, so each works without JavaScript. Data from the corpus (`getSurahIndex`, `getJuzIndex`, per-surah revelation order).
-- **Phase B: home page (G3).** Search hero, Continue Reading from a device-local last position, tabbed index, popular links, verse of the day chosen deterministically from the corpus by date. All copy is QiraatHub's own.
+- **Phase B: home page (G3). Built.** (Verse of the day uses a curated pool of 32 single ayat chosen by an engineer. **It needs scholarly/editorial review before production**; cycling through every ayah was rejected because it can surface verses that need context.)
+  Original scope: Search hero, Continue Reading from a device-local last position, tabbed index, popular links, verse of the day chosen deterministically from the corpus by date. All copy is QiraatHub's own.
 - **Phase C: verse page and More menu (G4, G5).** `/surah/[surahId]/[verse]` plus a menu with copy link and open verse.
 - **Phase D: audio bar and word-by-word restyle (G6, G7).** Needs the audio and word-by-word flags to verify.
 - **Phase E: account, 404 and error pages (G8, G9).**

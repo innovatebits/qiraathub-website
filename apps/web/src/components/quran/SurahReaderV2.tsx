@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { saveLastPosition } from "@/lib/last-position";
 import { AyahAudioPlayer } from "@/components/audio/AyahAudioPlayer";
 import type { QuranReaderSurah, QuranSurahDetails, QuranSurahSummary } from "@qiraathub/quran-data/reader";
 import type { FeatureFlags } from "@/lib/features";
@@ -40,6 +41,11 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
   const { preferences, updatePreference } = useReaderPreferences();
   const [selectedAyah, setSelectedAyah] = useState(1);
   const [status, setStatus] = useState<ActionStatus>(null);
+
+  // Device-local only: lets the home page offer "Continue reading".
+  useEffect(() => {
+    saveLastPosition({ surah: surah.number, ayah: selectedAyah });
+  }, [surah.number, selectedAyah]);
   const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flowing = features.mushafLayout && preferences.readingMode === "mushaf";
   const arabicSize = preferences.arabicFontSize === "large" ? "text-4xl" : "text-3xl";
