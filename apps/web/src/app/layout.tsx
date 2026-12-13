@@ -61,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {activeAnnouncement ? <AnnouncementBanner announcement={activeAnnouncement} /> : null}
           <SiteHeader />
           {children}
-          <SiteFooter />
+          <SiteFooter variant={featureFlags.readerV2 ? "quran" : "default"} />
         </ReaderPreferencesProvider>
       </body>
     </html>

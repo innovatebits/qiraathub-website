@@ -43,6 +43,31 @@ describe("SiteFooter", () => {
   });
 });
 
+describe("SiteFooter quran variant", () => {
+  it("groups links into labelled Explore and About columns with a copyright line", () => {
+    const flags = buildFeatureFlags({ pageAbout: "true" });
+    const markup = renderToStaticMarkup(
+      createElement(SiteFooter, {
+        links: visibleLinks(footerNav, flags),
+        exploreLinks: visibleLinks(primaryNav, flags),
+        variant: "quran",
+        year: 2026,
+      }),
+    );
+    expect(markup).toContain("site-footer--quran");
+    expect(markup).toContain('aria-labelledby="qf-explore"');
+    expect(markup).toContain('href="/quran"');
+    expect(markup).toContain('href="/privacy"');
+    expect(markup).toContain('href="/about"');
+    expect(markup).toContain("© 2026");
+  });
+
+  it("omits a column when it has no links", () => {
+    const markup = renderToStaticMarkup(createElement(SiteFooter, { links: [], exploreLinks: [], variant: "quran", year: 2026 }));
+    expect(markup).not.toContain("<nav");
+  });
+});
+
 describe("SiteHeader quran variant", () => {
   const flags = buildFeatureFlags({ search: "true", readerPreferences: "true" });
   const markup = renderToStaticMarkup(
