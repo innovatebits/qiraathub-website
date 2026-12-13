@@ -184,3 +184,7 @@ Email OTP and magic link share Supabase's email templates (`confirmation` for a 
 Verified locally on 2026-12-13 (Mailpit, synthetic address, removed afterwards): a new address received the code and link; the code verified with `type=email`; an existing user received the `magic_link` email with a code.
 
 **Hosted project not changed.** Hosted templates live in the dashboard (Authentication, Email Templates). Before enabling email OTP, the owner should paste the same two templates there, then repeat the OTP check on the hosted project, including expiry and a reused code. Until then the hosted OTP journey is unverified and the flag must stay off.
+
+### Common email layout (all auth emails)
+
+Every auth email (`confirmation`, `magic_link`, `recovery`, `invite`, `email_change`, `reauthentication`) now shares one branded layout with a support footer (`legalConfig.supportEmail`). The HTML in `supabase/templates/` is generated: edit `scripts/build-auth-emails.ts` and run `bun run build:auth-emails`; a unit test fails if the committed files drift. Supabase security-notification emails (password changed and similar) are not configurable through CLI 3.4.0 and are not covered. The hosted project is **not** changed: the owner must paste each generated template and subject into the dashboard (Authentication, Email Templates) and configure custom SMTP (#102) before launch.

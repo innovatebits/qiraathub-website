@@ -20,6 +20,60 @@
         "value": "qpc-p1\\\"')",
         "createdAt": "2026-12-13T19:48:03.124Z",
         "reason": "assistant decision: test assertion on the QPC V2 per-page glyph font-family name (Quran script font, not UI typography); exact value as the detector prints it"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/confirmation.html"
+        ],
+        "createdAt": "2026-12-13T21:28:47.029Z",
+        "reason": "Claude decided, not user confirmed: #f7f6ef is the documented --page brand token in docs/DESIGN_SYSTEM.md; email must match the site palette"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/magic_link.html"
+        ],
+        "createdAt": "2026-12-13T21:28:47.122Z",
+        "reason": "Claude decided, not user confirmed: #f7f6ef is the documented --page brand token in docs/DESIGN_SYSTEM.md; email must match the site palette"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/recovery.html"
+        ],
+        "createdAt": "2026-12-13T21:28:47.218Z",
+        "reason": "Claude decided, not user confirmed: #f7f6ef is the documented --page brand token in docs/DESIGN_SYSTEM.md; email must match the site palette"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/invite.html"
+        ],
+        "createdAt": "2026-12-13T21:28:47.328Z",
+        "reason": "Claude decided, not user confirmed: #f7f6ef is the documented --page brand token in docs/DESIGN_SYSTEM.md; email must match the site palette"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/email_change.html"
+        ],
+        "createdAt": "2026-12-13T21:28:47.411Z",
+        "reason": "Claude decided, not user confirmed: #f7f6ef is the documented --page brand token in docs/DESIGN_SYSTEM.md; email must match the site palette"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/reauthentication.html"
+        ],
+        "createdAt": "2026-12-13T21:28:47.499Z",
+        "reason": "Claude decided, not user confirmed: #f7f6ef is the documented --page brand token in docs/DESIGN_SYSTEM.md; email must match the site palette"
       }
     ]
   }

@@ -177,6 +177,8 @@ Use this inbox to test:
 - Password recovery.
 - Confirmation and callback URL handling.
 
+Auth email templates are generated from one shared layout: run `bun run build:auth-emails` after editing `scripts/build-auth-emails.ts`, and restart the stack when `supabase/config.toml` template entries change.
+
 Local email capture is not Resend and does not verify hosted SMTP deliverability. Do not configure real user-facing SMTP credentials for routine local development. OAuth provider credentials are also a separate hosted-provider configuration task; local tests should use mocks or explicitly designated development OAuth credentials.
 
 ## Seed data (local only)
