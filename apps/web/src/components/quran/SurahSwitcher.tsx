@@ -8,9 +8,29 @@ export type SwitcherJuz = Readonly<{ number: number; surah: number; ayah: number
 
 type Tab = "surah" | "juz";
 
+const DEFAULT_TRIGGER = { label: "Surahs", className: "qr-context__chip qr-context__button" } as const;
+
+/** Lowercase, strip diacritics, and drop spaces, hyphens and apostrophes so "fatiha" finds "Al-Fātiĥah" and "imran" finds "Āli `Imrān". */
+function fold(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+/** Surahs whose number, transliterated name or Arabic name contains the query. An empty query keeps all. */
+export function filterSurahs(surahs: readonly SwitcherSurah[], query: string): readonly SwitcherSurah[] {
+  const needle = fold(query);
+  if (!needle) return surahs;
+  return surahs.filter(
+    (surah) => String(surah.number) === query.trim() || fold(surah.name).includes(needle) || surah.arabic.includes(query.trim()),
+  );
+}
+
 /**
- * Surah and Juz switcher for the reader (feature flag `readerV2`): a side panel opened from the
- * reading bar so another surah is one tap away. Plain links inside a native modal <dialog> (focus
+ * Surah and Juz switcher (feature flag `readerV2`): a left side panel opened from the reading bar or
+ * the home page so another surah is one tap away. Plain links inside a native modal <dialog> (focus
  * trap, Escape and inert background come from the platform). Data comes from the bundled corpus.
  */
 export function SurahSwitcher({
@@ -18,9 +38,19 @@ export function SurahSwitcher({
   juz,
   currentSurah,
   currentJuz,
-}: Readonly<{ surahs: readonly SwitcherSurah[]; juz: readonly SwitcherJuz[]; currentSurah: number; currentJuz?: number }>) {
+  trigger = DEFAULT_TRIGGER,
+}: Readonly<{
+  surahs: readonly SwitcherSurah[];
+  juz: readonly SwitcherJuz[];
+  currentSurah?: number;
+  currentJuz?: number;
+  /** The opener button; defaults to the reader's "Surahs" chip. */
+  trigger?: Readonly<{ label: string; className: string }>;
+}>) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState<Tab>("surah");
+  const [query, setQuery] = useState("");
+  const visible = filterSurahs(surahs, query);
 
   function close() {
     dialogRef.current?.close();
@@ -34,8 +64,8 @@ export function SurahSwitcher({
 
   return (
     <>
-      <button aria-controls="surah-switcher" aria-haspopup="dialog" className="qr-context__chip qr-context__button" onClick={open} type="button">
-        Surahs
+      <button aria-controls="surah-switcher" aria-haspopup="dialog" className={trigger.className} onClick={open} type="button">
+        {trigger.label}
       </button>
       <dialog
         aria-label="Browse surahs and juz"
@@ -44,6 +74,7 @@ export function SurahSwitcher({
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
+        onClose={() => setQuery("")}
         ref={dialogRef}
       >
         <div className="surah-switcher__head">
@@ -68,8 +99,21 @@ export function SurahSwitcher({
           </button>
         </div>
         {tab === "surah" ? (
+          <>
+            <input
+              aria-label="Search surah"
+              autoComplete="off"
+              className="surah-switcher__search"
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search Surah"
+              type="search"
+              value={query}
+            />
+            <p aria-live="polite" className="surah-switcher__empty" role="status">
+              {query && visible.length === 0 ? "No surah found" : ""}
+            </p>
           <ol aria-label="Surahs" className="surah-switcher__list">
-            {surahs.map((surah) => (
+            {visible.map((surah) => (
               <li key={surah.number}>
                 <Link
                   aria-current={surah.number === currentSurah ? "page" : undefined}
@@ -89,6 +133,7 @@ export function SurahSwitcher({
               </li>
             ))}
           </ol>
+          </>
         ) : (
           <ol aria-label="Juz" className="surah-switcher__list">
             {juz.map((item) => (
