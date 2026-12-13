@@ -7,7 +7,7 @@ const MVP_SCOPE_PATH = path.join(REPO_ROOT, "docs/MVP_SCOPE.md");
 
 const SCOPE_ISSUES = [
   9, 10, 11, 13, 14, 17, 18, 19, 35, 36, 39, 40, 60, 61, 62, 73, 74, 75, 76, 77,
-  78, 79, 81, 82, 83, 84, 85, 92, 93, 94, 95, 109, 111, 112,
+  78, 79, 81, 82, 83, 84, 85, 92, 93, 94, 95, 109, 110, 111, 112, 126,
 ];
 
 const ACCEPTANCE_CRITERIA = Array.from(
