@@ -7,6 +7,7 @@ import type { QuranReaderSurah, QuranSurahDetails, QuranSurahSummary } from "@qi
 import type { FeatureFlags } from "@/lib/features";
 import { PersonalAyahControls } from "./PersonalAyahControls";
 import { StudyAid } from "./StudyAid";
+import { OPEN_SETTINGS_EVENT } from "@/components/site/SettingsDrawer";
 import { useReaderPreferences } from "./ReaderPreferences";
 
 type SurahReaderV2Props = {
@@ -179,9 +180,13 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
             ))}
           </select>
           {features.readerPreferences ? (
-            <Link className="qr-pill" href="/settings">
+            <button
+              className="qr-pill"
+              onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}
+              type="button"
+            >
               {translationLabel ? `Translation: ${translationLabel}` : "Reading settings"}
-            </Link>
+            </button>
           ) : null}
         </div>
       </section>

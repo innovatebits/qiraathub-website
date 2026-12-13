@@ -2,6 +2,7 @@ import Link from "next/link";
 import { featureFlags, hasEnabledAuthMethod } from "../../lib/features";
 import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
 import { NavDrawer } from "./NavDrawer";
+import { SettingsDrawer } from "./SettingsDrawer";
 
 type SiteHeaderProps = Readonly<{
   links?: readonly NavLink[];
@@ -50,11 +51,13 @@ export function SiteHeader({
               </Link>
             ) : null}
             {settingsLink ? (
-              <Link aria-label="Reading settings" className="qh-icon-button" href={settingsLink.href}>
-                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-                  <path d="M5 7h9m4 0h1M5 17h1m4 0h9M14 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM6 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
-                </svg>
-              </Link>
+              <SettingsDrawer
+                features={{
+                  translations: featureFlags.translations,
+                  transliteration: featureFlags.transliteration,
+                  mushafLayout: featureFlags.mushafLayout,
+                }}
+              />
             ) : null}
             <NavDrawer links={links} secondaryLinks={visibleLinks(footerNav)} />
           </div>

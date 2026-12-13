@@ -1,0 +1,41 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { ReaderPreferencesProvider } from "../quran/ReaderPreferences";
+import { SettingsDrawer } from "./SettingsDrawer";
+
+function render(features: { translations: boolean; transliteration: boolean; mushafLayout: boolean }) {
+  return renderToStaticMarkup(
+    createElement(ReaderPreferencesProvider, null, createElement(SettingsDrawer, { features })),
+  );
+}
+
+describe("SettingsDrawer", () => {
+  it("renders a labelled trigger and a modal dialog with a tablist", () => {
+    const markup = render({ translations: false, transliteration: false, mushafLayout: false });
+    expect(markup).toContain('aria-label="Reading settings"');
+    expect(markup).toContain("<dialog");
+    expect(markup).toContain('role="tablist"');
+    expect(markup).toContain("Font size");
+    expect(markup).toContain("Reset");
+    expect(markup).toContain("Done");
+  });
+
+  it("shows only the tabs whose features are enabled", () => {
+    const none = render({ translations: false, transliteration: false, mushafLayout: false });
+    expect(none).not.toContain(">Translation<");
+    expect(none).not.toContain(">Reading<");
+
+    const all = render({ translations: true, transliteration: true, mushafLayout: true });
+    expect(all).toContain(">Translation<");
+    expect(all).toContain(">Reading<");
+  });
+
+  it("starts on the Arabic tab with the font-size controls and is honest about missing script options", () => {
+    const markup = render({ translations: true, transliteration: false, mushafLayout: false });
+    expect(markup).toContain('aria-selected="true"');
+    expect(markup).toContain("Decrease font size");
+    expect(markup).toContain("Increase font size");
+    expect(markup).toContain("not available yet");
+  });
+});

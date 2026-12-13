@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { buildFeatureFlags } from "../../lib/features";
 import { footerNav, primaryNav, visibleLinks } from "../../lib/site-config";
+import { ReaderPreferencesProvider } from "../quran/ReaderPreferences";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -45,7 +46,11 @@ describe("SiteFooter", () => {
 describe("SiteHeader quran variant", () => {
   const flags = buildFeatureFlags({ search: "true", readerPreferences: "true" });
   const markup = renderToStaticMarkup(
-    createElement(SiteHeader, { links: visibleLinks(primaryNav, flags), variant: "quran" }),
+    createElement(
+      ReaderPreferencesProvider,
+      null,
+      createElement(SiteHeader, { links: visibleLinks(primaryNav, flags), variant: "quran" }),
+    ),
   );
 
   it("renders the compact bar with search and settings icon links", () => {

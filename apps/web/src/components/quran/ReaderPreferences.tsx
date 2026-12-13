@@ -29,6 +29,8 @@ type ReaderPreferencesContextValue = {
     key: Key,
     value: ReaderPreferences[Key],
   ) => void;
+  /** Restores every reader preference to its default (and syncs when signed in). */
+  resetPreferences: () => void;
   requestPreferenceSync: () => void;
   dismissSignInPrompt: () => void;
 };
@@ -173,6 +175,13 @@ export function ReaderPreferencesProvider({ children }: Readonly<{ children: Rea
     [syncPreferences],
   );
 
+  const resetPreferences = useCallback(() => {
+    preferenceRevisionRef.current += 1;
+    storePreferences(DEFAULT_PREFERENCES);
+    const userId = activeUserIdRef.current;
+    if (userId) syncPreferences(userId, DEFAULT_PREFERENCES);
+  }, [syncPreferences]);
+
   const requestPreferenceSync = useCallback(() => {
     const userId = activeUserIdRef.current;
     if (!userId) {
@@ -191,6 +200,7 @@ export function ReaderPreferencesProvider({ children }: Readonly<{ children: Rea
       syncStatus,
       showSignInPrompt,
       updatePreference,
+      resetPreferences,
       requestPreferenceSync,
       dismissSignInPrompt,
     }),
@@ -200,6 +210,7 @@ export function ReaderPreferencesProvider({ children }: Readonly<{ children: Rea
       syncStatus,
       showSignInPrompt,
       updatePreference,
+      resetPreferences,
       requestPreferenceSync,
       dismissSignInPrompt,
     ],
