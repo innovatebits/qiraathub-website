@@ -47,6 +47,8 @@ Each phase is its own branch-sized change: code, tests, browser check, commit. N
 - **Phase E: account, 404 and error pages (G8, G9).**
   Built (smaller than planned): the 404, error, account, sign-in, bookmarks, contact and legal pages already inherit the readerV2 tokens, so the one real defect was fixed: their hard-coded light warning/error colours glared in dark mode and are now re-toned. Not built: a "My Quran" hub (bookmarks, notes and history on one page) and a rebuilt 404/error layout; both are new features and need a product decision.
 - **Phase F: blocked items** are revisited when their decisions are made.
+  Done: Figtree self-hosted (OFL, recorded in the rights register, not yet checked against the upstream release); device-local daily reading goal on the home page (counts different ayahs opened, not time or scrolling; streak of days the goal was met; no server data) with Privacy and Cookies copy updated.
+  Held by decision: language switcher (waits for translated UI strings). Still blocked: newsletter and donate (provider, URL, consent), glyph/QPC V2 script and production Reading view (QUL rights), page/Hizb links, tafsirs/lessons/reflections/answers/hadith, translated surah names, default translation.
 
 ## Risks and rollback
 - Phases touch pages that tests and e2e suites assert on; run the unit suite every phase and flag that Playwright has not been run.

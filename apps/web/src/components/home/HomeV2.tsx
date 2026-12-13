@@ -5,6 +5,7 @@ import { featureFlags } from "@/lib/features";
 import { siteConfig } from "@/lib/site-config";
 import { verseOfTheDay } from "@/lib/verse-of-the-day";
 import { ContinueReading } from "./ContinueReading";
+import { ReadingGoal } from "./ReadingGoal";
 
 /** Frequently opened surahs and verses, as plain links (no tracking, no personalization). */
 const POPULAR: readonly { label: string; surah: number; ayah?: number }[] = [
@@ -51,6 +52,8 @@ export function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
           ayahCount: surah.ayahCount,
         }))}
       />
+
+      <ReadingGoal />
 
       {verseSurah && verseAyah ? (
         <section aria-labelledby="hx-votd" className="hx-section">
