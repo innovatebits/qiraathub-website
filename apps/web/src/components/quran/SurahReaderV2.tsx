@@ -27,6 +27,12 @@ import {
   usePersonalAyahState,
 } from "@/lib/personal-ayah-store";
 import { useReaderPreferences } from "./ReaderPreferences";
+import {
+  arabicSizeRem,
+  translationSizeRem,
+  useReaderDisplay,
+  wordSizeRem,
+} from "@/lib/reader-display";
 import { VerseMoreMenu } from "./VerseMoreMenu";
 import {
   SurahSwitcher,
@@ -68,6 +74,8 @@ type SurahReaderV2Props = {
   /** Tafsirs with per-surah files; the Tafsirs tab shows a picker over them when given. */
   tafsirSources?: readonly TafsirChoice[];
   glyphFonts?: readonly { page: number; url: string }[];
+  /** English gloss of each word per ayah (index 0 = word 1); drives the inline word-by-word display. */
+  wordGlosses?: Readonly<Record<number, readonly (string | null)[]>>;
 };
 
 type ActionStatus = { ayah: number; message: string } | null;
@@ -102,6 +110,7 @@ export function SurahReaderV2({
   tafsirSources,
   translationChoices,
   transliterationChoices,
+  wordGlosses,
 }: SurahReaderV2Props) {
   const { preferences, updatePreference } = useReaderPreferences();
   const [selectedAyah, setSelectedAyah] = useState(1);
@@ -121,10 +130,13 @@ export function SurahReaderV2({
       ? `/surah-headers/surah-${String(surah.number).padStart(3, "0")}.svg`
       : null;
   const flowing = features.mushafLayout && preferences.readingMode === "mushaf";
-  const arabicSize =
-    preferences.arabicFontSize === "large" ? "text-4xl" : "text-3xl";
+  const display = useReaderDisplay();
   const showTranslation =
     features.translations && preferences.translationId !== "none";
+  const flowingTranslation =
+    showTranslation && display.translationLayout === "text";
+  const wordsBelow = display.wordBelow.includes("translation");
+  const wordsHover = display.wordHover.includes("translation");
   const extraId = useExtraTranslationId();
   const extra = translationChoices?.find((item) => item.id === extraId);
   const [extraText, setExtraText] = useState<{
@@ -270,6 +282,65 @@ export function SurahReaderV2({
     }
   }
 
+  /** The ayah's Arabic: glyph words or Unicode text, with each word's gloss when word-by-word is on. */
+  function renderArabic(ayah: { number: number; textUthmani: string }) {
+    const glyphWords = glyphs?.[ayah.number];
+    const glosses = wordGlosses?.[ayah.number];
+    const inline = features.wordByWord && (wordsBelow || wordsHover);
+    const unicodeWords = ayah.textUthmani.split(/\s+/u).filter(Boolean);
+    const count = glyphWords ? glyphWords.length : unicodeWords.length;
+    // Glosses are matched by position, so they are used only when both lists have the same length.
+    if (inline && glosses && glosses.length === count) {
+      return (
+        <>
+          <span className="sr-only">{ayah.textUthmani}</span>
+          <span aria-hidden="true" className="qr-words">
+            {Array.from({ length: count }, (_, index) => {
+              const gloss = glosses[index] ?? null;
+              return (
+                <span
+                  className="qr-word"
+                  data-gloss={wordsHover && gloss ? gloss : undefined}
+                  key={index}
+                  style={
+                    glyphWords
+                      ? { fontFamily: `"qpc-p${glyphWords[index]!.page}"` }
+                      : undefined
+                  }
+                  tabIndex={wordsHover && gloss ? 0 : undefined}
+                >
+                  {glyphWords ? glyphWords[index]!.glyph : unicodeWords[index]}
+                  {wordsBelow && gloss ? (
+                    <span className="qr-word__below" dir="ltr">
+                      {gloss}
+                    </span>
+                  ) : null}
+                </span>
+              );
+            })}
+          </span>
+        </>
+      );
+    }
+    if (glyphWords) {
+      return (
+        <>
+          <span className="sr-only">{ayah.textUthmani}</span>
+          <span aria-hidden="true" className="qr-glyphs">
+            {glyphWords.map((word, index) => (
+              // The space is a line-break opportunity; each word's glyph comes from its own page font.
+              <span key={index} style={{ fontFamily: `"qpc-p${word.page}"` }}>
+                {index > 0 ? " " : ""}
+                {word.glyph}
+              </span>
+            ))}
+          </span>
+        </>
+      );
+    }
+    return ayah.textUthmani;
+  }
+
   const where = {
     ...(details?.startJuz ? { juz: details.startJuz } : {}),
     ...describeLocation(locations?.[selectedAyah - 1]),
@@ -283,7 +354,17 @@ export function SurahReaderV2({
         : null;
 
   return (
-    <div className="surah-reader qr-reader">
+    <div
+      className="surah-reader qr-reader"
+      data-translation-layout={display.translationLayout}
+      style={
+        {
+          "--qr-arabic-size": `${arabicSizeRem(display.arabicScale)}rem`,
+          "--qr-translation-size": `${translationSizeRem(display.translationScale)}rem`,
+          "--qr-word-size": `${wordSizeRem(display.wordScale)}rem`,
+        } as React.CSSProperties
+      }
+    >
       <div className="qr-context">
         <div className="qr-context__trail">
           {switcher ? (
@@ -756,29 +837,11 @@ export function SurahReaderV2({
               </div>
             </div>
             <p
-              className={`arabic ${arabicSize} surah-reader__arabic qr-verse__arabic${glyphs?.[ayah.number] ? " qr-verse__arabic--glyph" : ""}`}
+              className={`arabic surah-reader__arabic qr-verse__arabic${glyphs?.[ayah.number] ? " qr-verse__arabic--glyph" : ""}`}
               dir="rtl"
               lang="ar"
             >
-              {glyphs?.[ayah.number] ? (
-                <>
-                  <span className="sr-only">{ayah.textUthmani}</span>
-                  <span aria-hidden="true" className="qr-glyphs">
-                    {glyphs[ayah.number]!.map((word, index) => (
-                      // The space is a line-break opportunity; each word's glyph comes from its own page font.
-                      <span
-                        key={index}
-                        style={{ fontFamily: `"qpc-p${word.page}"` }}
-                      >
-                        {index > 0 ? " " : ""}
-                        {word.glyph}
-                      </span>
-                    ))}
-                  </span>
-                </>
-              ) : (
-                ayah.textUthmani
-              )}
+              {renderArabic(ayah)}
             </p>
             {showTransliteration && transliterationFor(ayah) ? (
               <p
@@ -788,7 +851,7 @@ export function SurahReaderV2({
                 {transliterationFor(ayah)}
               </p>
             ) : null}
-            {showTranslation && translationFor(ayah) ? (
+            {showTranslation && !flowingTranslation && translationFor(ayah) ? (
               <p
                 className="surah-reader__translation qr-verse__translation"
                 dir={extra?.rtl ? "rtl" : undefined}
@@ -817,6 +880,26 @@ export function SurahReaderV2({
             </p>
           </article>
         ))}
+        {flowingTranslation ? (
+          <section aria-label="Translation" className="qr-flow-translation">
+            <p
+              className="qr-verse__translation"
+              dir={extra?.rtl ? "rtl" : undefined}
+            >
+              {surah.ayahs.map((ayah) => {
+                const text = translationFor(ayah);
+                return text ? (
+                  <span key={ayah.number}>
+                    <sup className="qr-flow-translation__number">
+                      {ayah.number}
+                    </sup>{" "}
+                    {text}{" "}
+                  </span>
+                ) : null;
+              })}
+            </p>
+          </section>
+        ) : null}
       </div>
 
       {features.bookmarks || features.notes || features.readingProgress ? (

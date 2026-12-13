@@ -4,9 +4,24 @@ import { describe, expect, it } from "vitest";
 import { ReaderPreferencesProvider } from "../quran/ReaderPreferences";
 import { SettingsDrawer, TransliterationSelect, TranslationSelect } from "./SettingsDrawer";
 
-function render(features: { translations: boolean; transliteration: boolean; mushafLayout: boolean }) {
+const preview = {
+  ayahs: [
+    { number: 1, arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", translation: "In the Name of Allah" },
+    { number: 2, arabic: "x", translation: "All praise" },
+  ],
+  words: [{ arabic: "بِسْمِ", gloss: "In (the) name" }],
+};
+
+function render(
+  features: { translations: boolean; transliteration: boolean; mushafLayout: boolean; wordByWord?: boolean },
+  withPreview = false,
+) {
   return renderToStaticMarkup(
-    createElement(ReaderPreferencesProvider, null, createElement(SettingsDrawer, { features })),
+    createElement(
+      ReaderPreferencesProvider,
+      null,
+      createElement(SettingsDrawer, { features, ...(withPreview ? { preview } : {}) }),
+    ),
   );
 }
 
@@ -36,9 +51,26 @@ describe("SettingsDrawer", () => {
   it("starts on the Arabic tab with the font-size controls and is honest about missing script options", () => {
     const markup = render({ translations: true, transliteration: false, mushafLayout: false });
     expect(markup).toContain('aria-selected="true"');
-    expect(markup).toContain("Decrease font size");
-    expect(markup).toContain("Increase font size");
+    expect(markup).toContain("Decrease Arabic font size");
+    expect(markup).toContain("Increase Arabic font size");
+    expect(markup).toContain("Uthmani");
     expect(markup).toContain("not available yet");
+  });
+
+  it("shows a Preview of Al-Fatihah that follows the Arabic settings", () => {
+    const markup = render({ translations: true, transliteration: false, mushafLayout: false }, true);
+    expect(markup).toContain("Preview:");
+    expect(markup).toContain("بِسْمِ ٱللَّهِ");
+    expect(markup).toContain("In the Name of Allah");
+    // Default Arabic size 4 is 1.875rem.
+    expect(markup).toContain("font-size:1.875rem");
+  });
+
+  it("adds a Word By Word tab with the click, hover and below-word options when the feature is on", () => {
+    const off = render({ translations: true, transliteration: false, mushafLayout: false });
+    expect(off).not.toContain(">Word By Word<");
+    const on = render({ translations: true, transliteration: false, mushafLayout: false, wordByWord: true });
+    expect(on).toContain(">Word By Word<");
   });
 
   it("lists downloaded translations grouped by language after the bundled one", () => {
