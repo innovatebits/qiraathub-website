@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { useReaderPreferences } from "@/components/quran/ReaderPreferences";
+import { wrapDialogFocus } from "@/lib/dialog-focus";
 import {
   setThemePreference,
   THEME_PREFERENCES,
@@ -151,7 +152,6 @@ export function TransliterationSelect({
   );
 }
 
-
 const TRANSLATION_LAYOUT_OPTIONS: readonly {
   id: TranslationLayout;
   label: string;
@@ -171,7 +171,11 @@ function SizeStepper({
   label,
   value,
   onChange,
-}: Readonly<{ label: string; value: number; onChange: (next: number) => void }>) {
+}: Readonly<{
+  label: string;
+  value: number;
+  onChange: (next: number) => void;
+}>) {
   return (
     <div className="settings-drawer__row">
       <h2 className="settings-drawer__label">Font size</h2>
@@ -229,7 +233,9 @@ function Chip({
 }
 
 function toggle<T extends string>(list: readonly T[], item: T, on: boolean) {
-  return on ? [...list.filter((entry) => entry !== item), item] : list.filter((entry) => entry !== item);
+  return on
+    ? [...list.filter((entry) => entry !== item), item]
+    : list.filter((entry) => entry !== item);
 }
 
 /** The live Preview box at the top of each tab; it follows the settings below it. */
@@ -248,10 +254,15 @@ function PreviewBox({
   const first = preview.ayahs[0];
   if (!first) return null;
   const translationOf = (ayah: DrawerPreview["ayahs"][number]) =>
-    translationTexts ? (translationTexts[String(ayah.number)] ?? null) : ayah.translation;
+    translationTexts
+      ? (translationTexts[String(ayah.number)] ?? null)
+      : ayah.translation;
   const translationStyle = {
     fontSize: `${translationSizeRem(display.translationScale)}rem`,
-    textAlign: display.translationLayout === "justified" ? ("justify" as const) : undefined,
+    textAlign:
+      display.translationLayout === "justified"
+        ? ("justify" as const)
+        : undefined,
   };
 
   return (
@@ -266,8 +277,14 @@ function PreviewBox({
         >
           {preview.words.map((word, index) => (
             <span className="settings-drawer__word" key={index}>
-              {display.wordHover.includes("translation") && index === 2 && word.gloss ? (
-                <span className="settings-drawer__tooltip" dir="ltr" role="tooltip">
+              {display.wordHover.includes("translation") &&
+              index === 2 &&
+              word.gloss ? (
+                <span
+                  className="settings-drawer__tooltip"
+                  dir="ltr"
+                  role="tooltip"
+                >
                   {word.gloss}
                 </span>
               ) : null}
@@ -298,14 +315,21 @@ function PreviewBox({
         ? preview.ayahs.map((ayah) => {
             const text = translationOf(ayah);
             return text ? (
-              <p className="settings-drawer__preview-translation" key={ayah.number} style={translationStyle}>
+              <p
+                className="settings-drawer__preview-translation"
+                key={ayah.number}
+                style={translationStyle}
+              >
                 {ayah.number}. {text}
               </p>
             ) : null;
           })
         : null}
       {showTranslation && tab !== "translation" && translationOf(first) ? (
-        <p className="settings-drawer__preview-translation" style={translationStyle}>
+        <p
+          className="settings-drawer__preview-translation"
+          style={translationStyle}
+        >
           {translationOf(first)}
         </p>
       ) : null}
@@ -386,7 +410,9 @@ export function SettingsDrawer({
     };
   }, [extraChoice]);
   const previewTexts =
-    extraChoice && loadedTexts?.id === extraChoice.id ? loadedTexts.texts : null;
+    extraChoice && loadedTexts?.id === extraChoice.id
+      ? loadedTexts.texts
+      : null;
   const showPreviewTranslation =
     features.translations && preferences.translationId !== "none";
   const previewBox = preview ? (
@@ -421,6 +447,7 @@ export function SettingsDrawer({
         aria-label="Reading settings"
         className="nav-drawer settings-drawer"
         id={`${baseId}-dialog`}
+        onKeyDown={wrapDialogFocus}
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
@@ -567,7 +594,9 @@ export function SettingsDrawer({
                   />
                   <SizeStepper
                     label="translation"
-                    onChange={(next) => updateDisplay({ translationScale: next })}
+                    onChange={(next) =>
+                      updateDisplay({ translationScale: next })
+                    }
                     value={display.translationScale}
                   />
                   <fieldset className="settings-drawer__fieldset settings-drawer__layouts">
@@ -622,7 +651,11 @@ export function SettingsDrawer({
                   disabled
                   onChange={(on) =>
                     updateDisplay({
-                      wordClick: toggle<WordClickAction>(display.wordClick, "recitation", on),
+                      wordClick: toggle<WordClickAction>(
+                        display.wordClick,
+                        "recitation",
+                        on,
+                      ),
                     })
                   }
                 >
@@ -635,7 +668,11 @@ export function SettingsDrawer({
                   checked={display.wordHover.includes("translation")}
                   onChange={(on) =>
                     updateDisplay({
-                      wordHover: toggle<WordHoverAction>(display.wordHover, "translation", on),
+                      wordHover: toggle<WordHoverAction>(
+                        display.wordHover,
+                        "translation",
+                        on,
+                      ),
                     })
                   }
                 >
@@ -651,7 +688,11 @@ export function SettingsDrawer({
                   checked={display.wordBelow.includes("translation")}
                   onChange={(on) =>
                     updateDisplay({
-                      wordBelow: toggle<WordBelowAction>(display.wordBelow, "translation", on),
+                      wordBelow: toggle<WordBelowAction>(
+                        display.wordBelow,
+                        "translation",
+                        on,
+                      ),
                     })
                   }
                 >

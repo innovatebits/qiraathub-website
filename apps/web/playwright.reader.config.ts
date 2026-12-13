@@ -34,7 +34,16 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: process.env.PLAYWRIGHT_REUSE_SERVER === "1",
     env: {
-      ...featureFlagEnv(["READER_PREFERENCES", "MUSHAF_LAYOUT", "TRANSLATIONS", "TRANSLITERATION", "SEARCH", "AUDIO"]),
+      // PAGE_ABOUT carries the source credits that the translation and transliteration tests check (ADR-018).
+      ...featureFlagEnv([
+        "PAGE_ABOUT",
+        "READER_PREFERENCES",
+        "MUSHAF_LAYOUT",
+        "TRANSLATIONS",
+        "TRANSLITERATION",
+        "SEARCH",
+        "AUDIO",
+      ]),
       NEXT_PUBLIC_APP_URL: baseURL,
       NEXT_PUBLIC_SUPABASE_URL: "",
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
