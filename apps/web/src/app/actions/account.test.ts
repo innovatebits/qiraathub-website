@@ -13,7 +13,7 @@ describe("account deletion", () => {
   });
 
   it("keeps authenticated deletion available when optional profile preferences are disabled", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_ACCOUNT_PROFILE", "false");
+    vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", "-accountProfile");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "synthetic-test-key");
     const rpc = vi.fn().mockResolvedValue({ error: null });

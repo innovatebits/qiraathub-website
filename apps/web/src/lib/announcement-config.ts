@@ -1,6 +1,6 @@
 /**
  * Optional site-wide announcement, driven by version-controlled data and gated by the
- * `NEXT_PUBLIC_FEATURE_ANNOUNCEMENT_BANNER` flag. It ships EMPTY (`null`): nothing is shown until a real
+ * `announcementBanner` flag. It ships EMPTY (`null`): nothing is shown until a real
  * announcement is added here. Keep the message short and factual.
  */
 export type Announcement = {

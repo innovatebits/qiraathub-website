@@ -29,7 +29,7 @@ describe("legal pages", () => {
   });
 
   it("states the device-only storage used by the redesigned reader when it is on", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_READER_V2", "true");
+    vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", "readerV2");
     vi.resetModules();
     const cookies = renderToStaticMarkup(createElement((await import("./cookies/page")).default));
     const privacy = renderToStaticMarkup(createElement((await import("./privacy/page")).default));

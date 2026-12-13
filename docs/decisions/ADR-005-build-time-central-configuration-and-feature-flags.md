@@ -9,7 +9,7 @@ Feature flags and identity values were previously at risk of being scattered acr
 
 ## Proposal
 
-Keep product identity, navigation and optional feature flags in typed, version-controlled modules such as apps/web/src/lib/site-config.ts and apps/web/src/lib/features.ts, driven by statically referenced NEXT_PUBLIC_FEATURE_* environment variables.
+Keep product identity, navigation and optional feature flags in typed, version-controlled modules such as apps/web/src/lib/site-config.ts and apps/web/src/lib/features.ts, with flags set as booleans in code (`featureConfig`), not environment variables (amended 2026-12-13; secrets and per-environment values remain environment variables).
 
 Core Quran reading, canonical Arabic text, Surah/Juz navigation and required legal pages are protected capabilities, not optional flags. New optional pages/capabilities should default off until their requirements, content rights, tests and release approvals are complete.
 

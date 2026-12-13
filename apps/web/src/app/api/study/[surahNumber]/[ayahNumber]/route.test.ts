@@ -7,8 +7,7 @@ describe("study API availability", () => {
   });
 
   it("serves study resources when their feature flags are enabled", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_TAFSIR", "true");
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_WORD_BY_WORD", "true");
+    vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", "tafsir,wordByWord");
     vi.resetModules();
     const { GET } = await import("./route");
 
@@ -23,8 +22,7 @@ describe("study API availability", () => {
   }, 10_000);
 
   it("rejects study requests while both study flags are disabled", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_TAFSIR", "false");
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_WORD_BY_WORD", "false");
+    vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", "-tafsir,-wordByWord");
     vi.resetModules();
     const { GET } = await import("./route");
 

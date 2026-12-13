@@ -8,8 +8,7 @@ describe("public Surah header artwork access", () => {
   });
 
   it("returns not found only when the artwork flags are disabled", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_MUSHAF_LAYOUT", "true");
-    vi.stubEnv("NEXT_PUBLIC_FEATURE_SURAH_HEADERS", "true");
+    vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", "mushafLayout,surahHeaders");
     vi.resetModules();
     const { proxy } = await import("./proxy");
 

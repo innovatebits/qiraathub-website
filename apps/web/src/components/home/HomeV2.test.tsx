@@ -42,7 +42,7 @@ describe("HomeV2", () => {
   }, 15_000);
 
   it("shows the search form only when search is enabled", async () => {
-    expect(await render({ NEXT_PUBLIC_FEATURE_SEARCH: "false" })).not.toContain('role="search"');
-    expect(await render({ NEXT_PUBLIC_FEATURE_SEARCH: "true" })).toContain('action="/search"');
+    expect(await render({ NEXT_PUBLIC_TEST_FEATURES: "-search" })).not.toContain('role="search"');
+    expect(await render({ NEXT_PUBLIC_TEST_FEATURES: "search" })).toContain('action="/search"');
   }, 30_000);
 });

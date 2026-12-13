@@ -61,7 +61,7 @@ Names come from `.env.example` and `apps/web/wrangler.jsonc`. **No values belong
 | `NEXT_PUBLIC_SUPABASE_URL`                                                                   | Public, build-time      | Build environment                       | Platform owner | Without it the CSP omits the Supabase origin and the account API is blocked                                                                                                  |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`                                                       | Public, build-time      | Build environment                       | Platform owner | Publishable key only; never a service-role key                                                                                                                               |
 | `NEXT_PUBLIC_APP_URL`                                                                        | Public, build-time      | Build environment                       | Platform owner | Must be the deployed origin; used for Turnstile hostname checks and callbacks                                                                                                |
-| 35 `NEXT_PUBLIC_FEATURE_*` flags                                                             | Public, build-time      | Build environment                       | Release owner  | Defaults and dependencies in [feature-flags.md](feature-flags.md). Every value must be recorded in the release record (section 5). Changing one needs a rebuild and redeploy |
+| 36 code-level feature flags (`featureConfig` in `apps/web/src/lib/features.ts`) | Code, not environment | Source code | Release owner | Defaults and dependencies in [feature-flags.md](feature-flags.md). Every value must be recorded in the release record (section 5). Changing one is a reviewed code change and ships with the next deploy |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`                                                             | Public, build-time      | Build environment                       | Platform owner | Required with the contact page flag                                                                                                                                          |
 | `TURNSTILE_SECRET_KEY`                                                                       | **Secret**, server-only | Worker secret                           | Platform owner | Contact form fails closed without it                                                                                                                                         |
 | `CONTACT_HASH_SALT`                                                                          | **Secret**, server-only | Worker secret                           | Platform owner | 16+ characters, or no per-client cap                                                                                                                                         |
@@ -85,7 +85,7 @@ Copy into the release issue or PR for each release. Leave a field blank rather t
 
 ### Enabled capabilities and deployed flag values
 
-(Every NEXT_PUBLIC_FEATURE_* value, enabled or not.)
+(Every `featureConfig` value at the released commit, enabled or not.)
 
 ### Content
 
@@ -117,7 +117,7 @@ Copy into the release issue or PR for each release. Leave a field blank rather t
 
 ## 6. Rollback procedure (proposed, not yet rehearsed)
 
-1. **Optional capability misbehaving:** set its `NEXT_PUBLIC_FEATURE_*` flag to `false` in the build environment, rebuild and redeploy. Flags are build-time, so there is no live toggle. Existing user data is kept.
+1. **Optional capability misbehaving:** set its flag to `false` in `featureConfig` (`apps/web/src/lib/features.ts`), merge and redeploy, or redeploy the previous known-good commit. Flags are compiled into the build, so there is no live toggle. Existing user data is kept.
 2. **Bad release:** redeploy the previous known-good commit or Worker version through Cloudflare. Which exact mechanism the account supports, and the time it takes, are **not verified** and must be rehearsed (G16).
 3. **Database migration problem:** migrations are forward-only; each migration file carries its own rollback notes. Restoring data depends on the backup and restore procedure (#75), which does not exist yet. Do not apply a migration to production without a current export.
 4. **Provider outage (Supabase paused or unreachable):** the guest reader must keep working (S2); account features degrade. Record the incident and the recovery.
@@ -125,7 +125,7 @@ Copy into the release issue or PR for each release. Leave a field blank rather t
 
 ## 7. Release notes and versioning
 
-The changelog page exists behind `NEXT_PUBLIC_FEATURE_PAGE_CHANGELOG` and the `announcementBanner` flag, with content in `apps/web/src/lib/changelog-config.ts` and `announcement-config.ts`. No version numbering scheme or communication plan is recorded; see section 8.
+The changelog page exists behind `pageChangelog` and the `announcementBanner` flag, with content in `apps/web/src/lib/changelog-config.ts` and `announcement-config.ts`. No version numbering scheme or communication plan is recorded; see section 8.
 
 ## 8. Decisions that need the owner
 

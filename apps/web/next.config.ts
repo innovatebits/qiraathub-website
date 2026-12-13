@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   allowedDevOrigins: ["127.0.0.1"],
   distDir: process.env.PLAYWRIGHT_NEXT_DIST_DIR ?? ".next",
+  // Feature flags live in code (src/lib/features.ts). This test-only hook lets Playwright builds flip flags. It is
+  // always inlined, and empty outside Playwright builds, so no deployment environment can change a flag.
+  env: {
+    NEXT_PUBLIC_TEST_FEATURES: process.env.PLAYWRIGHT_NEXT_DIST_DIR ? (process.env.NEXT_PUBLIC_TEST_FEATURES ?? "") : "",
+  },
   transpilePackages: [
     "@qiraathub/database",
     "@qiraathub/quran-data",

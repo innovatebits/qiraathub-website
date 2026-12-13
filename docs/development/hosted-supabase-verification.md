@@ -38,7 +38,7 @@ Record results in the table at the end and link them from #10 and #94.
 | SMTP / sender / templates               | Supabase-supported delivery path only; credentials server-side (#102) |        |
 | Rate limits (email, OTP, sign-in)       | Documented values; abuse controls tracked in #92                      |        |
 | Service-role key                        | Not present in any deployed browser bundle or public env              |        |
-| Deployed `NEXT_PUBLIC_FEATURE_*`        | Only launch methods on; optional capabilities off (#112)              |        |
+| `featureConfig` at the deployed commit  | Only launch methods on; optional capabilities off (#112)              |        |
 
 ## 2. Database checks with two synthetic users
 

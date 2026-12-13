@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 async function loadRoute(search: "true" | "false") {
-  vi.stubEnv("NEXT_PUBLIC_FEATURE_SEARCH", search);
+  vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", search === "true" ? "search" : "-search");
   vi.resetModules();
   return import("./route");
 }

@@ -16,12 +16,13 @@ results**; where the code does not say, the step says "record what happens".
 
 ## 1. Set up the build under test
 
-Feature flags and the Supabase URL are compiled into the build, so change the environment first, then rebuild.
+Feature flags (in code) and the Supabase URL (environment) are compiled into the build, so change them first, then rebuild.
 
 1. `bun run supabase:start`, then `bun run supabase:status` for the local API URL and publishable key.
-2. In `apps/web/.env.local` (ignored by Git) set the local values from `docker-local-development.md` plus:
-   `NEXT_PUBLIC_FEATURE_OFFLINE=true`, `NEXT_PUBLIC_FEATURE_BOOKMARKS=true`, `NEXT_PUBLIC_FEATURE_NOTES=true`,
-   `NEXT_PUBLIC_FEATURE_READING_PROGRESS=true`, `NEXT_PUBLIC_FEATURE_AUTH_EMAIL_PASSWORD=true`.
+2. In `apps/web/.env.local` (ignored by Git) set the local values from `docker-local-development.md`. Then, **temporarily and without committing**, set
+   `offline`, `bookmarks`, `notes`, `readingProgress` and `authEmailPassword` to `true` in `featureConfig`
+   (`apps/web/src/lib/features.ts`), or run the build with `NEXT_PUBLIC_TEST_FEATURES=offline,bookmarks,notes,readingProgress,authEmailPassword`
+   together with `PLAYWRIGHT_NEXT_DIST_DIR=.next-manual`.
 3. `bun run db:reset` to load the seed users (A: 3 bookmarks, 1 note, progress; B: 1 bookmark).
 4. In `apps/web`: `bun run build`, then `bun run start`. Use a production build: the service worker caches build assets,
    and the development server serves different ones. Open `http://localhost:3000` (use `localhost`, not a LAN address).

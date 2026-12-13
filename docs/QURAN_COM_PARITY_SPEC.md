@@ -41,7 +41,7 @@
 3. Decide font delivery: 93 MB is too large to bundle in the Worker; plan object storage/CDN with per-page lazy loading, and an offline strategy in `public/sw.js`.
 
 ## Implementation status (2026-12-13, after parity phases A to F)
-Everything below is behind `NEXT_PUBLIC_FEATURE_READER_V2` and does not change the existing design when off. Some buttons and sections also depend on their own flags (audio, bookmarks, notes, word-by-word, search, transliteration, surah headers). Nothing is cleared for production; see "Release blockers" in `QURAN_COM_PARITY_PLAN.md`.
+Everything below is behind `readerV2` and does not change the existing design when off. Some buttons and sections also depend on their own flags (audio, bookmarks, notes, word-by-word, search, transliteration, surah headers). Nothing is cleared for production; see "Release blockers" in `QURAN_COM_PARITY_PLAN.md`.
 
 | Area | State |
 | --- | --- |

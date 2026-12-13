@@ -89,7 +89,7 @@ bun run db:test
 
 ## Public pages and flags
 
-Legal pages (`/privacy`, `/terms`, `/cookies`, `/disclaimer`) are always available. The other public pages are build-time flags that **default off** until you enable them: `NEXT_PUBLIC_FEATURE_PAGE_ABOUT`, `_FAQ`, `_CONTACT`, `_SPONSOR`, `_CAREERS`, `_INTERNSHIPS` and `_CHANGELOG`. A disabled page returns 404 and disappears from navigation and the sitemap. The central registry is `apps/web/src/lib/features.ts`; product identity and navigation are centralized in `apps/web/src/lib/site-identity.ts` and `apps/web/src/lib/site-config.ts` (see [Brand identity & rename runbook](docs/BRAND_IDENTITY_AND_RENAME_RUNBOOK.md)); legal identity and derived contact addresses are in `apps/web/src/lib/legal-config.ts`.
+Legal pages (`/privacy`, `/terms`, `/cookies`, `/disclaimer`) are always available. The other public pages are code-level flags (`featureConfig` in `apps/web/src/lib/features.ts`) that **default off** until you set them to `true`: `pageAbout`, `pageFaq`, `pageHelp`, `pageContact`, `pageSponsor`, `pageCareers`, `pageInternships` and `pageChangelog`. A disabled page returns 404 and disappears from navigation and the sitemap. The central registry is `apps/web/src/lib/features.ts`; product identity and navigation are centralized in `apps/web/src/lib/site-identity.ts` and `apps/web/src/lib/site-config.ts` (see [Brand identity & rename runbook](docs/BRAND_IDENTITY_AND_RENAME_RUNBOOK.md)); legal identity and derived contact addresses are in `apps/web/src/lib/legal-config.ts`.
 
 The contact form needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public build variable) and `TURNSTILE_SECRET_KEY` (a server-only Cloudflare Worker secret, never committed). Without the secret the form fails closed. Cloudflare Web Analytics runs only when its flag is on and a token is set.
 
@@ -99,9 +99,9 @@ The codebase contains configurable flows for email/password (including password 
 
 ## Feature configuration
 
-Optional capabilities are controlled by `NEXT_PUBLIC_FEATURE_*` build-time flags and all default off. See [the complete feature inventory](docs/feature-flags.md) and [`.env.example`](.env.example) for dependencies and variable names. Changing a flag requires a rebuild/redeploy. Rights-uncleared content stays unavailable even if a flag is set to `true`; the core guest Quran reader and Arabic text remain available.
+Optional capabilities are controlled by code-level flags in `featureConfig` (`apps/web/src/lib/features.ts`), not environment variables. A flag is set to `true` when its capability is fully functional and approved, and stays `false` otherwise. See [the complete feature inventory](docs/feature-flags.md) for dependencies. Changing a flag is a reviewed code change and ships with the next build/deploy. Environment variables are for secrets and per-environment configuration only (see [`.env.example`](.env.example)). Rights-uncleared content stays unavailable even if a flag is set to `true`; the core guest Quran reader and Arabic text remain available.
 
-For example, `NEXT_PUBLIC_FEATURE_BOOKMARKS=true` requests bookmarks only after their dependencies are ready, while `NEXT_PUBLIC_FEATURE_AUTH_MICROSOFT=true` is not approval to enable that provider. `NEXT_PUBLIC_*` values must be present when `bun run cf:build` runs; Cloudflare runtime variables cannot change values already inlined at build time. The checked-in CI workflow does not forward repository variables or deploy to Cloudflare, so do not assume defining GitHub variables alone changes the built application. Flags control product availability, not authorization. Supabase RLS continues to protect user data.
+For example, `bookmarks: true` requests bookmarks only after their dependencies are ready, while `authMicrosoft: true` is not approval to enable that provider. Remaining `NEXT_PUBLIC_*` values (Supabase URL/key, app URL, analytics token) must be present when `bun run cf:build` runs; Cloudflare runtime variables cannot change values already inlined at build time. Flags control product availability, not authorization. Supabase RLS continues to protect user data.
 
 ## Account data
 
