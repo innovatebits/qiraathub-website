@@ -49,7 +49,7 @@ test.describe("signed-in account export", () => {
   test("the export is refused again after signing out", async ({ page }) => {
     await signInThroughUi(page, seedUsers.a.email, seedUsers.a.password);
     await page.getByRole("button", { name: "Sign out" }).click();
-    await page.waitForURL((url) => !url.pathname.startsWith("/account"));
+    await page.waitForURL((url) => url.pathname.startsWith("/sign-in"));
 
     const response = await page.request.get("/account/export");
 

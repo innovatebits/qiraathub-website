@@ -3,7 +3,7 @@ import { featureFlags, type FeatureFlag } from "./features";
 import { footerNav, siteConfig, siteUrl, visibleLinks } from "./site-config";
 
 /** Routes that hold personal data, auth flows or non-content endpoints. Never indexed, never in the sitemap. */
-export const privateRoutes = ["/account", "/bookmarks", "/settings", "/sign-in", "/reset-password", "/auth/", "/api/"] as const;
+export const privateRoutes = ["/account", "/profile", "/my-quran", "/reading-history", "/learning-plans", "/bookmarks", "/settings", "/sign-in", "/reset-password", "/auth/", "/api/"] as const;
 
 /** Metadata for pages that must stay out of search indexes. */
 export const noIndex: Metadata["robots"] = { index: false, follow: false };

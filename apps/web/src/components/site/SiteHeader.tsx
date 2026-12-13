@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { featureFlags, hasEnabledAuthMethod } from "../../lib/features";
-import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
+import { getFeatureAvailability } from "../../lib/feature-availability";
+import { AccountMenu } from "./AccountMenu";
+import { accountNav, footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
 import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
 import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
 import { NavDrawer } from "./NavDrawer";
@@ -56,6 +58,7 @@ export function SiteHeader({
   links = visibleLinks(primaryNav),
   variant = featureFlags.readerV2 ? "quran" : "default",
 }: SiteHeaderProps) {
+  const accountLinks = visibleLinks(accountNav, getFeatureAvailability());
   if (variant === "quran") {
     const searchLink = links.find((link) => link.href === "/search");
     const settingsLink = links.find((link) => link.href === "/settings");
@@ -64,10 +67,13 @@ export function SiteHeader({
         <div className="qh-bar">
           <Brand />
           <div className="qh-actions">
+            <AccountMenu links={accountLinks} signInAvailable={hasEnabledAuthMethod()} />
             {hasEnabledAuthMethod() ? (
-              <Link className="qh-text-action" href="/sign-in">
-                Sign in
-              </Link>
+              <noscript>
+                <Link className="qh-text-action" href="/sign-in">
+                  Sign in
+                </Link>
+              </noscript>
             ) : null}
             {searchLink ? (
               <SearchDialog
@@ -101,7 +107,7 @@ export function SiteHeader({
                 }
               />
             ) : null}
-            <NavDrawer links={links} secondaryLinks={visibleLinks(footerNav)} />
+            <NavDrawer accountLinks={accountLinks} links={links} secondaryLinks={visibleLinks(footerNav)} />
           </div>
         </div>
       </header>
@@ -112,6 +118,9 @@ export function SiteHeader({
     <header className="site-header border-b">
       <div className="site-header__inner mx-auto max-w-7xl px-5 sm:px-8">
         <Brand />
+        <span className="site-header__account">
+          <AccountMenu links={accountLinks} signInAvailable={hasEnabledAuthMethod()} />
+        </span>
         <nav aria-label="Main navigation" className="site-nav text-sm">
           {links.map((link) => (
             <Link className="site-nav__link" href={link.href} key={link.href}>

@@ -75,6 +75,11 @@ export const featureConfig = {
   readingProgress: false,
   readerPreferences: true,
   accountProfile: false,
+  // Account hub: header account menu and the /profile and /my-quran pages.
+  accountHub: false,
+  // Server-side reading history (/reading-history) and learning plans (/learning-plans). Online-only.
+  readingHistory: false,
+  learningPlans: false,
 
   // Authentication methods and providers.
   authEmailPassword: false,

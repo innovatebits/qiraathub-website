@@ -151,7 +151,7 @@ test("surah reader keeps Arabic available while unapproved companions stay hidde
 test("account routes keep signed-out personal data private", async ({ page }) => {
   await page.goto("/account");
 
-  await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "My Profile" })).toBeVisible();
   const bookmarksResponse = await page.goto("/bookmarks");
   expect(bookmarksResponse?.status()).toBe(404);
   await page.goto("/sign-in");

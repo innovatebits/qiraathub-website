@@ -333,7 +333,7 @@ export function PersonalAyahControls({
       {isAuthenticated && needsAttention ? (
         <p className="mt-1 text-xs text-[var(--ink)]" role="status">
           {attentionCopy.statusHint}{" "}
-          <Link className="font-medium text-[var(--green)] underline" href="/account#sync-attention">
+          <Link className="font-medium text-[var(--green)] underline" href="/profile#sync-attention">
             {attentionCopy.statusHintLink}
           </Link>
         </p>

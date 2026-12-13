@@ -24,6 +24,14 @@ export const primaryNav: readonly NavLink[] = [
   { label: "Account", href: "/account", anyOf: ["accountProfile", "bookmarks", "notes", "readingProgress"] },
 ];
 
+/** Signed-in account menu (header popover and nav drawer). */
+export const accountNav: readonly NavLink[] = [
+  { label: "Profile", href: "/profile", anyOf: ["accountHub", "accountProfile"] },
+  { label: "My Quran", href: "/my-quran", anyOf: ["accountHub", "bookmarks", "notes"] },
+  { label: "Reading History", href: "/reading-history", anyOf: ["readingHistory"] },
+  { label: "My Learning Plans", href: "/learning-plans", anyOf: ["learningPlans"] },
+];
+
 /** Footer links. Legal pages are always shown; informational pages are hidden unless their page flag is on. */
 export const footerNav: readonly NavLink[] = [
   ...legalNav,

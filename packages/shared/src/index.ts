@@ -93,3 +93,17 @@ export const ReadingPositionSchema = AyahReferenceSchema.extend({
 });
 
 export type ReadingPosition = z.infer<typeof ReadingPositionSchema>;
+
+export const PlanSlugSchema = z
+  .object({ slug: z.string().trim().regex(/^[a-z0-9-]{1,64}$/u) })
+  .strict();
+
+export const ReadingActivitySchema = z
+  .object({
+    day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
+    ayahs: z.number().int().min(0).max(286),
+    seconds: z.number().int().min(0).max(3600),
+  })
+  .strict();
+
+export type ReadingActivity = z.infer<typeof ReadingActivitySchema>;

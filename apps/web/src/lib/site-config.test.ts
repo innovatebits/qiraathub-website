@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import manifest from "../app/manifest";
-import { buildFeatureFlags } from "./features";
+import { buildFeatureFlags, featureFlags, type FeatureFlag } from "./features";
 import { defaultOpenGraph } from "./seo";
-import { buildContactEmail, footerNav, primaryNav, resolveSiteUrl, siteConfig, siteDomain, visibleLinks } from "./site-config";
+import { accountNav, buildContactEmail, footerNav, primaryNav, resolveSiteUrl, siteConfig, siteDomain, visibleLinks } from "./site-config";
 
 describe("site identity", () => {
   it("exposes one typed identity model and derives the canonical domain", () => {
@@ -84,5 +84,23 @@ describe("navigation visibility", () => {
     expect(hrefs({})).not.toContain("/help");
     expect(hrefs({ pageHelp: "true" })).toContain("/help");
     expect(hrefs({ pageFaq: "true" })).not.toContain("/help");
+  });
+});
+
+describe("accountNav", () => {
+  const flags = (on: string[]) => Object.fromEntries(Object.keys(featureFlags).map((k) => [k, on.includes(k)])) as Record<FeatureFlag, boolean>;
+
+  it("shows nothing when no account feature is on", () => {
+    expect(visibleLinks(accountNav, flags([]))).toEqual([]);
+  });
+
+  it("shows each link only when its flag is on", () => {
+    expect(visibleLinks(accountNav, flags(["accountHub"])).map((l) => l.href)).toEqual(["/profile", "/my-quran"]);
+    expect(visibleLinks(accountNav, flags(["accountHub", "readingHistory", "learningPlans"])).map((l) => l.href)).toEqual([
+      "/profile",
+      "/my-quran",
+      "/reading-history",
+      "/learning-plans",
+    ]);
   });
 });

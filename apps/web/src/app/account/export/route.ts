@@ -39,12 +39,31 @@ export async function GET() {
     return rows;
   }
 
+  // Tables without soft-delete flags (reading history, learning plans).
+  async function fetchPlain(table: "reading_days" | "learning_plan_enrollments") {
+    const order = table === "reading_days" ? "day" : "started_at";
+    const rows = [];
+    for (let page = 0; page < MAX_PAGES; page += 1) {
+      const { data, error } = await client
+        .from(table)
+        .select("*")
+        .order(order, { ascending: true })
+        .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1);
+      if (error) throw new Error("EXPORT_FAILED");
+      rows.push(...(data ?? []));
+      if (!data || data.length < PAGE_SIZE) break;
+    }
+    return rows;
+  }
+
   try {
-    const [profile, progress, bookmarks, notes] = await Promise.all([
+    const [profile, progress, bookmarks, notes, readingDays, learningPlans] = await Promise.all([
       client.from("profiles").select("*").maybeSingle(),
       client.from("reading_progress").select("*").maybeSingle(),
       fetchAll("bookmarks"),
       fetchAll("user_notes"),
+      fetchPlain("reading_days"),
+      fetchPlain("learning_plan_enrollments"),
     ]);
     if (profile.error || progress.error) throw new Error("EXPORT_FAILED");
 
@@ -55,6 +74,8 @@ export async function GET() {
       progress: progress.data,
       bookmarks: bookmarks as never,
       notes: notes as never,
+      readingDays: readingDays as never,
+      learningPlans: learningPlans as never,
       exportedAt,
     });
 

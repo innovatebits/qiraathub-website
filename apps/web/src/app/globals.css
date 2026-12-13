@@ -1741,7 +1741,17 @@ main textarea:focus-visible {
     0 1px 3px rgb(18 61 50 / 12%);
 }
 
+.site-header__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
 @media (min-width: 768px) {
+  .site-header__account {
+    order: 3;
+  }
+
   .site-header__inner {
     display: flex;
     gap: 22px;
@@ -4287,4 +4297,404 @@ html[data-ui="quran"] .qr-resources__picker select {
   color: var(--ink);
   font: inherit;
   font-size: 0.875rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sign-in and account pages (Quran.com-style centred card, page banners)
+   -------------------------------------------------------------------------- */
+
+.auth-page {
+  display: grid;
+  min-height: 60vh;
+  place-items: start center;
+  padding: 48px 20px 72px;
+}
+
+.auth-stack {
+  display: grid;
+  width: 100%;
+  max-width: 26rem;
+  gap: 16px;
+}
+
+.auth-card {
+  display: grid;
+  gap: 16px;
+  padding: 28px 24px;
+}
+
+.auth-card__title {
+  margin: 0;
+  color: var(--brand);
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.auth-card__lead {
+  margin: -6px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.auth-providers {
+  display: grid;
+  gap: 10px;
+}
+
+.auth-provider {
+  width: 100%;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  content: "";
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  border-radius: var(--r-pill);
+  padding: 4px;
+  background: var(--tint);
+}
+
+.auth-tab {
+  flex: 1;
+  min-height: 36px;
+  border: 0;
+  border-radius: var(--r-pill);
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--lift-1);
+}
+
+.auth-form {
+  display: grid;
+  gap: 14px;
+}
+
+.auth-field {
+  display: grid;
+  gap: 6px;
+}
+
+.auth-field label {
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.auth-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.auth-hint,
+.auth-footnote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.auth-footnote {
+  text-align: center;
+}
+
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-banner {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.auth-banner--error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.auth-banner--warn {
+  border-color: var(--gold);
+  background: var(--clay-light);
+}
+
+/* Account menu (header) */
+.qh-account-placeholder {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+}
+
+.qh-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.account-menu {
+  position: fixed;
+  inset: 60px 12px auto auto;
+  margin: 0;
+  width: min(18rem, calc(100vw - 24px));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--lift-3);
+}
+
+.account-menu__email {
+  margin: 4px 10px 8px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-menu__item {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--r-sm);
+  padding: 10px;
+  background: none;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-menu__item:hover,
+.account-menu__item:focus-visible {
+  background: var(--tint);
+}
+
+.account-menu__list li:last-child {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+
+/* Account pages */
+.account-banner {
+  background: var(--tint);
+  padding: 28px 20px;
+}
+
+.account-banner__title {
+  margin: 0 auto;
+  max-width: 64rem;
+  color: var(--brand);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.account-main {
+  margin: 0 auto;
+  min-height: 50vh;
+  padding: 28px 20px 72px;
+}
+
+.account-main--wide { max-width: 64rem; }
+.account-main--narrow { max-width: 42rem; }
+
+.account-empty {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 24px;
+  color: var(--muted);
+}
+
+.account-section {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.account-section__title {
+  margin: 0;
+  color: var(--brand);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.account-card {
+  padding: 18px 20px;
+}
+
+.account-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.account-muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.account-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+
+.account-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-radius: var(--r-pill);
+  padding: 4px;
+  background: var(--tint);
+}
+
+.account-tab {
+  flex: 1;
+  border-radius: var(--r-pill);
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.account-tab[aria-current="page"] {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--lift-1);
+}
+
+.account-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 10px;
+}
+
+.week-dots {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.week-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.week-dot[data-read="true"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.week-dot[data-today="true"] {
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
+.stat-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--tint);
+}
+
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
 }

@@ -28,7 +28,11 @@ import { createClient } from "@/lib/supabase/client";
  * With JavaScript the first submit is intercepted; the real submit is requested once the local step is done.
  * The wording below is proposed for the owner's review.
  */
-export function SignOutForm({ ownerId }: Readonly<{ ownerId: string }>) {
+export function SignOutForm({
+  ownerId,
+  label = "Sign out",
+  buttonClassName = "button-secondary disabled:opacity-60",
+}: Readonly<{ ownerId: string; label?: string; buttonClassName?: string }>) {
   const formRef = useRef<HTMLFormElement>(null);
   const proceedRef = useRef(false);
   const [step, setStep] = useState<SignOutStep | null>(null);
@@ -79,8 +83,8 @@ export function SignOutForm({ ownerId }: Readonly<{ ownerId: string }>) {
   return (
     <form action={signOutAction} onSubmit={handleSubmit} ref={formRef}>
       {step === null || step.kind === "signed-out" ? (
-        <button className="button-secondary disabled:opacity-60" disabled={busy} type="submit">
-          Sign out
+        <button className={buttonClassName} disabled={busy} type="submit">
+          {label}
         </button>
       ) : (
         <div className="max-w-md space-y-3 text-sm text-[var(--ink)]" role="alert">

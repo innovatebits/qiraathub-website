@@ -36,6 +36,20 @@ describe("buildAccountExport", () => {
     expect(json).not.toContain("op\"");
   });
 
+  it("exports reading history and learning plans, and defaults them to empty", () => {
+    const base = { user: { id: "u1", email: null }, profile: null, bookmarks: [], notes: [], progress: null, exportedAt };
+    expect(buildAccountExport(base).readingHistory).toEqual([]);
+    expect(buildAccountExport(base).learningPlans).toEqual([]);
+    const result = buildAccountExport({
+      ...base,
+      readingDays: [{ user_id: "u1", day: "2026-12-14", ayahs_read: 4, seconds_read: 90, created_at: "c", updated_at: "u" }],
+      learningPlans: [{ id: "x", user_id: "u1", plan_slug: "quran-in-30-days", started_at: "s", current_day: 3, completed_at: null, updated_at: "u" }],
+    });
+    expect(result.readingHistory).toEqual([{ day: "2026-12-14", ayahsRead: 4, secondsRead: 90 }]);
+    expect(result.learningPlans).toEqual([{ plan: "quran-in-30-days", startedAt: "s", currentDay: 3, completedAt: null }]);
+    expect(JSON.stringify(result)).not.toContain("user_id");
+  });
+
   it("handles an account with no data", () => {
     const result = buildAccountExport({
       user: { id: "u1", email: null },
