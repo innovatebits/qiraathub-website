@@ -2,7 +2,10 @@ import { z } from "zod";
 
 export const contactCategories = [
   { value: "quran-text", label: "Error in the Quran text" },
-  { value: "translation", label: "Error in a translation, transliteration or tafsir" },
+  {
+    value: "translation",
+    label: "Error in a translation, transliteration or tafsir",
+  },
   { value: "audio", label: "Problem with recitation audio" },
   { value: "content-rights", label: "Content rights or attribution concern" },
   { value: "bug", label: "Bug or technical problem" },
@@ -19,9 +22,14 @@ const optionalNumber = (max: number) =>
     .string()
     .trim()
     .transform((value) => (value === "" ? null : Number(value)))
-    .refine((value) => value === null || (Number.isInteger(value) && value >= 1 && value <= max), {
-      message: "Enter a valid number.",
-    });
+    .refine(
+      (value) =>
+        value === null ||
+        (Number.isInteger(value) && value >= 1 && value <= max),
+      {
+        message: "Enter a valid number.",
+      },
+    );
 
 export const contactSchema = z.object({
   category: z.enum(categoryValues, { message: "Choose a topic." }),
@@ -32,12 +40,19 @@ export const contactSchema = z.object({
     .trim()
     .max(120, "Keep this under 120 characters.")
     .transform((value) => (value === "" ? null : value)),
-  message: z.string().trim().min(10, "Please write at least 10 characters.").max(4000, "Please keep this under 4000 characters."),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Please write at least 10 characters.")
+    .max(4000, "Please keep this under 4000 characters."),
   email: z
     .string()
     .trim()
     .max(254, "That email address is too long.")
-    .refine((value) => value === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value), "Enter a valid email address.")
+    .refine(
+      (value) => value === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value),
+      "Enter a valid email address.",
+    )
     .transform((value) => (value === "" ? null : value)),
 });
 
@@ -73,17 +88,42 @@ export function parseContactForm(formData: FormData) {
 }
 
 /** Salted SHA-256 of the client address, used only for best-effort flood limiting. Never stores the raw IP. */
-export async function hashClient(address: string | null, salt: string): Promise<string | null> {
+export async function hashClient(
+  address: string | null,
+  salt: string,
+): Promise<string | null> {
   if (!address) return null;
   const bytes = new TextEncoder().encode(`${salt}:${address}`);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
+
+/** Shortest secret accepted as a hashing salt. Anything shorter (including empty) is treated as unset. */
+export const MIN_CONTACT_HASH_SALT_LENGTH = 16;
+
+/**
+ * The salt for hashClient, or null when none is configured.
+ *
+ * A public default salt would make the stored hash of a (small) IP address space reversible by brute
+ * force, so without a real secret no client identifier is derived or stored. The global flood cap in
+ * the database still applies; only the per-client cap is skipped.
+ */
+export function resolveContactHashSalt(
+  value: string | undefined,
+): string | null {
+  const salt = value?.trim();
+  return salt && salt.length >= MIN_CONTACT_HASH_SALT_LENGTH ? salt : null;
 }
 
 export const TURNSTILE_ACTION = "contact";
 
 /** Hostnames allowed to serve the widget: the site's own host (with and without www); localhost only outside production. */
-export function turnstileHostnames(siteUrl: string, nodeEnv: string | undefined): string[] {
+export function turnstileHostnames(
+  siteUrl: string,
+  nodeEnv: string | undefined,
+): string[] {
   const host = new URL(siteUrl).hostname;
   const names = [host, host.startsWith("www.") ? host.slice(4) : `www.${host}`];
   if (nodeEnv !== "production") names.push("localhost");
@@ -114,15 +154,26 @@ export async function verifyTurnstile(
   try {
     const body = new URLSearchParams({ secret, response: token });
     if (remoteIp) body.set("remoteip", remoteIp);
-    const response = await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body,
-    });
+    const response = await fetchImpl(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        body,
+      },
+    );
     if (!response.ok) return "unavailable";
-    const result = (await response.json()) as { success?: boolean; action?: string; hostname?: string };
+    const result = (await response.json()) as {
+      success?: boolean;
+      action?: string;
+      hostname?: string;
+    };
     if (result.success !== true) return "failed";
     if (expected.action && result.action !== expected.action) return "failed";
-    if (expected.hostnames?.length && !expected.hostnames.includes(result.hostname ?? "")) return "failed";
+    if (
+      expected.hostnames?.length &&
+      !expected.hostnames.includes(result.hostname ?? "")
+    )
+      return "failed";
     return "passed";
   } catch {
     return "unavailable";

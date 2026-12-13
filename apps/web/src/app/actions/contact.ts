@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import {
   hashClient,
   parseContactForm,
+  resolveContactHashSalt,
   TURNSTILE_ACTION,
   turnstileHostnames,
   verifyTurnstile,
@@ -16,25 +17,36 @@ import { createClient } from "@/lib/supabase/server";
 
 const unavailable: ContactFormState = {
   status: "error",
-  message: "The contact form is temporarily unavailable. Please try again later.",
+  message:
+    "The contact form is temporarily unavailable. Please try again later.",
 };
 
-export async function submitContactAction(_previous: ContactFormState, formData: FormData): Promise<ContactFormState> {
+export async function submitContactAction(
+  _previous: ContactFormState,
+  formData: FormData,
+): Promise<ContactFormState> {
   if (!isFeatureEnabled("pageContact")) return unavailable;
 
   // Honeypot: real users never see or fill this field. Pretend success so bots learn nothing.
   const honeypot = formData.get("website");
-  if (typeof honeypot === "string" && honeypot.trim() !== "") return { status: "success" };
+  if (typeof honeypot === "string" && honeypot.trim() !== "")
+    return { status: "success" };
 
   const parsed = parseContactForm(formData);
   if (!parsed.success) {
-    return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: parsed.fieldErrors };
+    return {
+      status: "error",
+      message: "Please fix the highlighted fields.",
+      fieldErrors: parsed.fieldErrors,
+    };
   }
 
   if (!isSupabaseConfigured()) return unavailable;
 
   const requestHeaders = await headers();
-  const forwarded = requestHeaders.get("cf-connecting-ip") ?? requestHeaders.get("x-forwarded-for");
+  const forwarded =
+    requestHeaders.get("cf-connecting-ip") ??
+    requestHeaders.get("x-forwarded-for");
   const address = forwarded?.split(",")[0]?.trim() || null;
 
   const token = formData.get("cf-turnstile-response");
@@ -43,14 +55,21 @@ export async function submitContactAction(_previous: ContactFormState, formData:
     process.env.TURNSTILE_SECRET_KEY,
     address,
     fetch,
-    { action: TURNSTILE_ACTION, hostnames: turnstileHostnames(siteUrl, process.env.NODE_ENV) },
+    {
+      action: TURNSTILE_ACTION,
+      hostnames: turnstileHostnames(siteUrl, process.env.NODE_ENV),
+    },
   );
   if (verification === "unavailable") return unavailable;
   if (verification === "failed") {
-    return { status: "error", message: "We could not verify that you are human. Please try again." };
+    return {
+      status: "error",
+      message: "We could not verify that you are human. Please try again.",
+    };
   }
 
-  const clientHash = await hashClient(address, process.env.CONTACT_HASH_SALT ?? "qiraathub-contact");
+  const salt = resolveContactHashSalt(process.env.CONTACT_HASH_SALT);
+  const clientHash = salt ? await hashClient(address, salt) : null;
 
   const supabase = await createClient();
   const { data } = parsed;
@@ -66,7 +85,10 @@ export async function submitContactAction(_previous: ContactFormState, formData:
 
   if (error) {
     if (error.message.includes("rate_limited")) {
-      return { status: "error", message: "Too many submissions right now. Please try again later." };
+      return {
+        status: "error",
+        message: "Too many submissions right now. Please try again later.",
+      };
     }
     return unavailable;
   }
