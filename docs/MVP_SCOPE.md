@@ -46,21 +46,21 @@ Milestone `MVP` contains the tickets below plus the governance tickets in sectio
 
 ### A. Trust, safety and release foundations
 
-| Issue                                                              | Deliverable                                                          | Phase / epic    | Release role                                      | Current evidence / blocker                                                                                        |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------- | --------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [#9](https://github.com/innovatebits/qiraathub-website/issues/9)   | Content provenance and attribution review                           | 0 / #65         | Provenance and attribution inventory              | Source records and Juz metadata are inventoried; source credit is preserved |
-| [#10](https://github.com/innovatebits/qiraathub-website/issues/10) | Authentication, authorization and RLS baseline                       | 0 / #65         | Security gate; public reading remains independent | RLS/pgTAP tests exist in CI; hosted project settings and auth verification still open                             |
-| [#13](https://github.com/innovatebits/qiraathub-website/issues/13) | Canonical Quran corpus integrity                                     | 0, 1 / #65, #66 | Content-integrity gate                            | Structural corpus validation runs in CI; strict canonical comparison still open                                   |
-| [#35](https://github.com/innovatebits/qiraathub-website/issues/35) | Accessibility audit (WCAG 2.2 AA) and automated checks               | Cross-cutting   | Release gate for MVP journeys                     | Baseline component/E2E tests exist; full audit open                                                               |
-| [#36](https://github.com/innovatebits/qiraathub-website/issues/36) | Error monitoring and uptime checks                                   | 0, 6 / #65, #71 | Operational gate                                  | No production monitoring integration verified                                                                     |
-| [#39](https://github.com/innovatebits/qiraathub-website/issues/39) | E2E and Lighthouse/performance budgets                               | Cross-cutting   | Release gate                                      | E2E suite exists; performance budgets/browser matrix incomplete                                                   |
-| [#40](https://github.com/innovatebits/qiraathub-website/issues/40) | Public-site essentials: legal, org pages, flags, SEO                 | 0, 6 / #65, #71 | Release-critical subset only                      | Pages and tests exist behind flags; owner/content approval pending                                                |
-| [#74](https://github.com/innovatebits/qiraathub-website/issues/74) | Release readiness gates and production go-live checklist             | 0 / #65         | Go/no-go authority                                | Checklist not yet complete                                                                                        |
-| [#75](https://github.com/innovatebits/qiraathub-website/issues/75) | Backup, restore and disaster-recovery procedures                     | 0 / #65         | Operational gate                                  | Procedures not yet designed/tested                                                                                |
-| [#76](https://github.com/innovatebits/qiraathub-website/issues/76) | Content publishing, editorial review and correction workflow         | 0 / #65         | Editorial gate                                    | Contact-report storage exists; no complete workflow or admin UI                                                   |
-| [#77](https://github.com/innovatebits/qiraathub-website/issues/77) | Child safeguarding, learner privacy and age-appropriate requirements | 0 / #65         | Learning hard gate                                | Requirements not yet recorded                                                                                     |
-| [#92](https://github.com/innovatebits/qiraathub-website/issues/92) | Production edge security controls and rate limiting                  | 0 / #65         | Security gate                                     | Source-level headers/tests exist; Cloudflare rules are external configuration                                     |
-| [#94](https://github.com/innovatebits/qiraathub-website/issues/94) | Feature-readiness and milestone-controlled enablement gate           | Governance      | Enablement authority                              | Gate definition exists; release records pending                                                                   |
+| Issue                                                              | Deliverable                                                          | Phase / epic    | Release role                                      | Current evidence / blocker                                                            |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------- | --------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [#9](https://github.com/innovatebits/qiraathub-website/issues/9)   | Content provenance and attribution review                            | 0 / #65         | Provenance and attribution inventory              | Source records and Juz metadata are inventoried; source credit is preserved           |
+| [#10](https://github.com/innovatebits/qiraathub-website/issues/10) | Authentication, authorization and RLS baseline                       | 0 / #65         | Security gate; public reading remains independent | RLS/pgTAP tests exist in CI; hosted project settings and auth verification still open |
+| [#13](https://github.com/innovatebits/qiraathub-website/issues/13) | Canonical Quran corpus integrity                                     | 0, 1 / #65, #66 | Content-integrity gate                            | Structural corpus validation runs in CI; strict canonical comparison still open       |
+| [#35](https://github.com/innovatebits/qiraathub-website/issues/35) | Accessibility audit (WCAG 2.2 AA) and automated checks               | Cross-cutting   | Release gate for MVP journeys                     | Baseline component/E2E tests exist; full audit open                                   |
+| [#36](https://github.com/innovatebits/qiraathub-website/issues/36) | Error monitoring and uptime checks                                   | 0, 6 / #65, #71 | Operational gate                                  | No production monitoring integration verified                                         |
+| [#39](https://github.com/innovatebits/qiraathub-website/issues/39) | E2E and Lighthouse/performance budgets                               | Cross-cutting   | Release gate                                      | E2E suite exists; performance budgets/browser matrix incomplete                       |
+| [#40](https://github.com/innovatebits/qiraathub-website/issues/40) | Public-site essentials: legal, org pages, flags, SEO                 | 0, 6 / #65, #71 | Release-critical subset only                      | Pages and tests exist behind flags; owner/content approval pending                    |
+| [#74](https://github.com/innovatebits/qiraathub-website/issues/74) | Release readiness gates and production go-live checklist             | 0 / #65         | Go/no-go authority                                | Checklist not yet complete                                                            |
+| [#75](https://github.com/innovatebits/qiraathub-website/issues/75) | Backup, restore and disaster-recovery procedures                     | 0 / #65         | Operational gate                                  | Procedures not yet designed/tested                                                    |
+| [#76](https://github.com/innovatebits/qiraathub-website/issues/76) | Content publishing, editorial review and correction workflow         | 0 / #65         | Editorial gate                                    | Contact-report storage exists; no complete workflow or admin UI                       |
+| [#77](https://github.com/innovatebits/qiraathub-website/issues/77) | Child safeguarding, learner privacy and age-appropriate requirements | 0 / #65         | Learning hard gate                                | Requirements not yet recorded                                                         |
+| [#92](https://github.com/innovatebits/qiraathub-website/issues/92) | Production edge security controls and rate limiting                  | 0 / #65         | Security gate                                     | Source-level headers/tests exist; Cloudflare rules are external configuration         |
+| [#94](https://github.com/innovatebits/qiraathub-website/issues/94) | Feature-readiness and milestone-controlled enablement gate           | Governance      | Enablement authority                              | Gate definition exists; release records pending                                       |
 
 ### B. Essential guest-first Quran reader
 
@@ -93,42 +93,42 @@ Milestone `MVP` contains the tickets below plus the governance tickets in sectio
 
 **Protected guest capabilities (never flag-gated):**
 
-| Capability | Routes | Why it is always available |
-| --- | --- | --- |
-| `quranReader`, `arabicText` | `/`, `/quran`, `/surah/[surahId]` | ADR-001 protected baseline; must work without an account, Supabase, email or CAPTCHA |
-| `surahNavigation` | `/quran`, `/surah/[surahId]` | Core reader navigation |
-| `juzNavigation` | `/juz` | Core reader navigation |
-| `legalPages` | `/privacy`, `/terms`, `/cookies`, `/disclaimer` | Protected public/legal baseline |
-| Branded error and recovery surfaces | `/_not-found`, route errors, `global-error` | Protected recovery baseline |
+| Capability                          | Routes                                          | Why it is always available                                                           |
+| ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `quranReader`, `arabicText`         | `/`, `/quran`, `/surah/[surahId]`               | ADR-001 protected baseline; must work without an account, Supabase, email or CAPTCHA |
+| `surahNavigation`                   | `/quran`, `/surah/[surahId]`                    | Core reader navigation                                                               |
+| `juzNavigation`                     | `/juz`                                          | Core reader navigation                                                               |
+| `legalPages`                        | `/privacy`, `/terms`, `/cookies`, `/disclaimer` | Protected public/legal baseline                                                      |
+| Branded error and recovery surfaces | `/_not-found`, route errors, `global-error`     | Protected recovery baseline                                                          |
 
 Their own release evidence remains mandatory (#9, #13, #35, #40, #74, #78); "protected" means they cannot be hidden behind an optional flag, not that their evidence is waived.
 
 **Optional capabilities disabled in MVP pending release evidence:**
 
-| Capability group | Flags (all default `false`) | Enable only when |
-| --- | --- | --- |
-| Companion reading text | `translations`, `transliteration` | Exact edition rights/attribution and coverage pass (#9, #81, #17); otherwise Arabic only |
-| Search | `search` | Quality review and companion-rights gating pass (#14, #9) |
-| Recitation audio | `audio` | Provider and recording rights plus quality review pass (#9, #14) |
-| Offline/PWA caching | `offline` | Lifecycle QA and every non-audio caching right pass (#11, #79, #9) |
-| Reader layout and artwork | `mushafLayout`, `surahHeaders` | Reader audit passes (#78); artwork rights pass (#9). Header artwork remains post-MVP unless explicitly cleared |
-| Personal data | `bookmarks`, `notes`, `readingProgress`, `readerPreferences`, `accountProfile` | Auth/RLS and data-lifecycle evidence pass (#10, #88); at least one auth method is approved |
-| Account-enabled launch auth | `authEmailPassword`, `authPasswordReset`, `authEmailOtp`, `authMagicLink` | Each journey independently passes #94 plus email delivery (#102), abuse controls (#92) and hosted verification (#10). ADR-014 selects these methods; it does not enable them |
-| Selected public pages | `pageAbout`, `pageFaq`, `pageContact` | Content/config approval passes (#40); contact also needs Turnstile and rate limits (#92) |
-| Announcement banner | `announcementBanner` | A reviewed, current announcement exists and #94 accepts it |
-| Homepage sections | `homeLearningPaths`, `homeResourceDiscovery`, `homePersonalization`, `homeTrustContent` | Learning has an approved destination (#61, #82, #85); resource discovery has cleared companion rights (#9, #81); personalization has an enabled auth method and account feature; trust copy is reviewed (#110, #94) |
+| Capability group            | Flags (all default `false`)                                                             | Enable only when                                                                                                                                                                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Companion reading text      | `translations`, `transliteration`                                                       | Exact edition rights/attribution and coverage pass (#9, #81, #17); otherwise Arabic only                                                                                                                            |
+| Search                      | `search`                                                                                | Quality review and companion-rights gating pass (#14, #9)                                                                                                                                                           |
+| Recitation audio            | `audio`                                                                                 | Provider and recording rights plus quality review pass (#9, #14)                                                                                                                                                    |
+| Offline/PWA caching         | `offline`                                                                               | Lifecycle QA and every non-audio caching right pass (#11, #79, #9)                                                                                                                                                  |
+| Reader layout and artwork   | `mushafLayout`, `surahHeaders`                                                          | Reader audit passes (#78); artwork rights pass (#9). Header artwork remains post-MVP unless explicitly cleared                                                                                                      |
+| Personal data               | `bookmarks`, `notes`, `readingProgress`, `readerPreferences`, `accountProfile`          | Auth/RLS and data-lifecycle evidence pass (#10, #88); at least one auth method is approved                                                                                                                          |
+| Account-enabled launch auth | `authEmailPassword`, `authPasswordReset`, `authEmailOtp`, `authMagicLink`               | Each journey independently passes #94 plus email delivery (#102), abuse controls (#92) and hosted verification (#10). ADR-014 selects these methods; it does not enable them                                        |
+| Selected public pages       | `pageAbout`, `pageFaq`, `pageContact`                                                   | Content/config approval passes (#40); contact also needs Turnstile and rate limits (#92)                                                                                                                            |
+| Announcement banner         | `announcementBanner`                                                                    | A reviewed, current announcement exists and #94 accepts it                                                                                                                                                          |
+| Homepage sections           | `homeLearningPaths`, `homeResourceDiscovery`, `homePersonalization`, `homeTrustContent` | Learning has an approved destination (#61, #82, #85); resource discovery has cleared companion rights (#9, #81); personalization has an enabled auth method and account feature; trust copy is reviewed (#110, #94) |
 
 **Explicitly deferred beyond MVP:**
 
-| Capability group | Flags / issues | Reason |
-| --- | --- | --- |
-| Study material | `tafsir`, `wordByWord`; #80/#90 | Explicit #93 non-goal; rights pending (#9) |
-| Social OAuth | `authGoogle`, `authMicrosoft`, `authFacebook` | Not in the ADR-014 launch selection; separate approval required |
-| Post-MVP public pages | `pageSponsor`, `pageCareers`, `pageInternships`, `pageChangelog`; #58/#59 | Outside MVP scope |
-| Analytics | `analytics`; #106 | Not an MVP dependency; owner/privacy review required |
-| Session/device management | #101 | Phase 4; no invented session inventory or global-revocation claim |
-| Learning implementation | #85 | Blocked by #60–#62 and #82–#83 |
-| Page-accurate 604-page Mushaf | #12 | Explicitly deferred |
+| Capability group              | Flags / issues                                                            | Reason                                                            |
+| ----------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Study material                | `tafsir`, `wordByWord`; #80/#90                                           | Explicit #93 non-goal; rights pending (#9)                        |
+| Social OAuth                  | `authGoogle`, `authMicrosoft`, `authFacebook`                             | Not in the ADR-014 launch selection; separate approval required   |
+| Post-MVP public pages         | `pageSponsor`, `pageCareers`, `pageInternships`, `pageChangelog`; #58/#59 | Outside MVP scope                                                 |
+| Analytics                     | `analytics`; #106                                                         | Not an MVP dependency; owner/privacy review required              |
+| Session/device management     | #101                                                                      | Phase 4; no invented session inventory or global-revocation claim |
+| Learning implementation       | #85                                                                       | Blocked by #60–#62 and #82–#83                                    |
+| Page-accurate 604-page Mushaf | #12                                                                       | Explicitly deferred                                               |
 
 `apps/web/src/lib/feature-readiness.test.ts` fails if this section or [FEATURE_READINESS.md](FEATURE_READINESS.md) loses a registered flag or the protected-capability boundary.
 
@@ -136,17 +136,19 @@ Their own release evidence remains mandatory (#9, #13, #35, #40, #74, #78); "pro
 
 ## 4. Governance, Prerequisites and Historical Assignments
 
-| Issue                                                                | Role in MVP                                                    | Assignment state                                                                                              |
-| -------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [#93](https://github.com/innovatebits/qiraathub-website/issues/93)   | Scope parent and exit-criteria authority                       | In `MVP` milestone                                                                                            |
-| [#94](https://github.com/innovatebits/qiraathub-website/issues/94)   | Feature-readiness and enablement gate                          | In `MVP` milestone                                                                                            |
-| [#111](https://github.com/innovatebits/qiraathub-website/issues/111) | Repository-wide issue/docs/ADR reconciliation                  | In `MVP` milestone (governance prerequisite)                                                                  |
-| [#112](https://github.com/innovatebits/qiraathub-website/issues/112) | Safe defaults for optional flags and rights-gated capabilities | In `MVP` milestone (documented prerequisite for AC-11; source audit merged, deployed values still unverified) |
-| [#73](https://github.com/innovatebits/qiraathub-website/issues/73)   | Current-main capability audit                                  | Closed; historical milestone assignment retained                                                              |
-| [#95](https://github.com/innovatebits/qiraathub-website/issues/95)   | Central product identity and renameability                     | Closed; historical milestone assignment retained                                                              |
-| [#109](https://github.com/innovatebits/qiraathub-website/issues/109) | Branded error and recovery pages                               | Closed; historical milestone assignment retained                                                              |
+| Issue                                                                | Role in MVP                                                      | Assignment state                                                                                                                     |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [#93](https://github.com/innovatebits/qiraathub-website/issues/93)   | Scope parent and exit-criteria authority                         | In `MVP` milestone                                                                                                                   |
+| [#94](https://github.com/innovatebits/qiraathub-website/issues/94)   | Feature-readiness and enablement gate                            | In `MVP` milestone                                                                                                                   |
+| [#111](https://github.com/innovatebits/qiraathub-website/issues/111) | Repository-wide issue/docs/ADR reconciliation                    | In `MVP` milestone (governance prerequisite)                                                                                         |
+| [#112](https://github.com/innovatebits/qiraathub-website/issues/112) | Safe defaults for optional flags and rights-gated capabilities   | Closed 2026-12-05; in `MVP` milestone as a documented prerequisite for AC-11 (source audit merged, deployed values still unverified) |
+| [#73](https://github.com/innovatebits/qiraathub-website/issues/73)   | Current-main capability audit                                    | Closed; historical milestone assignment retained                                                                                     |
+| [#95](https://github.com/innovatebits/qiraathub-website/issues/95)   | Central product identity and renameability                       | Closed; historical milestone assignment retained                                                                                     |
+| [#109](https://github.com/innovatebits/qiraathub-website/issues/109) | Branded error and recovery pages                                 | Closed; historical milestone assignment retained                                                                                     |
+| [#110](https://github.com/innovatebits/qiraathub-website/issues/110) | Homepage redesign around guest-first reading and guided learning | Closed; historical milestone assignment retained (not a scope expansion)                                                             |
+| [#126](https://github.com/innovatebits/qiraathub-website/issues/126) | Bug: Cloudflare Worker crashes on cookie-bearing requests        | Closed; assigned to the milestone as a defect fix, not a scope item                                                                  |
 
-At reconciliation on 2026-12-06 the milestone contained **31 open** and **3 closed** issues. Closed issues are retained for history; they do not consume release capacity.
+At reconciliation on 2026-12-06 the milestone contained **31 open** and **3 closed** issues; on 2026-12-13 it contained **29 open** and **7 closed** (#9, #73, #95, #109, #110, #112 and #126 are closed). Closed issues are retained for history; they do not consume release capacity.
 
 ---
 
@@ -164,7 +166,7 @@ Unless the product owner explicitly approves a scope change, MVP excludes:
 - Volunteer and sponsorship operations as a first-release prerequisite (#58/#59 remain Phase 6).
 - GA4 and AdSense (#106/#107); both remain disabled and outside the MVP dependency set.
 
-These issues are intentionally **not** in the `MVP` milestone: #12, #58, #59, #63, #72, #80, #86, #87, #89, #90, #96, #97, #98, #101, #103, #104, #105, #106, #107, #108, #110, #116, and phase epics #64–#72.
+These issues are intentionally **not** in the `MVP` milestone: #12, #58, #59, #63, #72, #80, #86, #87, #89, #90, #96, #97, #98, #101, #103, #104, #105, #106, #107, #108, #116, and phase epics #64–#72.
 
 ---
 
@@ -177,14 +179,14 @@ Status values: `Met`, `Partially met`, `Not met`, `Blocked`. No criterion is mar
 | AC-01 | A first-time visitor can read the Quran without an account or Supabase dependency.                         | **Met** at source/CI level | Protected reader in `apps/web/src/app/page.tsx`, `quran/`, `surah/[surahId]/`; `e2e/home.spec.ts`; CI run `47561677871`. Production deployment verification remains #74. |
 | AC-02 | An experienced reader can bypass learning onboarding.                                                      | **Met** at source level    | Direct reader routes exist; no mandatory onboarding flow.                                                                                                                |
 | AC-03 | The core reader works on supported mobile and desktop browsers.                                            | **Partially met**          | Responsive/E2E coverage exists; browser/device matrix and reader acceptance audit #78/#39 remain open.                                                                   |
-| AC-04 | Canonical Arabic content passes integrity checks and has documented provenance.                            | **Partially met**          | Corpus validation runs in CI; provenance register exists; strict canonical comparison #13 and rights review #9 remain open.                                              |
-| AC-05 | Every published translation, audio asset and lesson resource records source provenance and visible credit. | **In progress**            | Source inventory exists (#9); dedicated public attribution coverage and remaining resource-credit placement remain open. |
+| AC-04 | Canonical Arabic content passes integrity checks and has documented provenance.                            | **Partially met**          | Corpus validation runs in CI; provenance register exists; strict canonical comparison #13 remains open; #9 (provenance and attribution) is closed.                       |
+| AC-05 | Every published translation, audio asset and lesson resource records source provenance and visible credit. | **In progress**            | Source inventory exists (#9); dedicated public attribution coverage and remaining resource-credit placement remain open.                                                 |
 | AC-06 | MVP-supported translations and interface languages are explicitly listed.                                  | **Not started**            | #81 and #84 must select exact editions/locales. Current release candidate is Arabic-only.                                                                                |
 | AC-07 | A beginner can complete the approved first learning slice without mandatory sign-in.                       | **Blocked**                | No learning implementation (#85); blocked by #60–#62 and #82–#83.                                                                                                        |
 | AC-08 | Learning content has documented qualified educator approval.                                               | **Blocked**                | #61 and #82 not yet complete.                                                                                                                                            |
 | AC-09 | Arabic/RTL, keyboard, screen-reader, contrast and responsive checks pass for MVP journeys.                 | **Partially met**          | Baseline a11y/component tests exist; full WCAG 2.2 AA audit #35 and reader audit #78 open.                                                                               |
 | AC-10 | Security, privacy, RLS and child-safeguarding requirements relevant to release are satisfied.              | **Partially met**          | RLS/pgTAP tests in CI; hosted verification #10, edge controls #92 and safeguarding #77 remain open.                                                                      |
-| AC-11 | Feature flags can independently disable optional learning/study modules without breaking the Quran reader. | **Met** at source/CI level | Optional flags default `false`; effective availability and route/API boundaries are tested; deployed values remain unverified (D-05). |
+| AC-11 | Feature flags can independently disable optional learning/study modules without breaking the Quran reader. | **Met** at source/CI level | Optional flags default `false`; effective availability and route/API boundaries are tested; deployed values remain unverified (D-05).                                    |
 | AC-12 | E2E, performance, monitoring, backup/restore and deployment/rollback checks are complete.                  | **Not met**                | #36, #39, #75 and #74 remain open; CI does not deploy.                                                                                                                   |
 | AC-13 | Known limitations, unsupported features and content coverage are disclosed.                                | **Partially met**          | [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) and rights register document current limits; the release record required by #74 is not yet produced.                        |
 | AC-14 | No developer-facing product/tooling scope is included.                                                     | **Met**                    | Scope and roadmap explicitly exclude developer tools ([product scope](product-scope.md) § Explicit exclusion).                                                           |
@@ -244,7 +246,7 @@ Learning implementation must not begin before curriculum, prototype, authoring w
 | Enablement authority | #94                                                                                                                                                                                         |
 | Go-live authority    | #74                                                                                                                                                                                         |
 | Assignment rule      | Only the tickets enumerated in sections 3–4, plus a separately documented prerequisite demonstrably required by an acceptance criterion. Do not assign every P0 issue or whole phase epics. |
-| Current membership   | 29 open, 7 closed (2026-12-13, verified via the GitHub milestones API)                                                                                                                                                              |
+| Current membership   | 29 open, 7 closed (2026-12-13, verified via the GitHub milestones API)                                                                                                                      |
 | Phase epics          | #65–#72 remain workstreams, not release milestones                                                                                                                                          |
 
 When scope changes, update #93, this document and the milestone together. Do not create a duplicate MVP milestone. Do not infer milestone membership from phase labels or priority.
