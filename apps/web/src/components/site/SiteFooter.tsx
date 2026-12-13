@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { legalNav } from "../../lib/legal-config";
 import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
 
 export function SiteFooter({
@@ -15,6 +16,9 @@ export function SiteFooter({
   /** "quran" is the redesigned footer (feature flag `readerV2`). */
   variant?: "default" | "quran";
 }>) {
+  const legalLinks = links.filter((link) => legalNav.some((legal) => legal.href === link.href));
+  const aboutLinks = links.filter((link) => !legalNav.some((legal) => legal.href === link.href));
+
   if (variant === "quran") {
     return (
       <footer className="site-footer site-footer--quran">
@@ -23,28 +27,44 @@ export function SiteFooter({
             <p className="qf-brand">{siteConfig.name}</p>
             <p className="qf-tagline">Built with care. Rooted in reliable sources.</p>
           </div>
-          {exploreLinks.length > 0 ? (
-            <nav aria-labelledby="qf-explore" className="qf-column">
-              <h2 id="qf-explore">Explore</h2>
-              <ul>
-                {exploreLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
-          {links.length > 0 ? (
-            <nav aria-labelledby="qf-about" className="qf-column">
-              <h2 id="qf-about">About</h2>
-              <ul>
-                {links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
+          {exploreLinks.length > 0 || aboutLinks.length > 0 ? (
+            <nav aria-label="Footer" className="qf-columns">
+              {exploreLinks.length > 0 ? (
+                <nav aria-labelledby="qf-explore" className="qf-column">
+                  <h2 id="qf-explore">Explore</h2>
+                  <ul>
+                    {exploreLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href}>{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
+              {aboutLinks.length > 0 ? (
+                <nav aria-labelledby="qf-about" className="qf-column">
+                  <h2 id="qf-about">About</h2>
+                  <ul>
+                    {aboutLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href}>{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
+              {legalLinks.length > 0 ? (
+                <nav aria-labelledby="qf-legal" className="qf-column">
+                  <h2 id="qf-legal">Legal</h2>
+                  <ul>
+                    {legalLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href}>{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
             </nav>
           ) : null}
         </div>

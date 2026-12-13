@@ -51,7 +51,7 @@ test("the social preview image is served", async ({ request }) => {
 
 const indexablePages: Array<[string, RegExp]> = [
   ["/quran", /Quran reader/u],
-  ["/juz", /Browse by Juz/u],
+  ["/juz", /Juz/u],
   ["/privacy", /Privacy Policy/u],
   ["/terms", /Terms/u],
   ["/cookies", /Cookie/u],

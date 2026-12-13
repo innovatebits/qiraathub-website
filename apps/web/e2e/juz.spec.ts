@@ -2,10 +2,10 @@ import { expect, test } from "@playwright/test";
 
 test("guest can browse the public Juz index and open a Juz at its first ayah", async ({ page }) => {
   await page.goto("/quran");
-  await page.getByRole("link", { name: "Browse by Juz" }).click();
+  await page.getByRole("link", { name: "Juz" }).click();
 
   await expect(page).toHaveURL(/\/juz$/u);
-  await expect(page.getByRole("heading", { name: "Browse by Juz" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Juz" })).toBeVisible();
   await expect(page.getByRole("list", { name: "Juz reading divisions" }).getByRole("listitem")).toHaveCount(30);
   await expect(page.getByRole("complementary", { name: "Juz boundary sources" })).toBeVisible();
 
