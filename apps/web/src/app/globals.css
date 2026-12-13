@@ -3254,3 +3254,149 @@ html[data-ui="quran"] .qv-nav {
   justify-content: space-between;
   margin-top: 20px;
 }
+
+/* Audio bar (readerV2): compact sticky player; the native <audio> controls stay for accessibility. */
+html[data-ui="quran"] .audio-bar {
+  /* Fixed, not sticky: a bottom-sticky element scrolls away once its natural position is passed. */
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 24;
+  width: min(100% - 24px, 812px);
+  max-height: 70vh;
+  margin-inline: auto;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  padding: 8px 12px;
+  background: var(--surface);
+  box-shadow: 0 -4px 16px var(--shade-soft);
+}
+
+html[data-ui="quran"] .audio-bar__main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-ui="quran"] .audio-bar__label {
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+html[data-ui="quran"] .audio-bar__of {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+html[data-ui="quran"] .audio-bar__audio {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+}
+
+html[data-ui="quran"] .audio-bar__offline {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .audio-bar__options {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .audio-bar__options summary {
+  display: inline-block;
+  min-height: 32px;
+  padding: 4px 2px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .audio-bar__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+html[data-ui="quran"] .audio-bar__fields label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+}
+
+html[data-ui="quran"] .audio-bar__fields select {
+  min-height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 0 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+html[data-ui="quran"] .audio-bar__check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+}
+
+html[data-ui="quran"] .audio-bar__status {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+html[data-ui="quran"] .audio-bar__status a {
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  html[data-ui="quran"] .audio-bar__label {
+    display: none;
+  }
+}
+
+/* Leave room so the fixed audio bar never covers the last verse or the surah navigation. */
+html[data-ui="quran"] .qr-reader:has(.audio-bar) {
+  padding-bottom: 96px;
+}
+
+/* Word-by-word and tafsir panel (readerV2): quiet toggle, gloss chips on theme tokens. */
+html[data-ui="quran"] .qr-verse .study-aid {
+  margin-top: 12px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  background: none;
+}
+
+html[data-ui="quran"] .qr-verse .study-aid__toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+html[data-ui="quran"] .qr-verse .study-aid__content {
+  padding: 4px 0 12px;
+}
+
+html[data-ui="quran"] .qr-verse .study-aid h3 {
+  color: var(--ink);
+}
+
+html[data-ui="quran"] .qr-verse .study-aid ol > li {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}

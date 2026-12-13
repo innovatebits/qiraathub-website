@@ -42,6 +42,8 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
   const { preferences, updatePreference } = useReaderPreferences();
   const [selectedAyah, setSelectedAyah] = useState(1);
   const [status, setStatus] = useState<ActionStatus>(null);
+  // Above zero = the audio bar plays on its own; each play request bumps it so the same ayah restarts.
+  const [playNonce, setPlayNonce] = useState(0);
 
   // Device-local only: lets the home page offer "Continue reading".
   useEffect(() => {
@@ -178,7 +180,14 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
         </div>
         <div className="qr-surah-card__actions">
           {features.audio ? (
-            <button className="qr-pill" onClick={() => selectAyah(1)} type="button">
+            <button
+              className="qr-pill"
+              onClick={() => {
+                selectAyah(1);
+                setPlayNonce((value) => value + 1);
+              }}
+              type="button"
+            >
               Listen
             </button>
           ) : null}
@@ -217,8 +226,10 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
           ayahCount={surah.ayahCount}
           ayahNumber={selectedAyah}
           audioEnabled={features.audio}
+          autoPlayNonce={playNonce}
           onAyahChange={selectAyah}
           surahNumber={surah.number}
+          variant="bar"
         />
       ) : null}
 
@@ -253,7 +264,10 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
                   <button
                     aria-label={`Play ayah ${ayah.number}`}
                     className="qr-icon-button"
-                    onClick={() => selectAyah(ayah.number, false)}
+                    onClick={() => {
+                      selectAyah(ayah.number, false);
+                      setPlayNonce((value) => value + 1);
+                    }}
                     type="button"
                   >
                     <Icon>

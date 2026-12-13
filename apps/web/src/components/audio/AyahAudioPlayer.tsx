@@ -15,7 +15,19 @@ type AyahAudioPlayerProps = {
   onAyahChange: (ayahNumber: number) => void;
   audioEnabled: boolean;
   title?: string;
+  /** "bar" is the compact sticky player for the redesigned reader (feature flag `readerV2`). */
+  variant?: "card" | "bar";
+  /**
+   * Playback starts on its own while this is above zero, and a new value restarts the current ayah.
+   * Playback then continues to the next ayah when one finishes (unless "Repeat ayah" is on).
+   */
+  autoPlayNonce?: number;
 };
+
+/** The ayah to move to when one finishes, or null to stop. Exported for tests. */
+export function ayahAfterEnded(ayahNumber: number, ayahCount: number, autoPlaying: boolean, repeat: boolean) {
+  return autoPlaying && !repeat && ayahNumber < ayahCount ? ayahNumber + 1 : null;
+}
 
 const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 2];
 
@@ -26,6 +38,8 @@ export function AyahAudioPlayer({
   onAyahChange,
   audioEnabled,
   title = "Ayah recitation",
+  variant = "card",
+  autoPlayNonce = 0,
 }: AyahAudioPlayerProps) {
   const [reciterId, setReciterId] = useState(QURAN_AUDIO_RECITERS[0]?.identifier ?? "");
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -58,6 +72,121 @@ export function AyahAudioPlayer({
       <p className="audio-unavailable mt-5" role="status">
         Recitation is not available right now.
       </p>
+    );
+  }
+
+  const autoPlaying = autoPlayNonce > 0;
+  const statusText = !isOnline
+    ? "Audio streaming needs an internet connection and is not available offline."
+    : unavailable
+      ? "This stream is unavailable right now. Try another reciter or continue reading."
+      : `${reciter.englishName} recitation is streamed from AlQuran Cloud.`;
+
+  if (variant === "bar") {
+    return (
+      <section aria-label="Ayah recitation" className="audio-bar">
+        <div className="audio-bar__main">
+          <button
+            aria-label="Previous ayah"
+            className="qr-icon-button"
+            disabled={ayahNumber <= 1}
+            onClick={() => onAyahChange(ayahNumber - 1)}
+            type="button"
+          >
+            <svg aria-hidden="true" className="qr-icon" fill="none" viewBox="0 0 24 24">
+              <path d="m15 6-6 6 6 6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+            </svg>
+          </button>
+          <span className="audio-bar__label">
+            {title} · {surahNumber}:{ayahNumber}
+            <span className="audio-bar__of"> of {ayahCount}</span>
+          </span>
+          {isOnline && audioUrl ? (
+            <audio
+              key={`${audioUrl}:${autoPlaying ? autoPlayNonce : 0}`}
+              ref={audioRef}
+              aria-label={`Recitation for ayah ${ayahNumber}`}
+              autoPlay={autoPlaying}
+              className="audio-bar__audio"
+              controls
+              loop={repeat}
+              onEnded={() => {
+                const next = ayahAfterEnded(ayahNumber, ayahCount, autoPlaying, repeat);
+                if (next !== null) onAyahChange(next);
+              }}
+              onError={() => {
+                if (audioUrl) setFailedUrl(audioUrl);
+              }}
+              onLoadedMetadata={(event) => {
+                event.currentTarget.playbackRate = playbackRate;
+                setFailedUrl(null);
+              }}
+              preload="none"
+              src={audioUrl}
+            />
+          ) : (
+            <span className="audio-bar__audio audio-bar__offline">Recitation is unavailable offline.</span>
+          )}
+          <button
+            aria-label="Next ayah"
+            className="qr-icon-button"
+            disabled={ayahNumber >= ayahCount}
+            onClick={() => onAyahChange(ayahNumber + 1)}
+            type="button"
+          >
+            <svg aria-hidden="true" className="qr-icon" fill="none" viewBox="0 0 24 24">
+              <path d="m9 6 6 6-6 6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+            </svg>
+          </button>
+        </div>
+        <details className="audio-bar__options">
+          <summary>Playback options</summary>
+          <div className="audio-bar__fields">
+            <label htmlFor={`bar-reciter-${surahNumber}`}>
+              Reciter
+              <select
+                id={`bar-reciter-${surahNumber}`}
+                onChange={(event) => setReciterId(event.currentTarget.value)}
+                value={reciter.identifier}
+              >
+                {reciters.map((item) => (
+                  <option key={item.identifier} value={item.identifier}>
+                    {item.englishName} · {item.style}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label htmlFor={`bar-rate-${surahNumber}`}>
+              Speed
+              <select
+                id={`bar-rate-${surahNumber}`}
+                onChange={(event) => {
+                  const rate = Number(event.currentTarget.value);
+                  setPlaybackRate(rate);
+                  if (audioRef.current) audioRef.current.playbackRate = rate;
+                }}
+                value={playbackRate}
+              >
+                {PLAYBACK_RATES.map((rate) => (
+                  <option key={rate} value={rate}>
+                    {rate}×
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="audio-bar__check">
+              <input checked={repeat} onChange={(event) => setRepeat(event.currentTarget.checked)} type="checkbox" />
+              Repeat ayah
+            </label>
+          </div>
+          <p aria-live="polite" className="audio-bar__status" role="status">
+            {statusText}{" "}
+            <a href={QURAN_AUDIO_SOURCE.documentationUrl} rel="noreferrer" target="_blank">
+              AlQuran Cloud source details
+            </a>
+          </p>
+        </details>
+      </section>
     );
   }
 

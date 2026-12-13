@@ -43,6 +43,7 @@ Each phase is its own branch-sized change: code, tests, browser check, commit. N
   Original scope: Search hero, Continue Reading from a device-local last position, tabbed index, popular links, verse of the day chosen deterministically from the corpus by date. All copy is QiraatHub's own.
 - **Phase C: verse page and More menu (G4, G5). Built.** `/surah/[surahId]/[verse]` plus a menu with copy link and open verse.
 - **Phase D: audio bar and word-by-word restyle (G6, G7).** Needs the audio and word-by-word flags to verify.
+  Built: compact fixed audio bar (prev/next, native controls, reciter/speed/repeat under "Playback options"), play buttons autoplay and advance to the next ayah, and a themed word-by-word panel. Not done: per-word highlight while playing (no word timing data) and the hover word-by-word view in the Arabic text (needs word positions in the reader data).
 - **Phase E: account, 404 and error pages (G8, G9).**
 - **Phase F: blocked items** are revisited when their decisions are made.
 
