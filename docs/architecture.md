@@ -11,24 +11,24 @@ This document describes the implementation in the repository. It is the architec
 3. **Explicit provenance:** every imported resource retains its source, edition, checksum and rights status. Unknown rights are not permission to redistribute.
 4. **Private personal data:** account-owned data is protected at both the application boundary and PostgreSQL Row Level Security (RLS).
 5. **Offline separation:** public-content caching and private-data synchronization are separate systems with separate cache and ownership rules.
-6. **Configurable capabilities:** optional product capabilities and authentication methods are independently controlled by centralized feature flags, and rights-managed content also requires recorded permission for its intended use. Hiding a feature in the UI is not an authorization boundary; server actions, routes, data accessors and caching must enforce the relevant gate.
+6. **Configurable capabilities:** optional product capabilities and authentication methods are independently controlled by centralized feature flags, and Quran resources carry recorded source, edition and rights-review metadata with visible source credit. Since 2026-12-07 (`eecee34`) that metadata is provenance, not a runtime gate: availability comes from the flags alone, and unresolved rights are tracked under #9 and the release checklist (#74). Hiding a feature in the UI is not an authorization boundary; server actions, routes, data accessors and caching must enforce the relevant gate.
 
 ## Technology
 
-| Concern | Implementation |
-|---|---|
-| Runtime and package manager | Bun 1.4.5 |
-| Monorepo | Bun workspaces and Turborepo |
-| Web application | Next.js App Router, React, TypeScript |
-| Styling | Tailwind CSS |
-| Validation | Zod |
-| Authentication and database | Supabase Auth and PostgreSQL |
-| Local persistence | IndexedDB |
-| PWA | Web app manifest and service worker |
-| Hosting | Cloudflare Workers |
-| Next.js adapter | OpenNext |
-| Tests | Vitest, Playwright and Supabase pgTAP |
-| CI/CD | GitHub Actions |
+| Concern                     | Implementation                        |
+| --------------------------- | ------------------------------------- |
+| Runtime and package manager | Bun 1.4.5                             |
+| Monorepo                    | Bun workspaces and Turborepo          |
+| Web application             | Next.js App Router, React, TypeScript |
+| Styling                     | Tailwind CSS                          |
+| Validation                  | Zod                                   |
+| Authentication and database | Supabase Auth and PostgreSQL          |
+| Local persistence           | IndexedDB                             |
+| PWA                         | Web app manifest and service worker   |
+| Hosting                     | Cloudflare Workers                    |
+| Next.js adapter             | OpenNext                              |
+| Tests                       | Vitest, Playwright and Supabase pgTAP |
+| CI/CD                       | GitHub Actions                        |
 
 The Cloudflare adapter is an implementation choice, not a domain dependency. Keep Cloudflare-specific configuration inside the web application and deployment workflow.
 
@@ -52,6 +52,7 @@ The Cloudflare adapter is an implementation choice, not a domain dependency. Kee
 Quran resources are sourced from the Quranic Universal Library (QUL) and other explicitly recorded sources. QUL is treated as a downloadable resource catalogue, not as a runtime API dependency.
 
 The current corpus includes:
+
 - QUL Uthmani Simple Arabic script (Hafs; ayah-by-ayah).
 - Surah metadata and names.
 - Saheeh International English translation.
@@ -87,6 +88,7 @@ The reader supports Arabic text, selected translation, transliteration, recitati
 ### Authentication
 
 Supabase Auth is the identity provider. The application supports these methods when enabled:
+
 - OAuth: Google, Microsoft (Supabase provider ID `azure`) and Facebook.
 - Email/password: sign-up, password sign-in and password recovery.
 - Email OTP: request a one-time email code and verify it.
@@ -101,6 +103,7 @@ Account identities are not automatically merged based only on matching email add
 ### Personal data
 
 Personal data currently includes:
+
 - Profile language and reader preferences.
 
 ### Independent language preferences
@@ -110,6 +113,7 @@ Language preferences are independent, versioned values rather than one global pr
 Resolve each preference independently: explicit authenticated Profile value → explicit current-session choice → explicit guest-device value only when Profile is unset → best-effort browser/device locale suggestion → documented product default. Guest values merge only into unset Profile fields. Browser/country changes never overwrite an explicit Profile choice; country is not language preference. Exact translation/transliteration resource IDs are governed by the rights/coverage catalogue, and an unavailable or withdrawn edition is never silently substituted.
 
 Signed-in preferences are account-owned data protected by RLS and included in the #88 export/deletion lifecycle. Guest preferences remain device-local. Sign-out/account switching must not leak preferences. Guest Quran reading remains available if Profile, Supabase, locale detection or local storage is unavailable.
+
 - Bookmarks.
 - Notes.
 - Reading progress.
@@ -164,6 +168,7 @@ Changes to feature flags should include tests for defaults, explicit disablement
 ## Operational configuration
 
 Required web environment:
+
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `NEXT_PUBLIC_APP_URL`
@@ -178,7 +183,6 @@ Optional capability flags are documented in `.env.example`. OAuth client credent
 - Additional web/native clients reusing the content and shared-schema packages.
 - Account linking only after a secure identity-verification design.
 
-
 ## Supabase Free Tier architecture and operations
 
 The intended platform boundary is documented in [Supabase Free Tier architecture](architecture/supabase-free-tier.md), governed by [ADR-012](decisions/ADR-012-supabase-free-tier-platform-boundary.md) and GitHub issue [#103](https://github.com/innovatebits/qiraathub-website/issues/103).
@@ -186,7 +190,6 @@ The intended platform boundary is documented in [Supabase Free Tier architecture
 Supabase is limited to Auth and minimal private account-owned data unless a separately reviewed decision approves another product. Quran text, translations, public study content, public search indexes and audio binaries remain outside Supabase and are delivered through versioned content packages and approved static/CDN paths. IndexedDB remains the local-first/offline layer; authenticated synchronization sends bounded deltas only.
 
 The current migrations define `profiles`, `bookmarks`, `reading_progress`, `user_notes` and `contact_reports`. The live project plan, region, usage, quotas, provider configuration, backup state and restore readiness are not verified by repository source alone. Supabase Storage, Realtime and Edge Functions are not part of the default design. The Free-tier limitations (including possible inactivity pausing and no automatic daily backups) require explicit owner acceptance before public production launch. Do not assume an uptime SLA or authorize paid upgrades from this document.
-
 
 ## Local development environment
 
@@ -198,11 +201,10 @@ Root scripts expose the local lifecycle: `supabase:start`, `supabase:stop`, `sup
 
 Never link a local workflow to a hosted project by default. Do not use remote database commands from local scripts. Local environment values belong in `apps/web/.env.local`, populated from the local CLI status output; hosted credentials and service-role keys must never be copied there or committed. The public Quran reader and versioned Quran content must continue to work without local Supabase running.
 
-
 ## Current-main alignment notes (2026-12-05)
 
 - The current web package declares OpenNext for Cloudflare Workers and exposes build/preview/deploy scripts. ADR-003 remains Proposed pending a documented compatibility review and explicit acceptance; do not treat package presence as proof that the adapter decision is fully validated in production.
-- The central feature registry is implemented in `apps/web/src/lib/features.ts`; optional flags now default off, and rights-managed content checks its intended use. See `docs/feature-flags.md`, the [capability inventory](CAPABILITY_MATRIX.md) and #112. Feature flags are availability controls, not authorization.
+- The central feature registry is implemented in `apps/web/src/lib/features.ts`; optional flags default off, and rights status is recorded as provenance rather than enforced at runtime (`eecee34`). See `docs/feature-flags.md`, the [capability inventory](CAPABILITY_MATRIX.md) and #112. Feature flags are availability controls, not authorization.
 - The current root layout mounts `ReaderPreferencesProvider` globally. It synchronizes with Supabase only when the reader-preferences flag is enabled and Supabase is configured; guest reading is not gated on the result. Account-switch isolation remains tracked under #17/#88/#103.
 - The homepage currently has no learning-path discovery or homepage section flags. #110 owns the redesign; do not infer planned sections are implemented.
 - Current App Router error files include error.tsx and not-found.tsx. A separate global-error.tsx was not found in the inspected tree. #109 owns a current-state audit and any required recovery UX; existing files should be preserved and regression-tested rather than duplicated.
@@ -210,11 +212,9 @@ Never link a local workflow to a hosted project by default. Do not use remote da
 
 These are source observations only. Production deployment settings, live Cloudflare/Supabase dashboards, rights clearance, and end-to-end browser behavior require separate evidence under #73/#74/#94.
 
-
 ## Authentication method decision
 
 The selected account-enabled launch methods are recorded in [ADR-014](decisions/ADR-014-account-enabled-launch-authentication-methods.md): email/password, email OTP and magic link. Social OAuth providers are not selected by default. All methods remain optional and independently gated; public Quran reading must not depend on auth or email delivery. See #10/#93/#94/#102/#112.
-
 
 ## Local Supabase CLI version consistency
 

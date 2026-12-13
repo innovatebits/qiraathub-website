@@ -6,30 +6,30 @@
 
 The following decisions now have individual, version-controlled ADR files. This index preserves the original register and summarizes current status.
 
-| ADR | Status | Record |
-|---|---|---|
-| ADR-001 | Accepted | [Public Quran access and account boundaries](ADR-001-public-quran-access-and-account-boundaries.md) |
-| ADR-002 | Accepted as initial direction | [Versioned canonical content and Supabase personal data](ADR-002-versioned-canonical-content-and-supabase-personal-data.md) |
-| ADR-003 | Accepted — OpenNext for MVP; verification pending | [Cloudflare adapter compatibility](ADR-003-cloudflare-adapter-compatibility.md) |
-| ADR-004 | Accepted | [Record material decisions as ADRs](ADR-004-record-material-decisions-as-adrs.md) |
-| ADR-005 | Proposed; implementation pattern exists and needs formal review | [Build-time central configuration and feature flags](ADR-005-build-time-central-configuration-and-feature-flags.md) |
-| ADR-006 | Proposed; owner acceptance required | [Voluntary support links without in-app payments](ADR-006-voluntary-support-links-without-in-app-payments.md) |
-| ADR-007 | Accepted | [Learning-first product direction](ADR-007-learning-first-product-direction.md) |
-| ADR-008 | Accepted | [Phase-based roadmap governance](ADR-008-phase-based-roadmap-governance.md) |
-| ADR-009 | Accepted | [MVP-first and no developer-tools scope](ADR-009-mvp-first-and-no-developer-tools.md) |
-| ADR-010 | Accepted | [Feature readiness and milestone release gates](ADR-010-feature-readiness-and-milestone-release-gates.md) |
-| ADR-011 | Accepted | [Central product identity and renameability](ADR-011-central-product-identity-and-renameability.md) |
-| ADR-012 | Accepted | [Supabase Free Tier platform boundary](ADR-012-supabase-free-tier-platform-boundary.md) |
-| ADR-013 | Accepted | [Supabase CLI local development](ADR-013-supabase-cli-local-development.md) |
-| ADR-014 | Accepted | [Account-enabled launch authentication methods](ADR-014-account-enabled-launch-authentication-methods.md) |
-| ADR-015 | Accepted — validation strategy | [Strict canonical Quran corpus validation](ADR-015-strict-canonical-quran-corpus-validation.md) |
-| ADR-016 | Accepted — preference contract; implementation pending | [Independent language preferences and Profile persistence](ADR-016-independent-language-preferences.md) |
-| ADR-017 | Accepted — owner source acceptance; legal/content verification remains separate | [Product-owner acceptance of audited MVP content sources](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md) |
-| ADR-018 | Accepted — presentation policy; UI implementation pending | [User-facing provenance, attribution and rights-status presentation](ADR-018-user-facing-provenance-and-attribution-presentation.md) |
-| ADR-019 | Decided in direction 2026-12-08 — design notes outstanding for retention (hard delete) and conflicts | [Offline sync data lifecycle and conflict policy](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md) |
-| ADR-020 | Accepted 2026-12-08 — base-version design for hard delete and note conflicts; step 1 of 4 in progress | [Offline sync base-version design](ADR-020-offline-sync-base-version-design.md) |
+| ADR     | Status                                                                                                | Record                                                                                                                               |
+| ------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| ADR-001 | Accepted                                                                                              | [Public Quran access and account boundaries](ADR-001-public-quran-access-and-account-boundaries.md)                                  |
+| ADR-002 | Accepted as initial direction                                                                         | [Versioned canonical content and Supabase personal data](ADR-002-versioned-canonical-content-and-supabase-personal-data.md)          |
+| ADR-003 | Accepted — OpenNext for MVP; verification pending                                                     | [Cloudflare adapter compatibility](ADR-003-cloudflare-adapter-compatibility.md)                                                      |
+| ADR-004 | Accepted                                                                                              | [Record material decisions as ADRs](ADR-004-record-material-decisions-as-adrs.md)                                                    |
+| ADR-005 | Proposed; implementation pattern exists and needs formal review                                       | [Build-time central configuration and feature flags](ADR-005-build-time-central-configuration-and-feature-flags.md)                  |
+| ADR-006 | Proposed; owner acceptance required                                                                   | [Voluntary support links without in-app payments](ADR-006-voluntary-support-links-without-in-app-payments.md)                        |
+| ADR-007 | Accepted                                                                                              | [Learning-first product direction](ADR-007-learning-first-product-direction.md)                                                      |
+| ADR-008 | Accepted                                                                                              | [Phase-based roadmap governance](ADR-008-phase-based-roadmap-governance.md)                                                          |
+| ADR-009 | Accepted                                                                                              | [MVP-first and no developer-tools scope](ADR-009-mvp-first-and-no-developer-tools.md)                                                |
+| ADR-010 | Accepted                                                                                              | [Feature readiness and milestone release gates](ADR-010-feature-readiness-and-milestone-release-gates.md)                            |
+| ADR-011 | Accepted                                                                                              | [Central product identity and renameability](ADR-011-central-product-identity-and-renameability.md)                                  |
+| ADR-012 | Accepted                                                                                              | [Supabase Free Tier platform boundary](ADR-012-supabase-free-tier-platform-boundary.md)                                              |
+| ADR-013 | Accepted                                                                                              | [Supabase CLI local development](ADR-013-supabase-cli-local-development.md)                                                          |
+| ADR-014 | Accepted                                                                                              | [Account-enabled launch authentication methods](ADR-014-account-enabled-launch-authentication-methods.md)                            |
+| ADR-015 | Accepted — validation strategy                                                                        | [Strict canonical Quran corpus validation](ADR-015-strict-canonical-quran-corpus-validation.md)                                      |
+| ADR-016 | Accepted — preference contract; implementation pending                                                | [Independent language preferences and Profile persistence](ADR-016-independent-language-preferences.md)                              |
+| ADR-017 | Accepted — owner source acceptance; legal/content verification remains separate                       | [Product-owner acceptance of audited MVP content sources](ADR-017-product-owner-acceptance-of-audited-mvp-content-sources.md)        |
+| ADR-018 | Accepted — presentation policy; UI implementation pending                                             | [User-facing provenance, attribution and rights-status presentation](ADR-018-user-facing-provenance-and-attribution-presentation.md) |
+| ADR-019 | Decided in direction 2026-12-08 — design notes outstanding for retention (hard delete) and conflicts  | [Offline sync data lifecycle and conflict policy](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md)                        |
+| ADR-020 | Accepted 2026-12-08 — base-version design for hard delete and note conflicts; step 1 of 4 in progress | [Offline sync base-version design](ADR-020-offline-sync-base-version-design.md)                                                      |
 
-Current implementation note: optional capabilities default off, rights-managed display/study/audio/offline uses require matching permissions, and signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
+Current implementation note: optional capabilities default off; since 2026-12-07 (`eecee34`) Quran source rights are recorded as provenance with visible credit and are not a runtime gate (availability comes from the flags); signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
 
 ## Original decision register (historical summaries)
 
@@ -84,7 +84,6 @@ Current implementation note: optional capabilities default off, rights-managed d
 - Consequences: Choice of donation provider, any tax or legal-entity implications and acceptance wording are the owner's decision and need review. Update the Privacy Policy if a provider is linked. Supersede this ADR if in-app payments are ever introduced.
 - Related: #31, #20.
 
-
 ## ADR-007: Learning-first product identity; Qira'at as future exploration
 
 - Status: Accepted
@@ -97,14 +96,12 @@ Current implementation note: optional capabilities default off, rights-managed d
 - Safeguards: The Quran reader remains guest-accessible; onboarding never blocks reading; Arabic Quran text remains canonical and unmodified; lesson content requires qualified review; content/audio rights remain release gates.
 - Related: #17, #18, #19, #20, #9, #13, #14, #12.
 
-
 ## ADR-008: Phase-based product roadmap and issue governance
 
 - Status: Accepted
 - Date: 2026-12-05
 - Decision: Use master roadmap issue #64, phase epics #65–#72, child issues and docs/PRODUCT_ROADMAP.md. Every capability has an explicit status and every implementation ticket has dependencies, acceptance criteria and evidence. Actual GitHub Milestones/Projects must mirror the phase structure; the issue hierarchy does not create those resources.
 - Record: [ADR-008](ADR-008-phase-based-roadmap-governance.md)
-
 
 ## ADR-009: MVP-first release milestone and no developer-tools product scope
 
@@ -113,7 +110,6 @@ Current implementation note: optional capabilities default off, rights-managed d
 - Decision: The first release milestone is MVP (#93); phases remain long-term workstreams. QiraatHub will not build developer-facing tools or a developer platform. Internal third-party API use remains an implementation detail subject to review.
 - Record: [ADR-009](ADR-009-mvp-first-and-no-developer-tools.md)
 
-
 ## ADR-010: Evidence-based feature readiness and milestone-controlled enablement
 
 - Status: Accepted
@@ -121,14 +117,12 @@ Current implementation note: optional capabilities default off, rights-managed d
 - Decision: Production features are enabled only after evidence-based readiness checks and explicit association with an approved release milestone. Closing an implementation issue alone does not authorize enablement. Incomplete or unverified features remain off. Core guest Quran reading is protected; optional capabilities are independently flag-controlled.
 - Record: [ADR-010](ADR-010-feature-readiness-and-milestone-release-gates.md)
 
-
 ## ADR-011: Central product identity and renameability
 
 - Status: Accepted
 - Date: 2026-12-05
 - Decision: Keep public product identity and canonical domain in one typed configuration source consumed by application UI and generated metadata. Keep legal entity identity separate. Technical package/repository identifiers are not brand strings and are not automatically renamed.
 - Record: [ADR-011](ADR-011-central-product-identity-and-renameability.md)
-
 
 ## ADR-012: Supabase Free Tier platform boundary and operating model
 
@@ -140,7 +134,6 @@ Current implementation note: optional capabilities default off, rights-managed d
 - Architecture: [Supabase Free Tier architecture](../architecture/supabase-free-tier.md)
 - Tracking: #103 (master), #64, #65, #73, #93 and #94.
 
-
 ## ADR-013: Supabase CLI-managed local development containers
 
 - Status: Accepted
@@ -150,7 +143,6 @@ Current implementation note: optional capabilities default off, rights-managed d
 - Consequences: Developers need Docker running to start local Supabase, but can run the public Quran reader without Supabase. Local credentials come only from CLI status output and stay in `apps/web/.env.local`. Local reset/test scripts explicitly target the local stack. CLI upgrades require a deliberate version and lockfile update.
 - Related: #104, #65, #64, #103.
 
-
 ## ADR-015: Strict canonical Quran corpus validation
 
 - Status: Accepted — validation strategy; exact reference identity remains a prerequisite.
@@ -159,8 +151,7 @@ Current implementation note: optional capabilities default off, rights-managed d
 - Record: [ADR-015](ADR-015-strict-canonical-quran-corpus-validation.md)
 - Specification: [Quran corpus validation standard](../QURAN_CORPUS_VALIDATION.md)
 - Tracking: #13, #9 and #94.
-\n\n## ADR-016: Independent language preferences and Profile persistence\n\n- Status: Accepted — product preference contract; implementation and schema verification remain pending.\n- Date: 2026-12-05\n- Decision: Interface locale, exact Quran translation resource, exact transliteration resource/visibility, and learning language are independent preferences. Authenticated Profile values persist across devices and override locale suggestions; guest preferences persist locally and merge only into unset Profile fields. Country is never a language preference.\n- Record: [ADR-016](ADR-016-independent-language-preferences.md)\n
-
+  \n\n## ADR-016: Independent language preferences and Profile persistence\n\n- Status: Accepted — product preference contract; implementation and schema verification remain pending.\n- Date: 2026-12-05\n- Decision: Interface locale, exact Quran translation resource, exact transliteration resource/visibility, and learning language are independent preferences. Authenticated Profile values persist across devices and override locale suggestions; guest preferences persist locally and merge only into unset Profile fields. Country is never a language preference.\n- Record: [ADR-016](ADR-016-independent-language-preferences.md)\n
 
 ## ADR-017: Product-owner acceptance of audited MVP content sources
 
