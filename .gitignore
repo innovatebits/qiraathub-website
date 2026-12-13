@@ -173,3 +173,6 @@ test-results/
 supabase/.temp/
 supabase/.branches/
 supabase/snippets/
+
+# Local, unreviewed third-party downloads (rights unconfirmed)
+.staging/

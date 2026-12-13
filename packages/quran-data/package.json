@@ -13,7 +13,8 @@
     "./study": "./src/study.ts",
     "./study-import": "./src/study-import.ts",
     "./structure-reference": "./src/structure-reference.ts",
-    "./editorial": "./src/editorial.ts"
+    "./editorial": "./src/editorial.ts",
+    "./glyph": "./src/glyph.ts"
   },
   "scripts": {
     "test": "vitest run",
