@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { saveLastPosition } from "@/lib/last-position";
@@ -52,6 +53,11 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
     recordAyahOpened({ surah: surah.number, ayah: selectedAyah });
   }, [surah.number, selectedAyah]);
   const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Header artwork exists for surahs 2 to 114 only, and is shown only when both flags allow it.
+  const headerImage =
+    features.mushafLayout && features.surahHeaders && surah.number > 1
+      ? `/surah-headers/surah-${String(surah.number).padStart(3, "0")}.svg`
+      : null;
   const flowing = features.mushafLayout && preferences.readingMode === "mushaf";
   const arabicSize = preferences.arabicFontSize === "large" ? "text-4xl" : "text-3xl";
   const showTranslation = features.translations && preferences.translationId !== "none";
@@ -167,6 +173,17 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
 
       <section aria-labelledby="surah-title" className="qr-surah-card">
         <div className="qr-surah-card__main">
+          {headerImage ? (
+            <figure className="qr-surah-card__art">
+              <Image alt="" aria-hidden="true" height={205} loading="eager" src={headerImage} unoptimized width={455} />
+              <figcaption>
+                Surah header artwork by Naveed Ahmad and Muath Ahmed Ibn-Hassan ·{" "}
+                <a href="https://qul.tarteel.ai/resources/font/surah-name-header-svg" rel="noreferrer" target="_blank">
+                  QUL source
+                </a>
+              </figcaption>
+            </figure>
+          ) : null}
           <h1 className="surah-reader__title qr-surah-card__title" id="surah-title">
             <span>{surah.number}.</span> {surah.nameTransliteration}
           </h1>

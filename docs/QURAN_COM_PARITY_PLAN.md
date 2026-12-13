@@ -49,6 +49,7 @@ Each phase is its own branch-sized change: code, tests, browser check, commit. N
 - **Phase F: blocked items** are revisited when their decisions are made.
   Done: Figtree self-hosted (OFL, recorded in the rights register, not yet checked against the upstream release); device-local daily reading goal on the home page (counts different ayahs opened, not time or scrolling; streak of days the goal was met; no server data) with Privacy and Cookies copy updated.
   Held by decision: language switcher (waits for translated UI strings). Still blocked: newsletter and donate (provider, URL, consent), glyph/QPC V2 script and production Reading view (QUL rights), page/Hizb links, tafsirs/lessons/reflections/answers/hadith, translated surah names, default translation.
+  Follow-up: surah header artwork now shows in the readerV2 surah card (surahs 2 to 114) when both `mushafLayout` and `surahHeaders` are on, with the creator credit; artwork rights remain unverified. Flags regrouped so `readerV2` has its own Interface group in docs and env files.
 
 ## Risks and rollback
 - Phases touch pages that tests and e2e suites assert on; run the unit suite every phase and flag that Playwright has not been run.

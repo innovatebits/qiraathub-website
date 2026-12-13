@@ -35,6 +35,17 @@ describe("SurahReaderV2", () => {
     expect(markup).toContain("Juz 1");
   });
 
+  it("shows credited header artwork only when layout and headers are both on, and never for Al-Fatihah", () => {
+    const on = { mushafLayout: "true", surahHeaders: "true" };
+    const withArt = render(2, on);
+    expect(withArt).toContain("/surah-headers/surah-002.svg");
+    expect(withArt).toContain("Naveed Ahmad and Muath Ahmed Ibn-Hassan");
+    expect(render(1, on)).not.toContain("surah-headers");
+    expect(render(2, { surahHeaders: "true" })).not.toContain("surah-headers");
+    expect(render(2, { mushafLayout: "true" })).not.toContain("surah-headers");
+    expect(render(2)).not.toContain("surah-headers");
+  });
+
   it("links the surah card to its info page", () => {
     expect(markup).toContain('href="/surah/1/info"');
     expect(render(114)).toContain('href="/surah/114/info"');

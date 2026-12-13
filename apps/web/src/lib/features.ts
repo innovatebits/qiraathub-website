@@ -48,7 +48,7 @@ export function buildFeatureFlags(env: Record<string, string | undefined>) {
     audio: parseFlag(env.audio, false),
     offline: parseFlag(env.offline, false),
 
-    // Reader/shell visual redesign (quran.com-style parity). Default OFF; the existing design stays live.
+    // Interface. Visual only; enables no content capability. Default OFF; the existing design stays live.
     readerV2: parseFlag(env.readerV2, false),
 
     // Personalisation.
