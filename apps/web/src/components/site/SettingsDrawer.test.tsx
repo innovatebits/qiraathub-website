@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ReaderPreferencesProvider } from "../quran/ReaderPreferences";
-import { SettingsDrawer, TranslationSelect } from "./SettingsDrawer";
+import { SettingsDrawer, TransliterationSelect, TranslationSelect } from "./SettingsDrawer";
 
 function render(features: { translations: boolean; transliteration: boolean; mushafLayout: boolean }) {
   return renderToStaticMarkup(
@@ -61,5 +61,19 @@ describe("SettingsDrawer", () => {
     expect(markup).toContain("Saheeh International (English)");
     expect(markup).toContain("Arabic only");
   });
-});
 
+  it("offers downloaded transliterations after the bundled English one", () => {
+    const markup = renderToStaticMarkup(
+      createElement(
+        ReaderPreferencesProvider,
+        null,
+        createElement(TransliterationSelect, {
+          id: "x",
+          transliterations: [{ id: "turkish-transliteration", name: "Turkish transliteration", language: "Turkish" }],
+        }),
+      ),
+    );
+    expect(markup).toContain("English (tajweed)");
+    expect(markup).toContain('value="turkish-transliteration"');
+  });
+});

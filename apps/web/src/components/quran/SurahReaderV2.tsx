@@ -6,17 +6,34 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { saveLastPosition } from "@/lib/last-position";
 import { recordAyahOpened } from "@/lib/use-reading-goal";
 import { AyahAudioPlayer } from "@/components/audio/AyahAudioPlayer";
-import type { QuranReaderSurah, QuranSurahDetails, QuranSurahSummary } from "@qiraathub/quran-data/reader";
+import type {
+  QuranReaderSurah,
+  QuranSurahDetails,
+  QuranSurahSummary,
+} from "@qiraathub/quran-data/reader";
 import type { FeatureFlags } from "@/lib/features";
 import { PersonalAyahControls } from "./PersonalAyahControls";
 import { StudyAid } from "./StudyAid";
 import { VerseResources, type TafsirChoice } from "./VerseResources";
-import { loadTranslationFile, useExtraTranslationId } from "@/lib/extra-translation";
+import {
+  loadTranslationFile,
+  loadTransliterationFile,
+  useExtraTransliterationId,
+  useExtraTranslationId,
+} from "@/lib/extra-translation";
 import { OPEN_SETTINGS_EVENT } from "@/components/site/SettingsDrawer";
-import { dispatchPersonalAyahCommand, usePersonalAyahState } from "@/lib/personal-ayah-store";
+import {
+  dispatchPersonalAyahCommand,
+  usePersonalAyahState,
+} from "@/lib/personal-ayah-store";
 import { useReaderPreferences } from "./ReaderPreferences";
 import { VerseMoreMenu } from "./VerseMoreMenu";
-import { SurahSwitcher, type SwitcherJuz, type SwitcherPage, type SwitcherSurah } from "./SurahSwitcher";
+import {
+  SurahSwitcher,
+  type SwitcherJuz,
+  type SwitcherPage,
+  type SwitcherSurah,
+} from "./SurahSwitcher";
 import { describeLocation, type AyahLocation } from "@/lib/ayah-locations";
 import type { SurahGlyphs } from "@/lib/glyph-data";
 
@@ -27,7 +44,11 @@ type SurahReaderV2Props = {
   previousSurah?: QuranSurahSummary;
   nextSurah?: QuranSurahSummary;
   /** Data for the Surah/Juz side panel; the panel is omitted when not given. */
-  switcher?: { surahs: readonly SwitcherSurah[]; juz: readonly SwitcherJuz[]; pages?: readonly SwitcherPage[] };
+  switcher?: {
+    surahs: readonly SwitcherSurah[];
+    juz: readonly SwitcherJuz[];
+    pages?: readonly SwitcherPage[];
+  };
   /** Page, Juz and Hizb per ayah (index 0 = ayah 1) for the centre of the context bar. */
   locations?: readonly AyahLocation[];
   /** English meaning of the surah name ("The Opener"); shown only when the data has been imported. */
@@ -38,6 +59,12 @@ type SurahReaderV2Props = {
   glyphs?: SurahGlyphs;
   /** Downloaded translations the reader can switch to (device-local choice); omitted when none were imported. */
   translationChoices?: readonly { id: string; name: string; rtl: boolean }[];
+  /** Downloaded transliterations (device-local choice); the bundled English one is used when none is chosen. */
+  transliterationChoices?: readonly {
+    id: string;
+    name: string;
+    language: string;
+  }[];
   /** Tafsirs with per-surah files; the Tafsirs tab shows a picker over them when given. */
   tafsirSources?: readonly TafsirChoice[];
   glyphFonts?: readonly { page: number; url: string }[];
@@ -74,6 +101,7 @@ export function SurahReaderV2({
   glyphFonts,
   tafsirSources,
   translationChoices,
+  transliterationChoices,
 }: SurahReaderV2Props) {
   const { preferences, updatePreference } = useReaderPreferences();
   const [selectedAyah, setSelectedAyah] = useState(1);
@@ -93,11 +121,16 @@ export function SurahReaderV2({
       ? `/surah-headers/surah-${String(surah.number).padStart(3, "0")}.svg`
       : null;
   const flowing = features.mushafLayout && preferences.readingMode === "mushaf";
-  const arabicSize = preferences.arabicFontSize === "large" ? "text-4xl" : "text-3xl";
-  const showTranslation = features.translations && preferences.translationId !== "none";
+  const arabicSize =
+    preferences.arabicFontSize === "large" ? "text-4xl" : "text-3xl";
+  const showTranslation =
+    features.translations && preferences.translationId !== "none";
   const extraId = useExtraTranslationId();
   const extra = translationChoices?.find((item) => item.id === extraId);
-  const [extraText, setExtraText] = useState<{ id: string; texts: Record<string, string> | null } | null>(null);
+  const [extraText, setExtraText] = useState<{
+    id: string;
+    texts: Record<string, string> | null;
+  } | null>(null);
   const personal = usePersonalAyahState(surah.number);
 
   useEffect(() => {
@@ -111,30 +144,78 @@ export function SurahReaderV2({
       active = false;
     };
   }, [extra, showTranslation, surah.number]);
-  const extraTexts = extra && extraText?.id === extra.id ? extraText.texts : undefined;
-  const translationFor = (ayah: { number: number; translation: string | null }) =>
+  const showTransliteration =
+    features.transliteration && preferences.showTransliteration;
+  const translitId = useExtraTransliterationId();
+  const translit = transliterationChoices?.find(
+    (item) => item.id === translitId,
+  );
+  const [translitText, setTranslitText] = useState<{
+    id: string;
+    texts: Record<string, string> | null;
+  } | null>(null);
+  useEffect(() => {
+    if (!translit || !showTransliteration) return;
+    let active = true;
+    loadTransliterationFile(translit.id, surah.number)
+      .then((texts) => active && setTranslitText({ id: translit.id, texts }))
+      .catch(() => active && setTranslitText({ id: translit.id, texts: null }));
+    return () => {
+      active = false;
+    };
+  }, [translit, showTransliteration, surah.number]);
+  const translitTexts =
+    translit && translitText?.id === translit.id
+      ? translitText.texts
+      : undefined;
+  const transliterationFor = (ayah: {
+    number: number;
+    transliteration: string | null;
+  }) =>
+    translit
+      ? (translitTexts?.[String(ayah.number)] ?? null)
+      : ayah.transliteration;
+  const extraTexts =
+    extra && extraText?.id === extra.id ? extraText.texts : undefined;
+  const translationFor = (ayah: {
+    number: number;
+    translation: string | null;
+  }) =>
     extra ? (extraTexts?.[String(ayah.number)] ?? null) : ayah.translation;
 
   const selectAyah = useCallback((ayahNumber: number, scroll = true) => {
     setSelectedAyah(ayahNumber);
-    if (scroll) document.getElementById(`ayah-${ayahNumber}`)?.scrollIntoView({ behavior: "smooth" });
+    if (scroll)
+      document
+        .getElementById(`ayah-${ayahNumber}`)
+        ?.scrollIntoView({ behavior: "smooth" });
     window.history.replaceState(null, "", `#ayah-${ayahNumber}`);
   }, []);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      const ayahNumber = Number(window.location.hash.match(/^#ayah-(\d+)$/u)?.[1]);
+      const ayahNumber = Number(
+        window.location.hash.match(/^#ayah-(\d+)$/u)?.[1],
+      );
       const isValidAyah =
-        Number.isInteger(ayahNumber) && ayahNumber >= 1 && ayahNumber <= surah.ayahs.length;
+        Number.isInteger(ayahNumber) &&
+        ayahNumber >= 1 &&
+        ayahNumber <= surah.ayahs.length;
       setSelectedAyah(isValidAyah ? ayahNumber : 1);
-      if (isValidAyah) document.getElementById(`ayah-${ayahNumber}`)?.scrollIntoView({ block: "start" });
+      if (isValidAyah)
+        document
+          .getElementById(`ayah-${ayahNumber}`)
+          ?.scrollIntoView({ block: "start" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [surah]);
 
-  useEffect(() => () => {
-    if (statusTimer.current) clearTimeout(statusTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (statusTimer.current) clearTimeout(statusTimer.current);
+    },
+    [],
+  );
 
   function announce(ayah: number, message: string) {
     setStatus({ ayah, message });
@@ -146,7 +227,11 @@ export function SurahReaderV2({
     const ayah = surah.ayahs[ayahNumber - 1];
     if (!ayah) return;
     const reference = `${surah.nameTransliteration} ${surah.number}:${ayah.number}`;
-    const text = [ayah.textUthmani, showTranslation ? translationFor(ayah) : null, reference]
+    const text = [
+      ayah.textUthmani,
+      showTranslation ? translationFor(ayah) : null,
+      reference,
+    ]
       .filter(Boolean)
       .join("\n");
     try {
@@ -170,7 +255,10 @@ export function SurahReaderV2({
     const url = `${window.location.origin}/surah/${surah.number}#ayah-${ayahNumber}`;
     try {
       if (typeof navigator.share === "function") {
-        await navigator.share({ title: `${surah.nameTransliteration} ${surah.number}:${ayahNumber}`, url });
+        await navigator.share({
+          title: `${surah.nameTransliteration} ${surah.number}:${ayahNumber}`,
+          url,
+        });
         return;
       }
       await navigator.clipboard.writeText(url);
@@ -188,7 +276,11 @@ export function SurahReaderV2({
   };
   const placeLabel = details ? PLACE_LABEL[details.revelationPlace] : null;
   const translationLabel =
-    showTranslation && extra ? extra.name : showTranslation && preferences.translationId === "saheeh-international" ? "Saheeh International" : null;
+    showTranslation && extra
+      ? extra.name
+      : showTranslation && preferences.translationId === "saheeh-international"
+        ? "Saheeh International"
+        : null;
 
   return (
     <div className="surah-reader qr-reader">
@@ -215,8 +307,18 @@ export function SurahReaderV2({
         <p aria-live="polite" className="qr-context__where">
           {where.page ? (
             <span className="qr-context__page">
-              <svg aria-hidden="true" className="qr-icon qr-icon--small" fill="none" viewBox="0 0 24 24">
-                <path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V5.5a1 1 0 0 1 1-1Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
+              <svg
+                aria-hidden="true"
+                className="qr-icon qr-icon--small"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V5.5a1 1 0 0 1 1-1Z"
+                  stroke="currentColor"
+                  strokeLinejoin="round"
+                  strokeWidth="1.7"
+                />
               </svg>
               Page {where.page}
             </span>
@@ -239,30 +341,50 @@ export function SurahReaderV2({
                 type="button"
               >
                 <Icon>
-                  <path d="M6 4.5h12a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Zm3 5h6m-6 3h6m-6 3h4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
+                  <path
+                    d="M6 4.5h12a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Zm3 5h6m-6 3h6m-6 3h4"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeWidth="1.7"
+                  />
                 </Icon>
                 Verse by Verse
               </button>
               {glyphs ? (
-                <Link aria-selected={false} className="qr-tab" href={`/mushaf/${where.page ?? 1}`} role="tab">
+                <Link
+                  aria-selected={false}
+                  className="qr-tab"
+                  href={`/mushaf/${where.page ?? 1}`}
+                  role="tab"
+                >
                   <Icon>
-                    <path d="M4 5.5C6.7 4.6 9.4 4.8 12 6.5c2.6-1.7 5.3-1.9 8-1v13c-2.7-.9-5.4-.7-8 1-2.6-1.7-5.3-1.9-8-1v-13Zm8 1v13" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
+                    <path
+                      d="M4 5.5C6.7 4.6 9.4 4.8 12 6.5c2.6-1.7 5.3-1.9 8-1v13c-2.7-.9-5.4-.7-8 1-2.6-1.7-5.3-1.9-8-1v-13Zm8 1v13"
+                      stroke="currentColor"
+                      strokeLinejoin="round"
+                      strokeWidth="1.7"
+                    />
                   </Icon>
                   Reading
                 </Link>
               ) : (
-              <button
-                aria-selected={flowing}
-                className="qr-tab"
-                onClick={() => updatePreference("readingMode", "mushaf")}
-                role="tab"
-                type="button"
-              >
-                <Icon>
-                  <path d="M4 5.5C6.7 4.6 9.4 4.8 12 6.5c2.6-1.7 5.3-1.9 8-1v13c-2.7-.9-5.4-.7-8 1-2.6-1.7-5.3-1.9-8-1v-13Zm8 1v13" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
-                </Icon>
-                Reading
-              </button>
+                <button
+                  aria-selected={flowing}
+                  className="qr-tab"
+                  onClick={() => updatePreference("readingMode", "mushaf")}
+                  role="tab"
+                  type="button"
+                >
+                  <Icon>
+                    <path
+                      d="M4 5.5C6.7 4.6 9.4 4.8 12 6.5c2.6-1.7 5.3-1.9 8-1v13c-2.7-.9-5.4-.7-8 1-2.6-1.7-5.3-1.9-8-1v-13Zm8 1v13"
+                      stroke="currentColor"
+                      strokeLinejoin="round"
+                      strokeWidth="1.7"
+                    />
+                  </Icon>
+                  Reading
+                </button>
               )}
             </div>
           ) : null}
@@ -270,11 +392,16 @@ export function SurahReaderV2({
             <button
               aria-label="Reading settings"
               className="qr-icon-button qr-context__gear"
-              onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}
+              onClick={() =>
+                window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))
+              }
               type="button"
             >
               <Icon>
-                <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm7.4 5.1.1-1.6-.1-1.6 1.8-1.4-1.8-3.1-2.2.8a7 7 0 0 0-2.7-1.6L14 2.5h-4l-.4 2.1a7 7 0 0 0-2.7 1.6l-2.2-.8-1.8 3.1 1.8 1.4-.1 1.6.1 1.6-1.8 1.4 1.8 3.1 2.2-.8a7 7 0 0 0 2.7 1.6l.4 2.1h4l.4-2.1a7 7 0 0 0 2.7-1.6l2.2.8 1.8-3.1-1.8-1.4Z" fill="currentColor" />
+                <path
+                  d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm7.4 5.1.1-1.6-.1-1.6 1.8-1.4-1.8-3.1-2.2.8a7 7 0 0 0-2.7-1.6L14 2.5h-4l-.4 2.1a7 7 0 0 0-2.7 1.6l-2.2-.8-1.8 3.1 1.8 1.4-.1 1.6.1 1.6-1.8 1.4 1.8 3.1 2.2-.8a7 7 0 0 0 2.7 1.6l.4 2.1h4l.4-2.1a7 7 0 0 0 2.7-1.6l2.2.8 1.8-3.1-1.8-1.4Z"
+                  fill="currentColor"
+                />
               </Icon>
             </button>
           ) : null}
@@ -285,21 +412,50 @@ export function SurahReaderV2({
         <div className="qr-surah-card__main">
           {headerImage ? (
             <figure className="qr-surah-card__art">
-              <Image alt="" aria-hidden="true" height={205} loading="eager" src={headerImage} unoptimized width={455} />
+              <Image
+                alt=""
+                aria-hidden="true"
+                height={205}
+                loading="eager"
+                src={headerImage}
+                unoptimized
+                width={455}
+              />
               <figcaption>
-                Surah header artwork by Naveed Ahmad and Muath Ahmed Ibn-Hassan ·{" "}
-                <a href="https://qul.tarteel.ai/resources/font/surah-name-header-svg" rel="noreferrer" target="_blank">
+                Surah header artwork by Naveed Ahmad and Muath Ahmed Ibn-Hassan
+                ·{" "}
+                <a
+                  href="https://qul.tarteel.ai/resources/font/surah-name-header-svg"
+                  rel="noreferrer"
+                  target="_blank"
+                >
                   QUL source
                 </a>
               </figcaption>
             </figure>
           ) : null}
-          <h1 className="surah-reader__title qr-surah-card__title" id="surah-title">
+          <h1
+            className="surah-reader__title qr-surah-card__title"
+            id="surah-title"
+          >
             <span>{surah.number}.</span> {surah.nameTransliteration}
-            {translatedName ? <span className="qr-surah-card__translated"> {translatedName}</span> : null}
+            {translatedName ? (
+              <span className="qr-surah-card__translated">
+                {" "}
+                {translatedName}
+              </span>
+            ) : null}
           </h1>
           {surah.nameArabic ? (
-            <p className={headerImage ? "arabic qr-surah-card__arabic sr-only" : "arabic qr-surah-card__arabic"} dir="rtl" lang="ar">
+            <p
+              className={
+                headerImage
+                  ? "arabic qr-surah-card__arabic sr-only"
+                  : "arabic qr-surah-card__arabic"
+              }
+              dir="rtl"
+              lang="ar"
+            >
               {surah.nameArabic}
             </p>
           ) : null}
@@ -307,7 +463,9 @@ export function SurahReaderV2({
             {placeLabel ? `Revealed in ${placeLabel} · ` : ""}
             {surah.ayahCount} ayahs
           </p>
-          {description ? <p className="qr-surah-card__description">{description}</p> : null}
+          {description ? (
+            <p className="qr-surah-card__description">{description}</p>
+          ) : null}
         </div>
         <div className="qr-surah-card__actions">
           {features.audio ? (
@@ -328,7 +486,12 @@ export function SurahReaderV2({
           <Link className="qr-pill" href={`/surah/${surah.number}/info`}>
             <Icon>
               <circle cx="12" cy="12" r="8.5" fill="currentColor" />
-              <path d="M12 11v5m0-8v.01" stroke="var(--surface)" strokeLinecap="round" strokeWidth="2" />
+              <path
+                d="M12 11v5m0-8v.01"
+                stroke="var(--surface)"
+                strokeLinecap="round"
+                strokeWidth="2"
+              />
             </Icon>
             Info
           </Link>
@@ -350,12 +513,27 @@ export function SurahReaderV2({
           {features.readerPreferences ? (
             <button
               className="qr-pill"
-              onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}
+              onClick={() =>
+                window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))
+              }
               type="button"
             >
-              {translationLabel ? `Translation: ${translationLabel}` : "Reading settings"}
-              <svg aria-hidden="true" className="qr-pill__chevron" fill="none" viewBox="0 0 24 24">
-                <path d="m7 10 5 5 5-5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+              {translationLabel
+                ? `Translation: ${translationLabel}`
+                : "Reading settings"}
+              <svg
+                aria-hidden="true"
+                className="qr-pill__chevron"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="m7 10 5 5 5-5"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                />
               </svg>
             </button>
           ) : null}
@@ -377,16 +555,28 @@ export function SurahReaderV2({
       {glyphs && glyphFonts && glyphFonts.length > 0 ? (
         <style>
           {glyphFonts
-            .map(({ page, url }) => `@font-face{font-family:"qpc-p${page}";src:url(${JSON.stringify(url)}) format("woff2");font-display:block}`)
+            .map(
+              ({ page, url }) =>
+                `@font-face{font-family:"qpc-p${page}";src:url(${JSON.stringify(url)}) format("woff2");font-display:block}`,
+            )
             .join("")}
         </style>
       ) : null}
       <div
-        className={flowing ? "reader-content qr-verses qr-verses--flowing" : "reader-content qr-verses"}
+        className={
+          flowing
+            ? "reader-content qr-verses qr-verses--flowing"
+            : "reader-content qr-verses"
+        }
         data-reading-mode={flowing ? "mushaf" : "continuous"}
       >
         {details?.bismillahText ? (
-          <p aria-label="Bismillah" className="arabic qr-bismillah" dir="rtl" lang="ar">
+          <p
+            aria-label="Bismillah"
+            className="arabic qr-bismillah"
+            dir="rtl"
+            lang="ar"
+          >
             {details.bismillahText}
           </p>
         ) : null}
@@ -400,14 +590,14 @@ export function SurahReaderV2({
           >
             <div className="qr-verse__toolbar">
               <div className="qr-verse__lead">
-              <a
-                aria-label={`Link to ayah ${surah.number}:${ayah.number}`}
-                className="qr-verse__ref"
-                href={`#ayah-${ayah.number}`}
-                onClick={() => setSelectedAyah(ayah.number)}
-              >
-                {surah.number}:{ayah.number}
-              </a>
+                <a
+                  aria-label={`Link to ayah ${surah.number}:${ayah.number}`}
+                  className="qr-verse__ref"
+                  href={`#ayah-${ayah.number}`}
+                  onClick={() => setSelectedAyah(ayah.number)}
+                >
+                  {surah.number}:{ayah.number}
+                </a>
                 {features.audio ? (
                   <button
                     aria-label={`Play ayah ${ayah.number}`}
@@ -425,19 +615,31 @@ export function SurahReaderV2({
                 ) : null}
                 {features.bookmarks ? (
                   <button
-                    aria-label={personal.bookmarkedAyahs.has(ayah.number) ? `Remove bookmark from ayah ${ayah.number}` : `Bookmark ayah ${ayah.number}`}
+                    aria-label={
+                      personal.bookmarkedAyahs.has(ayah.number)
+                        ? `Remove bookmark from ayah ${ayah.number}`
+                        : `Bookmark ayah ${ayah.number}`
+                    }
                     aria-pressed={personal.bookmarkedAyahs.has(ayah.number)}
                     className="qr-icon-button"
                     onClick={() => {
                       setSelectedAyah(ayah.number);
-                      dispatchPersonalAyahCommand({ type: "toggle-bookmark", surahNumber: surah.number, ayahNumber: ayah.number });
+                      dispatchPersonalAyahCommand({
+                        type: "toggle-bookmark",
+                        surahNumber: surah.number,
+                        ayahNumber: ayah.number,
+                      });
                     }}
                     type="button"
                   >
                     <Icon>
                       <path
                         d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V5.5a1 1 0 0 1 1-1Z"
-                        fill={personal.bookmarkedAyahs.has(ayah.number) ? "currentColor" : "none"}
+                        fill={
+                          personal.bookmarkedAyahs.has(ayah.number)
+                            ? "currentColor"
+                            : "none"
+                        }
                         stroke="currentColor"
                         strokeLinejoin="round"
                         strokeWidth="1.7"
@@ -453,14 +655,27 @@ export function SurahReaderV2({
                     className="qr-icon-button"
                     onClick={() => {
                       setSelectedAyah(ayah.number);
-                      dispatchPersonalAyahCommand({ type: "open-notes", surahNumber: surah.number, ayahNumber: ayah.number });
+                      dispatchPersonalAyahCommand({
+                        type: "open-notes",
+                        surahNumber: surah.number,
+                        ayahNumber: ayah.number,
+                      });
                     }}
                     type="button"
                   >
                     <Icon>
-                      <path d="M5 19h4l10-10a2.1 2.1 0 0 0-3-3L6 16v3Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
+                      <path
+                        d="M5 19h4l10-10a2.1 2.1 0 0 0-3-3L6 16v3Z"
+                        stroke="currentColor"
+                        strokeLinejoin="round"
+                        strokeWidth="1.7"
+                      />
                     </Icon>
-                    {personal.noteCounts[ayah.number] ? <span className="qr-badge">{personal.noteCounts[ayah.number]}</span> : null}
+                    {personal.noteCounts[ayah.number] ? (
+                      <span className="qr-badge">
+                        {personal.noteCounts[ayah.number]}
+                      </span>
+                    ) : null}
                   </button>
                 ) : null}
                 {features.readingProgress ? (
@@ -469,13 +684,28 @@ export function SurahReaderV2({
                     className="qr-icon-button"
                     onClick={() => {
                       setSelectedAyah(ayah.number);
-                      dispatchPersonalAyahCommand({ type: "save-progress", surahNumber: surah.number, ayahNumber: ayah.number });
+                      dispatchPersonalAyahCommand({
+                        type: "save-progress",
+                        surahNumber: surah.number,
+                        ayahNumber: ayah.number,
+                      });
                     }}
                     type="button"
                   >
                     <Icon>
-                      <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
-                      <circle cx="12" cy="11" r="2" stroke="currentColor" strokeWidth="1.7" />
+                      <path
+                        d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"
+                        stroke="currentColor"
+                        strokeLinejoin="round"
+                        strokeWidth="1.7"
+                      />
+                      <circle
+                        cx="12"
+                        cy="11"
+                        r="2"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                      />
                     </Icon>
                   </button>
                 ) : null}
@@ -486,8 +716,20 @@ export function SurahReaderV2({
                   type="button"
                 >
                   <Icon>
-                    <rect height="11" rx="2" stroke="currentColor" strokeWidth="1.7" width="9" x="9" y="9" />
-                    <path d="M15 9V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" stroke="currentColor" strokeWidth="1.7" />
+                    <rect
+                      height="11"
+                      rx="2"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      width="9"
+                      x="9"
+                      y="9"
+                    />
+                    <path
+                      d="M15 9V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                    />
                   </Icon>
                 </button>
                 <button
@@ -497,7 +739,13 @@ export function SurahReaderV2({
                   type="button"
                 >
                   <Icon>
-                    <path d="M12 15V4m0 0L8 8m4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+                    <path
+                      d="M12 15V4m0 0L8 8m4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="1.7"
+                    />
                   </Icon>
                 </button>
                 <VerseMoreMenu
@@ -518,7 +766,10 @@ export function SurahReaderV2({
                   <span aria-hidden="true" className="qr-glyphs">
                     {glyphs[ayah.number]!.map((word, index) => (
                       // The space is a line-break opportunity; each word's glyph comes from its own page font.
-                      <span key={index} style={{ fontFamily: `"qpc-p${word.page}"` }}>
+                      <span
+                        key={index}
+                        style={{ fontFamily: `"qpc-p${word.page}"` }}
+                      >
                         {index > 0 ? " " : ""}
                         {word.glyph}
                       </span>
@@ -529,9 +780,12 @@ export function SurahReaderV2({
                 ayah.textUthmani
               )}
             </p>
-            {features.transliteration && preferences.showTransliteration && ayah.transliteration ? (
-              <p className="surah-reader__transliteration qr-verse__transliteration" lang="en-Latn">
-                {ayah.transliteration}
+            {showTransliteration && transliterationFor(ayah) ? (
+              <p
+                className="surah-reader__transliteration qr-verse__transliteration"
+                lang={translit?.language === "Turkish" ? "tr-Latn" : "en-Latn"}
+              >
+                {transliterationFor(ayah)}
               </p>
             ) : null}
             {showTranslation && translationFor(ayah) ? (
@@ -542,7 +796,8 @@ export function SurahReaderV2({
                 {translationFor(ayah)}
               </p>
             ) : null}
-            {(features.tafsir && !features.verseResources) || features.wordByWord ? (
+            {(features.tafsir && !features.verseResources) ||
+            features.wordByWord ? (
               <StudyAid
                 ayahNumber={ayah.number}
                 surahNumber={surah.number}
@@ -550,7 +805,13 @@ export function SurahReaderV2({
                 wordByWordEnabled={features.wordByWord}
               />
             ) : null}
-            {features.verseResources ? <VerseResources ayahNumber={ayah.number} surahNumber={surah.number} tafsirSources={tafsirSources} /> : null}
+            {features.verseResources ? (
+              <VerseResources
+                ayahNumber={ayah.number}
+                surahNumber={surah.number}
+                tafsirSources={tafsirSources}
+              />
+            ) : null}
             <p aria-live="polite" className="qr-verse__status" role="status">
               {status?.ayah === ayah.number ? status.message : ""}
             </p>
@@ -559,19 +820,31 @@ export function SurahReaderV2({
       </div>
 
       {features.bookmarks || features.notes || features.readingProgress ? (
-        <PersonalAyahControls ayahNumber={selectedAyah} compact surahNumber={surah.number} />
+        <PersonalAyahControls
+          ayahNumber={selectedAyah}
+          compact
+          surahNumber={surah.number}
+        />
       ) : null}
 
       <nav aria-label="Surah navigation" className="qr-surah-nav">
         {previousSurah ? (
-          <Link aria-label={`Previous surah: ${previousSurah.nameTransliteration}`} className="qr-pill" href={`/surah/${previousSurah.number}`}>
+          <Link
+            aria-label={`Previous surah: ${previousSurah.nameTransliteration}`}
+            className="qr-pill"
+            href={`/surah/${previousSurah.number}`}
+          >
             ← {previousSurah.nameTransliteration}
           </Link>
         ) : (
           <span />
         )}
         {nextSurah ? (
-          <Link aria-label={`Next surah: ${nextSurah.nameTransliteration}`} className="qr-pill" href={`/surah/${nextSurah.number}`}>
+          <Link
+            aria-label={`Next surah: ${nextSurah.nameTransliteration}`}
+            className="qr-pill"
+            href={`/surah/${nextSurah.number}`}
+          >
             {nextSurah.nameTransliteration} →
           </Link>
         ) : null}
