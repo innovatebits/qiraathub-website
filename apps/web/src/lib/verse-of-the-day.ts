@@ -5,9 +5,9 @@ export type VerseRef = Readonly<{ surah: number; ayah: number }>;
  * Cycling through every ayah in order would surface verses that need their context (for example a
  * verse in which Iblis is addressed), so the pool is curated instead.
  *
- * DRAFT: selected by an engineer, not by a scholar. It needs editorial review before it is shown in
- * production (see docs/QURAN_COM_PARITY_PLAN.md). Add or remove entries here; tests check every
- * reference exists in the corpus.
+ * Selected by an engineer and approved by the project owner on 2026-12-13. No scholarly or editorial
+ * review is recorded; see "Release blockers" in docs/QURAN_COM_PARITY_PLAN.md. Add or remove entries
+ * here; tests check every reference exists in the corpus.
  */
 export const VERSE_OF_THE_DAY_POOL: readonly VerseRef[] = [
   [2, 152], [2, 153], [2, 186], [2, 201], [2, 255], [2, 286], [3, 8], [3, 103], [3, 139], [3, 159],
