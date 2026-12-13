@@ -3472,3 +3472,30 @@ html[data-ui="quran"] .hx-goal__remove {
   font-size: 0.875rem;
   cursor: pointer;
 }
+
+/* Surah header artwork in the readerV2 surah card. The SVGs are dark line art, so invert them on dark. */
+html[data-ui="quran"] .qr-surah-card__art {
+  margin: 0 0 8px;
+}
+
+html[data-ui="quran"] .qr-surah-card__art img {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+}
+
+html[data-ui="quran"][data-theme="dark"] .qr-surah-card__art img {
+  filter: invert(1);
+}
+
+html[data-ui="quran"] .qr-surah-card__art figcaption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+html[data-ui="quran"] .qr-surah-card__art figcaption a {
+  color: var(--accent);
+}
