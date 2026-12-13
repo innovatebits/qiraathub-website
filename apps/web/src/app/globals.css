@@ -2842,3 +2842,37 @@ html[data-ui="quran"] .button-primary:hover {
   box-shadow: none;
   filter: brightness(1.12);
 }
+
+/* Surah info page (readerV2). */
+html[data-ui="quran"] .qr-info__back {
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .qr-info {
+  display: grid;
+  gap: 16px;
+}
+
+html[data-ui="quran"] .qr-info__facts {
+  display: grid;
+  margin: 0;
+}
+
+html[data-ui="quran"] .qr-info__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+html[data-ui="quran"] .qr-info__row dt {
+  color: var(--muted);
+}
+
+html[data-ui="quran"] .qr-info__row dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: end;
+}

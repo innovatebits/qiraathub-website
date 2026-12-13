@@ -166,6 +166,9 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
               Listen
             </button>
           ) : null}
+          <Link className="qr-pill" href={`/surah/${surah.number}/info`}>
+            Info
+          </Link>
           <label className="sr-only" htmlFor="jump-to-ayah">
             Jump to ayah
           </label>
