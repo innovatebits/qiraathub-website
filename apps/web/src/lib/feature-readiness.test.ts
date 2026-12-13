@@ -150,6 +150,6 @@ describe("feature readiness gate (#94)", () => {
     const flags = read(FLAGS_PATH);
     expect(flags).toContain("FEATURE_READINESS.md");
     expect(flags).toContain("no optional capability is Ready for release");
-    expect(flags).toContain("every optional value must remain `false`");
+    expect(flags).toContain("every other optional value must remain `false`");
   });
 });

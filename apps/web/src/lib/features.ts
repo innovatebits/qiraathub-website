@@ -76,10 +76,10 @@ export const featureConfig = {
   authFacebook: false,
 
   // Public site pages. Default OFF until each page ships, so navigation never links to a missing route.
-  pageAbout: false,
+  pageAbout: true,
   pageFaq: false,
-  pageHelp: false,
-  pageContact: false,
+  pageHelp: true,
+  pageContact: true,
   pageSponsor: false,
   pageCareers: false,
   pageInternships: false,
