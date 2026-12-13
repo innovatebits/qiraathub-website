@@ -11,7 +11,8 @@
     "./reader": "./src/reader.ts",
     "./rights-report": "./src/rights-report.ts",
     "./study": "./src/study.ts",
-    "./study-import": "./src/study-import.ts"
+    "./study-import": "./src/study-import.ts",
+    "./structure-reference": "./src/structure-reference.ts"
   },
   "scripts": {
     "test": "vitest run",
