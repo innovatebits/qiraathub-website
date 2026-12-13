@@ -49,6 +49,8 @@ describe("SurahReaderV2", () => {
   it("gives every icon button an accessible name and no Bismillah heading for Al-Fatihah", () => {
     expect(markup).toContain('aria-label="Copy ayah 1"');
     expect(markup).toContain('aria-label="Share ayah 1"');
+    expect(markup).toContain('aria-label="More actions for ayah 1"');
+    expect(markup).toContain('aria-haspopup="menu"');
     expect(markup).not.toContain('aria-label="Bismillah"');
   });
 

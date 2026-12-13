@@ -11,6 +11,7 @@ import { StudyAid } from "./StudyAid";
 import { OPEN_SETTINGS_EVENT } from "@/components/site/SettingsDrawer";
 import { dispatchPersonalAyahCommand, usePersonalAyahState } from "@/lib/personal-ayah-store";
 import { useReaderPreferences } from "./ReaderPreferences";
+import { VerseMoreMenu } from "./VerseMoreMenu";
 
 type SurahReaderV2Props = {
   surah: QuranReaderSurah;
@@ -89,6 +90,15 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
     try {
       await navigator.clipboard.writeText(text);
       announce(ayahNumber, "Verse copied");
+    } catch {
+      announce(ayahNumber, "Copy is unavailable in this browser");
+    }
+  }
+
+  async function copyVerseLink(ayahNumber: number, path: string) {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}${path}`);
+      announce(ayahNumber, "Link copied");
     } catch {
       announce(ayahNumber, "Copy is unavailable in this browser");
     }
@@ -326,6 +336,11 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
                     <path d="M12 15V4m0 0L8 8m4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
                   </Icon>
                 </button>
+                <VerseMoreMenu
+                  ayahNumber={ayah.number}
+                  onCopyLink={(path) => void copyVerseLink(ayah.number, path)}
+                  surahNumber={surah.number}
+                />
               </div>
             </div>
             <p

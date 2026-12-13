@@ -3155,3 +3155,102 @@ html[data-ui="quran"] .hx-chip:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Verse "More" menu and the single-verse page (readerV2). */
+html[data-ui="quran"] .qr-more {
+  position: relative;
+}
+
+html[data-ui="quran"] .qr-more__menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  display: grid;
+  min-width: 180px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px;
+  background: var(--surface);
+  box-shadow: var(--lift-3);
+}
+
+html[data-ui="quran"] .qr-more__item {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .qr-more__item:hover,
+html[data-ui="quran"] .qr-more__item:focus-visible {
+  background: var(--tint);
+}
+
+html[data-ui="quran"] .qv {
+  width: min(100% - 40px, 812px);
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 24px 0 64px;
+}
+
+html[data-ui="quran"] .qv-back a,
+html[data-ui="quran"] .qv-nav a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .qv-card {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--tint);
+}
+
+html[data-ui="quran"] .qv-ref {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .qv-arabic {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 2.1;
+}
+
+html[data-ui="quran"] .qv-translation,
+html[data-ui="quran"] .qv-transliteration {
+  margin: 0;
+  line-height: 1.7;
+}
+
+html[data-ui="quran"] .qv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-ui="quran"] .qv-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .qv-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
