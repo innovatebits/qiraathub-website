@@ -10,6 +10,7 @@ import {
   getAvailableTransliterations,
   getContentSources,
   getSurah,
+  getSurahDetails,
   getSurahIndex,
   searchQuran,
 } from "./reader";
@@ -187,5 +188,28 @@ describe("Quran reader data access", () => {
     });
     expect(isQuranContentDisplayPermitted(redistributedReview)).toBe(true);
     expect(isQuranUsePermitted(UNKNOWN_QURAN_RIGHTS_REVIEW, "publicDisplay")).toBe(false);
+  });
+});
+
+describe("Surah details", () => {
+  it("returns revelation place, juz and no bismillah heading for Al-Fatihah", () => {
+    expect(getSurahDetails(1)).toMatchObject({
+      number: 1,
+      revelationPlace: "makkah",
+      bismillahPre: false,
+      bismillahText: null,
+      startJuz: 1,
+    });
+  });
+
+  it("takes the bismillah heading text from the corpus for surahs that open with it", () => {
+    const details = getSurahDetails(2);
+    expect(details?.bismillahPre).toBe(true);
+    expect(details?.bismillahText).toBe(getSurah(1)?.ayahs[0]?.textUthmani);
+    expect(details?.revelationPlace).toBe("madinah");
+  });
+
+  it("returns undefined for invalid surah numbers", () => {
+    for (const value of [0, 115, 1.5, Number.NaN]) expect(getSurahDetails(value)).toBeUndefined();
   });
 });

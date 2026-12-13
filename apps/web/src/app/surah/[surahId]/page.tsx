@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentSources } from "@/components/quran/ContentSources";
 import { SurahReader } from "@/components/quran/SurahReader";
-import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
+import { SurahReaderV2 } from "@/components/quran/SurahReaderV2";
+import { getSurah, getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/reader";
 import { defaultOpenGraph } from "@/lib/seo";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 
@@ -48,14 +49,24 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
   const nextSurah = surahs[surahNumber];
 
   return (
-    <main id="main-content" className="mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8">
+    <main id="main-content" className={features.readerV2 ? "mx-auto min-h-[60vh] max-w-[974px] px-5 pb-16 pt-5" : "mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8"}>
 
-      <SurahReader
-        features={features}
-        nextSurah={nextSurah}
-        previousSurah={previousSurah}
-        surah={surah}
-      />
+      {features.readerV2 ? (
+        <SurahReaderV2
+          details={getSurahDetails(surahNumber)}
+          features={features}
+          nextSurah={nextSurah}
+          previousSurah={previousSurah}
+          surah={surah}
+        />
+      ) : (
+        <SurahReader
+          features={features}
+          nextSurah={nextSurah}
+          previousSurah={previousSurah}
+          surah={surah}
+        />
+      )}
 
       <div className="mt-10">
         <ContentSources />

@@ -2103,3 +2103,276 @@ html[data-ui="quran"] .site-footer {
   background: #ffffff;
   color: var(--muted);
 }
+
+/* ==========================================================================
+   Surah page (readerV2) — measured from quran.com/al-fatihah at 1024px:
+   surah card #f4f5f6 / radius 15 / padding 20px 30px / gap 20; pills 27px
+   high, radius 320, 14px/500; verse column 812px; verse row padding
+   10px 0 20px; icon buttons 35px circles.
+   ========================================================================== */
+
+html[data-ui="quran"] .qr-reader {
+  display: grid;
+  gap: 20px;
+}
+
+html[data-ui="quran"] .qr-context {
+  position: sticky;
+  top: 53px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-inline: -20px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 20px;
+  background: #ffffff;
+}
+
+html[data-ui="quran"] .qr-context__trail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+html[data-ui="quran"] .qr-context__surah {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-ui="quran"] .qr-context__chip {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .qr-context__chip:hover {
+  text-decoration: underline;
+}
+
+html[data-ui="quran"] .qr-tabs {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 15px;
+  padding: 1px;
+  background: #f4f5f6;
+}
+
+html[data-ui="quran"] .qr-tab {
+  border: 0;
+  border-radius: 14px;
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .qr-tab[aria-selected="true"] {
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+html[data-ui="quran"] .qr-surah-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 15px;
+  padding: 20px 30px;
+  background: #f4f5f6;
+}
+
+html[data-ui="quran"] .qr-surah-card__main {
+  display: grid;
+  gap: 5px;
+}
+
+html[data-ui="quran"] .qr-surah-card__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+html[data-ui="quran"] .qr-surah-card__arabic {
+  justify-self: start;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  text-align: start;
+}
+
+html[data-ui="quran"] .qr-surah-card__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .qr-surah-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+html[data-ui="quran"] .qr-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 27px;
+  border: 1px solid transparent;
+  border-radius: 320px;
+  padding: 1px 12px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .qr-pill:hover {
+  border-color: var(--line-strong);
+}
+
+html[data-ui="quran"] .qr-verses {
+  display: block;
+  width: 100%;
+  max-width: 812px;
+  margin-inline: auto;
+}
+
+html[data-ui="quran"] .qr-bismillah {
+  margin: 0;
+  padding: 10px 0 20px;
+  color: var(--ink);
+  font-size: 1.875rem;
+  line-height: 2;
+  text-align: center;
+}
+
+html[data-ui="quran"] .qr-verse {
+  scroll-margin-top: 130px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 10px 0 20px;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-ui="quran"] .qr-verse:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-ui="quran"] .qr-verse[data-selected="true"]:not(.ayah-card--mushaf) {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: #f4f5f6;
+  box-shadow: none;
+}
+
+html[data-ui="quran"] .qr-verse__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 4px;
+}
+
+html[data-ui="quran"] .qr-verse__ref {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .qr-verse__ref:hover {
+  text-decoration: underline;
+}
+
+html[data-ui="quran"] .qr-verse__actions {
+  display: flex;
+  gap: 4px;
+}
+
+html[data-ui="quran"] .qr-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .qr-icon-button:hover {
+  background: #f4f5f6;
+}
+
+html[data-ui="quran"] .qr-icon {
+  width: 20px;
+  height: 20px;
+}
+
+html[data-ui="quran"] .qr-verse__arabic {
+  margin: 4px 0 10px;
+  padding-inline: 4px;
+  color: var(--ink);
+  line-height: 1.8;
+  text-align: right;
+}
+
+html[data-ui="quran"] .qr-verse__transliteration {
+  margin: 0 0 8px;
+  padding-inline: 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+html[data-ui="quran"] .qr-verse__translation {
+  margin: 0 0 8px;
+  padding-inline: 4px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+html[data-ui="quran"] .qr-verse__status {
+  min-height: 0;
+  margin: 0;
+  padding-inline: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+html[data-ui="quran"] .qr-surah-nav {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 812px;
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  html[data-ui="quran"] .qr-surah-card {
+    padding: 16px 20px;
+  }
+}

@@ -6,7 +6,7 @@ import surahHeaderSourceJson from "./data/surah-header-source.json";
 import tafsirMetadataJson from "./data/tafsir-source.json";
 import wordByWordMetadataJson from "./data/word-by-word-source.json";
 import { QURAN_AUDIO_RECITERS, QURAN_AUDIO_SOURCE } from "./audio";
-import { getJuzResource } from "./juz";
+import { getJuzForAyah, getJuzResource } from "./juz";
 import {
   QuranCompanionBundleSchema,
   QuranCorpusSchema,
@@ -136,6 +136,34 @@ function getSurahSummary(number: number): QuranSurahSummary | undefined {
     nameArabic: metadata.nameArabic,
     nameTransliteration: metadata.nameTransliteration,
     ayahCount: surah.ayahs.length,
+  };
+}
+
+export interface QuranSurahDetails {
+  number: number;
+  nameSimple: string;
+  revelationPlace: "makkah" | "madinah";
+  revelationOrder: number;
+  /** True when the surah opens with the bismillah as a separate heading (not counted as ayah 1). */
+  bismillahPre: boolean;
+  /** Bismillah text taken from the corpus (surah 1, ayah 1); never typed in. */
+  bismillahText: string | null;
+  /** Juz number containing the surah's first ayah, when juz boundaries are available. */
+  startJuz: number | null;
+}
+
+export function getSurahDetails(number: number): QuranSurahDetails | undefined {
+  const metadata = Number.isInteger(number) ? surahMetadata.surahs[number - 1] : undefined;
+  if (!metadata) return undefined;
+
+  return {
+    number: metadata.number,
+    nameSimple: metadata.nameSimple,
+    revelationPlace: metadata.revelationPlace,
+    revelationOrder: metadata.revelationOrder,
+    bismillahPre: metadata.bismillahPre,
+    bismillahText: metadata.bismillahPre ? corpus.surahs[0]?.ayahs[0]?.textUthmani ?? null : null,
+    startJuz: getJuzForAyah(number, 1)?.number ?? null,
   };
 }
 
