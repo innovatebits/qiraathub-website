@@ -1,0 +1,51 @@
+# quran.com parity: gap analysis and phased plan
+
+**Status:** plan, written 2026-12-13 after PRs #185 and #186. Observations of quran.com were made in a browser pane on the same day; nothing is copied from quran.com (no code, copy or assets). Everything ships behind `NEXT_PUBLIC_FEATURE_READER_V2` and leaves the legacy design untouched when it is off. Rights statements here are assumptions to verify, not clearances.
+
+## What is already built (surah page and shell)
+Header, navigation drawer, footer, theme (light/dark/device), settings drawer, search dialog, surah page with per-verse actions, surah Info page, development-only Reading view. See `docs/QURAN_COM_PARITY_SPEC.md`.
+
+## Gaps found
+
+Buildable now (no new content source or rights decision):
+
+| # | Gap | quran.com | Ours today |
+| --- | --- | --- | --- |
+| G1 | Surah index `/quran` | Tabs Surah / Juz / Revelation Order, card grid with number, names, ayah count | Legacy list inside the old design, no tabs |
+| G2 | Juz index `/juz` | Same tabbed index | Legacy card grid in the old design |
+| G3 | Home page | Search hero, Continue Reading, surah list, popular links, verse of the day | Legacy hero and three sample cards |
+| G4 | Single-verse page | `/{surah}/{verse}` with the verse, translation and actions | Only `#ayah-N` anchors |
+| G5 | Verse "More" menu | Copy link, open verse, and similar | Copy and Share only |
+| G6 | Audio bar | Sticky player bar | Inline `AyahAudioPlayer`, not restyled |
+| G7 | Word-by-word | Hover/tap popovers | Flag exists, not restyled |
+| G8 | Account pages | "My Quran" for bookmarks, sign-in, settings | Legacy design |
+| G9 | 404 and error pages | Styled recovery pages | Legacy design |
+
+Blocked (need a decision, content or data):
+
+| # | Gap | Blocker |
+| --- | --- | --- |
+| B1 | Glyph (QPC V2) script on the public surah page, production Reading view | QUL licence unconfirmed (`#9`); font delivery (~95 MB) undecided |
+| B2 | Page and Hizb in the context bar, `/page/N`, `/hizb/N` | Data comes from the rights-blocked layout data |
+| B3 | Tafsirs, Lessons, Reflections, Answers, Hadith links | No content sources |
+| B4 | Translated surah names and card descriptions | Not in the corpus; descriptive copy needs editorial review |
+| B5 | Language switcher | No i18n scope |
+| B6 | Figtree font file | Needs download approval (OFL) |
+| B7 | Newsletter, donate, reading goals, learning plans, voice search | Features do not exist |
+| B8 | Default translation Dr. Mustafa Khattab | Content and rights choice |
+
+## Phases
+
+Each phase is its own branch-sized change: code, tests, browser check, commit. No phase changes the legacy design.
+
+- **Phase A: index pages (G1, G2).** One shared tabbed index component (Surah, Juz, Revelation Order) used by `/quran` and `/juz`. Tabs are links, so each works without JavaScript. Data from the corpus (`getSurahIndex`, `getJuzIndex`, per-surah revelation order).
+- **Phase B: home page (G3).** Search hero, Continue Reading from a device-local last position, tabbed index, popular links, verse of the day chosen deterministically from the corpus by date. All copy is QiraatHub's own.
+- **Phase C: verse page and More menu (G4, G5).** `/surah/[surahId]/[verse]` plus a menu with copy link and open verse.
+- **Phase D: audio bar and word-by-word restyle (G6, G7).** Needs the audio and word-by-word flags to verify.
+- **Phase E: account, 404 and error pages (G8, G9).**
+- **Phase F: blocked items** are revisited when their decisions are made.
+
+## Risks and rollback
+- Phases touch pages that tests and e2e suites assert on; run the unit suite every phase and flag that Playwright has not been run.
+- Rollback: leave `NEXT_PUBLIC_FEATURE_READER_V2` off, or revert the phase's commit.
+- Verse of the day and Continue Reading must not store anything off-device or send reading data anywhere.

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getJuzIndex } from "@qiraathub/quran-data/juz";
+import { QuranIndex } from "@/components/quran/QuranIndex";
+import { featureFlags } from "@/lib/features";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
 
 export const dynamic = "force-static";
@@ -11,6 +13,15 @@ export const metadata: Metadata = {
 };
 
 export default function JuzPage() {
+  if (featureFlags.readerV2) {
+    return (
+      <main className="qx-page" id="main-content">
+        <h1 className="qx-heading">The Quran</h1>
+        <QuranIndex view="juz" />
+      </main>
+    );
+  }
+
   const juzs = getJuzIndex();
   const surahs = getSurahIndex();
 
