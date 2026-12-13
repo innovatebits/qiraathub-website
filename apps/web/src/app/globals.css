@@ -1661,7 +1661,7 @@ main textarea:focus-visible {
 }
 
 /* Mushaf: a bound sheet, with a spine shade on the binding side. */
-.mushaf-page {
+.mushaf-sheet {
   width: 100%;
   max-width: 48rem;
   margin-right: auto;
@@ -2531,4 +2531,78 @@ html[data-ui="quran"] .personal-actions--sheet {
   padding: 16px 20px;
   background: #ffffff;
   box-shadow: 0 -4px 16px rgb(0 22 61 / 8%);
+}
+
+/* Reading view: page-accurate Mushaf (development data only, readerV2). */
+html[data-ui="quran"] .mushaf-view {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+
+html[data-ui="quran"] .mushaf-view__bar {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+html[data-ui="quran"] .mushaf-sheet {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 16px 0;
+}
+
+html[data-ui="quran"] .mushaf-line {
+  margin: 0;
+  font-family: var(--mushaf-font), serif;
+  font-size: 6.2cqw;
+  line-height: 1.9;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--ink);
+}
+
+html[data-ui="quran"] .mushaf-line__glyphs {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+html[data-ui="quran"] .mushaf-line--centered .mushaf-line__glyphs {
+  justify-content: center;
+  gap: 0.25em;
+}
+
+html[data-ui="quran"] .mushaf-line--surah,
+html[data-ui="quran"] .mushaf-line--basmallah {
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 6px 0;
+  background: #f4f5f6;
+  border-radius: 8px;
+}
+
+html[data-ui="quran"] .mushaf-line--basmallah {
+  font-family: var(--font-arabic, serif);
+  font-weight: 400;
+  background: none;
+  font-size: 4.6cqw;
+}
+
+html[data-ui="quran"] .mushaf-line--surah a {
+  color: inherit;
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .mushaf-view__nav {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+  font-size: 0.9375rem;
 }
