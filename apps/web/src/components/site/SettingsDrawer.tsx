@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import type { ReaderPreferences } from "@qiraathub/shared";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { useReaderPreferences } from "@/components/quran/ReaderPreferences";
 import {
   setThemePreference,
@@ -10,11 +16,27 @@ import {
 } from "@/lib/theme";
 import { useThemePreference } from "@/lib/use-theme";
 import {
+  loadTranslationFile,
   setExtraTransliterationId,
   setExtraTranslationId,
   useExtraTransliterationId,
   useExtraTranslationId,
 } from "@/lib/extra-translation";
+import {
+  arabicSizeRem,
+  clampScale,
+  MAX_SCALE,
+  MIN_SCALE,
+  resetDisplay,
+  translationSizeRem,
+  updateDisplay,
+  useReaderDisplay,
+  wordSizeRem,
+  type TranslationLayout,
+  type WordBelowAction,
+  type WordClickAction,
+  type WordHoverAction,
+} from "@/lib/reader-display";
 
 export const OPEN_SETTINGS_EVENT = "reader-settings:open";
 
@@ -28,21 +50,26 @@ type DrawerFeatures = Readonly<{
   translations: boolean;
   transliteration: boolean;
   mushafLayout: boolean;
+  wordByWord?: boolean;
 }>;
 
-type TabId = "arabic" | "translation" | "reading" | "theme";
+/** Al-Fatihah, shown in the Preview box so a change is visible before the panel is closed. */
+export type DrawerPreview = Readonly<{
+  ayahs: readonly {
+    number: number;
+    arabic: string;
+    translation: string | null;
+  }[];
+  words: readonly { arabic: string; gloss: string | null }[];
+}>;
+
+type TabId = "arabic" | "translation" | "words" | "reading" | "theme";
 
 const THEME_LABEL: Record<ThemePreference, string> = {
   light: "Light",
   dark: "Dark",
   system: "Match device",
 };
-
-const FONT_SIZES: readonly ReaderPreferences["arabicFontSize"][] = [
-  "comfortable",
-  "large",
-];
-const FONT_SIZE_LABEL = { comfortable: "Comfortable", large: "Large" } as const;
 
 /** The translation choice: the bundled Saheeh International, Arabic only, and the downloaded translations by language. */
 export function TranslationSelect({
@@ -124,6 +151,168 @@ export function TransliterationSelect({
   );
 }
 
+
+const TRANSLATION_LAYOUT_OPTIONS: readonly {
+  id: TranslationLayout;
+  label: string;
+  hint: string;
+}[] = [
+  { id: "line", label: "Line by line", hint: "Start each verse on a new line" },
+  { id: "text", label: "Text", hint: "Read verses as flowing text" },
+  {
+    id: "justified",
+    label: "Justified",
+    hint: "Align text evenly on both sides",
+  },
+];
+
+/** The 1 to 10 size control: minus, the current step, plus. */
+function SizeStepper({
+  label,
+  value,
+  onChange,
+}: Readonly<{ label: string; value: number; onChange: (next: number) => void }>) {
+  return (
+    <div className="settings-drawer__row">
+      <h2 className="settings-drawer__label">Font size</h2>
+      <div className="settings-drawer__stepper">
+        <button
+          aria-label={`Decrease ${label} font size`}
+          className="qr-pill"
+          disabled={value <= MIN_SCALE}
+          onClick={() => onChange(clampScale(value - 1))}
+          type="button"
+        >
+          −
+        </button>
+        <span aria-live="polite" className="settings-drawer__value">
+          {value}
+        </span>
+        <button
+          aria-label={`Increase ${label} font size`}
+          className="qr-pill"
+          disabled={value >= MAX_SCALE}
+          onClick={() => onChange(clampScale(value + 1))}
+          type="button"
+        >
+          +
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** A toggle chip: on shows a check, like quran.com's word-by-word options. */
+function Chip({
+  checked,
+  disabled,
+  onChange,
+  children,
+}: Readonly<{
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (next: boolean) => void;
+  children: ReactNode;
+}>) {
+  return (
+    <button
+      aria-pressed={checked}
+      className="settings-drawer__chip"
+      disabled={disabled}
+      onClick={() => onChange(!checked)}
+      type="button"
+    >
+      {checked ? <span aria-hidden="true">✓ </span> : null}
+      {children}
+    </button>
+  );
+}
+
+function toggle<T extends string>(list: readonly T[], item: T, on: boolean) {
+  return on ? [...list.filter((entry) => entry !== item), item] : list.filter((entry) => entry !== item);
+}
+
+/** The live Preview box at the top of each tab; it follows the settings below it. */
+function PreviewBox({
+  tab,
+  preview,
+  translationTexts,
+  showTranslation,
+}: Readonly<{
+  tab: TabId;
+  preview: DrawerPreview;
+  translationTexts: Record<string, string> | null;
+  showTranslation: boolean;
+}>) {
+  const display = useReaderDisplay();
+  const first = preview.ayahs[0];
+  if (!first) return null;
+  const translationOf = (ayah: DrawerPreview["ayahs"][number]) =>
+    translationTexts ? (translationTexts[String(ayah.number)] ?? null) : ayah.translation;
+  const translationStyle = {
+    fontSize: `${translationSizeRem(display.translationScale)}rem`,
+    textAlign: display.translationLayout === "justified" ? ("justify" as const) : undefined,
+  };
+
+  return (
+    <div aria-label="Preview" className="settings-drawer__preview" role="group">
+      <p className="settings-drawer__preview-title">Preview:</p>
+      {tab === "words" ? (
+        <p
+          className="settings-drawer__preview-words arabic"
+          dir="rtl"
+          lang="ar"
+          style={{ fontSize: `${arabicSizeRem(display.arabicScale)}rem` }}
+        >
+          {preview.words.map((word, index) => (
+            <span className="settings-drawer__word" key={index}>
+              {display.wordHover.includes("translation") && index === 2 && word.gloss ? (
+                <span className="settings-drawer__tooltip" dir="ltr" role="tooltip">
+                  {word.gloss}
+                </span>
+              ) : null}
+              <span>{word.arabic}</span>
+              {display.wordBelow.includes("translation") && word.gloss ? (
+                <span
+                  className="settings-drawer__word-below"
+                  dir="ltr"
+                  style={{ fontSize: `${wordSizeRem(display.wordScale)}rem` }}
+                >
+                  {word.gloss}
+                </span>
+              ) : null}
+            </span>
+          ))}
+        </p>
+      ) : (
+        <p
+          className="settings-drawer__preview-arabic arabic"
+          dir="rtl"
+          lang="ar"
+          style={{ fontSize: `${arabicSizeRem(display.arabicScale)}rem` }}
+        >
+          {first.arabic}
+        </p>
+      )}
+      {showTranslation && tab === "translation"
+        ? preview.ayahs.map((ayah) => {
+            const text = translationOf(ayah);
+            return text ? (
+              <p className="settings-drawer__preview-translation" key={ayah.number} style={translationStyle}>
+                {ayah.number}. {text}
+              </p>
+            ) : null;
+          })
+        : null}
+      {showTranslation && tab !== "translation" && translationOf(first) ? (
+        <p className="settings-drawer__preview-translation" style={translationStyle}>
+          {translationOf(first)}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 /**
  * Reader settings drawer (feature flag `readerV2`). Changes apply immediately to the page behind the
  * drawer and are stored with the existing reader preferences (device-local, synced when signed in).
@@ -133,10 +322,12 @@ export function SettingsDrawer({
   features,
   translations = [],
   transliterations = [],
+  preview,
 }: Readonly<{
   features: DrawerFeatures;
   translations?: readonly DrawerTranslation[];
   transliterations?: readonly DrawerTranslation[];
+  preview?: DrawerPreview;
 }>) {
   const { preferences, updatePreference, resetPreferences } =
     useReaderPreferences();
@@ -147,6 +338,7 @@ export function SettingsDrawer({
   ];
   if (features.translations || features.transliteration)
     tabs.push({ id: "translation", label: "Translation" });
+  if (features.wordByWord) tabs.push({ id: "words", label: "Word By Word" });
   if (features.mushafLayout) tabs.push({ id: "reading", label: "Reading" });
   tabs.push({ id: "theme", label: "Theme" });
   const theme = useThemePreference();
@@ -175,7 +367,36 @@ export function SettingsDrawer({
     document.getElementById(`${baseId}-tab-${next.id}`)?.focus();
   }
 
-  const sizeIndex = FONT_SIZES.indexOf(preferences.arabicFontSize);
+  const display = useReaderDisplay();
+  const extraId = useExtraTranslationId();
+  const extraChoice = translations.find((item) => item.id === extraId);
+  const [loadedTexts, setLoadedTexts] = useState<{
+    id: string;
+    texts: Record<string, string>;
+  } | null>(null);
+  useEffect(() => {
+    if (!extraChoice) return;
+    let active = true;
+    // A failed load falls back to the bundled translation in the preview.
+    loadTranslationFile(extraChoice.id, 1)
+      .then((texts) => active && setLoadedTexts({ id: extraChoice.id, texts }))
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [extraChoice]);
+  const previewTexts =
+    extraChoice && loadedTexts?.id === extraChoice.id ? loadedTexts.texts : null;
+  const showPreviewTranslation =
+    features.translations && preferences.translationId !== "none";
+  const previewBox = preview ? (
+    <PreviewBox
+      preview={preview}
+      showTranslation={showPreviewTranslation}
+      tab={activeTab}
+      translationTexts={previewTexts}
+    />
+  ) : null;
 
   return (
     <>
@@ -252,42 +473,43 @@ export function SettingsDrawer({
               id={`${baseId}-panel-arabic`}
               role="tabpanel"
             >
-              <h2 className="settings-drawer__label">Font size</h2>
-              <div className="settings-drawer__stepper">
+              {previewBox}
+              <div
+                aria-label="Script"
+                className="settings-drawer__segments"
+                role="group"
+              >
                 <button
-                  aria-label="Decrease font size"
-                  className="qr-pill"
-                  disabled={sizeIndex <= 0}
-                  onClick={() =>
-                    updatePreference(
-                      "arabicFontSize",
-                      FONT_SIZES[sizeIndex - 1]!,
-                    )
-                  }
+                  aria-pressed="true"
+                  className="settings-drawer__segment"
                   type="button"
                 >
-                  −
+                  Uthmani
                 </button>
-                <span aria-live="polite" className="settings-drawer__value">
-                  {FONT_SIZE_LABEL[preferences.arabicFontSize]}
-                </span>
                 <button
-                  aria-label="Increase font size"
-                  className="qr-pill"
-                  disabled={sizeIndex >= FONT_SIZES.length - 1}
-                  onClick={() =>
-                    updatePreference(
-                      "arabicFontSize",
-                      FONT_SIZES[sizeIndex + 1]!,
-                    )
-                  }
+                  className="settings-drawer__segment"
+                  disabled
+                  title="Not available yet"
                   type="button"
                 >
-                  +
+                  IndoPak
+                </button>
+                <button
+                  className="settings-drawer__segment"
+                  disabled
+                  title="Not available yet"
+                  type="button"
+                >
+                  Tajweed
                 </button>
               </div>
+              <SizeStepper
+                label="Arabic"
+                onChange={(next) => updateDisplay({ arabicScale: next })}
+                value={display.arabicScale}
+              />
               <p className="settings-drawer__hint">
-                Script style (Uthmani, IndoPak, Tajweed) and the glyph font are
+                Script style (IndoPak, Tajweed) and the glyph font choice are
                 not available yet.
               </p>
             </section>
@@ -299,6 +521,7 @@ export function SettingsDrawer({
               id={`${baseId}-panel-translation`}
               role="tabpanel"
             >
+              {previewBox}
               {features.transliteration ? (
                 <>
                   <label className="settings-drawer__check">
@@ -342,8 +565,111 @@ export function SettingsDrawer({
                     id={`${baseId}-translation`}
                     translations={translations}
                   />
+                  <SizeStepper
+                    label="translation"
+                    onChange={(next) => updateDisplay({ translationScale: next })}
+                    value={display.translationScale}
+                  />
+                  <fieldset className="settings-drawer__fieldset settings-drawer__layouts">
+                    <legend className="settings-drawer__label">
+                      Translation layout
+                    </legend>
+                    {TRANSLATION_LAYOUT_OPTIONS.map((option) => (
+                      <label
+                        className="settings-drawer__card"
+                        data-checked={display.translationLayout === option.id}
+                        key={option.id}
+                      >
+                        <span>
+                          <span className="settings-drawer__card-title">
+                            {option.label}
+                          </span>
+                          <span className="settings-drawer__card-hint">
+                            {option.hint}
+                          </span>
+                        </span>
+                        <input
+                          checked={display.translationLayout === option.id}
+                          name={`${baseId}-layout`}
+                          onChange={() =>
+                            updateDisplay({ translationLayout: option.id })
+                          }
+                          type="radio"
+                        />
+                      </label>
+                    ))}
+                  </fieldset>
                 </>
               ) : null}
+            </section>
+          ) : null}
+
+          {activeTab === "words" ? (
+            <section
+              aria-labelledby={`${baseId}-tab-words`}
+              id={`${baseId}-panel-words`}
+              role="tabpanel"
+            >
+              {previewBox}
+              <p className="settings-drawer__hint">
+                Word-by-word translation is English only. It is independent of
+                the verse translation you choose.
+              </p>
+              <h2 className="settings-drawer__label">On click:</h2>
+              <div className="settings-drawer__chips">
+                <Chip
+                  checked={false}
+                  disabled
+                  onChange={(on) =>
+                    updateDisplay({
+                      wordClick: toggle<WordClickAction>(display.wordClick, "recitation", on),
+                    })
+                  }
+                >
+                  Recitation
+                </Chip>
+              </div>
+              <h2 className="settings-drawer__label">On hold/hover:</h2>
+              <div className="settings-drawer__chips">
+                <Chip
+                  checked={display.wordHover.includes("translation")}
+                  onChange={(on) =>
+                    updateDisplay({
+                      wordHover: toggle<WordHoverAction>(display.wordHover, "translation", on),
+                    })
+                  }
+                >
+                  Translation
+                </Chip>
+                <Chip checked={false} disabled onChange={() => undefined}>
+                  Transliteration
+                </Chip>
+              </div>
+              <h2 className="settings-drawer__label">Below word:</h2>
+              <div className="settings-drawer__chips">
+                <Chip
+                  checked={display.wordBelow.includes("translation")}
+                  onChange={(on) =>
+                    updateDisplay({
+                      wordBelow: toggle<WordBelowAction>(display.wordBelow, "translation", on),
+                    })
+                  }
+                >
+                  Translation
+                </Chip>
+                <Chip checked={false} disabled onChange={() => undefined}>
+                  Transliteration
+                </Chip>
+              </div>
+              <SizeStepper
+                label="word-by-word"
+                onChange={(next) => updateDisplay({ wordScale: next })}
+                value={display.wordScale}
+              />
+              <p className="settings-drawer__hint">
+                These choices are saved on this device. Word recitation and word
+                transliteration are not available yet.
+              </p>
             </section>
           ) : null}
 
@@ -410,6 +736,7 @@ export function SettingsDrawer({
             className="qr-pill"
             onClick={() => {
               resetPreferences();
+              resetDisplay();
               setThemePreference("system");
             }}
             type="button"

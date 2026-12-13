@@ -1,17 +1,41 @@
 import Link from "next/link";
 import { featureFlags, hasEnabledAuthMethod } from "../../lib/features";
 import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
-import { getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
 import { NavDrawer } from "./NavDrawer";
 import { SearchDialog } from "./SearchDialog";
 import { getTransliterationLibrary, getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
-import { SettingsDrawer } from "./SettingsDrawer";
+import { SettingsDrawer, type DrawerPreview } from "./SettingsDrawer";
 
 type SiteHeaderProps = Readonly<{
   links?: readonly NavLink[];
   /** "quran" is the redesigned compact bar (feature flag `readerV2`). */
   variant?: "default" | "quran";
 }>;
+
+/** The first verses of Al-Fatihah, for the settings Preview box. */
+function getSettingsPreview(): DrawerPreview | undefined {
+  const surah = getSurah(1, { translations: featureFlags.translations });
+  if (!surah) return undefined;
+  const ayahs = surah.ayahs.slice(0, 3).map((ayah) => ({
+    number: ayah.number,
+    arabic: ayah.textUthmani,
+    translation: ayah.translation,
+  }));
+  const first = ayahs[0];
+  if (!first) return undefined;
+  const glosses = featureFlags.wordByWord
+    ? getPublicStudyAyah(1, 1, { wordByWord: true })?.words
+    : undefined;
+  const arabicWords = first.arabic.split(/\s+/u).filter(Boolean);
+  // Words are only paired with glosses when the two lists line up.
+  const words =
+    glosses && glosses.length === arabicWords.length
+      ? arabicWords.map((arabic, index) => ({ arabic, gloss: glosses[index]?.gloss ?? null }))
+      : arabicWords.map((arabic) => ({ arabic, gloss: null }));
+  return { ayahs, words };
+}
 
 function Brand() {
   return (
@@ -62,7 +86,9 @@ export function SiteHeader({
                   translations: featureFlags.translations,
                   transliteration: featureFlags.transliteration,
                   mushafLayout: featureFlags.mushafLayout,
+                  wordByWord: featureFlags.wordByWord,
                 }}
+                preview={getSettingsPreview()}
                 transliterations={
                   featureFlags.transliteration
                     ? getTransliterationLibrary().map(({ id, name, language }) => ({ id, name, language }))

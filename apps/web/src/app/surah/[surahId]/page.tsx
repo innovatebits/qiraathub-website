@@ -12,6 +12,7 @@ import { getHizbForAyah } from "@qiraathub/quran-data/hizb";
 import { getTransliterationLibrary, getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
 import { getTafsirLibrary } from "@qiraathub/quran-data/tafsir-library";
 import { getSurahInfo } from "@qiraathub/quran-data/surah-info";
+import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
 
 export const dynamic = "force-static";
 
@@ -57,6 +58,15 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
     const exact = glyphs?.[index + 1]?.[0]?.page;
     return exact ? { ...location, page: exact } : location;
   });
+  // English gloss per word (index 0 = word 1) for each ayah; omitted when word-by-word is off.
+  const wordGlosses = features.wordByWord
+    ? Object.fromEntries(
+        surah.ayahs.flatMap((ayah) => {
+          const words = getPublicStudyAyah(surahNumber, ayah.number, { wordByWord: true })?.words;
+          return words ? [[ayah.number, words.map((word) => word.gloss)]] : [];
+        }),
+      )
+    : undefined;
   const surahs = getSurahIndex();
   const previousSurah = surahs[surahNumber - 2];
   const nextSurah = surahs[surahNumber];
@@ -80,6 +90,7 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
           translationChoices={features.translations ? getTranslationLibrary() : undefined}
           tafsirSources={features.verseResources ? getTafsirLibrary() : undefined}
           translatedName={surahInfo?.translatedName}
+          wordGlosses={wordGlosses}
         />
       ) : (
         <SurahReader
