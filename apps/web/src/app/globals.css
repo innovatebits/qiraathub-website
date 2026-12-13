@@ -2682,3 +2682,91 @@ html[data-ui="quran"] .qf-copyright {
     width: 100%;
   }
 }
+
+/* Header search dialog (readerV2): quick live results; full results stay on /search. */
+html[data-ui="quran"] .search-dialog {
+  width: min(640px, calc(100vw - 24px));
+  max-height: 80vh;
+  margin: 12vh auto auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px 16px;
+  background: #ffffff;
+  color: var(--ink);
+  overflow-y: auto;
+}
+
+html[data-ui="quran"] .search-dialog::backdrop {
+  background: rgb(0 22 61 / 40%);
+}
+
+html[data-ui="quran"] .search-dialog__form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-ui="quran"] .search-dialog__input {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 1rem;
+}
+
+html[data-ui="quran"] .search-dialog__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+html[data-ui="quran"] .search-dialog__status {
+  margin: 8px 2px;
+  min-height: 1.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+html[data-ui="quran"] .search-dialog__results {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-ui="quran"] .search-dialog__results a {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding: 12px 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+html[data-ui="quran"] .search-dialog__results a:hover,
+html[data-ui="quran"] .search-dialog__results a:focus-visible {
+  background: #f4f5f6;
+}
+
+html[data-ui="quran"] .search-dialog__ref {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+html[data-ui="quran"] .search-dialog__arabic {
+  font-size: 1.375rem;
+  line-height: 1.9;
+}
+
+html[data-ui="quran"] .search-dialog__translation {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+html[data-ui="quran"] .search-dialog__all {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent-ink, var(--accent));
+  font-weight: 500;
+}

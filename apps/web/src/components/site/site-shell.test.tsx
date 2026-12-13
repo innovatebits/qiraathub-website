@@ -99,3 +99,19 @@ describe("SiteHeader quran variant", () => {
     expect(off).not.toContain('aria-label="Search"');
   });
 });
+
+describe("SiteHeader search dialog", () => {
+  it("keeps Search a real link to /search and adds a labelled dialog when search is on", () => {
+    const flags = buildFeatureFlags({ search: "true" });
+    const markup = renderToStaticMarkup(
+      createElement(
+        ReaderPreferencesProvider,
+        null,
+        createElement(SiteHeader, { links: visibleLinks(primaryNav, flags), variant: "quran" }),
+      ),
+    );
+    expect(markup).toContain('aria-label="Search" class="qh-icon-button" href="/search"');
+    expect(markup).toContain('aria-label="Search the Quran"');
+    expect(markup).toContain('name="q"');
+  });
+});

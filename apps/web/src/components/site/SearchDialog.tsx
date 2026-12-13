@@ -1,0 +1,147 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
+
+type SearchHit = {
+  surahNumber: number;
+  surahName: string;
+  ayahNumber: number;
+  textUthmani: string;
+  translation: string | null;
+};
+
+type SearchState =
+  | { kind: "idle" }
+  | { kind: "loading" }
+  | { kind: "done"; query: string; results: SearchHit[] }
+  | { kind: "error" };
+
+const DEBOUNCE_MS = 250;
+
+/**
+ * Header search as a modal dialog with live results (quran.com-style). It is a real link to
+ * `/search`, so it still works if JavaScript has not loaded; with JavaScript it opens the dialog.
+ */
+export function SearchDialog({ href }: Readonly<{ href: string }>) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const [state, setState] = useState<SearchState>({ kind: "idle" });
+  const statusId = useId();
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!trimmed) return;
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setState({ kind: "loading" });
+      try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, { signal: controller.signal });
+        if (!response.ok) throw new Error("search failed");
+        const data = (await response.json()) as { results: SearchHit[] };
+        setState({ kind: "done", query: trimmed, results: data.results });
+      } catch (error) {
+        if ((error as Error).name !== "AbortError") setState({ kind: "error" });
+      }
+    }, DEBOUNCE_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
+
+  function close() {
+    dialogRef.current?.close();
+  }
+
+  const trimmed = query.trim();
+  const visibleState: SearchState = trimmed ? state : { kind: "idle" };
+  const message =
+    visibleState.kind === "loading"
+      ? "Searching…"
+      : visibleState.kind === "error"
+        ? "Search is unavailable right now. Try again in a moment."
+        : visibleState.kind === "done"
+          ? visibleState.results.length === 0
+            ? `No matching ayahs for “${visibleState.query}”.`
+            : `${visibleState.results.length} quick ${visibleState.results.length === 1 ? "result" : "results"}`
+          : "";
+
+  return (
+    <>
+      <Link
+        aria-haspopup="dialog"
+        aria-label="Search"
+        className="qh-icon-button"
+        href={href}
+        onClick={(event) => {
+          event.preventDefault();
+          dialogRef.current?.showModal();
+          inputRef.current?.focus();
+        }}
+      >
+        <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
+          <path d="m16 16 4 4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+        </svg>
+      </Link>
+      <dialog
+        aria-label="Search the Quran"
+        className="search-dialog"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) close();
+        }}
+        ref={dialogRef}
+      >
+        <form action={href} className="search-dialog__form" method="get" role="search">
+          <input
+            aria-describedby={statusId}
+            aria-label="Search the Quran"
+            autoComplete="off"
+            className="search-dialog__input"
+            maxLength={100}
+            name="q"
+            onChange={(event) => setQuery(event.currentTarget.value)}
+            placeholder="Search the Quran"
+            ref={inputRef}
+            type="search"
+            value={query}
+          />
+          <button aria-label="Close search" className="qh-icon-button" onClick={close} type="button">
+            <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+            </svg>
+          </button>
+        </form>
+        <p aria-live="polite" className="search-dialog__status" id={statusId} role="status">
+          {message}
+        </p>
+        {visibleState.kind === "done" && visibleState.results.length > 0 ? (
+          <>
+            <ul className="search-dialog__results">
+              {visibleState.results.map((hit) => (
+                <li key={`${hit.surahNumber}:${hit.ayahNumber}`}>
+                  <Link href={`/surah/${hit.surahNumber}#ayah-${hit.ayahNumber}`} onClick={close}>
+                    <span className="search-dialog__ref">
+                      {hit.surahName} {hit.surahNumber}:{hit.ayahNumber}
+                    </span>
+                    <span className="search-dialog__arabic" dir="rtl" lang="ar">
+                      {hit.textUthmani}
+                    </span>
+                    {hit.translation ? <span className="search-dialog__translation">{hit.translation}</span> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link className="search-dialog__all" href={`${href}?q=${encodeURIComponent(visibleState.query)}`} onClick={close}>
+              See all results
+            </Link>
+          </>
+        ) : null}
+      </dialog>
+    </>
+  );
+}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { featureFlags, hasEnabledAuthMethod } from "../../lib/features";
 import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
 import { NavDrawer } from "./NavDrawer";
+import { SearchDialog } from "./SearchDialog";
 import { SettingsDrawer } from "./SettingsDrawer";
 
 type SiteHeaderProps = Readonly<{
@@ -42,14 +43,7 @@ export function SiteHeader({
                 Sign in
               </Link>
             ) : null}
-            {searchLink ? (
-              <Link aria-label="Search" className="qh-icon-button" href={searchLink.href}>
-                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
-                  <path d="m16 16 4 4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
-                </svg>
-              </Link>
-            ) : null}
+            {searchLink ? <SearchDialog href={searchLink.href} /> : null}
             {settingsLink ? (
               <SettingsDrawer
                 features={{
