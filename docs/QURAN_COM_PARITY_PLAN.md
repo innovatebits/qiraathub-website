@@ -39,7 +39,7 @@ Blocked (need a decision, content or data):
 Each phase is its own branch-sized change: code, tests, browser check, commit. No phase changes the legacy design.
 
 - **Phase A: index pages (G1, G2).** One shared tabbed index component (Surah, Juz, Revelation Order) used by `/quran` and `/juz`. Tabs are links, so each works without JavaScript. Data from the corpus (`getSurahIndex`, `getJuzIndex`, per-surah revelation order).
-- **Phase B: home page (G3). Built.** (Verse of the day uses a curated pool of 32 single ayat chosen by an engineer. **It needs scholarly/editorial review before production**; cycling through every ayah was rejected because it can surface verses that need context.)
+- **Phase B: home page (G3). Built.** (Verse of the day uses a curated pool of 32 single ayat chosen by an engineer. **Approved by the project owner on 2026-12-13; no scholarly or editorial review is recorded**; cycling through every ayah was rejected because it can surface verses that need context.)
   Original scope: Search hero, Continue Reading from a device-local last position, tabbed index, popular links, verse of the day chosen deterministically from the corpus by date. All copy is QiraatHub's own.
 - **Phase C: verse page and More menu (G4, G5). Built.** `/surah/[surahId]/[verse]` plus a menu with copy link and open verse.
 - **Phase D: audio bar and word-by-word restyle (G6, G7).** Needs the audio and word-by-word flags to verify.
@@ -55,3 +55,19 @@ Each phase is its own branch-sized change: code, tests, browser check, commit. N
 - Phases touch pages that tests and e2e suites assert on; run the unit suite every phase and flag that Playwright has not been run.
 - Rollback: leave `NEXT_PUBLIC_FEATURE_READER_V2` off, or revert the phase's commit.
 - Verse of the day and Continue Reading must not store anything off-device or send reading data anywhere.
+
+## Release blockers (status as of 2026-12-13)
+Nothing here is cleared for production. Flags stay off unless a release decision says otherwise.
+
+| Item | State | Needed to clear |
+| --- | --- | --- |
+| Verse of the day pool (32 ayat, `lib/verse-of-the-day.ts`) | Approved by the project owner; no scholarly or editorial review recorded | A named reviewer's sign-off, or a recorded decision that owner approval is enough |
+| Figtree font (`apps/web/assets/fonts/figtree/`) | OFL 1.1 text bundled; file fetched via the `@fontsource-variable/figtree` package on jsDelivr | Compare the file with the upstream release; record the result in `CONTENT_RIGHTS_REGISTER.md` |
+| Privacy and Cookies wording for theme, last position and daily goal | Draft | Legal review |
+| Surah header artwork (`public/surah-headers/`) | Shown in readerV2 behind `surahHeaders`; rights recorded as unknown | Confirm the QUL licence and attribution terms |
+| QUL data and fonts (glyph script, production Reading view, page and Hizb links) | Blocked; dev-only local data | Confirm the QUL licence; decide on about 95 MB of fonts |
+| Tafsirs, lessons, reflections, answers, hadith, translated surah names | No content sources | Choose sources and record their rights |
+| Language switcher | Held | Translated UI strings |
+| Newsletter and donate | Out of scope for now | Provider and consent decision, or a URL and wording |
+| Production flag values | Unknown; set in the Cloudflare build settings | Release decision per capability (#94) |
+| Test coverage | CI runs unit tests and `account-e2e`; `bun run build` passes locally | Run the full Playwright suites in `e2e/` and `e2e-reader/` |
