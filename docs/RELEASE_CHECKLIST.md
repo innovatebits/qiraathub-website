@@ -129,7 +129,7 @@ The changelog page exists behind `NEXT_PUBLIC_FEATURE_PAGE_CHANGELOG` and the `a
 
 ## 8. Decisions that need the owner
 
-1. **Which rights rule governs release.** #74 says only rights-cleared resources are enabled; the #9 policy correction and ADR-017 say provenance and visible credit are the gate, with licence status recorded as unreviewed and accepted by the owner for MVP use. The records still show `unreviewed` and `unknown`. Confirm which rule applies before G3 can pass.
+1. **Which rights rule governs release.** **Decided by the owner in chat, 2026-12-13; not yet reflected in the issue or ADR text.** The owner chose provenance and visible credit (ADR-017) as the release rule, so #74's "rights-cleared" wording and gate G3 should be updated to match; rights stay recorded metadata and the records still show `unreviewed` and `unknown`. Original question: #74 says only rights-cleared resources are enabled; the #9 policy correction and ADR-017 say provenance and visible credit are the gate, with licence status recorded as unreviewed and accepted by the owner for MVP use. The records still show `unreviewed` and `unknown`. Confirm which rule applies before G3 can pass.
 2. Named owners for each role in section 2.
 3. Whether a staging or preview environment will exist, and what the Cloudflare Git build deploys.
 4. Version numbering and the communication plan for release notes.
