@@ -9,7 +9,16 @@ const initialState: ContactFormState = { status: "idle" };
 const fieldClass =
   "mt-1 w-full field px-3 py-2.5 text-sm text-[var(--green)]";
 
-export function ContactForm({ turnstileSiteKey }: Readonly<{ turnstileSiteKey?: string }>) {
+export type ContactTopic = Readonly<{ value: (typeof contactCategories)[number]["value"]; label: string }>;
+
+/**
+ * `topics` lets a page offer a subset of the categories, or word them differently (the Feedback page does).
+ * Only the stored values matter to the server, which still validates against the full category list.
+ */
+export function ContactForm({
+  turnstileSiteKey,
+  topics = contactCategories,
+}: Readonly<{ turnstileSiteKey?: string; topics?: readonly ContactTopic[] }>) {
   const [state, formAction, pending] = useActionState(submitContactAction, initialState);
   const errors = state.fieldErrors ?? {};
 
@@ -37,7 +46,7 @@ export function ContactForm({ turnstileSiteKey }: Readonly<{ turnstileSiteKey?: 
           <option disabled value="">
             Choose a topic
           </option>
-          {contactCategories.map((category) => (
+          {topics.map((category) => (
             <option key={category.value} value={category.value}>
               {category.label}
             </option>

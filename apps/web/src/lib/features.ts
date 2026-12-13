@@ -70,6 +70,7 @@ export function buildFeatureFlags(env: Record<string, string | undefined>) {
     // Public site pages. Default OFF until each page ships, so navigation never links to a missing route.
     pageAbout: parseFlag(env.pageAbout, false),
     pageFaq: parseFlag(env.pageFaq, false),
+    pageHelp: parseFlag(env.pageHelp, false),
     pageContact: parseFlag(env.pageContact, false),
     pageSponsor: parseFlag(env.pageSponsor, false),
     pageCareers: parseFlag(env.pageCareers, false),
@@ -115,6 +116,7 @@ export const featureFlags = buildFeatureFlags({
   authFacebook: process.env.NEXT_PUBLIC_FEATURE_AUTH_FACEBOOK,
   pageAbout: process.env.NEXT_PUBLIC_FEATURE_PAGE_ABOUT,
   pageFaq: process.env.NEXT_PUBLIC_FEATURE_PAGE_FAQ,
+  pageHelp: process.env.NEXT_PUBLIC_FEATURE_PAGE_HELP,
   pageContact: process.env.NEXT_PUBLIC_FEATURE_PAGE_CONTACT,
   pageSponsor: process.env.NEXT_PUBLIC_FEATURE_PAGE_SPONSOR,
   pageCareers: process.env.NEXT_PUBLIC_FEATURE_PAGE_CAREERS,
