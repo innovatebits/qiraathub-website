@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ContentSources } from "@/components/quran/ContentSources";
 import { SurahReader } from "@/components/quran/SurahReader";
 import { SurahReaderV2 } from "@/components/quran/SurahReaderV2";
 import { getSurah, getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/reader";
@@ -67,10 +66,6 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
           surah={surah}
         />
       )}
-
-      <div className="mt-10">
-        <ContentSources />
-      </div>
     </main>
   );
 }
