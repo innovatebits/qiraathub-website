@@ -46,7 +46,8 @@
     "supabase:status": "supabase status",
     "supabase:version": "supabase --version",
     "db:reset": "supabase db reset",
-    "db:test": "supabase test db"
+    "db:test": "supabase test db",
+    "build:auth-emails": "bun run scripts/build-auth-emails.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0",
