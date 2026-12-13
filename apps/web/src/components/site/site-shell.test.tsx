@@ -41,3 +41,31 @@ describe("SiteFooter", () => {
     expect(markup).not.toContain('href="/sponsor"');
   });
 });
+
+describe("SiteHeader quran variant", () => {
+  const flags = buildFeatureFlags({ search: "true", readerPreferences: "true" });
+  const markup = renderToStaticMarkup(
+    createElement(SiteHeader, { links: visibleLinks(primaryNav, flags), variant: "quran" }),
+  );
+
+  it("renders the compact bar with search and settings icon links", () => {
+    expect(markup).toContain("site-header--quran");
+    expect(markup).toContain('aria-label="Search"');
+    expect(markup).toContain('aria-label="Reading settings"');
+  });
+
+  it("moves navigation into a labelled dialog drawer instead of an inline bar", () => {
+    expect(markup).toContain('aria-label="Open navigation menu"');
+    expect(markup).toContain("<dialog");
+    expect(markup).not.toContain('aria-label="Main navigation"');
+    expect(markup).toContain('href="/quran"');
+    expect(markup).toContain('href="/privacy"');
+  });
+
+  it("omits the search icon when search is disabled", () => {
+    const off = renderToStaticMarkup(
+      createElement(SiteHeader, { links: visibleLinks(primaryNav, buildFeatureFlags({})), variant: "quran" }),
+    );
+    expect(off).not.toContain('aria-label="Search"');
+  });
+});

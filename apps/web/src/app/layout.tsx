@@ -47,7 +47,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const activeAnnouncement = featureFlags.announcementBanner ? getActiveAnnouncement(announcement) : null;
   return (
-    <html lang={siteConfig.locale}>
+    <html data-ui={featureFlags.readerV2 ? "quran" : undefined} lang={siteConfig.locale}>
       <body>
         <ReaderPreferencesProvider>
           <PwaRegistrar offlineRequested={featureFlags.offline} />

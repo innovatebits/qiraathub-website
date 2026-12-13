@@ -112,6 +112,7 @@ These surfaces must not be hidden behind sign-in, email delivery, CAPTCHA or an 
 | Search | `search` | Implemented, not verified | #66 | MVP only if quality passes | Disabled — quality review (#14), companion source coverage (#9) |
 | Recitation audio | `audio` | Implemented, not verified | #66 | MVP conditional | Disabled — provider source credit and quality (#9, #14) |
 | Offline/PWA caching | `offline` | Implemented, not verified | #66 | MVP only if lifecycle passes | Disabled — lifecycle QA (#11, #79), source inventory (#9) |
+| Reader and shell redesign (quran.com-style) | `readerV2` | Implemented, not verified | #78, #96 | Post-MVP until parity phases and rights record pass | Disabled — visual parity (docs/QURAN_COM_PARITY_SPEC.md), glyph font/data rights unconfirmed (#9) |
 | Reader layout and artwork | `mushafLayout`, `surahHeaders` | Implemented, not verified | #66 | `mushafLayout` MVP subset; `surahHeaders` deferred | Disabled — reader audit (#78); artwork source credit (#9) |
 | Personal data | `bookmarks`, `notes`, `readingProgress`, `readerPreferences`, `accountProfile` | Implemented, not verified | #66, #69 | MVP only if auth is enabled | Disabled — auth/RLS (#10), data lifecycle (#88), sync (#11) |
 | Account-enabled launch auth | `authEmailPassword`, `authPasswordReset`, `authEmailOtp`, `authMagicLink` | Implemented, not verified | #65 | MVP only per ADR-014 and #94 evidence | Disabled — email delivery (#102), security/abuse (#10, #92), hosted verification |

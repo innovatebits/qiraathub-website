@@ -48,6 +48,9 @@ export function buildFeatureFlags(env: Record<string, string | undefined>) {
     audio: parseFlag(env.audio, false),
     offline: parseFlag(env.offline, false),
 
+    // Reader/shell visual redesign (quran.com-style parity). Default OFF; the existing design stays live.
+    readerV2: parseFlag(env.readerV2, false),
+
     // Personalisation.
     bookmarks: parseFlag(env.bookmarks, false),
     notes: parseFlag(env.notes, false),
@@ -97,6 +100,7 @@ export const featureFlags = buildFeatureFlags({
   search: process.env.NEXT_PUBLIC_FEATURE_SEARCH,
   audio: process.env.NEXT_PUBLIC_FEATURE_AUDIO,
   offline: process.env.NEXT_PUBLIC_FEATURE_OFFLINE,
+  readerV2: process.env.NEXT_PUBLIC_FEATURE_READER_V2,
   bookmarks: process.env.NEXT_PUBLIC_FEATURE_BOOKMARKS,
   notes: process.env.NEXT_PUBLIC_FEATURE_NOTES,
   readingProgress: process.env.NEXT_PUBLIC_FEATURE_READING_PROGRESS,
