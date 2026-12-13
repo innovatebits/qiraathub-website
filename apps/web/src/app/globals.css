@@ -2182,9 +2182,33 @@ html[data-ui="quran"] .qr-context__surah {
 }
 
 html[data-ui="quran"] .qr-context__chip {
+  flex-shrink: 0;
   color: var(--muted);
   font-size: 0.875rem;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Narrow screens: the trail takes its own row and the tabs span the full width below it. */
+@media (max-width: 520px) {
+  html[data-ui="quran"] .qr-context {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  html[data-ui="quran"] .qr-context__trail {
+    flex: 1 1 100%;
+  }
+
+  html[data-ui="quran"] .qr-tabs {
+    display: flex;
+    flex: 1 1 100%;
+  }
+
+  html[data-ui="quran"] .qr-tab {
+    flex: 1;
+    min-height: 32px;
+  }
 }
 
 html[data-ui="quran"] .qr-context__chip:hover {

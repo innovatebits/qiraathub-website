@@ -139,7 +139,7 @@ export function SurahReaderV2({ surah, details, features, previousSurah, nextSur
               role="tab"
               type="button"
             >
-              Continuous
+              Reading
             </button>
           </div>
         ) : null}
