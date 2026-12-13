@@ -52,6 +52,14 @@ export const featureConfig = {
   transliteration: true,
   tafsir: false,
   wordByWord: true,
+  // Tafsirs / Lessons / Reflections / Answers / Hadith / Related Content tabs under each verse. Each tab says
+  // "not imported yet" until its data file exists.
+  verseResources: false,
+  // Translated surah name and introduction in the surah card; needs editorial review of the imported text.
+  surahDescriptions: false,
+  // QPC V2 per-page glyph script for the Arabic. Needs the font files and a recorded licence; the reader
+  // falls back to Unicode Uthmani when either is missing.
+  glyphScript: false,
   search: true,
   // Microphone button in search. Uses the browser speech API, so the browser vendor may process the audio.
   searchVoice: false,

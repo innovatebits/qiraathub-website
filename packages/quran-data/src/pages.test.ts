@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import pagesData from "./data/page-starts.json";
-import { derivePageStarts, getPageIndex, getPageResource, MUSHAF_PAGE_COUNT, QuranPageResourceSchema } from "./pages";
+import { derivePageStarts, getPageForAyah, getPageIndex, getPageResource, MUSHAF_PAGE_COUNT, QuranPageResourceSchema } from "./pages";
 
 describe("page starts", () => {
   it("has one entry per Mushaf page, beginning at 1:1", () => {
@@ -70,5 +70,31 @@ describe("derivePageStarts", () => {
       { page: 1, surah: 1, ayah: 1 },
       { page: 2, surah: 1, ayah: 2 },
     ]);
+  });
+});
+
+describe("getPageForAyah", () => {
+  it("places ayat on the page they fall on", () => {
+    expect(getPageForAyah(1, 1)).toBe(1);
+    expect(getPageForAyah(1, 7)).toBe(1);
+    expect(getPageForAyah(2, 1)).toBe(2);
+    expect(getPageForAyah(2, 5)).toBe(2);
+    expect(getPageForAyah(2, 6)).toBe(3);
+    expect(getPageForAyah(114, 6)).toBe(604);
+  });
+
+  it("returns undefined for an ayah that does not exist", () => {
+    expect(getPageForAyah(1, 8)).toBeUndefined();
+    expect(getPageForAyah(0, 1)).toBeUndefined();
+    expect(getPageForAyah(115, 1)).toBeUndefined();
+  });
+
+  it("never goes backwards through the corpus", () => {
+    let previous = 0;
+    for (const start of getPageIndex()) {
+      const page = getPageForAyah(start.surah, start.ayah) ?? 0;
+      expect(page).toBeGreaterThanOrEqual(previous);
+      previous = page;
+    }
   });
 });

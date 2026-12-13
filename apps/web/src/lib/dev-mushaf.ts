@@ -18,7 +18,7 @@ export type MushafLine =
   | { kind: "ayah"; centered: boolean; words: MushafWord[] };
 export type MushafPage = { page: number; lines: MushafLine[] };
 
-type RawLayout = {
+export type RawLayout = {
   words: Array<{ id: number; surah: number; ayah: number; glyph: string; text: string }>;
   pages: Array<{
     page: number;

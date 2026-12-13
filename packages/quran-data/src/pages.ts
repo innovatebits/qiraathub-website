@@ -27,7 +27,8 @@ const QuranPageProvenanceSchema = z
   })
   .strict();
 
-function ordinal(start: { surah: number; ayah: number }): number | undefined {
+/** 1-based position of an ayah in the whole Quran (1:1 is 1, 114:6 is 6236); undefined for an ayah that does not exist. */
+export function ordinal(start: { surah: number; ayah: number }): number | undefined {
   const count = SURAH_AYAH_COUNTS[start.surah - 1];
   if (count === undefined || start.ayah < 1 || start.ayah > count) return undefined;
   return SURAH_AYAH_COUNTS.slice(0, start.surah - 1).reduce((sum, value) => sum + value, 0) + start.ayah;
@@ -88,6 +89,27 @@ export function getPageIndex(): QuranPageStart[] {
 
 export function getPageResource(): QuranPageResource {
   return pageResource;
+}
+
+const pageStartOrdinals = pageResource.pages.map((page) => ordinal(page) ?? 0);
+
+/**
+ * The Mushaf page an ayah is on. The index records the verse of each page's first word, so a verse is
+ * placed on the last page that starts at or before it. For the few verses that begin on one page and
+ * run onto the next, a page that opens mid-verse is reported for the whole verse; the exact line-level
+ * page needs the glyph layout, which is rights-blocked.
+ */
+export function getPageForAyah(surah: number, ayah: number): number | undefined {
+  const target = ordinal({ surah, ayah });
+  if (target === undefined) return undefined;
+  let low = 0;
+  let high = pageStartOrdinals.length - 1;
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if ((pageStartOrdinals[middle] ?? 0) <= target) low = middle;
+    else high = middle - 1;
+  }
+  return low + 1;
 }
 
 type LayoutForPages = {

@@ -15,7 +15,10 @@
     "./study-import": "./src/study-import.ts",
     "./structure-reference": "./src/structure-reference.ts",
     "./editorial": "./src/editorial.ts",
-    "./glyph": "./src/glyph.ts"
+    "./glyph": "./src/glyph.ts",
+    "./verse-resources": "./src/verse-resources.ts",
+    "./hizb": "./src/hizb.ts",
+    "./surah-info": "./src/surah-info.ts"
   },
   "scripts": {
     "test": "vitest run",
