@@ -12,7 +12,8 @@
     "./rights-report": "./src/rights-report.ts",
     "./study": "./src/study.ts",
     "./study-import": "./src/study-import.ts",
-    "./structure-reference": "./src/structure-reference.ts"
+    "./structure-reference": "./src/structure-reference.ts",
+    "./editorial": "./src/editorial.ts"
   },
   "scripts": {
     "test": "vitest run",
