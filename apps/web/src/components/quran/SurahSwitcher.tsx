@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 export type SwitcherSurah = Readonly<{ number: number; name: string; arabic: string; ayahCount: number }>;
 export type SwitcherJuz = Readonly<{ number: number; surah: number; ayah: number; meta: string }>;
 
-/** First verse on a Mushaf page. Only supplied when reviewed page data is available. */
+/** The verse a Mushaf page begins on. */
 export type SwitcherPage = Readonly<{ number: number; surah: number; ayah: number; meta: string }>;
 
 type Tab = "surah" | "verse" | "juz" | "page";
@@ -55,7 +55,7 @@ export function SurahSwitcher({
 }: Readonly<{
   surahs: readonly SwitcherSurah[];
   juz: readonly SwitcherJuz[];
-  /** Page index for the Page tab; the tab is hidden when absent or empty. */
+  /** Page index for the Page tab; the tab is hidden when absent or empty. Pages link to their first verse. */
   pages?: readonly SwitcherPage[];
   currentSurah?: number;
   currentJuz?: number;
@@ -188,7 +188,7 @@ export function SurahSwitcher({
           <ol aria-label="Pages" className="surah-switcher__list">
             {pages.map((item) => (
               <li key={item.number}>
-                <Link href={`/mushaf/${item.number}`} onClick={close}>
+                <Link href={`/surah/${item.surah}#ayah-${item.ayah}`} onClick={close}>
                   <span className="search-suggest__num">{item.number}</span>
                   <span className="search-suggest__name">
                     Page {item.number}
