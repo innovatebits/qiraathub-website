@@ -27,18 +27,18 @@ Record results in the table at the end and link them from #10 and #94.
 
 ## 1. Configuration inspection (read-only dashboard review)
 
-| Check | Expected | Result |
-|---|---|---|
-| Site URL and redirect allowlist | Exact app origins and `/auth/callback`; no wildcards to foreign hosts | |
-| Email provider | Enabled only for the selected launch methods | |
-| OTP / magic-link expiry | Short, documented value (local config uses 3600 s) | |
-| Email confirmation on sign-up | Enabled | |
-| Google / Microsoft (`azure`) / Facebook | Disabled unless separately approved | |
-| Signups / anonymous sign-ins | As intended (anonymous off) | |
-| SMTP / sender / templates | Supabase-supported delivery path only; credentials server-side (#102) | |
-| Rate limits (email, OTP, sign-in) | Documented values; abuse controls tracked in #92 | |
-| Service-role key | Not present in any deployed browser bundle or public env | |
-| Deployed `NEXT_PUBLIC_FEATURE_*` | Only launch methods on; optional capabilities off (#112) | |
+| Check                                   | Expected                                                              | Result |
+| --------------------------------------- | --------------------------------------------------------------------- | ------ |
+| Site URL and redirect allowlist         | Exact app origins and `/auth/callback`; no wildcards to foreign hosts |        |
+| Email provider                          | Enabled only for the selected launch methods                          |        |
+| OTP / magic-link expiry                 | Short, documented value (local config uses 3600 s)                    |        |
+| Email confirmation on sign-up           | Enabled                                                               |        |
+| Google / Microsoft (`azure`) / Facebook | Disabled unless separately approved                                   |        |
+| Signups / anonymous sign-ins            | As intended (anonymous off)                                           |        |
+| SMTP / sender / templates               | Supabase-supported delivery path only; credentials server-side (#102) |        |
+| Rate limits (email, OTP, sign-in)       | Documented values; abuse controls tracked in #92                      |        |
+| Service-role key                        | Not present in any deployed browser bundle or public env              |        |
+| Deployed `NEXT_PUBLIC_FEATURE_*`        | Only launch methods on; optional capabilities off (#112)              |        |
 
 ## 2. Database checks with two synthetic users
 
@@ -85,16 +85,16 @@ A manual walkthrough of the app in a browser against the **local** Supabase stac
 `supabase/seed.sql`: synthetic users A and B). It exercises the app code paths but not hosted configuration.
 Not a substitute for sections 1-6 above.
 
-| Check | Result |
-|---|---|
-| Email/password sign-in as A through the real form; account page shows only A's data | Pass |
-| Offline bookmark queued as A, then sign-out: stays queued under A's owner id | Pass |
-| Sign in as B on the same browser: B sees only B's own bookmark; no A notes or progress | Pass |
-| A's queue is not replayed as B (no row created on the server while B is signed in) | Pass |
-| Sign A back in: queued bookmark syncs under A and the queue empties | Pass |
-| A's session revoked while an edit is queued, then back online: edit stays queued, nothing reaches the server | Pass |
-| `/account` with a revoked session shows a normal signed-out page with a Sign in link | Pass |
-| Public reading works with no session (`/surah/1` returns 200) | Pass |
+| Check                                                                                                        | Result |
+| ------------------------------------------------------------------------------------------------------------ | ------ |
+| Email/password sign-in as A through the real form; account page shows only A's data                          | Pass   |
+| Offline bookmark queued as A, then sign-out: stays queued under A's owner id                                 | Pass   |
+| Sign in as B on the same browser: B sees only B's own bookmark; no A notes or progress                       | Pass   |
+| A's queue is not replayed as B (no row created on the server while B is signed in)                           | Pass   |
+| Sign A back in: queued bookmark syncs under A and the queue empties                                          | Pass   |
+| A's session revoked while an edit is queued, then back online: edit stays queued, nothing reaches the server | Pass   |
+| `/account` with a revoked session shows a normal signed-out page with a Sign in link                         | Pass   |
+| Public reading works with no session (`/surah/1` returns 200)                                                | Pass   |
 
 Not covered by the rehearsal:
 
@@ -116,18 +116,18 @@ redirect allowlist for the run). Two synthetic accounts (`+u1`, `+u2` plus-addre
 mailbox) were created in the dashboard with Auto Confirm and **deleted through the app's own deletion flow** at the end.
 No passwords, keys or tokens are recorded here.
 
-| Check | Result |
-|---|---|
-| Sign-in through the real form as A reaches `/account` and shows A's email | Pass |
-| A inserts own bookmark and note; A reads exactly those rows | Pass |
-| Anonymous key reads bookmarks, notes, profiles, reading progress, contact reports | Refused on all (401, 42501) |
-| A inserts a bookmark with another user's id | Refused (403) |
-| A's export: 200, attachment, `no-store, private`, only A's email and note | Pass |
-| Profile row is created on first save (A had none before) | Pass |
-| Sign-out, then export returns 401; `/bookmarks` and `/account` show only a sign-in prompt; A's data absent | Pass |
-| Public reading while signed out (`/surah/1`) | Pass |
-| B signed in (manually): export has B's email only, 0 bookmarks, 0 notes; no A email or note on B's export or bookmarks page | Pass |
-| A's rows unchanged after B's session (1 bookmark, 1 note, 1 profile; note text intact) | Pass |
+| Check                                                                                                                            | Result                                          |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Sign-in through the real form as A reaches `/account` and shows A's email                                                        | Pass                                            |
+| A inserts own bookmark and note; A reads exactly those rows                                                                      | Pass                                            |
+| Anonymous key reads bookmarks, notes, profiles, reading progress, contact reports                                                | Refused on all (401, 42501)                     |
+| A inserts a bookmark with another user's id                                                                                      | Refused (403)                                   |
+| A's export: 200, attachment, `no-store, private`, only A's email and note                                                        | Pass                                            |
+| Profile row is created on first save (A had none before)                                                                         | Pass                                            |
+| Sign-out, then export returns 401; `/bookmarks` and `/account` show only a sign-in prompt; A's data absent                       | Pass                                            |
+| Public reading while signed out (`/surah/1`)                                                                                     | Pass                                            |
+| B signed in (manually): export has B's email only, 0 bookmarks, 0 notes; no A email or note on B's export or bookmarks page      | Pass                                            |
+| A's rows unchanged after B's session (1 bookmark, 1 note, 1 profile; note text intact)                                           | Pass                                            |
 | Account deletion through the app for B and for A: confirmation shown, export then 401, A's sign-in returns `invalid_credentials` | Pass (B's sign-in after deletion not re-tested) |
 
 Not run on hosted:
@@ -165,14 +165,22 @@ already been removed (see preconditions). Before real use, set the Site URL to t
 
 ## Results
 
-| Section | Date | Environment (no secrets) | Outcome | Notes / evidence link |
-|---|---|---|---|---|
-| 1 Configuration | 2026-12-07 | Hosted test project, public settings endpoint only | Partial | Dashboard values (SMTP, rate limits, OTP expiry, Site URL) not confirmed |
-| 2 Database | 2026-12-07 | Hosted test project | Partial | Read isolation, anon refusal and spoofed insert pass; B-writes-to-A not run on hosted |
-| 3 Authentication | 2026-12-07 | Hosted test project, dashboard-created users | Partial | Password sign-in, sign-out pass; email paths blocked by rate limit |
-| 4 Switching/offline | | | Not run | Covered by the local rehearsal only |
-| 5 Guest access | 2026-12-07 | Hosted test project | Pass | Export 401, gated pages, public reading |
-| 6 Clean-up | 2026-12-07 | Hosted test project | Partial | Both accounts deleted via the app; test redirect URL removed by the owner; Site URL left at the default
+| Section             | Date       | Environment (no secrets)                           | Outcome | Notes / evidence link                                                                                   |
+| ------------------- | ---------- | -------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| 1 Configuration     | 2026-12-07 | Hosted test project, public settings endpoint only | Partial | Dashboard values (SMTP, rate limits, OTP expiry, Site URL) not confirmed                                |
+| 2 Database          | 2026-12-07 | Hosted test project                                | Partial | Read isolation, anon refusal and spoofed insert pass; B-writes-to-A not run on hosted                   |
+| 3 Authentication    | 2026-12-07 | Hosted test project, dashboard-created users       | Partial | Password sign-in, sign-out pass; email paths blocked by rate limit                                      |
+| 4 Switching/offline |            |                                                    | Not run | Covered by the local rehearsal only                                                                     |
+| 5 Guest access      | 2026-12-07 | Hosted test project                                | Pass    | Export 401, gated pages, public reading                                                                 |
+| 6 Clean-up          | 2026-12-07 | Hosted test project                                | Partial | Both accounts deleted via the app; test redirect URL removed by the owner; Site URL left at the default |
 
 Limitations to restate in the report: results apply only to the tested project and date; provider
 availability and email deliverability can change; this run does not replace #92 (abuse protection) or #102 (email).
+
+## Email templates: one-time code (owner action on the hosted project)
+
+Email OTP and magic link share Supabase's email templates (`confirmation` for a new address, `magic_link` for an existing one). The Supabase default templates contain only a link, so the "Email one-time code" form's 6-digit code was never sent. The local templates in `supabase/templates/` now carry both the code (`{{ .Token }}`) and the link (`{{ .ConfirmationURL }}`), and `supabase/config.toml` applies them to the local stack only.
+
+Verified locally on 2026-12-13 (Mailpit, synthetic address, removed afterwards): a new address received the code and link; the code verified with `type=email`; an existing user received the `magic_link` email with a code.
+
+**Hosted project not changed.** Hosted templates live in the dashboard (Authentication, Email Templates). Before enabling email OTP, the owner should paste the same two templates there, then repeat the OTP check on the hosted project, including expiry and a reused code. Until then the hosted OTP journey is unverified and the flag must stay off.

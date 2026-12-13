@@ -46,3 +46,16 @@ enabled = true
 enable_confirmations = true
 otp_length = 6
 otp_expiry = 3600
+
+# Email OTP and magic link share Supabase's email templates: a new address receives `confirmation`,
+# an existing one receives `magic_link`. The defaults contain only a link, so the 6-digit code the
+# "Email one-time code" form asks for was never sent (#10). Each template carries both the code
+# and the link. Hosted projects keep their own templates in the dashboard (Authentication >
+# Email Templates) and must be updated to match; see docs/development/hosted-supabase-verification.md.
+[auth.email.template.confirmation]
+subject = "Confirm your email address"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.magic_link]
+subject = "Your sign-in code"
+content_path = "./supabase/templates/magic_link.html"
