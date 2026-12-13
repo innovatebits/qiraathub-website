@@ -193,7 +193,7 @@ export function SettingsDrawer({ features }: Readonly<{ features: DrawerFeatures
                     onChange={() => updatePreference("readingMode", "mushaf")}
                     type="radio"
                   />
-                  <span>Continuous</span>
+                  <span>Reading</span>
                 </label>
               </fieldset>
             </section>

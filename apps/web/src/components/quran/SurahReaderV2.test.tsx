@@ -35,6 +35,11 @@ describe("SurahReaderV2", () => {
     expect(markup).toContain("Juz 1");
   });
 
+  it("links the surah card to its info page", () => {
+    expect(markup).toContain('href="/surah/1/info"');
+    expect(render(114)).toContain('href="/surah/114/info"');
+  });
+
   it("keeps the selectors that existing reader tests rely on", () => {
     expect(markup.match(/surah-reader__arabic/gu)).toHaveLength(7);
     expect(markup).toContain('lang="ar"');
