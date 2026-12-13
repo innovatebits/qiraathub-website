@@ -77,22 +77,22 @@ export const featureConfig = {
 
   // Public site pages. Default OFF until each page ships, so navigation never links to a missing route.
   pageAbout: true,
-  pageFaq: false,
+  pageFaq: true,
   pageHelp: true,
   pageContact: true,
-  pageSponsor: false,
-  pageCareers: false,
-  pageInternships: false,
-  pageChangelog: false,
+  pageSponsor: true,
+  pageCareers: true,
+  pageInternships: true,
+  pageChangelog: true,
   // Site-wide announcement banner. Default OFF; also needs an announcement in announcement-config.ts.
-  announcementBanner: false,
+  announcementBanner: true,
 
   // Optional homepage sections. OFF until the linked capability and destination are approved.
   // Core reading, surah/juz navigation and quick recitation availability are never controlled here.
-  homeLearningPaths: false,
-  homeResourceDiscovery: false,
+  homeLearningPaths: true,
+  homeResourceDiscovery: true,
   homePersonalization: false,
-  homeTrustContent: false,
+  homeTrustContent: true,
 
   // Cookieless analytics. Default OFF; also requires a valid public token.
   analytics: false,
