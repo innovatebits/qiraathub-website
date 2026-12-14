@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { useSyncExternalStore } from "react";
 
 /**
@@ -63,6 +64,8 @@ export const useExtraTranslationId = translationChoice.use;
 export const setExtraTransliterationId = transliterationChoice.set;
 export const useExtraTransliterationId = transliterationChoice.use;
 
+const surahTextsSchema = z.record(z.string());
+
 /** One surah file per resource, shared by every consumer on the page. */
 const files = new Map<string, Promise<Record<string, string>>>();
 
@@ -76,7 +79,7 @@ export function loadSurahTexts(
   if (!file) {
     file = fetch(`/${kind}/${id}/${surah}.json`).then(async (response) => {
       if (!response.ok) throw new Error("unavailable");
-      return (await response.json()) as Record<string, string>;
+      return surahTextsSchema.parse(await response.json());
     });
     file.catch(() => files.delete(key));
     files.set(key, file);

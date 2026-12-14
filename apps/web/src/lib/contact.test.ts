@@ -213,4 +213,11 @@ describe("verifyTurnstile", () => {
       "unavailable",
     );
   });
+
+  it("is unavailable, not passed, when the verification body has an unexpected shape", async () => {
+    for (const body of ['"ok"', "null", '{"success":"true"}', '{"hostname":1}']) {
+      const reply = vi.fn(async () => new Response(body, { status: 200 }));
+      expect(await verifyTurnstile("token", "secret", null, reply)).toBe("unavailable");
+    }
+  });
 });

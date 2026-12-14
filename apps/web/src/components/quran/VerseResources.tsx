@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { z } from "zod";
 import {
   VERSE_RESOURCE_KINDS,
   VERSE_RESOURCE_LABELS,
@@ -10,7 +11,9 @@ import {
 
 export type TafsirChoice = Readonly<{ id: string; name: string; url: string }>;
 type Props = { surahNumber: number; ayahNumber: number; tafsirSources?: readonly TafsirChoice[] };
-type SurahTafsir = Record<string, string | number>;
+// A number is an alias to another ayah's entry (shared tafsir text).
+const surahTafsirSchema = z.record(z.union([z.string(), z.number()]));
+type SurahTafsir = z.infer<typeof surahTafsirSchema>;
 
 // One surah file per tafsir, shared by every verse row on the page.
 const tafsirFiles = new Map<string, Promise<SurahTafsir>>();
@@ -21,7 +24,7 @@ function loadTafsirFile(id: string, surah: number): Promise<SurahTafsir> {
   if (!file) {
     file = fetch(`/tafsir/${id}/${surah}.json`).then(async (response) => {
       if (!response.ok) throw new Error("unavailable");
-      return (await response.json()) as SurahTafsir;
+      return surahTafsirSchema.parse(await response.json());
     });
     file.catch(() => tafsirFiles.delete(key));
     tafsirFiles.set(key, file);

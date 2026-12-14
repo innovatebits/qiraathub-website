@@ -2,17 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { searchResponseSchema, type SearchHit } from "@/lib/search-response";
 import type { SurahMatch } from "@/lib/surah-search";
 import { SearchSuggestions, SurahMatchList, type SuggestedSurah } from "./SearchSuggestions";
 import { VoiceSearchButton } from "./VoiceSearchButton";
-
-type SearchHit = {
-  surahNumber: number;
-  surahName: string;
-  ayahNumber: number;
-  textUthmani: string;
-  translation: string | null;
-};
 
 type SearchState =
   | { kind: "idle" }
@@ -48,7 +41,9 @@ export function SearchDialog({
       try {
         const response = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, { signal: controller.signal });
         if (!response.ok) throw new Error("search failed");
-        const data = (await response.json()) as { results: SearchHit[]; surahs?: SurahMatch[] };
+        const parsed = searchResponseSchema.safeParse(await response.json());
+        if (!parsed.success) throw new Error("search response malformed");
+        const data = parsed.data;
         setState({ kind: "done", query: trimmed, results: data.results, surahs: data.surahs ?? [] });
       } catch (error) {
         if ((error as Error).name !== "AbortError") setState({ kind: "error" });
