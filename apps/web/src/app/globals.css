@@ -5338,15 +5338,6 @@ html[data-ui="quran"][data-theme="dark"] select {
     inset 0 -22px 34px rgb(181 170 136 / 20%);
 }
 
-.home-hero__index::after {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, var(--line-strong), rgb(181 170 136 / 0%) 78%);
-  content: "";
-  pointer-events: none;
-}
-
 .home-hero__index-head {
   display: flex;
   flex-wrap: wrap;
@@ -5688,7 +5679,6 @@ html[data-ui="quran"][data-theme="dark"] select {
 
 .home-principles__grid article {
   border: 1px solid var(--line);
-  border-top: 3px solid var(--gold);
   border-radius: var(--r-lg);
   padding: 18px;
   background: linear-gradient(180deg, var(--surface), var(--paper));
