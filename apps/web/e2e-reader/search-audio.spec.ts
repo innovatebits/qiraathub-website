@@ -20,7 +20,7 @@ test.describe("search", () => {
   test("submitting the form from the page runs the search", async ({ page }) => {
     await page.goto("/search");
     await page.getByLabel(/^Search Arabic/u).fill("Entirely Merciful");
-    await page.getByRole("button", { name: "Search" }).click();
+    await page.getByRole("main").getByRole("button", { name: "Search", exact: true }).click();
     await expect(page).toHaveURL(/\/search\?q=Entirely\+Merciful$/u);
     await expect(page.locator(".search-result").first()).toBeVisible();
   });
