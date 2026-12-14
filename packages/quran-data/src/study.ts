@@ -14,14 +14,15 @@ import {
   type QuranSource,
   type QuranStudyAyah,
 } from "./index";
+import { lazy } from "./lazy";
 import { getSurah } from "./reader";
 import { buildQulTafsirIndex } from "./study-import";
 
-const tafsir = QuranTafsirExportSchema.parse(buildQulTafsirIndex(tafsirExportJson as unknown));
-const englishWordByWord = QuranWordByWordExportSchema.parse(englishWordByWordJson as unknown);
-const tafsirMetadata = QuranTafsirMetadataSchema.parse(tafsirMetadataJson as unknown);
-const wordByWordMetadata = QuranWordByWordMetadataSchema.parse(wordByWordMetadataJson as unknown);
-const wordByWordValidation = QuranWordByWordValidationSchema.parse(wordByWordValidationJson as unknown);
+const getTafsir = lazy(() => QuranTafsirExportSchema.parse(buildQulTafsirIndex(tafsirExportJson as unknown)));
+const getEnglishWordByWord = lazy(() => QuranWordByWordExportSchema.parse(englishWordByWordJson as unknown));
+const getTafsirMetadata = lazy(() => QuranTafsirMetadataSchema.parse(tafsirMetadataJson as unknown));
+const getWordByWordMetadata = lazy(() => QuranWordByWordMetadataSchema.parse(wordByWordMetadataJson as unknown));
+const getWordByWordValidation = lazy(() => QuranWordByWordValidationSchema.parse(wordByWordValidationJson as unknown));
 
 export interface QuranStudySource {
   id: string;
@@ -43,8 +44,8 @@ export function getStudyAyah(
   if (!showTafsir && !showWordByWord) return undefined;
 
   const verseKey = `${surahNumber}:${ayahNumber}`;
-  const wordCount = wordByWordValidation.wordCountsByVerse[verseKey];
-  const verseTafsir = tafsir[verseKey];
+  const wordCount = getWordByWordValidation().wordCountsByVerse[verseKey];
+  const verseTafsir = getTafsir()[verseKey];
   if ((showTafsir && !verseTafsir) || (showWordByWord && !wordCount)) return undefined;
 
   const words = showWordByWord
@@ -52,7 +53,7 @@ export function getStudyAyah(
         const number = index + 1;
         return {
           number,
-          gloss: englishWordByWord[`${verseKey}:${number}`] ?? null,
+          gloss: getEnglishWordByWord()[`${verseKey}:${number}`] ?? null,
         };
       })
     : [];
@@ -66,8 +67,8 @@ export function getStudyAyah(
       ? words.filter((word) => word.gloss === null).map((word) => word.number)
       : [],
     sources: {
-      tafsir: tafsirMetadata.source,
-      wordByWord: wordByWordMetadata.source,
+      tafsir: getTafsirMetadata().source,
+      wordByWord: getWordByWordMetadata().source,
     },
   });
 }
@@ -99,16 +100,16 @@ export function getPublicStudyAyah(
 export function getStudySources(): QuranStudySource[] {
   return [
     {
-      id: tafsirMetadata.id,
-      name: tafsirMetadata.name,
-      kind: tafsirMetadata.kind,
-      source: tafsirMetadata.source,
+      id: getTafsirMetadata().id,
+      name: getTafsirMetadata().name,
+      kind: getTafsirMetadata().kind,
+      source: getTafsirMetadata().source,
     },
     {
-      id: wordByWordMetadata.id,
-      name: wordByWordMetadata.name,
-      kind: wordByWordMetadata.kind,
-      source: wordByWordMetadata.source,
+      id: getWordByWordMetadata().id,
+      name: getWordByWordMetadata().name,
+      kind: getWordByWordMetadata().kind,
+      source: getWordByWordMetadata().source,
     },
   ];
 }

@@ -3,8 +3,7 @@ import { featureFlags, hasEnabledAuthMethod } from "../../lib/features";
 import { getFeatureAvailability } from "../../lib/feature-availability";
 import { AccountMenu } from "./AccountMenu";
 import { accountNav, footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
-import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
-import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
+import { getHeaderData } from "@qiraathub/quran-data/header-data";
 import { NavDrawer } from "./NavDrawer";
 import { SearchDialog } from "./SearchDialog";
 import { getTransliterationLibrary, getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
@@ -18,23 +17,21 @@ type SiteHeaderProps = Readonly<{
 
 /** The first verses of Al-Fatihah, for the settings Preview box. */
 function getSettingsPreview(): DrawerPreview | undefined {
-  const surah = getSurah(1, { translations: featureFlags.translations });
-  if (!surah) return undefined;
-  const ayahs = surah.ayahs.slice(0, 3).map((ayah) => ({
+  // Precomputed (see header-data.ts): the header renders on every page, so it must not load the full corpus.
+  const { previewAyahs, firstAyahGlosses } = getHeaderData();
+  const ayahs = previewAyahs.map((ayah) => ({
     number: ayah.number,
     arabic: ayah.textUthmani,
-    translation: ayah.translation,
+    translation: featureFlags.translations ? ayah.translation : null,
   }));
   const first = ayahs[0];
   if (!first) return undefined;
-  const glosses = featureFlags.wordByWord
-    ? getPublicStudyAyah(1, 1, { wordByWord: true })?.words
-    : undefined;
+  const glosses = featureFlags.wordByWord ? firstAyahGlosses : undefined;
   const arabicWords = first.arabic.split(/\s+/u).filter(Boolean);
   // Words are only paired with glosses when the two lists line up.
   const words =
     glosses && glosses.length === arabicWords.length
-      ? arabicWords.map((arabic, index) => ({ arabic, gloss: glosses[index]?.gloss ?? null }))
+      ? arabicWords.map((arabic, index) => ({ arabic, gloss: glosses[index] ?? null }))
       : arabicWords.map((arabic) => ({ arabic, gloss: null }));
   return { ayahs, words };
 }
@@ -78,7 +75,7 @@ export function SiteHeader({
             {searchLink ? (
               <SearchDialog
                 href={searchLink.href}
-                surahs={getSurahIndex().map((surah) => ({
+                surahs={getHeaderData().surahs.map((surah) => ({
                   number: surah.number,
                   name: surah.nameTransliteration,
                   arabic: surah.nameArabic,

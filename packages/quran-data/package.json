@@ -21,7 +21,8 @@
     "./translation-library": "./src/translation-library.ts",
     "./tafsir-text": "./src/tafsir-text.ts",
     "./tafsir-library": "./src/tafsir-library.ts",
-    "./surah-info": "./src/surah-info.ts"
+    "./surah-info": "./src/surah-info.ts",
+    "./header-data": "./src/header-data.ts"
   },
   "scripts": {
     "test": "vitest run",
