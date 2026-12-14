@@ -157,6 +157,14 @@ export default function PrivacyPage() {
               terms and privacy policies. We do not receive or store your payment details.
             </li>
           ) : null}
+          {facts.support ? (
+            <li>
+              Sponsorship enquiries: if you email us about sponsoring the project, we use your message and contact
+              details only to reply and to manage the sponsorship. We name a sponsor publicly only with their written
+              permission. Sponsors do not receive reader data, and any technology provider that hosts or serves the
+              service on our behalf is listed here as a service provider.
+            </li>
+          ) : null}
         </ul>
         <p>
           {facts.analytics

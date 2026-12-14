@@ -9,7 +9,7 @@ test("about, FAQ, sponsor and contact render when their flags are on", async ({ 
   const expected: Array<[string, RegExp]> = [
     ["/about", /^About /u],
     ["/faq", /Frequently asked questions/u],
-    ["/sponsor", /^Support /u],
+    ["/sponsor", /^Help keep .* free$/u],
     ["/contact", /Contact and report an error/u],
   ];
   for (const [path, heading] of expected) {
@@ -44,7 +44,9 @@ test("pages that need real content stay hidden while their content is empty, eve
 
 test("sponsor page makes no payment promises and shows no invented supporters while content is empty", async ({ page }) => {
   await page.goto("/sponsor");
-  await expect(page.getByText("Support is entirely voluntary")).toBeVisible();
+  await expect(page.getByText(/Support is voluntary and never changes what you can read/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Technology we need" })).toBeVisible();
+  await expect(page.locator('a[href^="mailto:support@"]').first()).toBeVisible();
   await expect(page.locator('a[target="_blank"]')).toHaveCount(0);
   await expect(page.locator("form")).toHaveCount(0);
 });

@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { costItems, donationLinks, getSupporters, getSupportLinks, isSafeSupportLink, supporters } from "./support-config";
+import {
+  costItems,
+  donationLinks,
+  getSupporters,
+  getSupportLinks,
+  isSafeSupportLink,
+  serviceNeeds,
+  sponsorEmail,
+  sponsorPrinciples,
+  supporters,
+} from "./support-config";
 
 describe("support config", () => {
   it("ships empty so nothing is shown until real values are supplied", () => {
@@ -28,5 +38,15 @@ describe("support config", () => {
 
   it("publishes no invented amounts in the cost notes", () => {
     for (const cost of costItems) expect(cost.note).not.toMatch(/[$₹€£]\s?\d|\d\s?(USD|INR|EUR|GBP)/u);
+  });
+
+  it("lists service needs with no invented amounts and a valid sponsor address", () => {
+    expect(serviceNeeds.length).toBeGreaterThan(0);
+    for (const need of serviceNeeds) {
+      expect(need.title && need.inUse && need.ask).toBeTruthy();
+      expect(`${need.inUse} ${need.ask}`).not.toMatch(/[$₹€£]\s?\d|\d\s?(USD|INR|EUR|GBP)/u);
+    }
+    expect(sponsorEmail).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/u);
+    expect(sponsorPrinciples.join(" ")).toMatch(/free/iu);
   });
 });
