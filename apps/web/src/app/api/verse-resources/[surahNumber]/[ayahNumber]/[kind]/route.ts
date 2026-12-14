@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
 import {
   getPublicVerseResource,
   isVerseResourceKind,
   type PublicVerseResource,
 } from "@qiraathub/quran-data/verse-resources";
 import { featureFlags } from "../../../../../../lib/features";
+import { quranStore } from "../../../../../../lib/quran-store";
 
 export async function GET(
   _request: Request,
@@ -25,7 +25,7 @@ export async function GET(
   let result: PublicVerseResource = resource;
   if (kind === "tafsir" && featureFlags.tafsir) {
     // The Abridged Explanation shipped before this feature; keep it as the first tafsir.
-    const study = getPublicStudyAyah(surah, ayah, { tafsir: true, wordByWord: false });
+    const study = await quranStore.getPublicStudyAyah(surah, ayah, { tafsir: true, wordByWord: false });
     if (study?.tafsir) {
       result = {
         ...resource,

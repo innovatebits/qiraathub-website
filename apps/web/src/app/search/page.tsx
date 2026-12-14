@@ -3,7 +3,8 @@ import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featureFlags } from "@/lib/features";
-import { getSurahIndex, searchQuran } from "@qiraathub/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/catalog";
+import { quranStore } from "@/lib/quran-store";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { SearchSuggestions, SurahMatchList } from "@/components/site/SearchSuggestions";
 import { VoiceSearchForm } from "@/components/site/VoiceSearchForm";
@@ -27,7 +28,7 @@ export default async function SearchPage({
   const surahIndex = getSurahIndex();
   const surahMatches = query ? matchSurahs(query, surahIndex) : [];
   const results = query
-    ? searchQuran(query, 50, {
+    ? await quranStore.searchQuran(query, 50, {
         translations: features.translations,
         transliteration: features.transliteration,
       })

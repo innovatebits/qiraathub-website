@@ -9,7 +9,7 @@ async function render(env: Record<string, string> = {}) {
   for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
   vi.resetModules();
   const { HomeV2 } = await import("./HomeV2");
-  return renderToStaticMarkup(createElement(HomeV2, { date }));
+  return renderToStaticMarkup(await HomeV2({ date }));
 }
 
 afterEach(() => {

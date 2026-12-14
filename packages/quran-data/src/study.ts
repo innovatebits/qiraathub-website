@@ -4,13 +4,13 @@ import tafsirMetadataJson from "./data/tafsir-source.json";
 import wordByWordMetadataJson from "./data/word-by-word-source.json";
 import wordByWordValidationJson from "./data/word-by-word-validation.json";
 import {
-  QuranTafsirExportSchema,
-  QuranTafsirMetadataSchema,
+  type QuranTafsirExport,
+  type QuranTafsirMetadata,
   QuranStudyAyahSchema,
   QuranStudyAyahPublicSchema,
-  QuranWordByWordExportSchema,
-  QuranWordByWordMetadataSchema,
-  QuranWordByWordValidationSchema,
+  type QuranWordByWordExport,
+  type QuranWordByWordMetadata,
+  type QuranWordByWordValidation,
   type QuranSource,
   type QuranStudyAyah,
 } from "./index";
@@ -18,11 +18,11 @@ import { lazy } from "./lazy";
 import { getSurah } from "./reader";
 import { buildQulTafsirIndex } from "./study-import";
 
-const getTafsir = lazy(() => QuranTafsirExportSchema.parse(buildQulTafsirIndex(tafsirExportJson as unknown)));
-const getEnglishWordByWord = lazy(() => QuranWordByWordExportSchema.parse(englishWordByWordJson as unknown));
-const getTafsirMetadata = lazy(() => QuranTafsirMetadataSchema.parse(tafsirMetadataJson as unknown));
-const getWordByWordMetadata = lazy(() => QuranWordByWordMetadataSchema.parse(wordByWordMetadataJson as unknown));
-const getWordByWordValidation = lazy(() => QuranWordByWordValidationSchema.parse(wordByWordValidationJson as unknown));
+const getTafsir = lazy(() => buildQulTafsirIndex(tafsirExportJson as unknown) as unknown as QuranTafsirExport);
+const getEnglishWordByWord = lazy(() => englishWordByWordJson as unknown as QuranWordByWordExport);
+const getTafsirMetadata = lazy(() => tafsirMetadataJson as unknown as QuranTafsirMetadata);
+const getWordByWordMetadata = lazy(() => wordByWordMetadataJson as unknown as QuranWordByWordMetadata);
+const getWordByWordValidation = lazy(() => wordByWordValidationJson as unknown as QuranWordByWordValidation);
 
 export interface QuranStudySource {
   id: string;
@@ -45,7 +45,7 @@ export function getStudyAyah(
 
   const verseKey = `${surahNumber}:${ayahNumber}`;
   const wordCount = getWordByWordValidation().wordCountsByVerse[verseKey];
-  const verseTafsir = getTafsir()[verseKey];
+  const verseTafsir = showTafsir ? getTafsir()[verseKey] : undefined;
   if ((showTafsir && !verseTafsir) || (showWordByWord && !wordCount)) return undefined;
 
   const words = showWordByWord
@@ -61,7 +61,7 @@ export function getStudyAyah(
   return QuranStudyAyahSchema.parse({
     surahNumber,
     ayahNumber,
-    tafsir: showTafsir ? verseTafsir.text : null,
+    tafsir: verseTafsir ? verseTafsir.text : null,
     words: showWordByWord ? words : [],
     missingGlossNumbers: showWordByWord
       ? words.filter((word) => word.gloss === null).map((word) => word.number)

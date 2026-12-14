@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
 import { featureFlags } from "../../../../../lib/features";
+import { quranStore } from "../../../../../lib/quran-store";
 
 export async function GET(
   _request: Request,
@@ -12,7 +12,7 @@ export async function GET(
     return new NextResponse(null, { status: 404 });
   }
 
-  const studyAyah = getPublicStudyAyah(Number(surahValue), Number(ayahValue), {
+  const studyAyah = await quranStore.getPublicStudyAyah(Number(surahValue), Number(ayahValue), {
     tafsir: featureFlags.tafsir,
     wordByWord: featureFlags.wordByWord,
   });

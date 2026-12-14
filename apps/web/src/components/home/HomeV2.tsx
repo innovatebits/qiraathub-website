@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/catalog";
+import { quranStore } from "@/lib/quran-store";
 import { QuranIndex } from "@/components/quran/QuranIndex";
 import { SurahSwitcher } from "@/components/quran/SurahSwitcher";
 import { buildSwitcherData } from "@/lib/switcher-data";
@@ -15,11 +16,11 @@ import { ReadingGoal } from "./ReadingGoal";
  * Home page for the redesigned shell (feature flag `readerV2`): search, continue reading, verse of the
  * day, popular links and the tabbed index. Copy is original to this site.
  */
-export function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
+export async function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
   const surahs = getSurahIndex();
   const switcher = buildSwitcherData();
   const verse = verseOfTheDay(date);
-  const verseSurah = getSurah(verse.surah, {
+  const verseSurah = await quranStore.getSurah(verse.surah, {
     translations: featureFlags.translations,
   });
   const verseAyah = verseSurah?.ayahs.find(

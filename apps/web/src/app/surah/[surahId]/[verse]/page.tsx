@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSurah, getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
+import { quranStore } from "@/lib/quran-store";
 import { VerseActions } from "@/components/quran/VerseActions";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { defaultOpenGraph } from "@/lib/seo";
@@ -23,7 +24,7 @@ function parse(surahId: string, verse: string) {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { surahId, verse } = await params;
   const ref = parse(surahId, verse);
-  const surah = ref ? getSurah(ref.surah) : undefined;
+  const surah = ref ? getSurahSummary(ref.surah) : undefined;
   if (!ref || !surah || ref.ayah < 1 || ref.ayah > surah.ayahCount) return { title: "Verse" };
   const title = `${surah.nameTransliteration} ${ref.surah}:${ref.ayah}`;
   const description = `Read ${surah.nameTransliteration}, verse ${ref.ayah}, in Arabic.`;
@@ -42,7 +43,7 @@ export default async function VersePage({ params }: { params: Params }) {
   const ref = parse(surahId, verse);
   if (!features.readerV2 || !ref) notFound();
 
-  const surah = getSurah(ref.surah, { translations: features.translations, transliteration: features.transliteration });
+  const surah = await quranStore.getSurah(ref.surah, { translations: features.translations, transliteration: features.transliteration });
   const ayah = surah?.ayahs.find((item) => item.number === ref.ayah);
   if (!surah || !ayah) notFound();
 

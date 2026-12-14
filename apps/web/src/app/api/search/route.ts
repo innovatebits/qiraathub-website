@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import { getSurahIndex, searchQuran } from "@qiraathub/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 import { getFeatureAvailability } from "../../../lib/feature-availability";
 import { featureFlags } from "../../../lib/features";
+import { quranStore } from "../../../lib/quran-store";
 import { matchSurahs } from "../../../lib/surah-search";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +11,7 @@ export const SEARCH_API_LIMIT = 8;
 export const SEARCH_API_MAX_QUERY_LENGTH = 100;
 
 /** Quick results for the header search dialog: matching surahs first, then ayahs. The full page is `/search`. */
-export function GET(request: Request) {
+export async function GET(request: Request) {
   if (!featureFlags.search) return new NextResponse(null, { status: 404 });
 
   const query = new URL(request.url).searchParams.get("q")?.trim() ?? "";
@@ -20,7 +21,7 @@ export function GET(request: Request) {
   }
 
   const features = getFeatureAvailability();
-  const results = searchQuran(query, SEARCH_API_LIMIT, {
+  const results = await quranStore.searchQuran(query, SEARCH_API_LIMIT, {
     translations: features.translations,
     transliteration: features.transliteration,
   });

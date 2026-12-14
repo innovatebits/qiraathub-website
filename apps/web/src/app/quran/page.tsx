@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { QuranIndex, parseQuranIndexView } from "@/components/quran/QuranIndex";
 import { FutureReleaseNote } from "@/components/quran/FutureReleaseNote";
-import { getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 import { featureFlags } from "@/lib/features";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 

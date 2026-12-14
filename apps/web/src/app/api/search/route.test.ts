@@ -6,7 +6,7 @@ async function loadRoute(search: "true" | "false") {
   return import("./route");
 }
 
-const call = (GET: (request: Request) => Response, query: string) =>
+const call = async (GET: (request: Request) => Response | Promise<Response>, query: string) =>
   GET(new Request(`http://localhost/api/search${query}`));
 
 describe("search API", () => {
@@ -17,17 +17,17 @@ describe("search API", () => {
 
   it("is a 404 when the search flag is off", async () => {
     const { GET } = await loadRoute("false");
-    expect(call(GET, "?q=mercy").status).toBe(404);
+    expect((await call(GET, "?q=mercy")).status).toBe(404);
   });
 
   it("returns no results for an empty query", async () => {
     const { GET } = await loadRoute("true");
-    await expect(call(GET, "?q=%20").json()).resolves.toEqual({ results: [], surahs: [] });
+    await expect((await call(GET, "?q=%20")).json()).resolves.toEqual({ results: [], surahs: [] });
   }, 10_000);
 
   it("returns a capped list of ayahs for a matching query, never cached", async () => {
     const { GET, SEARCH_API_LIMIT } = await loadRoute("true");
-    const response = call(GET, "?q=" + encodeURIComponent("الله"));
+    const response = await call(GET, "?q=" + encodeURIComponent("الله"));
     const body = (await response.json()) as { results: Array<{ surahNumber: number; ayahNumber: number }> };
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(body.results.length).toBeGreaterThan(0);
@@ -36,14 +36,14 @@ describe("search API", () => {
 
   it("offers matching surahs for a surah name, number or reference", async () => {
     const { GET } = await loadRoute("true");
-    const byName = (await call(GET, "?q=al-kahf").json()) as { surahs: Array<{ surahNumber: number }> };
+    const byName = (await (await call(GET, "?q=al-kahf")).json()) as { surahs: Array<{ surahNumber: number }> };
     expect(byName.surahs[0]?.surahNumber).toBe(18);
-    const byRef = (await call(GET, "?q=2:255").json()) as { surahs: Array<{ surahNumber: number; ayahNumber?: number }> };
+    const byRef = (await (await call(GET, "?q=2:255")).json()) as { surahs: Array<{ surahNumber: number; ayahNumber?: number }> };
     expect(byRef.surahs).toEqual([expect.objectContaining({ surahNumber: 2, ayahNumber: 255 })]);
   }, 10_000);
 
   it("rejects an over-long query", async () => {
     const { GET, SEARCH_API_MAX_QUERY_LENGTH } = await loadRoute("true");
-    expect(call(GET, `?q=${"a".repeat(SEARCH_API_MAX_QUERY_LENGTH + 1)}`).status).toBe(400);
+    expect((await call(GET, `?q=${"a".repeat(SEARCH_API_MAX_QUERY_LENGTH + 1)}`)).status).toBe(400);
   }, 10_000);
 });

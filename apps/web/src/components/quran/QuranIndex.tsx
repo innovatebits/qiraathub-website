@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getJuzIndex } from "@qiraathub/quran-data/juz";
-import { getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/catalog";
 
 export type QuranIndexView = "surah" | "juz" | "revelation";
 

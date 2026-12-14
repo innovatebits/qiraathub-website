@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSurah, getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahDetails, getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { defaultOpenGraph } from "@/lib/seo";
 
@@ -11,7 +11,7 @@ const PLACE_LABEL = { makkah: "Makkah", madinah: "Madinah" } as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ surahId: string }> }): Promise<Metadata> {
   const { surahId } = await params;
-  const surah = /^\d+$/u.test(surahId) ? getSurah(Number(surahId)) : undefined;
+  const surah = /^\d+$/u.test(surahId) ? getSurahSummary(Number(surahId)) : undefined;
   if (!surah) return { title: "Surah info" };
   const title = `${surah.nameTransliteration} (${surah.nameArabic}) · Surah info`;
   const description = `Facts about Surah ${surah.nameTransliteration}: revelation place and order, ayah count and starting juz.`;
@@ -32,7 +32,7 @@ export default async function SurahInfoPage({ params }: { params: Promise<{ sura
   const { surahId } = await params;
   if (!getFeatureAvailability().readerV2 || !/^\d+$/u.test(surahId)) notFound();
 
-  const surah = getSurah(Number(surahId));
+  const surah = getSurahSummary(Number(surahId));
   const details = getSurahDetails(Number(surahId));
   if (!surah || !details) notFound();
 

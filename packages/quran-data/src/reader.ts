@@ -7,32 +7,32 @@ import tafsirMetadataJson from "./data/tafsir-source.json";
 import wordByWordMetadataJson from "./data/word-by-word-source.json";
 import { QURAN_AUDIO_RECITERS, QURAN_AUDIO_SOURCE } from "./audio";
 import { lazy } from "./lazy";
+import { getSurahDetails, getSurahIndex, getSurahSummary, type QuranSurahDetails, type QuranSurahSummary } from "./catalog";
+import { normalizeSearch, scoreSearchField } from "./search-normalize";
 import { getJuzForAyah, getJuzResource } from "./juz";
 import {
-  QuranCompanionBundleSchema,
-  QuranCorpusSchema,
   QuranRightsReviewSchema,
-  QuranSourceSchema,
-  QuranSurahMetadataSchema,
-  QuranTafsirMetadataSchema,
-  QuranWordByWordMetadataSchema,
+  SURAH_AYAH_COUNTS,
+  type QuranCompanionBundle,
+  type QuranCorpus,
   type QuranSource,
+  type QuranSurahMetadata,
+  type QuranTafsirMetadata,
+  type QuranWordByWordMetadata,
   type QuranTextResource,
 } from "./index";
 
-const getCorpus = lazy(() => QuranCorpusSchema.parse(quranJson as unknown));
-const getCompanions = lazy(() => QuranCompanionBundleSchema.parse(companionsJson as unknown));
-const getSurahMetadata = lazy(() => QuranSurahMetadataSchema.parse(surahMetadataJson as unknown));
-const getSurahHeaderSource = lazy(() => QuranSourceSchema.parse(surahHeaderSourceJson as unknown));
-const getTafsirMetadata = lazy(() => QuranTafsirMetadataSchema.parse(tafsirMetadataJson as unknown));
-const getWordByWordMetadata = lazy(() => QuranWordByWordMetadataSchema.parse(wordByWordMetadataJson as unknown));
+// The bundled JSON is checked against its schemas by data-integrity.test.ts, not at request time: parsing several MB
+// on every Worker cold start cost hundreds of ms of CPU.
+const getCorpus = lazy(() => quranJson as unknown as QuranCorpus);
+const getCompanions = lazy(() => companionsJson as unknown as QuranCompanionBundle);
+const getSurahMetadata = lazy(() => surahMetadataJson as unknown as QuranSurahMetadata);
+const getSurahHeaderSource = lazy(() => surahHeaderSourceJson as unknown as QuranSource);
+const getTafsirMetadata = lazy(() => tafsirMetadataJson as unknown as QuranTafsirMetadata);
+const getWordByWordMetadata = lazy(() => wordByWordMetadataJson as unknown as QuranWordByWordMetadata);
 
-export interface QuranSurahSummary {
-  number: number;
-  nameArabic: string;
-  nameTransliteration: string;
-  ayahCount: number;
-}
+export { getSurahDetails, getSurahIndex };
+export type { QuranSurahDetails, QuranSurahSummary };
 
 export interface QuranReaderAyah {
   number: number;
@@ -127,56 +127,11 @@ function createContentSource(
   };
 }
 
-function getSurahSummary(number: number): QuranSurahSummary | undefined {
-  const surah = getCorpus().surahs[number - 1];
-  const metadata = getSurahMetadata().surahs[number - 1];
-  if (!surah || !metadata) return undefined;
-
-  return {
-    number: surah.number,
-    nameArabic: metadata.nameArabic,
-    nameTransliteration: metadata.nameTransliteration,
-    ayahCount: surah.ayahs.length,
-  };
-}
-
-export interface QuranSurahDetails {
-  number: number;
-  nameSimple: string;
-  revelationPlace: "makkah" | "madinah";
-  revelationOrder: number;
-  /** True when the surah opens with the bismillah as a separate heading (not counted as ayah 1). */
-  bismillahPre: boolean;
-  /** Bismillah text taken from the corpus (surah 1, ayah 1); never typed in. */
-  bismillahText: string | null;
-  /** Juz number containing the surah's first ayah, when juz boundaries are available. */
-  startJuz: number | null;
-}
-
-export function getSurahDetails(number: number): QuranSurahDetails | undefined {
-  const metadata = Number.isInteger(number) ? getSurahMetadata().surahs[number - 1] : undefined;
-  if (!metadata) return undefined;
-
-  return {
-    number: metadata.number,
-    nameSimple: metadata.nameSimple,
-    revelationPlace: metadata.revelationPlace,
-    revelationOrder: metadata.revelationOrder,
-    bismillahPre: metadata.bismillahPre,
-    bismillahText: metadata.bismillahPre ? getCorpus().surahs[0]?.ayahs[0]?.textUthmani ?? null : null,
-    startJuz: getJuzForAyah(number, 1)?.number ?? null,
-  };
-}
-
-export function getSurahIndex(): QuranSurahSummary[] {
-  return getCorpus().surahs.map((surah) => getSurahSummary(surah.number)!);
-}
-
 export function getSurah(
   number: number,
   options: { translations?: boolean; transliteration?: boolean } = {},
 ): QuranReaderSurah | undefined {
-  if (!Number.isInteger(number) || number < 1 || number > getCorpus().surahs.length) return undefined;
+  if (!Number.isInteger(number) || number < 1 || number > SURAH_AYAH_COUNTS.length) return undefined;
 
   const surah = getCorpus().surahs[number - 1];
   const summary = getSurahSummary(number);
@@ -201,23 +156,6 @@ export function getSurah(
       };
     }),
   };
-}
-
-function normalizeSearch(value: string) {
-  return value
-    .normalize("NFKC")
-    .toLocaleLowerCase("en")
-    .replace(/\p{M}/gu, "")
-    .replace(/\u0640/gu, "")
-    .replace(/[أإآٱ]/gu, "ا")
-    .replace(/ؤ/gu, "و")
-    .replace(/ئ/gu, "ي")
-    .replace(/ء/gu, "")
-    .replace(/ى/gu, "ي")
-    .replace(/ة/gu, "ه")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .replace(/\s+/gu, " ")
-    .trim();
 }
 
 interface QuranSearchIndexEntry {
@@ -268,21 +206,6 @@ function buildSearchIndex(): QuranSearchIndexEntry[] {
 }
 
 const getSearchIndex = lazy(buildSearchIndex);
-
-function scoreSearchField(
-  normalizedValue: string,
-  normalizedQuery: string,
-  queryTokens: string[],
-) {
-  if (!normalizedValue) return 0;
-  if (normalizedValue === normalizedQuery) return 4;
-  const paddedValue = ` ${normalizedValue} `;
-  if (paddedValue.includes(` ${normalizedQuery} `)) return 3;
-  if (normalizedValue.includes(normalizedQuery)) return 2;
-  if (queryTokens.length === 1) return 0;
-
-  return queryTokens.every((token) => paddedValue.includes(` ${token} `)) ? 1 : 0;
-}
 
 export function searchQuran(
   query: string,

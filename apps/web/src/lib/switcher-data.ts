@@ -1,6 +1,6 @@
 import { getJuzIndex } from "@qiraathub/quran-data/juz";
 import { getPageIndex } from "@qiraathub/quran-data/pages";
-import { getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 import type { SwitcherJuz, SwitcherPage, SwitcherSurah } from "@/components/quran/SurahSwitcher";
 
 /** Data for the Surah/Verse/Juz/Page side panel, built once from the bundled corpus (reader and home share it). */

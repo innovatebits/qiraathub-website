@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 import { buildSitemapEntries } from "@/lib/seo";
 
 export const dynamic = "force-static";
