@@ -50,6 +50,9 @@ jobs:
       - name: Reader-flag end-to-end tests
         run: bun run test:e2e:reader
 
+      - name: Reader-v2 end-to-end tests
+        run: bun run test:e2e:reader-v2
+
       - name: Offline end-to-end tests
         run: bun run test:e2e:offline
 
