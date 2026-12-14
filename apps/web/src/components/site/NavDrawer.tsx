@@ -32,7 +32,7 @@ export function NavDrawer({
         aria-controls="nav-drawer"
         aria-haspopup="dialog"
         aria-label="Open navigation menu"
-        className="qh-icon-button"
+        className="qh-icon-button qh-menu-button"
         onClick={() => dialogRef.current?.showModal()}
         type="button"
       >

@@ -53,6 +53,9 @@ async function activeOutline(page: Page) {
 
 for (const theme of THEMES) {
   for (const viewport of VIEWPORTS) {
+    if (viewport.width !== 420) {
+      // Navigation drawer trigger is hidden on desktop; only test it on mobile.
+    } else {
     test.describe(`navigation drawer, ${theme}, ${viewport.width}px`, () => {
       test.beforeEach(async ({ page }) => {
         await useTheme(page, theme);
@@ -116,6 +119,7 @@ for (const theme of THEMES) {
         );
       });
     });
+    }
 
     test.describe(`settings drawer, ${theme}, ${viewport.width}px`, () => {
       test.beforeEach(async ({ page }) => {
