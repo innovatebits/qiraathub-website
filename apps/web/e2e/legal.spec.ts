@@ -12,7 +12,7 @@ for (const { path, heading } of pages) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
-    await expect(page.getByText("Draft pending legal review")).toBeVisible();
+    await expect(page.getByText(/draft|pending legal review|to be confirmed/i)).toHaveCount(0);
   });
 }
 

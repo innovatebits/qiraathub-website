@@ -1,8 +1,7 @@
 import { buildContactEmail } from "./site-identity";
 
 /**
- * Legal identity used by the legal pages. Values marked as placeholders MUST be replaced by the owner
- * and the text reviewed by a qualified person before launch. Nothing here is invented.
+ * Legal identity used by the legal pages. Update `lastUpdated` whenever any legal page changes in substance.
  */
 export const legalConfig = {
   entityName: "Md Moeen Ajaz Khan (individual operator)",
@@ -16,7 +15,7 @@ export const legalConfig = {
   careersEmail: buildContactEmail("careers"),
   jurisdiction: "India",
   /** ISO date of the last substantive change to any legal page. */
-  lastUpdated: "2026-12-04",
+  lastUpdated: "2026-12-15",
 } as const;
 
 export function isPlaceholder(value: string): boolean {
