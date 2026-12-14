@@ -1,4 +1,4 @@
-import { buildContactEmail, siteDomain } from "./site-identity";
+import { buildContactEmail, siteConfig, siteDomain } from "./site-identity";
 
 /**
  * Support/sponsor configuration. Version-controlled, no payment handling in the app (ADR-006).
@@ -81,7 +81,7 @@ export const serviceNeeds = [
 
 /** Commitments that apply to every sponsor. Written as policy, not as claims about any specific sponsor. */
 export const sponsorPrinciples = [
-  "Qiraat Hub stays free for every reader. No paywall, no ads, no tiers.",
+  `${siteConfig.name} stays free for every reader. No paywall, no ads, no tiers.`,
   "Sponsors never influence Quran text, translations, scholarship or what is shown to readers.",
   "Sponsors are named only with their written permission, and only as a thank-you. No placement or promotion.",
   "No reader data is shared with sponsors. Sponsored services must meet the privacy terms in our Privacy Policy.",
