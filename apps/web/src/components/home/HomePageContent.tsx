@@ -93,7 +93,7 @@ export function HomePageContent({
                         {surah.number}
                       </span>
                       <span className="sr-only">Surah {surah.number}: </span>
-                      <span className="home-surah-name">{surah.nameTransliteration}</span>
+                      <span className="home-surah-name">{surah.nameTransliteration}</span>{" "}
                       <span className="home-surah-count">{surah.ayahCount} ayahs</span>
                     </Link>
                   </li>

@@ -203,7 +203,7 @@ test("keeps search hidden until its feature flag is enabled", async ({ page }) =
 
 test("cookie notice does not claim offline caching is enabled", async ({ page }) => {
   await page.goto("/cookies");
-  await expect(page.getByText(/Offline page caching: currently disabled/)).toBeVisible();
+  await expect(page.getByText(/Offline page caching:\s*currently off/)).toBeVisible();
 });
 
 test("hides optional reader settings while preserving guest Arabic reading", async ({ page }) => {
