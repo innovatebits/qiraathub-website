@@ -458,6 +458,66 @@
           "#c7e3da",
           "#eef6f4"
         ]
+      },
+      "notice-warning-border-dark": {
+        "role": "secondary",
+        "displayName": "Night Warning Edge",
+        "canonical": "#b7791f",
+        "tonalRamp": [
+          "#3c2a11",
+          "#6c4b1a",
+          "#a06c21",
+          "#d78e25",
+          "#dda758",
+          "#e4c08c",
+          "#edd9bd",
+          "#f9f3ec"
+        ]
+      },
+      "notice-warning-text-dark": {
+        "role": "secondary",
+        "displayName": "Night Warning Text",
+        "canonical": "#f6d58f",
+        "tonalRamp": [
+          "#402f0d",
+          "#755512",
+          "#ad7c14",
+          "#e8a413",
+          "#ebb74b",
+          "#eccb84",
+          "#f2dfb9",
+          "#faf5ea"
+        ]
+      },
+      "notice-danger-border-dark": {
+        "role": "tertiary",
+        "displayName": "Night Danger Edge",
+        "canonical": "#c2535b",
+        "tonalRamp": [
+          "#35181a",
+          "#5f282c",
+          "#8b363c",
+          "#b9424b",
+          "#c76e75",
+          "#d59b9f",
+          "#e5c5c7",
+          "#f7eeee"
+        ]
+      },
+      "notice-danger-text-dark": {
+        "role": "tertiary",
+        "displayName": "Night Danger Text",
+        "canonical": "#f4a8ad",
+        "tonalRamp": [
+          "#3e0f12",
+          "#70171c",
+          "#a61b24",
+          "#df1d29",
+          "#e4525c",
+          "#e8888e",
+          "#efbbbf",
+          "#f9ebec"
+        ]
       }
     },
     "typographyMeta": {
@@ -484,6 +544,34 @@
       "legacy-interface": {
         "displayName": "Legacy Workbook Text",
         "purpose": "Base face of pre-v2 pages and the document default; Figtree overrides it in the Quran UI. Retained until those pages migrate."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductory copy and larger metadata."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, tabs and navigation links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Counts, metadata and field labels."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Dense metadata and secondary counts."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Uppercase section labels."
+      },
+      "arabic-card": {
+        "displayName": "Arabic Card",
+        "purpose": "Arabic on index and continue-reading cards."
+      },
+      "arabic-feature": {
+        "displayName": "Arabic Feature",
+        "purpose": "Arabic on the verse of the day."
       }
     },
     "shadows": [

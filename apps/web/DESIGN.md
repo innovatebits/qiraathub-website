@@ -33,6 +33,10 @@ colors:
   dark-accent: "#e0bb7c"
   dark-line-strong: "#6f8377"
   dark-brand-solid: "#2b6b57"
+  notice-warning-border-dark: "#b7791f"
+  notice-warning-text-dark: "#f6d58f"
+  notice-danger-border-dark: "#c2535b"
+  notice-danger-text-dark: "#f4a8ad"
 typography:
   legacy-interface:
     fontFamily: "Barlow Semi Condensed, Arial, Helvetica, sans-serif"
@@ -60,10 +64,44 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.7
+  lead:
+    fontFamily: "Figtree, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  control:
+    fontFamily: "Figtree, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.4
+  label:
+    fontFamily: "Figtree, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.4
+  label-small:
+    fontFamily: "Figtree, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 600
+    lineHeight: 1.4
+  caption:
+    fontFamily: "Figtree, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0.08em"
   arabic:
     fontFamily: "Noto Naskh Arabic, Amiri, Times New Roman, serif"
     fontSize: "1.875rem"
     lineHeight: 2.15
+  arabic-card:
+    fontFamily: "Noto Naskh Arabic, Amiri, Times New Roman, serif"
+    fontSize: "1.25rem"
+    lineHeight: 2
+  arabic-feature:
+    fontFamily: "Noto Naskh Arabic, Amiri, Times New Roman, serif"
+    fontSize: "1.75rem"
+    lineHeight: 2
 rounded:
   none: "0px"
   xs: "4px"
@@ -159,6 +197,7 @@ Every value below is contrast-tested against `--surface` (`#ffffff`). Ratios are
 ### Dark theme
 - Page `#0f1613`, paper `#141c18`, surface `#151d19`, ink `#ece7d8`.
 - Muted `#b9c4b8` (9.55:1), accent `#e0bb7c`, strong rule `#6f8377` (4.25:1).
+- Notices: dark-theme warning and danger notices use `#b7791f` / `#c2535b` borders with `#f6d58f` / `#f4a8ad` text.
 - Filled controls use **brand-solid** `#2b6b57` with white text (6.28:1). Never white on `--brand` in the dark theme.
 
 **The Guest-First Color Rule.** Deep green is the working field and the primary action colour. Gold assists the reading action; it never replaces it.
@@ -176,7 +215,12 @@ Every value below is contrast-tested against `--surface` (`#ffffff`). Ratios are
 - **Headline** (600, 1.5rem, 1.25): page and section headings.
 - **Title** (600, 1.0625rem): tile and card headings.
 - **Body** (400, 1rem, 1.7).
-- **Label** (600–700, 0.75–0.875rem): navigation, actions, counts, metadata. Section labels are uppercase with 0.08em tracking.
+- **Lead** (400, 1.125rem, 1.6): introductory copy and larger metadata.
+- **Control** (600, 0.9375rem): buttons, tabs, navigation links.
+- **Label** (600, 0.875rem): counts, metadata, field labels.
+- **Label small** (600, 0.8125rem): dense metadata and secondary counts.
+- **Caption** (600, 0.75rem, 0.08em tracking, uppercase): section labels.
+- **Arabic on cards** (1.25rem on index cards, 1.5rem on continue reading, 1.75rem on the verse of the day; line-height 2): the Arabic Naskh/Amiri face at tile scale.
 - **Arabic reading text** (Noto Naskh Arabic / Amiri, 1.875rem or larger, line-height 1.8–2.15).
 
 **The Two-Script Rule.** No shadow, filter or transform is applied to the Arabic Quran face, its size or its direction. `text-shadow`, `filter` and `-webkit-text-stroke` are reset on every Arabic class.
