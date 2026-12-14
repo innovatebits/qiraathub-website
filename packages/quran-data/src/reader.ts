@@ -9,23 +9,25 @@ import { QURAN_AUDIO_RECITERS, QURAN_AUDIO_SOURCE } from "./audio";
 import { lazy } from "./lazy";
 import { getJuzForAyah, getJuzResource } from "./juz";
 import {
-  QuranCompanionBundleSchema,
-  QuranCorpusSchema,
   QuranRightsReviewSchema,
-  QuranSourceSchema,
-  QuranSurahMetadataSchema,
-  QuranTafsirMetadataSchema,
-  QuranWordByWordMetadataSchema,
+  SURAH_AYAH_COUNTS,
+  type QuranCompanionBundle,
+  type QuranCorpus,
   type QuranSource,
+  type QuranSurahMetadata,
+  type QuranTafsirMetadata,
+  type QuranWordByWordMetadata,
   type QuranTextResource,
 } from "./index";
 
-const getCorpus = lazy(() => QuranCorpusSchema.parse(quranJson as unknown));
-const getCompanions = lazy(() => QuranCompanionBundleSchema.parse(companionsJson as unknown));
-const getSurahMetadata = lazy(() => QuranSurahMetadataSchema.parse(surahMetadataJson as unknown));
-const getSurahHeaderSource = lazy(() => QuranSourceSchema.parse(surahHeaderSourceJson as unknown));
-const getTafsirMetadata = lazy(() => QuranTafsirMetadataSchema.parse(tafsirMetadataJson as unknown));
-const getWordByWordMetadata = lazy(() => QuranWordByWordMetadataSchema.parse(wordByWordMetadataJson as unknown));
+// The bundled JSON is checked against its schemas by data-integrity.test.ts, not at request time: parsing several MB
+// on every Worker cold start cost hundreds of ms of CPU.
+const getCorpus = lazy(() => quranJson as unknown as QuranCorpus);
+const getCompanions = lazy(() => companionsJson as unknown as QuranCompanionBundle);
+const getSurahMetadata = lazy(() => surahMetadataJson as unknown as QuranSurahMetadata);
+const getSurahHeaderSource = lazy(() => surahHeaderSourceJson as unknown as QuranSource);
+const getTafsirMetadata = lazy(() => tafsirMetadataJson as unknown as QuranTafsirMetadata);
+const getWordByWordMetadata = lazy(() => wordByWordMetadataJson as unknown as QuranWordByWordMetadata);
 
 export interface QuranSurahSummary {
   number: number;
@@ -128,15 +130,16 @@ function createContentSource(
 }
 
 function getSurahSummary(number: number): QuranSurahSummary | undefined {
-  const surah = getCorpus().surahs[number - 1];
+  // Metadata and the fixed ayah counts are enough here, so listing surahs does not load the corpus.
   const metadata = getSurahMetadata().surahs[number - 1];
-  if (!surah || !metadata) return undefined;
+  const ayahCount = SURAH_AYAH_COUNTS[number - 1];
+  if (!metadata || ayahCount === undefined) return undefined;
 
   return {
-    number: surah.number,
+    number: metadata.number,
     nameArabic: metadata.nameArabic,
     nameTransliteration: metadata.nameTransliteration,
-    ayahCount: surah.ayahs.length,
+    ayahCount,
   };
 }
 
@@ -169,14 +172,14 @@ export function getSurahDetails(number: number): QuranSurahDetails | undefined {
 }
 
 export function getSurahIndex(): QuranSurahSummary[] {
-  return getCorpus().surahs.map((surah) => getSurahSummary(surah.number)!);
+  return SURAH_AYAH_COUNTS.map((_, index) => getSurahSummary(index + 1)!);
 }
 
 export function getSurah(
   number: number,
   options: { translations?: boolean; transliteration?: boolean } = {},
 ): QuranReaderSurah | undefined {
-  if (!Number.isInteger(number) || number < 1 || number > getCorpus().surahs.length) return undefined;
+  if (!Number.isInteger(number) || number < 1 || number > SURAH_AYAH_COUNTS.length) return undefined;
 
   const surah = getCorpus().surahs[number - 1];
   const summary = getSurahSummary(number);
