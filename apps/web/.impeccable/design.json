@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T23:39:54Z",
+  "generatedAt": "2026-12-14T23:43:24Z",
   "title": "Design System: Qiraat Hub",
   "extensions": {
     "colorMeta": {
@@ -52,76 +52,76 @@
       "page": {
         "role": "neutral",
         "displayName": "Warm Page",
-        "canonical": "#f5f2e8",
+        "canonical": "#f7f6f2",
         "tonalRamp": [
-          "#322d1a",
-          "#5a502d",
-          "#84743d",
-          "#af984c",
-          "#c0af76",
-          "#d0c5a0",
-          "#e2dcc8",
-          "#f6f4ef"
+          "#2d2b1f",
+          "#514c36",
+          "#766d4b",
+          "#9b9060",
+          "#b1a885",
+          "#c7c1a9",
+          "#dddacd",
+          "#f4f4f0"
         ]
       },
       "paper": {
         "role": "neutral",
         "displayName": "Workbook Paper",
-        "canonical": "#fbf8ef",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#382f14",
-          "#665521",
-          "#967b2b",
-          "#c9a333",
-          "#d3b763",
-          "#ddca93",
-          "#e9dfc1",
-          "#f8f5ed"
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
         ]
       },
       "surface": {
         "role": "neutral",
         "displayName": "Warm Surface",
-        "canonical": "#fffefa",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#443808",
-          "#7d660a",
-          "#ba9607",
-          "#fbc901",
-          "#f9d33d",
-          "#f6dd7a",
-          "#f7e9b4",
-          "#fcf8e9"
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Forest Ink",
-        "canonical": "#23332c",
+        "canonical": "#17211c",
         "tonalRamp": [
-          "#212c27",
-          "#394e45",
-          "#507163",
-          "#669581",
-          "#89ac9d",
-          "#adc3b9",
-          "#cfdbd6",
+          "#212c26",
+          "#394e43",
+          "#517161",
+          "#67947e",
+          "#8aac9b",
+          "#adc3b8",
+          "#cfdbd5",
           "#f1f4f2"
         ]
       },
       "muted": {
         "role": "neutral",
         "displayName": "Moss Muted",
-        "canonical": "#53665b",
+        "canonical": "#5b6a61",
         "tonalRamp": [
-          "#232926",
-          "#3d4942",
-          "#576a5f",
-          "#718b7c",
-          "#91a499",
-          "#b2beb7",
-          "#d2d9d5",
-          "#f1f3f2"
+          "#242926",
+          "#3f4843",
+          "#5a675f",
+          "#74877c",
+          "#94a299",
+          "#b3bdb7",
+          "#d3d8d5",
+          "#f2f3f2"
         ]
       },
       "accent": {
@@ -217,16 +217,16 @@
       "selection": {
         "role": "neutral",
         "displayName": "Soft Selection",
-        "canonical": "#d8dfcd",
+        "canonical": "#d9e3d9",
         "tonalRamp": [
-          "#282d20",
-          "#465037",
-          "#65744d",
-          "#849962",
-          "#9faf86",
-          "#bbc5aa",
-          "#d7dcce",
-          "#f3f4f0"
+          "#222b22",
+          "#3b4c3b",
+          "#536e53",
+          "#6b916b",
+          "#8da98d",
+          "#afc1af",
+          "#d0dad0",
+          "#f1f4f1"
         ]
       },
       "gold": {
@@ -262,146 +262,126 @@
       "clay": {
         "role": "neutral",
         "displayName": "Clay",
-        "canonical": "#efe9d9",
+        "canonical": "#f4f3ee",
         "tonalRamp": [
-          "#332c1a",
-          "#5b4e2c",
-          "#85713c",
-          "#b1954b",
-          "#c1ac75",
-          "#d1c39f",
-          "#e3dbc7",
-          "#f6f4ee"
+          "#2d2b20",
+          "#504c37",
+          "#746d4d",
+          "#989063",
+          "#afa887",
+          "#c5c1ab",
+          "#dcdace",
+          "#f4f4f0"
         ]
       },
       "clay-deep": {
         "role": "neutral",
         "displayName": "Clay Deep",
-        "canonical": "#e2dac3",
+        "canonical": "#eceae2",
         "tonalRamp": [
-          "#312b1c",
-          "#584d2f",
-          "#807041",
-          "#a99352",
-          "#bbab7a",
-          "#cdc2a3",
-          "#e1dbc9",
-          "#f5f4ef"
+          "#2d2a20",
+          "#4f4b37",
+          "#736c4e",
+          "#988d64",
+          "#aea787",
+          "#c5c0ab",
+          "#dcd9ce",
+          "#f4f3f0"
         ]
       },
       "clay-light": {
         "role": "neutral",
         "displayName": "Clay Light",
-        "canonical": "#faf6ec",
+        "canonical": "#fafaf7",
         "tonalRamp": [
-          "#382e15",
-          "#655222",
-          "#95772c",
-          "#c79d35",
-          "#d2b264",
-          "#dcc794",
-          "#e9ddc2",
-          "#f8f5ed"
+          "#2d2d1f",
+          "#515136",
+          "#75754c",
+          "#9b9b61",
+          "#b0b085",
+          "#c6c6aa",
+          "#ddddcd",
+          "#f4f4f0"
         ]
-      },
-      "rim": {
-        "role": "neutral",
-        "displayName": "Lit Rim",
-        "canonical": "rgb(255 255 255 / 82%)"
       },
       "glass": {
         "role": "neutral",
         "displayName": "Header Glass",
-        "canonical": "rgb(251 248 239 / 78%)"
+        "canonical": "rgb(255 255 255 / 82%)"
       },
       "glass-solid": {
         "role": "neutral",
         "displayName": "Opaque Glass Fallback",
-        "canonical": "#fbf8ef",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#382f14",
-          "#665521",
-          "#967b2b",
-          "#c9a333",
-          "#d3b763",
-          "#ddca93",
-          "#e9dfc1",
-          "#f8f5ed"
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
         ]
       },
-      "plate-fill": {
-        "role": "secondary",
-        "displayName": "Plate Gold",
-        "canonical": "#d9c27f",
-        "tonalRamp": [
-          "#372e16",
-          "#635324",
-          "#917830",
-          "#c29f3a",
-          "#ceb468",
-          "#d9c897",
-          "#e7dec3",
-          "#f7f5ed"
-        ]
-      },
-      "plate-ink": {
+      "hero-key": {
         "role": "neutral",
-        "displayName": "Plate Ink",
-        "canonical": "#1b2a22",
+        "displayName": "Hero Key",
+        "canonical": "#f4f1e6",
         "tonalRamp": [
-          "#202d26",
-          "#375043",
-          "#4d745f",
-          "#62997c",
-          "#86af99",
-          "#abc5b7",
-          "#cedcd5",
-          "#f0f4f2"
+          "#322d1a",
+          "#5a502d",
+          "#83743e",
+          "#ae994d",
+          "#bfb076",
+          "#d0c6a0",
+          "#e2ddc8",
+          "#f6f4ef"
         ]
       },
       "dark-page": {
         "role": "neutral",
         "displayName": "Night Page",
-        "canonical": "#0e1713",
+        "canonical": "#0f1613",
         "tonalRamp": [
-          "#1f2e27",
-          "#355145",
-          "#4b7663",
-          "#5f9c81",
-          "#84b29d",
-          "#a9c7ba",
-          "#cdddd6",
-          "#f0f5f3"
+          "#212c27",
+          "#384e45",
+          "#507163",
+          "#669581",
+          "#89ad9d",
+          "#acc4ba",
+          "#cfdbd6",
+          "#f0f4f3"
         ]
       },
       "dark-paper": {
         "role": "neutral",
         "displayName": "Night Paper",
-        "canonical": "#121d18",
+        "canonical": "#141c18",
         "tonalRamp": [
-          "#1f2d27",
-          "#365145",
-          "#4c7562",
-          "#609b80",
-          "#85b19d",
-          "#aac6b9",
-          "#cdddd6",
-          "#f0f4f2"
+          "#212b26",
+          "#3a4d43",
+          "#526f61",
+          "#69937e",
+          "#8baa9b",
+          "#aec2b8",
+          "#d0dbd5",
+          "#f1f4f2"
         ]
       },
       "dark-surface": {
         "role": "neutral",
         "displayName": "Night Surface",
-        "canonical": "#16221c",
+        "canonical": "#151d19",
         "tonalRamp": [
-          "#202d26",
-          "#375043",
-          "#4d7461",
-          "#63987e",
-          "#87af9b",
-          "#abc5b8",
-          "#cedcd5",
-          "#f0f4f2"
+          "#212b26",
+          "#3a4d43",
+          "#526f61",
+          "#6a927e",
+          "#8caa9b",
+          "#aec2b8",
+          "#d0dad5",
+          "#f1f4f2"
         ]
       },
       "dark-ink": {
@@ -509,152 +489,117 @@
     "shadows": [
       {
         "name": "lift-1",
-        "value": "0 1px 2px rgb(18 61 50 / 8%), 0 1px 1px rgb(18 61 50 / 5%)",
-        "purpose": "Resting controls and navigation links."
+        "value": "0 1px 2px rgb(16 32 26 / 6%)",
+        "purpose": "Resting controls."
       },
       {
         "name": "lift-2",
-        "value": "0 4px 10px rgb(18 61 50 / 10%), 0 1px 2px rgb(18 61 50 / 6%)",
-        "purpose": "Ayah cards, Juz tiles and hover rows."
+        "value": "0 2px 8px rgb(16 32 26 / 7%)",
+        "purpose": "The hero panel."
       },
       {
         "name": "lift-3",
-        "value": "0 14px 30px rgb(18 61 50 / 12%), 0 4px 10px rgb(18 61 50 / 6%)",
-        "purpose": "Clay pads, audio panel and mushaf sheet."
+        "value": "0 8px 24px rgb(16 32 26 / 8%)",
+        "purpose": "Floating bars."
       },
       {
         "name": "lift-4",
-        "value": "0 26px 58px rgb(18 61 50 / 16%), 0 8px 20px rgb(18 61 50 / 8%)",
-        "purpose": "The hero sheet and a selected ayah."
-      },
-      {
-        "name": "press",
-        "value": "inset 0 2px 5px rgb(18 61 50 / 14%), inset 0 1px 1px rgb(18 61 50 / 10%)",
-        "purpose": "Carved fields, pressed buttons and checked option cards."
-      },
-      {
-        "name": "raise",
-        "value": "inset 0 1px 0 var(--rim), inset 0 -2px 4px rgb(18 61 50 / 6%)",
-        "purpose": "The lit top edge of a raised surface."
-      },
-      {
-        "name": "printed-plate",
-        "value": "5px 5px 0 rgb(7 21 15 / 70%)",
-        "purpose": "Hard offset shadow for the gold learning action only."
+        "value": "0 16px 40px rgb(16 32 26 / 10%)",
+        "purpose": "Drawers and the Surah switcher."
       },
       {
         "name": "glow",
-        "value": "0 0 0 3px rgb(232 214 158 / 60%)",
-        "purpose": "Ring around the selected ayah."
+        "value": "0 0 0 3px rgb(129 103 47 / 34%)",
+        "purpose": "The selected verse ring."
       }
     ],
     "motion": [
       {
-        "name": "control-state",
-        "value": "140ms ease-out",
-        "purpose": "Color, border, shadow, and 1px position transitions."
+        "name": "ease-standard",
+        "value": "160ms cubic-bezier(0.22, 0.61, 0.36, 1)",
+        "purpose": "State change: colour, border, shadow and 1-2px press feedback."
       }
     ],
     "breakpoints": [
       {
-        "name": "mobile-stack",
-        "value": "640px"
+        "name": "hero-stack",
+        "value": "900px"
       },
       {
         "name": "navigation-inline",
-        "value": "768px"
+        "value": "901px"
       },
       {
-        "name": "wide-index",
-        "value": "1100px"
-      },
-      {
-        "name": "home-stack",
-        "value": "900px"
+        "name": "index-two-column",
+        "value": "861px"
       }
     ]
   },
   "components": [
     {
-      "name": "Primary Action",
+      "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The main guest reading or form submission action.",
-      "html": "<button class=\"ds-primary\" type=\"button\">Read the Quran</button>",
-      "css": ".ds-primary { display:inline-flex; align-items:center; justify-content:center; min-height:46px; border:1px solid var(--brand); border-radius:10px; padding:11px 18px; background:var(--brand); color:#fff; font:650 0.9375rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:none; box-shadow:0 5px 12px rgb(18 61 50 / 14%); transition:background-color 140ms ease-out,box-shadow 140ms ease-out,transform 140ms ease-out; } .ds-primary:hover { background:#0e342b; box-shadow:0 7px 14px rgb(18 61 50 / 18%); transform:translateY(-1px); } .ds-primary:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
+      "description": "Solid forest action.",
+      "html": "<button class=\"ds-btn\">Read the Quran</button>",
+      "css": ".ds-btn{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#123d32;color:#fff;font:600 15px Figtree,Helvetica,Arial,sans-serif;cursor:pointer}.ds-btn:hover{background:#1a5445}.ds-btn:focus-visible{outline:3px solid #81672f;outline-offset:3px}"
     },
     {
-      "name": "Primary Action on Green",
+      "name": "Hero Key",
       "kind": "button",
-      "refersTo": "button-primary-on-green",
-      "description": "The guest CTA displayed inside the deep-green homepage panel.",
-      "html": "<button class=\"ds-primary-green\" type=\"button\">Read the Quran</button>",
-      "css": ".ds-primary-green { display:inline-flex; align-items:center; justify-content:center; min-height:46px; border:1px solid var(--paper); border-radius:10px; padding:11px 18px; background:var(--paper); color:var(--brand); font:650 0.9375rem 'Barlow Semi Condensed',Arial,sans-serif; box-shadow:0 5px 12px rgb(0 0 0 / 14%); transition:background-color 140ms ease-out,box-shadow 140ms ease-out; } .ds-primary-green:hover { background:#f0e8d2; box-shadow:0 7px 14px rgb(0 0 0 / 18%); } .ds-primary-green:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
+      "refersTo": "button-hero-key",
+      "description": "Pill action on the green hero panel.",
+      "html": "<div class=\"ds-hero\"><button class=\"ds-key\">Surah List</button></div>",
+      "css": ".ds-hero{padding:20px;border-radius:20px;background:#123d32;box-shadow:0 2px 8px rgb(16 32 26 / 7%)}.ds-key{min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:999px;background:#f4f1e6;color:#17211c;font:600 15px Figtree,Helvetica,Arial,sans-serif;cursor:pointer}.ds-key:focus-visible{outline:3px solid #d9c27f;outline-offset:3px}"
     },
     {
-      "name": "Secondary Action",
+      "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "A lower-emphasis reading or settings action.",
-      "html": "<a class=\"ds-secondary\" href=\"/quran\">Read the Quran</a>",
-      "css": ".ds-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:42px; border:1px solid var(--line-strong); border-radius:9px; padding:9px 14px; background:var(--surface); color:var(--brand); font:600 0.875rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:none; transition:background-color 140ms ease-out,border-color 140ms ease-out; } .ds-secondary:hover { border-color:var(--brand); background:var(--tint); } .ds-secondary:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
+      "description": "Surface with a strong hairline.",
+      "html": "<button class=\"ds-btn2\">All surahs</button>",
+      "css": ".ds-btn2{min-height:44px;padding:0 20px;border:1px solid #8a8058;border-radius:10px;background:#fff;color:#17211c;font:600 15px Figtree,Helvetica,Arial,sans-serif;cursor:pointer}.ds-btn2:hover{background:#e8eee8}.ds-btn2:focus-visible{outline:3px solid #81672f;outline-offset:3px}"
     },
     {
-      "name": "Workbook Learning Action",
-      "kind": "button",
-      "refersTo": "button-learning",
-      "description": "Optional gold learning action, shown only when an approved destination exists.",
-      "html": "<a class=\"ds-learning\" href=\"#\">Start learning</a>",
-      "css": ".ds-learning { display:inline-flex; align-items:center; justify-content:center; min-height:44px; border:1px solid var(--gold); border-radius:0; padding:10px 16px; background:var(--gold); color:var(--ink); font:650 0.9375rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:none; transition:background-color 140ms ease-out,border-color 140ms ease-out; } .ds-learning:hover { border-color:var(--gold-hover); background:var(--gold-hover); } .ds-learning:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Popular link: hairline pill.",
+      "html": "<a class=\"ds-chip\" href=\"#\">Ayatul Kursi</a>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #ded8c4;border-radius:999px;background:#fff;color:#17211c;font:600 14px Figtree,Helvetica,Arial,sans-serif;text-decoration:none}.ds-chip:hover{border-color:#8a8058;background:#e8eee8}.ds-chip:focus-visible{outline:3px solid #81672f;outline-offset:3px}"
     },
     {
-      "name": "Sticky Navigation",
+      "name": "Index Tile",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Bento tile: surface with a hairline, no shadow.",
+      "html": "<a class=\"ds-tile\" href=\"#\"><strong>1. Al-Fātiĥah</strong><span>Begin with the opening surah</span></a>",
+      "css": ".ds-tile{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid #ded8c4;border-radius:14px;background:#fff;color:#17211c;font:15px Figtree,Helvetica,Arial,sans-serif;text-decoration:none}.ds-tile span{color:#5b6a61;font-size:14px}.ds-tile:hover{border-color:#8a8058}.ds-tile:focus-visible{outline:3px solid #81672f;outline-offset:3px}"
+    },
+    {
+      "name": "Site Header",
       "kind": "nav",
       "refersTo": "site-header",
-      "description": "Persistent warm-ivory navigation with deep-green destinations.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-nav-link\" href=\"/quran\">Quran</a><a class=\"ds-nav-link\" href=\"/juz\">Browse by Juz</a></nav>",
-      "css": ".ds-nav { display:flex; flex-wrap:wrap; gap:4px; padding:8px; background:var(--glass); backdrop-filter:blur(14px); } .ds-nav-link { border-radius:8px; padding:8px 11px; color:var(--muted); font:400 0.875rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:none; } .ds-nav-link:hover { background:var(--tint); color:var(--brand); } .ds-nav-link:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
-    },
-    {
-      "name": "Surah Index Row",
-      "kind": "custom",
-      "refersTo": "surah-index-link",
-      "description": "A real, three-column Surah index row used in the homepage index.",
-      "html": "<a class=\"ds-surah\" href=\"/surah/1\"><span class=\"ds-number\">1</span><span class=\"ds-name\">Al-Fātiĥah</span><span class=\"ds-count\">7 ayahs</span></a>",
-      "css": ".ds-surah { display:grid; grid-template-columns:2rem minmax(0,1fr) auto; align-items:center; gap:12px; min-height:58px; border-bottom:1px solid var(--line); padding:8px 2px; color:var(--ink); text-decoration:none; } .ds-surah:hover .ds-name { color:var(--brand); text-decoration:underline; text-underline-offset:4px; } .ds-surah:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; } .ds-number { color:var(--accent); font-size:0.875rem; font-variant-numeric:tabular-nums; font-weight:700; } .ds-name { min-width:0; font-weight:650; } .ds-count { color:var(--muted); font-size:0.8125rem; font-variant-numeric:tabular-nums; white-space:nowrap; }"
-    },
-    {
-      "name": "Juz Workbook Card",
-      "kind": "card",
-      "refersTo": "juz-card",
-      "description": "A low-chrome ruled entry into the 30 Juz divisions.",
-      "html": "<article class=\"ds-juz\"><h3>Browse by Juz</h3><p>Choose one of the Quran's 30 reading divisions.</p><a href=\"/juz\">Explore the 30 Juz</a></article>",
-      "css": ".ds-juz { display:flex; min-height:190px; flex-direction:column; align-items:flex-start; width:min(100%,38rem); border:1px solid var(--line-strong); padding:30px; background:var(--tint); } .ds-juz h2 { margin:0; color:var(--brand); font:650 1.125rem 'Barlow Semi Condensed',Arial,sans-serif; } .ds-juz p { max-width:48ch; margin:10px 0 0; color:var(--muted); line-height:1.65; } .ds-juz a { margin-top:auto; min-height:40px; padding-top:14px; color:var(--brand); font:650 0.875rem 'Barlow Semi Condensed',Arial,sans-serif; text-decoration:underline; text-underline-offset:4px; } .ds-juz a:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
-    },
-    {
-      "name": "Search Field",
-      "kind": "input",
-      "refersTo": "search-input",
-      "description": "A warm-surface text-search field with visible keyboard focus.",
-      "html": "<input class=\"ds-search\" type=\"search\" aria-label=\"Search Arabic or English text\" placeholder=\"Search the Quran\">",
-      "css": ".ds-search { width:100%; min-width:0; min-height:46px; border:1px solid var(--line-strong); border-radius:9px; padding:10px 14px; background:var(--surface); color:var(--ink); font:400 0.9375rem 'Barlow Semi Condensed',Arial,sans-serif; caret-color:var(--accent); } .ds-search::placeholder { color:var(--muted); opacity:1; } .ds-search:focus-visible { outline:3px solid var(--gold-hover); outline-offset:3px; }"
+      "description": "Glass bar with a bottom hairline.",
+      "html": "<header class=\"ds-head\"><strong>Qiraat Hub</strong><button class=\"ds-ex\">Explore</button></header>",
+      "css": ".ds-head{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;border-bottom:1px solid #e8e5dc;background:rgb(255 255 255 / 82%);backdrop-filter:blur(14px) saturate(140%);font:600 15px Figtree,Helvetica,Arial,sans-serif;color:#17211c}.ds-ex{min-height:44px;padding:0 10px;border:0;border-radius:10px;background:transparent;font:inherit;cursor:pointer}.ds-ex:hover{background:#eff2ee}"
     }
   ],
   "narrative": {
     "northStar": "The Lamp Room",
-    "overview": "The workbook stays. Qiraat Hub is a warm ivory, deep-green study room for adults, and the material is how the room is built. Each surface belongs to one named physical layer, and each layer has one job. That single rule keeps ten visual languages from turning into noise.\n\nThe live interface is the **reader shell**, which `apps/web/src/lib/features.ts` turns on with `readerV2`. It keeps the calm reading geometry: a compact header, a search hero, short index tiles and a wide reading column. It no longer keeps the flat near-white palette. The shell now carries the same materials as the rest of the site, on the workbook palette.\n\n**Scope.** This file describes the live reader shell. The block above `Material layer` in `apps/web/src/app/globals.css` is the pre-v2 layer. It still serves the legal, contact, search and account pages and is described at the end of this file as legacy.",
+    "overview": "Qiraat Hub is a warm ivory, deep-green study room for adults. The live interface is flat: one hairline edge, at most one soft shadow per plane, no embossing, and a single accent. Calm geometry does the work that material effects did in the first shell pass, so the Arabic text is never competing with decoration.\n\nThe live interface is the **reader shell**, which `readerV2` in `apps/web/src/lib/features.ts` turns on. It keeps a compact header, a green search hero, short index tiles and a wide reading column.",
     "keyCharacteristics": [
-      "Warm ivory and paper surfaces, a deep-green working board, muted-gold function accents.",
-      "Ten styles, each in one defined role, never mixed inside one element.",
-      "Bento grids for browsing; ruled rows for long lists.",
+      "Warm ivory page, white surfaces, deep-green ink and a flat green hero panel; muted-gold function accents.",
+      "Flat by default: hairline borders, no inset embossing, no layered page gradients.",
+      "Bento tiles for browsing; ruled rows for long lists.",
       "Three depth planes: page, card, floating control.",
-      "Independent Arabic typography, free of every material treatment.",
+      "Independent Arabic typography, free of every effect.",
       "One light theme and one dark theme, both held to WCAG 2.2 AA."
     ],
     "rules": [
       {
-        "name": "The One Material Rule",
-        "body": "Never stack two style families inside one element. A clay tile holds a paper note, not another clay tile.",
+        "name": "The One Plane Rule",
+        "body": "An element sits on one plane and gets that plane's treatment. A card does not also get a lift, and a reading row is never a card.",
         "section": "materials"
       },
       {
@@ -664,7 +609,7 @@
       },
       {
         "name": "The Two-Script Rule",
-        "body": "No material, shadow, filter or transform is applied to the Arabic Quran face, its size or its direction. `text-shadow`, `filter` and `-webkit-text-stroke` are reset on every Arabic class.",
+        "body": "No shadow, filter or transform is applied to the Arabic Quran face, its size or its direction. `text-shadow`, `filter` and `-webkit-text-stroke` are reset on every Arabic class.",
         "section": "typography"
       },
       {
@@ -674,7 +619,7 @@
       },
       {
         "name": "The Depth Is Functional Rule",
-        "body": "Depth says which plane a thing lives on and answers a person's action. It never makes paper text theatrical.",
+        "body": "Depth says which plane a thing lives on and answers a person's action. It never makes text theatrical.",
         "section": "elevation"
       }
     ],
@@ -682,17 +627,17 @@
       "Keep public reading, search, Surah browsing, Juz browsing and listening available without an account.",
       "Give the guest reading action the strongest position in the hero.",
       "Use data-backed Surah names, counts and routes.",
-      "Give each element one material from the Materials table.",
+      "Give each element one plane from the Flat Layer table.",
       "Keep every raise and press paired with a visible 3px focus ring.",
-      "Keep the Arabic Naskh/Amiri face, its size and direction free of material effects.",
+      "Keep the Arabic Naskh/Amiri face, its size and direction free of effects.",
       "Test both themes, 320px reflow and reduced motion for every change."
     ],
     "donts": [
       "Fabricate Surah text, Arabic decoration, listening progress, reading history, learning availability or rights.",
       "Put account-bound actions above guest reading.",
       "Replace the ivory and forest palette with a cool blue-paper system.",
-      "Use the plate for more than one action per page.",
-      "Put more than one style family inside one element.",
+      "Add shadows, inset embossing or gradients to cards, rows or the page background.",
+      "Put a lift on an element that already has a hairline edge.",
       "Turn a long reading column into a card wall.",
       "Animate page load, scroll or every card hover.",
       "Use gold as text colour, or `--line` as a control edge.",
