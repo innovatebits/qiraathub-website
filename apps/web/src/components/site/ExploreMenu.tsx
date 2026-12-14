@@ -1,40 +1,53 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { NavLink } from "../../lib/site-config";
 
 export function ExploreMenu({ links }: Readonly<{ links: readonly NavLink[] }>) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
 
   useEffect(() => {
     if (!open) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      // Escape from inside the panel would otherwise drop focus to the page.
+      triggerRef.current?.focus();
     }
-    function onPointerDown(event: MouseEvent) {
+    function onPointerDown(event: PointerEvent) {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setOpen(false);
       }
     }
     document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("pointerdown", onPointerDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [open]);
 
   if (links.length === 0) return null;
 
   return (
-    <div className="qh-explore" ref={containerRef}>
+    <div
+      className="qh-explore"
+      onBlur={(event) => {
+        // Tabbing out of the disclosure closes it; focus moving inside keeps it open.
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      ref={containerRef}
+    >
       <button
+        aria-controls={open ? panelId : undefined}
         aria-expanded={open}
-        aria-haspopup="menu"
         className="qh-explore__trigger"
         onClick={() => setOpen((value) => !value)}
+        ref={triggerRef}
         type="button"
       >
         Explore
@@ -49,14 +62,13 @@ export function ExploreMenu({ links }: Readonly<{ links: readonly NavLink[] }>) 
         </svg>
       </button>
       {open ? (
-        <div className="qh-explore__panel" role="menu">
+        <div className="qh-explore__panel" id={panelId}>
           {links.map((link) => (
             <Link
               className="qh-explore__link"
               href={link.href}
               key={link.href}
               onClick={() => setOpen(false)}
-              role="menuitem"
             >
               {link.label}
             </Link>

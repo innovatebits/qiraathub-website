@@ -407,7 +407,6 @@ html {
 
 .future-release-note {
   border: 1px solid var(--line);
-  border-left: 3px solid var(--gold);
   border-radius: var(--r-md);
   background: linear-gradient(180deg, var(--surface), var(--paper));
   box-shadow: var(--raise), var(--lift-1);
@@ -619,7 +618,6 @@ main textarea:focus-visible {
 
 .search-result {
   border: 1px solid var(--line);
-  border-left: 3px solid var(--gold);
   border-radius: var(--r-md);
   padding: 14px 16px;
   background: linear-gradient(180deg, var(--surface), var(--paper));
@@ -871,7 +869,9 @@ html {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* Keep state feedback (colour, fill, opacity) but never animate movement. */
+    transition-property: color, background-color, border-color, outline-color, opacity !important;
+    transition-duration: 120ms !important;
   }
 
 .ayah-card:hover,
@@ -4117,7 +4117,7 @@ html[data-ui="quran"] .qh-bar {
   }
 }
 
-/* Desktop top navigation: grouped primary links in the bar. */
+/* Desktop top navigation: the Explore dropdown in the bar. */
 html[data-ui="quran"] .qh-nav {
   display: none;
   align-items: center;
@@ -4134,47 +4134,6 @@ html[data-ui="quran"] .qh-nav {
   html[data-ui="quran"] .qh-menu-button {
     display: none;
   }
-}
-
-html[data-ui="quran"] .qh-nav__group {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-
-html[data-ui="quran"] .qh-nav__group + .qh-nav__group {
-  margin-inline-start: 8px;
-  padding-inline-start: 12px;
-  border-inline-start: 1px solid var(--line);
-}
-
-html[data-ui="quran"] .qh-nav__label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin-inline-end: 6px;
-  white-space: nowrap;
-}
-
-html[data-ui="quran"] .qh-nav__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target);
-  padding: 6px 10px;
-  border-radius: var(--r-md);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-html[data-ui="quran"] .qh-nav__link:hover,
-html[data-ui="quran"] .qh-nav__link:focus-visible {
-  background: var(--tint);
 }
 
 /* Explore dropdown in the top navigation. */
@@ -4240,9 +4199,16 @@ html[data-ui="quran"] .qh-explore__link:focus-visible {
   background: var(--tint);
 }
 
-html[data-ui="quran"] :is(.qh-icon-button, .qr-icon-button) {
+html[data-ui="quran"] .qr-icon-button {
   width: 40px;
   height: 40px;
+  border-radius: var(--r-md);
+}
+
+/* Header icon buttons meet the 44px touch target. */
+html[data-ui="quran"] .qh-icon-button {
+  width: var(--target);
+  height: var(--target);
   border-radius: var(--r-md);
 }
 
@@ -5147,7 +5113,6 @@ html[data-ui="quran"] :is(.qr-verse, .ayah-card, [id^="ayah-"]) {
     .qr-verse:hover
   ) {
     transform: none !important;
-    transition-duration: 0.01ms !important;
   }
 }
 

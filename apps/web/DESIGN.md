@@ -36,6 +36,11 @@ colors:
   dark-line-strong: "#6f8377"
   dark-brand-solid: "#2b6b57"
 typography:
+  legacy-interface:
+    fontFamily: "Barlow Semi Condensed, Arial, Helvetica, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
   display:
     fontFamily: "Figtree, Helvetica Neue, Helvetica, Arial, sans-serif"
     fontSize: "clamp(2rem, 4.2vw, 3rem)"
@@ -168,7 +173,7 @@ Every value below is contrast-tested against `--surface` (`#fffefa`). Ratios are
 
 **Arabic font:** Noto Naskh Arabic, Amiri, then a system serif.
 
-The pre-v2 pages still use Barlow Semi Condensed. No new typeface is added by the material layer.
+**Legacy interface font:** Barlow Semi Condensed (`legacy-interface`) remains the base face of the pre-v2 pages and the document default; the Quran UI (`data-ui="quran"`) overrides it with Figtree. It is retained until those pages migrate, then removed. No new typeface is added by the material layer.
 
 ### Hierarchy
 - **Display** (600, clamp 2–3rem, 1.08, −0.03em): the home promise on the green board. Carries a 1px dark text-shadow.
