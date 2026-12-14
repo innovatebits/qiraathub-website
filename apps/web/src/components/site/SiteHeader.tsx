@@ -4,6 +4,7 @@ import { getFeatureAvailability } from "../../lib/feature-availability";
 import { AccountMenu } from "./AccountMenu";
 import { accountNav, footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
 import { getHeaderData } from "@qiraathub/quran-data/header-data";
+import { ExploreMenu } from "./ExploreMenu";
 import { NavDrawer } from "./NavDrawer";
 import { SearchDialog } from "./SearchDialog";
 import { getTransliterationLibrary, getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
@@ -59,10 +60,17 @@ export function SiteHeader({
   if (variant === "quran") {
     const searchLink = links.find((link) => link.href === "/search");
     const settingsLink = links.find((link) => link.href === "/settings");
+    const exploreLinks: NavLink[] = links.filter((link) => ["/quran", "/juz"].includes(link.href));
+    if (exploreLinks.some((link) => link.href === "/quran")) {
+      exploreLinks.push({ label: "Revelation Order", href: "/quran?view=revelation" });
+    }
     return (
       <header className="site-header site-header--quran">
         <div className="qh-bar">
           <Brand />
+          <nav aria-label="Primary navigation" className="qh-nav">
+            <ExploreMenu links={exploreLinks} />
+          </nav>
           <div className="qh-actions">
             <AccountMenu links={accountLinks} signInAvailable={hasEnabledAuthMethod()} />
             {hasEnabledAuthMethod() ? (

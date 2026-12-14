@@ -45,10 +45,17 @@ describe("legal pages", () => {
     expect(html(DisclaimerPage)).toContain('href="/terms"');
   });
 
-  it("does not describe accounts, sync or offline caching as live while they are off", () => {
-    const privacy = renderToStaticMarkup(createElement(PrivacyPage));
-    const cookies = renderToStaticMarkup(createElement(CookiesPage));
-    const terms = renderToStaticMarkup(createElement(TermsPage));
+  it("does not describe accounts, sync or offline caching as live while they are off", async () => {
+    vi.stubEnv(
+      "NEXT_PUBLIC_TEST_FEATURES",
+      "-authEmailPassword,-authEmailOtp,-authMagicLink,-authPasswordReset,-authGoogle,-authMicrosoft,-authFacebook,-bookmarks,-notes,-readingProgress,-readerPreferences,-accountProfile,-accountHub,-readingHistory,-learningPlans,-offline",
+    );
+    vi.resetModules();
+    const privacy = renderToStaticMarkup(createElement((await import("./privacy/page")).default));
+    const cookies = renderToStaticMarkup(createElement((await import("./cookies/page")).default));
+    const terms = renderToStaticMarkup(createElement((await import("./terms/page")).default));
+    vi.unstubAllEnvs();
+    vi.resetModules();
     expect(privacy).not.toContain("If you create an account");
     expect(privacy).toContain("Accounts and saved personal data are not currently offered");
     expect(cookies).not.toContain("Sign-in session");

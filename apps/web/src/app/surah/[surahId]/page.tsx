@@ -65,7 +65,7 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
   const nextSurah = surahs[surahNumber];
 
   return (
-    <main id="main-content" className={features.readerV2 ? "mx-auto min-h-[60vh] max-w-[974px] px-5 pb-16 pt-5" : "mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8"}>
+    <main id="main-content" className={features.readerV2 ? "qr-page" : "mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8"}>
 
       {features.readerV2 ? (
         <SurahReaderV2

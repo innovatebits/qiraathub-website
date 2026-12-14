@@ -45,52 +45,53 @@ export type ProtectedCapability = (typeof protectedCapabilities)[number];
  * feature. Every optional capability stays `false` until its readiness evidence is complete.
  */
 export const featureConfig = {
-  // Optional capabilities stay off until their rights and release-readiness evidence is complete.
+  // Owner decision: every optional capability is enabled. Content rights and release-readiness records
+  // remain separate from these availability flags.
   translations: true,
   mushafLayout: true,
   surahHeaders: true,
   transliteration: true,
-  tafsir: false,
+  tafsir: true,
   wordByWord: true,
   // Tafsirs / Lessons / Reflections / Answers / Hadith / Related Content tabs under each verse. Each tab says
   // "not imported yet" until its data file exists.
-  verseResources: false,
+  verseResources: true,
   // Translated surah name and introduction in the surah card; needs editorial review of the imported text.
-  surahDescriptions: false,
+  surahDescriptions: true,
   // QPC V2 per-page glyph script for the Arabic. Needs the font files and a recorded licence; the reader
   // falls back to Unicode Uthmani when either is missing.
-  glyphScript: false,
+  glyphScript: true,
   search: true,
   // Microphone button in search. Uses the browser speech API, so the browser vendor may process the audio.
-  searchVoice: false,
+  searchVoice: true,
   audio: true,
-  offline: false,
+  offline: true,
 
-  // Interface. Visual only; enables no content capability. Default OFF; the existing design stays live.
+  // Interface. Visual only; enables no content capability.
   readerV2: true,
 
   // Personalisation.
-  bookmarks: false,
-  notes: false,
-  readingProgress: false,
+  bookmarks: true,
+  notes: true,
+  readingProgress: true,
   readerPreferences: true,
-  accountProfile: false,
+  accountProfile: true,
   // Account hub: header account menu and the /profile and /my-quran pages.
-  accountHub: false,
+  accountHub: true,
   // Server-side reading history (/reading-history) and learning plans (/learning-plans). Online-only.
-  readingHistory: false,
-  learningPlans: false,
+  readingHistory: true,
+  learningPlans: true,
 
   // Authentication methods and providers.
-  authEmailPassword: false,
-  authPasswordReset: false,
-  authEmailOtp: false,
-  authMagicLink: false,
+  authEmailPassword: true,
+  authPasswordReset: true,
+  authEmailOtp: true,
+  authMagicLink: true,
   authGoogle: false,
   authMicrosoft: false,
   authFacebook: false,
 
-  // Public site pages. Default OFF until each page ships, so navigation never links to a missing route.
+  // Public site pages, so navigation links to every shipped page.
   pageAbout: true,
   pageFaq: true,
   pageHelp: true,
@@ -99,18 +100,18 @@ export const featureConfig = {
   pageCareers: true,
   pageInternships: true,
   pageChangelog: true,
-  // Site-wide announcement banner. Default OFF; also needs an announcement in announcement-config.ts.
+  // Site-wide announcement banner. Also needs an announcement in announcement-config.ts.
   announcementBanner: true,
 
-  // Optional homepage sections. OFF until the linked capability and destination are approved.
+  // Optional homepage sections.
   // Core reading, surah/juz navigation and quick recitation availability are never controlled here.
   homeLearningPaths: true,
   homeResourceDiscovery: true,
-  homePersonalization: false,
+  homePersonalization: true,
   homeTrustContent: true,
 
-  // Cookieless analytics. Default OFF; also requires a valid public token.
-  analytics: false,
+  // Cookieless analytics. Also requires a valid public token.
+  analytics: true,
 } as const satisfies Record<string, boolean>;
 
 export type FeatureFlag = keyof typeof featureConfig;

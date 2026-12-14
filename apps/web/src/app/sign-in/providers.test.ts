@@ -11,8 +11,12 @@ describe("social sign-in providers", () => {
     ]);
   });
 
-  it("keeps social sign-in off by default and requires each provider flag explicitly", () => {
+  it("keeps social sign-in off by default until each provider is configured", () => {
     expect(getEnabledSocialAuthProviders()).toEqual([]);
+  });
+
+  it("keeps social sign-in off unless each provider flag is on", () => {
+    expect(getEnabledSocialAuthProviders(buildFeatureFlags({}))).toEqual([]);
     const flags = buildFeatureFlags({ authGoogle: "true", authMicrosoft: "true" });
     expect(getEnabledSocialAuthProviders(flags).map(({ id }) => id)).toEqual(["google", "azure"]);
     expect(isSocialAuthProvider("google", flags)).toBe(true);
