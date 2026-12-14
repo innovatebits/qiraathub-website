@@ -30,7 +30,7 @@ export function SiteFooter({
           {exploreLinks.length > 0 || aboutLinks.length > 0 ? (
             <nav aria-label="Footer" className="qf-columns">
               {exploreLinks.length > 0 ? (
-                <nav aria-labelledby="qf-explore" className="qf-column">
+                <div aria-labelledby="qf-explore" className="qf-column" role="group">
                   <h2 id="qf-explore">Explore</h2>
                   <ul>
                     {exploreLinks.map((link) => (
@@ -39,10 +39,10 @@ export function SiteFooter({
                       </li>
                     ))}
                   </ul>
-                </nav>
+                </div>
               ) : null}
               {aboutLinks.length > 0 ? (
-                <nav aria-labelledby="qf-about" className="qf-column">
+                <div aria-labelledby="qf-about" className="qf-column" role="group">
                   <h2 id="qf-about">About</h2>
                   <ul>
                     {aboutLinks.map((link) => (
@@ -51,10 +51,10 @@ export function SiteFooter({
                       </li>
                     ))}
                   </ul>
-                </nav>
+                </div>
               ) : null}
               {legalLinks.length > 0 ? (
-                <nav aria-labelledby="qf-legal" className="qf-column">
+                <div aria-labelledby="qf-legal" className="qf-column" role="group">
                   <h2 id="qf-legal">Legal</h2>
                   <ul>
                     {legalLinks.map((link) => (
@@ -63,7 +63,7 @@ export function SiteFooter({
                       </li>
                     ))}
                   </ul>
-                </nav>
+                </div>
               ) : null}
             </nav>
           ) : null}
