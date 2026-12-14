@@ -5,6 +5,7 @@ import { buildFeatureFlags } from "../../lib/features";
 import { footerNav, primaryNav, visibleLinks } from "../../lib/site-config";
 import { ReaderPreferencesProvider } from "../quran/ReaderPreferences";
 import { BACK_TO_TOP_THRESHOLD, shouldShowBackToTop } from "./BackToTop";
+import { ExploreMenu } from "./ExploreMenu";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -123,5 +124,21 @@ describe("SiteHeader search dialog", () => {
     expect(markup).toContain('aria-label="Search" class="qh-icon-button" href="/search"');
     expect(markup).toContain('aria-label="Search the Quran"');
     expect(markup).toContain('name="q"');
+  });
+});
+
+describe("ExploreMenu", () => {
+  it("is a collapsed disclosure, not an ARIA menu", () => {
+    const markup = renderToStaticMarkup(
+      createElement(ExploreMenu, { links: [{ label: "Quran", href: "/quran" }] }),
+    );
+    expect(markup).toContain('aria-expanded="false"');
+    expect(markup).not.toContain("role=\"menu");
+    expect(markup).not.toContain("aria-haspopup");
+    expect(markup).not.toContain('href="/quran"');
+  });
+
+  it("renders nothing without links", () => {
+    expect(renderToStaticMarkup(createElement(ExploreMenu, { links: [] }))).toBe("");
   });
 });
