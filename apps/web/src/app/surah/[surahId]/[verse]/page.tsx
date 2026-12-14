@@ -5,7 +5,7 @@ import { getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
 import { quranStore } from "@/lib/quran-store";
 import { VerseActions } from "@/components/quran/VerseActions";
 import { getFeatureAvailability } from "@/lib/feature-availability";
-import { defaultOpenGraph } from "@/lib/seo";
+import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/seo";
 import { neighbouringVerses, versePath } from "@/lib/verse-nav";
 
 // 6,236 verse pages are rendered on first request and then cached, not at build time.
@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description,
     alternates: { canonical: versePath(ref) },
     openGraph: { ...defaultOpenGraph, title, description, url: versePath(ref) },
+    twitter: twitterFor(title, description),
   };
 }
 
@@ -54,6 +55,19 @@ export default async function VersePage({ params }: { params: Params }) {
 
   return (
     <main className="qv" id="main-content">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Quran", path: "/quran" },
+              { name: surah.nameTransliteration, path: `/surah/${surah.number}` },
+              { name: label, path: versePath(ref) },
+            ]),
+          ),
+        }}
+      />
       <nav aria-label="Breadcrumb" className="qv-back">
         <Link href={`/surah/${surah.number}#ayah-${ref.ayah}`}>← {surah.nameTransliteration}, in context</Link>
       </nav>

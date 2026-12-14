@@ -6,7 +6,7 @@ import { getSurahDetails, getSurahIndex, getSurahSummary } from "@qiraathub/qura
 import { quranStore } from "@/lib/quran-store";
 import { buildSwitcherData } from "@/lib/switcher-data";
 import { buildAyahLocations } from "@/lib/ayah-locations";
-import { defaultOpenGraph } from "@/lib/seo";
+import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/seo";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { getSurahGlyphs, glyphFontUrl, glyphPages } from "@/lib/glyph-data";
 import { getHizbForAyah } from "@qiraathub/quran-data/hizb";
@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ surahId: 
     description,
     alternates: { canonical: `/surah/${surah.number}` },
     openGraph: { ...defaultOpenGraph, title, description, url: `/surah/${surah.number}` },
+    twitter: twitterFor(title, description),
   };
 }
 
@@ -45,10 +46,15 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
 
   const surahNumber = Number(surahId);
   const features = getFeatureAvailability();
-  const surah = await quranStore.getSurah(surahNumber, {
-    translations: features.translations,
-    transliteration: features.transliteration,
-  });
+  // The surah and its word glosses are independent reads, so fetch them together.
+  // English gloss per word (index 0 = word 1) for each ayah; omitted when word-by-word is off.
+  const [surah, wordGlosses] = await Promise.all([
+    quranStore.getSurah(surahNumber, {
+      translations: features.translations,
+      transliteration: features.transliteration,
+    }),
+    features.wordByWord ? quranStore.getWordGlosses(surahNumber) : undefined,
+  ]);
   if (!surah) notFound();
 
   const surahInfo = features.surahDescriptions ? getSurahInfo(surahNumber) : undefined;
@@ -58,14 +64,24 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
     const exact = glyphs?.[index + 1]?.[0]?.page;
     return exact ? { ...location, page: exact } : location;
   });
-  // English gloss per word (index 0 = word 1) for each ayah; omitted when word-by-word is off.
-  const wordGlosses = features.wordByWord ? await quranStore.getWordGlosses(surahNumber) : undefined;
   const surahs = getSurahIndex();
   const previousSurah = surahs[surahNumber - 2];
   const nextSurah = surahs[surahNumber];
 
   return (
     <main id="main-content" className={features.readerV2 ? "qr-page" : "mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8"}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Quran", path: "/quran" },
+              { name: surah.nameTransliteration, path: `/surah/${surah.number}` },
+            ]),
+          ),
+        }}
+      />
 
       {features.readerV2 ? (
         <SurahReaderV2
