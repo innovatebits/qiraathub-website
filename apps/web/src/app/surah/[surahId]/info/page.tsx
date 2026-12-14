@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSurahDetails, getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
 import { getFeatureAvailability } from "@/lib/feature-availability";
-import { defaultOpenGraph } from "@/lib/seo";
+import { defaultOpenGraph, twitterFor } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ surahId: 
     description,
     alternates: { canonical: `/surah/${surah.number}/info` },
     openGraph: { ...defaultOpenGraph, title, description, url: `/surah/${surah.number}/info` },
+    twitter: twitterFor(title, description),
   };
 }
 

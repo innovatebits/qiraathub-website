@@ -42,7 +42,7 @@ export function ContactForm({
         <label className="text-sm font-medium text-[var(--green)]" htmlFor="contact-category">
           Topic
         </label>
-        <select aria-describedby={errors.category ? "contact-category-error" : undefined} className={fieldClass} defaultValue="" id="contact-category" name="category" required>
+        <select aria-describedby={errors.category ? "contact-category-error" : undefined} aria-invalid={errors.category ? true : undefined} className={fieldClass} defaultValue="" id="contact-category" name="category" required>
           <option disabled value="">
             Choose a topic
           </option>
@@ -59,18 +59,18 @@ export function ContactForm({
         <legend className="text-sm font-medium text-[var(--green)]">Where is it? (optional)</legend>
         <div>
           <label className="text-xs text-[var(--muted)]" htmlFor="contact-surah">Surah (1–114)</label>
-          <input className={fieldClass} id="contact-surah" inputMode="numeric" name="surah" />
-          {errors.surah ? <p className="mt-1 text-xs text-red-700">{errors.surah}</p> : null}
+          <input aria-describedby={errors.surah ? "contact-surah-error" : undefined} aria-invalid={errors.surah ? true : undefined} className={fieldClass} id="contact-surah" inputMode="numeric" name="surah" />
+          {errors.surah ? <p className="mt-1 text-xs text-red-700" id="contact-surah-error">{errors.surah}</p> : null}
         </div>
         <div>
           <label className="text-xs text-[var(--muted)]" htmlFor="contact-ayah">Ayah</label>
-          <input className={fieldClass} id="contact-ayah" inputMode="numeric" name="ayah" />
-          {errors.ayah ? <p className="mt-1 text-xs text-red-700">{errors.ayah}</p> : null}
+          <input aria-describedby={errors.ayah ? "contact-ayah-error" : undefined} aria-invalid={errors.ayah ? true : undefined} className={fieldClass} id="contact-ayah" inputMode="numeric" name="ayah" />
+          {errors.ayah ? <p className="mt-1 text-xs text-red-700" id="contact-ayah-error">{errors.ayah}</p> : null}
         </div>
         <div>
           <label className="text-xs text-[var(--muted)]" htmlFor="contact-edition">Edition or reciter</label>
-          <input className={fieldClass} id="contact-edition" maxLength={120} name="edition" />
-          {errors.edition ? <p className="mt-1 text-xs text-red-700">{errors.edition}</p> : null}
+          <input aria-describedby={errors.edition ? "contact-edition-error" : undefined} aria-invalid={errors.edition ? true : undefined} className={fieldClass} id="contact-edition" maxLength={120} name="edition" />
+          {errors.edition ? <p className="mt-1 text-xs text-red-700" id="contact-edition-error">{errors.edition}</p> : null}
         </div>
       </fieldset>
 
@@ -78,7 +78,7 @@ export function ContactForm({
         <label className="text-sm font-medium text-[var(--green)]" htmlFor="contact-message">
           Message
         </label>
-        <textarea aria-describedby={errors.message ? "contact-message-error" : undefined} className={fieldClass} id="contact-message" maxLength={4000} name="message" required rows={6} />
+        <textarea aria-describedby={errors.message ? "contact-message-error" : undefined} aria-invalid={errors.message ? true : undefined} className={fieldClass} id="contact-message" maxLength={4000} name="message" required rows={6} />
         {errors.message ? <p className="mt-1 text-xs text-red-700" id="contact-message-error">{errors.message}</p> : null}
       </div>
 
@@ -86,8 +86,8 @@ export function ContactForm({
         <label className="text-sm font-medium text-[var(--green)]" htmlFor="contact-email">
           Email for a reply (optional)
         </label>
-        <input autoComplete="email" className={fieldClass} id="contact-email" maxLength={254} name="email" type="email" />
-        {errors.email ? <p className="mt-1 text-xs text-red-700">{errors.email}</p> : null}
+        <input aria-describedby={errors.email ? "contact-email-error" : undefined} aria-invalid={errors.email ? true : undefined} autoComplete="email" className={fieldClass} id="contact-email" maxLength={254} name="email" type="email" />
+        {errors.email ? <p className="mt-1 text-xs text-red-700" id="contact-email-error">{errors.email}</p> : null}
         <p className="mt-1 text-xs text-[var(--muted)]">Used only to reply to this message. See our Privacy Policy.</p>
       </div>
 

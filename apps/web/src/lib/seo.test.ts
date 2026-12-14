@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildFeatureFlags } from "./features";
-import { buildSitemapEntries, privateRoutes } from "./seo";
+import { breadcrumbJsonLd, buildSitemapEntries, privateRoutes, serializeJsonLd, twitterFor } from "./seo";
 
 const origin = "https://example.test";
 
@@ -12,7 +12,7 @@ describe("buildSitemapEntries", () => {
     expect(urls).toContain(`${origin}/juz`);
     expect(urls).toContain(`${origin}/surah/1`);
     expect(urls).toContain(`${origin}/surah/114`);
-    expect(urls.filter((url) => url.includes("/surah/"))).toHaveLength(114);
+    expect(urls.filter((url) => /\/surah\/\d+$/u.test(url))).toHaveLength(114);
     for (const path of ["/privacy", "/terms", "/cookies", "/disclaimer"]) expect(urls).toContain(`${origin}${path}`);
   });
 
@@ -42,5 +42,28 @@ describe("Juz and sitemap shape", () => {
     const urls = buildSitemapEntries(114, buildFeatureFlags({ pageAbout: "true", pageFaq: "true" }), origin).map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls.every((url) => url.startsWith(`${origin}/`) || url === origin)).toBe(true);
+  });
+});
+
+describe("structured data and social cards", () => {
+  it("lists surah info pages only when the v2 reader is on", () => {
+    const off = buildSitemapEntries(2, buildFeatureFlags({}), origin).map((entry) => entry.url);
+    expect(off.some((url) => url.endsWith("/info"))).toBe(false);
+    const on = buildSitemapEntries(2, buildFeatureFlags({ readerV2: "true" }), origin).map((entry) => entry.url);
+    expect(on).toContain(`${origin}/surah/1/info`);
+    expect(on).toContain(`${origin}/surah/2/info`);
+  });
+
+  it("builds an ordered breadcrumb list with absolute URLs", () => {
+    const data = breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Quran", path: "/quran" }], origin);
+    expect(data.itemListElement.map((item) => [item.position, item.item])).toEqual([[1, `${origin}/`], [2, `${origin}/quran`]]);
+  });
+
+  it("escapes < so JSON-LD cannot close its script tag", () => {
+    expect(serializeJsonLd({ name: "</script><b>" })).not.toContain("<");
+  });
+
+  it("mirrors the page title and description in the twitter card", () => {
+    expect(twitterFor("T", "D")).toMatchObject({ card: "summary_large_image", title: "T", description: "D" });
   });
 });

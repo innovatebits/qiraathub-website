@@ -142,6 +142,12 @@ export type TurnstileExpectations = {
   hostnames?: readonly string[];
 };
 
+const turnstileResponseSchema = z.object({
+  success: z.boolean().optional(),
+  action: z.string().optional(),
+  hostname: z.string().optional(),
+});
+
 export async function verifyTurnstile(
   token: string,
   secret: string | undefined,
@@ -162,11 +168,10 @@ export async function verifyTurnstile(
       },
     );
     if (!response.ok) return "unavailable";
-    const result = (await response.json()) as {
-      success?: boolean;
-      action?: string;
-      hostname?: string;
-    };
+    // An unrecognised body means Turnstile is not answering normally; treat it like an outage, not a pass.
+    const parsed = turnstileResponseSchema.safeParse(await response.json());
+    if (!parsed.success) return "unavailable";
+    const result = parsed.data;
     if (result.success !== true) return "failed";
     if (expected.action && result.action !== expected.action) return "failed";
     if (
