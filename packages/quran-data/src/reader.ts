@@ -6,6 +6,7 @@ import surahHeaderSourceJson from "./data/surah-header-source.json";
 import tafsirMetadataJson from "./data/tafsir-source.json";
 import wordByWordMetadataJson from "./data/word-by-word-source.json";
 import { QURAN_AUDIO_RECITERS, QURAN_AUDIO_SOURCE } from "./audio";
+import { lazy } from "./lazy";
 import { getJuzForAyah, getJuzResource } from "./juz";
 import {
   QuranCompanionBundleSchema,
@@ -19,12 +20,12 @@ import {
   type QuranTextResource,
 } from "./index";
 
-const corpus = QuranCorpusSchema.parse(quranJson as unknown);
-const companions = QuranCompanionBundleSchema.parse(companionsJson as unknown);
-const surahMetadata = QuranSurahMetadataSchema.parse(surahMetadataJson as unknown);
-const surahHeaderSource = QuranSourceSchema.parse(surahHeaderSourceJson as unknown);
-const tafsirMetadata = QuranTafsirMetadataSchema.parse(tafsirMetadataJson as unknown);
-const wordByWordMetadata = QuranWordByWordMetadataSchema.parse(wordByWordMetadataJson as unknown);
+const getCorpus = lazy(() => QuranCorpusSchema.parse(quranJson as unknown));
+const getCompanions = lazy(() => QuranCompanionBundleSchema.parse(companionsJson as unknown));
+const getSurahMetadata = lazy(() => QuranSurahMetadataSchema.parse(surahMetadataJson as unknown));
+const getSurahHeaderSource = lazy(() => QuranSourceSchema.parse(surahHeaderSourceJson as unknown));
+const getTafsirMetadata = lazy(() => QuranTafsirMetadataSchema.parse(tafsirMetadataJson as unknown));
+const getWordByWordMetadata = lazy(() => QuranWordByWordMetadataSchema.parse(wordByWordMetadataJson as unknown));
 
 export interface QuranSurahSummary {
   number: number;
@@ -127,8 +128,8 @@ function createContentSource(
 }
 
 function getSurahSummary(number: number): QuranSurahSummary | undefined {
-  const surah = corpus.surahs[number - 1];
-  const metadata = surahMetadata.surahs[number - 1];
+  const surah = getCorpus().surahs[number - 1];
+  const metadata = getSurahMetadata().surahs[number - 1];
   if (!surah || !metadata) return undefined;
 
   return {
@@ -153,7 +154,7 @@ export interface QuranSurahDetails {
 }
 
 export function getSurahDetails(number: number): QuranSurahDetails | undefined {
-  const metadata = Number.isInteger(number) ? surahMetadata.surahs[number - 1] : undefined;
+  const metadata = Number.isInteger(number) ? getSurahMetadata().surahs[number - 1] : undefined;
   if (!metadata) return undefined;
 
   return {
@@ -162,27 +163,27 @@ export function getSurahDetails(number: number): QuranSurahDetails | undefined {
     revelationPlace: metadata.revelationPlace,
     revelationOrder: metadata.revelationOrder,
     bismillahPre: metadata.bismillahPre,
-    bismillahText: metadata.bismillahPre ? corpus.surahs[0]?.ayahs[0]?.textUthmani ?? null : null,
+    bismillahText: metadata.bismillahPre ? getCorpus().surahs[0]?.ayahs[0]?.textUthmani ?? null : null,
     startJuz: getJuzForAyah(number, 1)?.number ?? null,
   };
 }
 
 export function getSurahIndex(): QuranSurahSummary[] {
-  return corpus.surahs.map((surah) => getSurahSummary(surah.number)!);
+  return getCorpus().surahs.map((surah) => getSurahSummary(surah.number)!);
 }
 
 export function getSurah(
   number: number,
   options: { translations?: boolean; transliteration?: boolean } = {},
 ): QuranReaderSurah | undefined {
-  if (!Number.isInteger(number) || number < 1 || number > corpus.surahs.length) return undefined;
+  if (!Number.isInteger(number) || number < 1 || number > getCorpus().surahs.length) return undefined;
 
-  const surah = corpus.surahs[number - 1];
+  const surah = getCorpus().surahs[number - 1];
   const summary = getSurahSummary(number);
   if (!surah || !summary) return undefined;
 
-  const translation = getResource(companions.translations, "saheeh-international");
-  const transliteration = getResource(companions.transliterations, "english-transliteration-tajweed");
+  const translation = getResource(getCompanions().translations, "saheeh-international");
+  const transliteration = getResource(getCompanions().transliterations, "english-transliteration-tajweed");
   const showTranslation =
     options.translations === true && translation !== undefined;
   const showTransliteration =
@@ -226,15 +227,15 @@ interface QuranSearchIndexEntry {
 }
 
 function buildSearchIndex(): QuranSearchIndexEntry[] {
-  const translation = getResource(companions.translations, "saheeh-international");
+  const translation = getResource(getCompanions().translations, "saheeh-international");
   const transliteration = getResource(
-    companions.transliterations,
+    getCompanions().transliterations,
     "english-transliteration-tajweed",
   );
   const searchIndex: QuranSearchIndexEntry[] = [];
   let position = 0;
 
-  for (const surah of corpus.surahs) {
+  for (const surah of getCorpus().surahs) {
     const summary = getSurahSummary(surah.number);
     if (!summary) continue;
 
@@ -266,7 +267,7 @@ function buildSearchIndex(): QuranSearchIndexEntry[] {
   return searchIndex;
 }
 
-const searchIndex = buildSearchIndex();
+const getSearchIndex = lazy(buildSearchIndex);
 
 function scoreSearchField(
   normalizedValue: string,
@@ -291,9 +292,9 @@ export function searchQuran(
   const normalizedQuery = normalizeSearch(query);
   if (!normalizedQuery) return [];
 
-  const translation = getResource(companions.translations, "saheeh-international");
+  const translation = getResource(getCompanions().translations, "saheeh-international");
   const transliteration = getResource(
-    companions.transliterations,
+    getCompanions().transliterations,
     "english-transliteration-tajweed",
   );
   const searchTranslations =
@@ -305,7 +306,7 @@ export function searchQuran(
   const queryTokens = normalizedQuery.split(" ");
   const results: { entry: QuranSearchIndexEntry; score: number }[] = [];
 
-  for (const entry of searchIndex) {
+  for (const entry of getSearchIndex()) {
     const score = Math.max(
       scoreSearchField(entry.searchableFields[0], normalizedQuery, queryTokens),
       searchTranslations
@@ -337,19 +338,19 @@ export function getContentSources(): QuranContentSource[] {
       "quran-uthmani",
       "QUL Uthmani Simple",
       "arabic",
-      corpus.source,
+      getCorpus().source,
     ),
-    ...companions.translations.map((resource) =>
+    ...getCompanions().translations.map((resource) =>
       createContentSource(resource.id, resource.name, "translation", resource.source),
     ),
-    ...companions.transliterations.map((resource) =>
+    ...getCompanions().transliterations.map((resource) =>
       createContentSource(resource.id, resource.name, "transliteration", resource.source),
     ),
     createContentSource(
       "qul-surah-metadata",
       "QUL Surah names",
       "surah-metadata",
-      surahMetadata.source,
+      getSurahMetadata().source,
     ),
     (() => {
       const juzResource = getJuzResource();
@@ -369,19 +370,19 @@ export function getContentSources(): QuranContentSource[] {
       "qul-surah-headers",
       "QUL Surah name header images",
       "surah-header",
-      surahHeaderSource,
+      getSurahHeaderSource(),
     ),
     createContentSource(
-      tafsirMetadata.id,
-      tafsirMetadata.name,
-      tafsirMetadata.kind,
-      tafsirMetadata.source,
+      getTafsirMetadata().id,
+      getTafsirMetadata().name,
+      getTafsirMetadata().kind,
+      getTafsirMetadata().source,
     ),
     createContentSource(
-      wordByWordMetadata.id,
-      wordByWordMetadata.name,
-      wordByWordMetadata.kind,
-      wordByWordMetadata.source,
+      getWordByWordMetadata().id,
+      getWordByWordMetadata().name,
+      getWordByWordMetadata().kind,
+      getWordByWordMetadata().source,
     ),
     {
       id: "audio-provider-terms",
@@ -411,11 +412,11 @@ export function getContentSources(): QuranContentSource[] {
 export function getAvailableTranslations(featureEnabled = false) {
   if (!featureEnabled) return [];
 
-  return companions.translations.map(({ id, name, locale }) => ({ id, name, locale }));
+  return getCompanions().translations.map(({ id, name, locale }) => ({ id, name, locale }));
 }
 
 export function getAvailableTransliterations(featureEnabled = false) {
   if (!featureEnabled) return [];
 
-  return companions.transliterations.map(({ id, name, locale }) => ({ id, name, locale }));
+  return getCompanions().transliterations.map(({ id, name, locale }) => ({ id, name, locale }));
 }
