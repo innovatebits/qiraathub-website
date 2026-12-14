@@ -7,6 +7,8 @@ import tafsirMetadataJson from "./data/tafsir-source.json";
 import wordByWordMetadataJson from "./data/word-by-word-source.json";
 import { QURAN_AUDIO_RECITERS, QURAN_AUDIO_SOURCE } from "./audio";
 import { lazy } from "./lazy";
+import { getSurahDetails, getSurahIndex, getSurahSummary, type QuranSurahDetails, type QuranSurahSummary } from "./catalog";
+import { normalizeSearch, scoreSearchField } from "./search-normalize";
 import { getJuzForAyah, getJuzResource } from "./juz";
 import {
   QuranRightsReviewSchema,
@@ -29,12 +31,8 @@ const getSurahHeaderSource = lazy(() => surahHeaderSourceJson as unknown as Qura
 const getTafsirMetadata = lazy(() => tafsirMetadataJson as unknown as QuranTafsirMetadata);
 const getWordByWordMetadata = lazy(() => wordByWordMetadataJson as unknown as QuranWordByWordMetadata);
 
-export interface QuranSurahSummary {
-  number: number;
-  nameArabic: string;
-  nameTransliteration: string;
-  ayahCount: number;
-}
+export { getSurahDetails, getSurahIndex };
+export type { QuranSurahDetails, QuranSurahSummary };
 
 export interface QuranReaderAyah {
   number: number;
@@ -129,52 +127,6 @@ function createContentSource(
   };
 }
 
-function getSurahSummary(number: number): QuranSurahSummary | undefined {
-  // Metadata and the fixed ayah counts are enough here, so listing surahs does not load the corpus.
-  const metadata = getSurahMetadata().surahs[number - 1];
-  const ayahCount = SURAH_AYAH_COUNTS[number - 1];
-  if (!metadata || ayahCount === undefined) return undefined;
-
-  return {
-    number: metadata.number,
-    nameArabic: metadata.nameArabic,
-    nameTransliteration: metadata.nameTransliteration,
-    ayahCount,
-  };
-}
-
-export interface QuranSurahDetails {
-  number: number;
-  nameSimple: string;
-  revelationPlace: "makkah" | "madinah";
-  revelationOrder: number;
-  /** True when the surah opens with the bismillah as a separate heading (not counted as ayah 1). */
-  bismillahPre: boolean;
-  /** Bismillah text taken from the corpus (surah 1, ayah 1); never typed in. */
-  bismillahText: string | null;
-  /** Juz number containing the surah's first ayah, when juz boundaries are available. */
-  startJuz: number | null;
-}
-
-export function getSurahDetails(number: number): QuranSurahDetails | undefined {
-  const metadata = Number.isInteger(number) ? getSurahMetadata().surahs[number - 1] : undefined;
-  if (!metadata) return undefined;
-
-  return {
-    number: metadata.number,
-    nameSimple: metadata.nameSimple,
-    revelationPlace: metadata.revelationPlace,
-    revelationOrder: metadata.revelationOrder,
-    bismillahPre: metadata.bismillahPre,
-    bismillahText: metadata.bismillahPre ? getCorpus().surahs[0]?.ayahs[0]?.textUthmani ?? null : null,
-    startJuz: getJuzForAyah(number, 1)?.number ?? null,
-  };
-}
-
-export function getSurahIndex(): QuranSurahSummary[] {
-  return SURAH_AYAH_COUNTS.map((_, index) => getSurahSummary(index + 1)!);
-}
-
 export function getSurah(
   number: number,
   options: { translations?: boolean; transliteration?: boolean } = {},
@@ -204,23 +156,6 @@ export function getSurah(
       };
     }),
   };
-}
-
-function normalizeSearch(value: string) {
-  return value
-    .normalize("NFKC")
-    .toLocaleLowerCase("en")
-    .replace(/\p{M}/gu, "")
-    .replace(/\u0640/gu, "")
-    .replace(/[أإآٱ]/gu, "ا")
-    .replace(/ؤ/gu, "و")
-    .replace(/ئ/gu, "ي")
-    .replace(/ء/gu, "")
-    .replace(/ى/gu, "ي")
-    .replace(/ة/gu, "ه")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .replace(/\s+/gu, " ")
-    .trim();
 }
 
 interface QuranSearchIndexEntry {
@@ -271,21 +206,6 @@ function buildSearchIndex(): QuranSearchIndexEntry[] {
 }
 
 const getSearchIndex = lazy(buildSearchIndex);
-
-function scoreSearchField(
-  normalizedValue: string,
-  normalizedQuery: string,
-  queryTokens: string[],
-) {
-  if (!normalizedValue) return 0;
-  if (normalizedValue === normalizedQuery) return 4;
-  const paddedValue = ` ${normalizedValue} `;
-  if (paddedValue.includes(` ${normalizedQuery} `)) return 3;
-  if (normalizedValue.includes(normalizedQuery)) return 2;
-  if (queryTokens.length === 1) return 0;
-
-  return queryTokens.every((token) => paddedValue.includes(` ${token} `)) ? 1 : 0;
-}
 
 export function searchQuran(
   query: string,

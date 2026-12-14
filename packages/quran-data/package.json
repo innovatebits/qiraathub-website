@@ -22,7 +22,11 @@
     "./tafsir-text": "./src/tafsir-text.ts",
     "./tafsir-library": "./src/tafsir-library.ts",
     "./surah-info": "./src/surah-info.ts",
-    "./header-data": "./src/header-data.ts"
+    "./header-data": "./src/header-data.ts",
+    "./catalog": "./src/catalog.ts",
+    "./store": "./src/store.ts",
+    "./shards": "./src/shards.ts",
+    "./shards-build": "./src/shards-build.ts"
   },
   "scripts": {
     "test": "vitest run",

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { noIndex } from "@/lib/seo";
 import { deleteBookmarkAction, deleteNoteAction } from "@/app/actions/personal-data";
 import { AccountPageShell } from "@/components/account/AccountPageShell";
-import { getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 import { getAccountGate } from "@/lib/account-gate";
 import { getPersonalData } from "@/lib/personal-data";
 import { featureFlags } from "@/lib/features";

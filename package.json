@@ -39,6 +39,7 @@
     "validate:quran-data": "bun run scripts/validate-quran-data.ts",
     "generate:quran-index": "bun run scripts/generate-quran-index.ts",
     "generate:header-data": "bun run scripts/generate-header-data.ts",
+    "generate:quran-shards": "bun run scripts/generate-quran-shards.ts",
     "cf:build": "bun run --cwd apps/web cf:build",
     "cf:preview": "bun run --cwd apps/web cf:preview",
     "cf:deploy": "bun run --cwd apps/web cf:deploy",

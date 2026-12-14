@@ -4,7 +4,7 @@ import { HomeV2 } from "@/components/home/HomeV2";
 import { featureFlags } from "@/lib/features";
 import { defaultOpenGraph } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
-import { getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { approvedHomeLearningEntry } from "@/lib/home-content";
 

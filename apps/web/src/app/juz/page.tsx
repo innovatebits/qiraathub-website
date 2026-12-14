@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getJuzIndex } from "@qiraathub/quran-data/juz";
 import { QuranIndex } from "@/components/quran/QuranIndex";
 import { featureFlags } from "@/lib/features";
-import { getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 
 export const dynamic = "force-static";
 

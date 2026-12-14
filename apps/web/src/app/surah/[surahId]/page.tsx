@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SurahReader } from "@/components/quran/SurahReader";
 import { SurahReaderV2 } from "@/components/quran/SurahReaderV2";
-import { getSurah, getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/reader";
+import { getSurahDetails, getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
+import { quranStore } from "@/lib/quran-store";
 import { buildSwitcherData } from "@/lib/switcher-data";
 import { buildAyahLocations } from "@/lib/ayah-locations";
 import { defaultOpenGraph } from "@/lib/seo";
@@ -12,13 +13,12 @@ import { getHizbForAyah } from "@qiraathub/quran-data/hizb";
 import { getTransliterationLibrary, getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
 import { getTafsirLibrary } from "@qiraathub/quran-data/tafsir-library";
 import { getSurahInfo } from "@qiraathub/quran-data/surah-info";
-import { getPublicStudyAyah } from "@qiraathub/quran-data/study";
 
 export const dynamic = "force-static";
 
 export async function generateMetadata({ params }: { params: Promise<{ surahId: string }> }): Promise<Metadata> {
   const { surahId } = await params;
-  const surah = /^\d+$/u.test(surahId) ? getSurah(Number(surahId)) : undefined;
+  const surah = /^\d+$/u.test(surahId) ? getSurahSummary(Number(surahId)) : undefined;
   if (!surah) {
     return {
       title: "Surah reader",
@@ -45,7 +45,7 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
 
   const surahNumber = Number(surahId);
   const features = getFeatureAvailability();
-  const surah = getSurah(surahNumber, {
+  const surah = await quranStore.getSurah(surahNumber, {
     translations: features.translations,
     transliteration: features.transliteration,
   });
@@ -59,14 +59,7 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
     return exact ? { ...location, page: exact } : location;
   });
   // English gloss per word (index 0 = word 1) for each ayah; omitted when word-by-word is off.
-  const wordGlosses = features.wordByWord
-    ? Object.fromEntries(
-        surah.ayahs.flatMap((ayah) => {
-          const words = getPublicStudyAyah(surahNumber, ayah.number, { wordByWord: true })?.words;
-          return words ? [[ayah.number, words.map((word) => word.gloss)]] : [];
-        }),
-      )
-    : undefined;
+  const wordGlosses = features.wordByWord ? await quranStore.getWordGlosses(surahNumber) : undefined;
   const surahs = getSurahIndex();
   const previousSurah = surahs[surahNumber - 2];
   const nextSurah = surahs[surahNumber];

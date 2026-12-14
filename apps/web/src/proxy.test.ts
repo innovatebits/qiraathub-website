@@ -30,4 +30,14 @@ describe("public Surah header artwork access", () => {
     expect(optimizedImageResponse.status).toBe(200);
     expect(malformedImageResponse.status).toBe(200);
   });
+
+  it("never serves the per-surah Quran data files publicly", async () => {
+    vi.resetModules();
+    const { proxy, config } = await import("./proxy");
+
+    for (const path of ["/_quran-data/surah/2.json", "/_quran-data/search.json", "/_quran-data/tafsir/1.json"]) {
+      expect(proxy(new NextRequest(`https://qiraathub.test${path}`)).status, path).toBe(404);
+    }
+    expect(config.matcher).toContain("/_quran-data/:path*");
+  });
 });

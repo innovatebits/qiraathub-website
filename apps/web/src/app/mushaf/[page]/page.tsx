@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSurah, getSurahDetails } from "@qiraathub/quran-data/reader";
+import { getSurahDetails, getSurahSummary } from "@qiraathub/quran-data/catalog";
 import { buildMushafPage, isValidMushafPage, loadDevLayout, MUSHAF_PAGE_COUNT } from "@/lib/dev-mushaf";
 import { featureFlags } from "@/lib/features";
 
@@ -28,7 +28,7 @@ export default async function MushafPage({ params }: { params: Promise<{ page: s
     ),
   ];
   const surahLabel = surahsOnPage
-    .map((number) => getSurah(number)?.nameTransliteration)
+    .map((number) => getSurahSummary(number)?.nameTransliteration)
     .filter(Boolean)
     .join(" · ");
   const fontFamily = `qpc-p${pageNumber}`;
@@ -43,7 +43,7 @@ export default async function MushafPage({ params }: { params: Promise<{ page: s
       <article aria-label={`Mushaf page ${pageNumber}`} className="reading-sheet" data-page={pageNumber} style={{ "--mushaf-font": `"${fontFamily}"` } as React.CSSProperties}>
         {mushafPage.lines.map((line, index) => {
           if (line.kind === "surah_name") {
-            const surah = getSurah(line.surah);
+            const surah = getSurahSummary(line.surah);
             return (
               <h2 className="mushaf-line mushaf-line--surah" key={index}>
                 <Link href={`/surah/${line.surah}`}>
