@@ -12,6 +12,9 @@ const shardDir = resolve(__dirname, "../../../apps/web/public", SHARD_BASE_PATH)
 const readShard = async (path: string): Promise<unknown> => JSON.parse(readFileSync(join(shardDir, path), "utf8"));
 const store = createQuranStore(readShard);
 
+// These tests build or walk the whole dataset (the drift check alone took 9 s on a CI runner), so the 5 s default is too tight.
+const SLOW = 120_000;
+
 describe("generated shard files", () => {
   it("match the source data (run `bun run generate:quran-shards` if this fails)", () => {
     const built = buildShardFiles();
@@ -19,7 +22,7 @@ describe("generated shard files", () => {
     for (const [path, value] of Object.entries(built)) {
       expect(JSON.parse(readFileSync(join(shardDir, path), "utf8")), path).toEqual(value);
     }
-  });
+  }, SLOW);
 });
 
 describe("store matches the in-bundle reader for every surah", () => {
@@ -30,7 +33,7 @@ describe("store matches the in-bundle reader for every surah", () => {
     for (const option of options) {
       expect(await store.getSurah(surah, option)).toEqual(legacyGetSurah(surah, option));
     }
-  });
+  }, SLOW);
 
   it("rejects out-of-range surahs like the reader does", async () => {
     for (const surah of [0, 115, -1, 1.5, Number.NaN]) {
@@ -52,7 +55,7 @@ describe("store matches the in-bundle reader for every surah", () => {
         );
       }
     }
-  });
+  }, SLOW);
 
   it("getWordGlosses equals per-ayah getPublicStudyAyah for every surah", async () => {
     for (const surah of surahs) {
@@ -64,7 +67,7 @@ describe("store matches the in-bundle reader for every surah", () => {
       expect(await store.getWordGlosses(surah), String(surah)).toEqual(expected);
     }
     expect(await store.getWordGlosses(0)).toBeUndefined();
-  });
+  }, SLOW);
 
   it("rejects out-of-range ayahs like the reader does", async () => {
     for (const [surah, ayah] of [[1, 0], [1, 8], [114, 7], [0, 1], [2, 287], [1, 1.5]] as const) {
@@ -85,7 +88,7 @@ describe("store matches the in-bundle reader for every surah", () => {
         }
       }
     }
-  });
+  }, SLOW);
 
   it("does not cache a failed read", async () => {
     let calls = 0;
