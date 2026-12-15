@@ -14,6 +14,7 @@ import { isFeatureEnabled } from "@/lib/features";
 import { siteUrl } from "@/lib/site-config";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/service";
 
 const unavailable: ContactFormState = {
   status: "error",
@@ -71,7 +72,10 @@ export async function submitContactAction(
   const salt = resolveContactHashSalt(process.env.CONTACT_HASH_SALT);
   const clientHash = salt ? await hashClient(address, salt) : null;
 
-  const supabase = await createClient();
+  // The service-role client is what lets the database accept submissions only from this server, after
+  // Turnstile. Until SUPABASE_SERVICE_ROLE_KEY is set (and the revoke migration applied) the public client
+  // still works, so deploying this code before the secret exists does not break the form.
+  const supabase = createServiceClient() ?? (await createClient());
   const { data } = parsed;
   const { error } = await supabase.rpc("submit_contact_report", {
     p_category: data.category,

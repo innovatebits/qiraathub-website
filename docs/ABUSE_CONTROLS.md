@@ -36,7 +36,7 @@ The contact message is capped at 4,000 characters by Zod and by a table CHECK. `
 
 ## Open (needs an owner decision or access)
 
-1. **Direct RPC bypass of Turnstile.** Closing it needs the server action to call the RPC with a credential anonymous callers lack (for example a Worker-held service-role key, which adds a high-privilege secret) or an edge rule. This is a design and secret-handling decision, so it is left open.
+1. **Direct RPC bypass of Turnstile (in progress).** The action now calls the RPC with a service-role client when `SUPABASE_SERVICE_ROLE_KEY` is set. The gap closes only once that secret is set on the Worker and a follow-up migration revokes `execute` from `anon` and `authenticated`. Original note: Closing it needs the server action to call the RPC with a credential anonymous callers lack (for example a Worker-held service-role key, which adds a high-privilege secret) or an edge rule. This is a design and secret-handling decision, so it is left open.
 2. Inspect Cloudflare (WAF, rate-limit rules, response headers) and the Supabase dashboard (Auth limits, CAPTCHA, email allowance); record owner, configuration and review cadence.
 3. Decide per auth endpoint whether Turnstile through Supabase's supported CAPTCHA integration is warranted, and test bursts in a safe environment.
 4. Retention and cleanup for `contact_reports` need an owner and privacy approval; no period is proposed here.
