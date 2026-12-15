@@ -72,9 +72,9 @@ export async function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
               surahs={switcher.surahs}
               trigger={{ label: "Surah List", className: "hx-quick__primary" }}
             />
-            <a className="hx-quick__secondary" href="#hx-popular">
-              Popular
-            </a>
+            <Link className="hx-quick__secondary" href="/juz">
+              Browse by Juz
+            </Link>
           </div>
         </div>
       </section>

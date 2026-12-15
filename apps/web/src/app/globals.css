@@ -6087,3 +6087,194 @@ html[data-ui="quran"][data-theme="dark"] select {
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Home hero search row: input, voice language, mic and Search share one
+   52px pill family on the green board. The row wraps instead of squeezing
+   the input, and the empty status line takes no space.
+   -------------------------------------------------------------------------- */
+
+html[data-ui="quran"] .hx-hero__board .hx-search {
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search input[type="search"] {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__status {
+  flex: 1 1 100%;
+  min-height: 0;
+  margin: 2px 0 0 20px;
+  color: rgb(255 255 255 / 82%);
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__status:empty {
+  display: none;
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__language {
+  flex: 0 0 auto;
+  min-height: 52px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: var(--r-pill);
+  padding: 0 2.5rem 0 18px;
+  background-color: rgb(255 255 255 / 12%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__language:hover:not(:disabled) {
+  background-color: rgb(255 255 255 / 20%);
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__language:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__language option {
+  background: #ffffff;
+  color: #17211c;
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__button {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  min-height: 52px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 50%;
+  padding: 0;
+  background: rgb(255 255 255 / 12%);
+  color: #ffffff;
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__button svg {
+  width: 22px;
+  height: 22px;
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__button--on {
+  border-color: #fbfbf6;
+  background: #fbfbf6;
+  color: var(--brand-solid);
+}
+
+html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__language:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Narrow screens: the input takes its own row; language, mic and Search share the next. */
+@media (max-width: 560px) {
+  html[data-ui="quran"] .hx-hero__board .hx-search input[type="search"] {
+    flex-basis: 100%;
+  }
+
+  html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__language {
+    flex: 1 1 auto;
+  }
+
+  html[data-ui="quran"] .hx-hero__board .hx-search button[type="submit"] {
+    flex: 1 1 auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Home rhythm pass: hero shortcuts, tile headings, Popular grid, Surah index.
+   -------------------------------------------------------------------------- */
+
+/* Hero shortcuts keep a sensible width instead of stretching across the pad. */
+html[data-ui="quran"] .hx-hero__pad .hx-quick {
+  width: 100%;
+  max-width: 20rem;
+  margin-inline: auto;
+}
+
+html[data-ui="quran"] .hx-hero__pad .hx-quick > * {
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  html[data-ui="quran"] .hx-hero__pad .hx-quick {
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+/* Tile headings read as headings: sentence case, readable size, ink colour. */
+html[data-ui="quran"] .hx-section__title {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The goal tile fills its card so both tiles in a row share one height. */
+html[data-ui="quran"] .hx-bento > .hx-section > .hx-goal {
+  flex: 1 1 auto;
+}
+
+/* Popular: a two-column grid of 44px targets that fills the tile beside the verse. */
+html[data-ui="quran"] .hx-bento--pair .hx-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+}
+
+html[data-ui="quran"] .hx-bento--pair .hx-chip {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--r-md);
+  padding: 0 16px;
+}
+
+@media (max-width: 400px) {
+  html[data-ui="quran"] .hx-bento--pair .hx-chips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Surah index: every card fills its grid cell so rows line up; counts are readable. */
+html[data-ui="quran"] .qx-grid > li {
+  display: flex;
+}
+
+html[data-ui="quran"] .qx-grid > li > .qx-card {
+  flex: 1 1 auto;
+}
+
+html[data-ui="quran"] .qx-card__meta {
+  font-size: 0.875rem;
+}
+
+/* An odd last Popular chip spans the row instead of leaving a hole. */
+html[data-ui="quran"] .hx-bento--pair .hx-chips > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* The featured Surah tile stays within two rows of the grid. */
+@media (min-width: 861px) {
+  html[data-ui="quran"] .qx-grid > li:first-child .qx-card {
+    gap: 8px;
+    padding-block: 12px;
+  }
+
+  html[data-ui="quran"] .qx-grid > li:first-child .qx-card__number {
+    width: 40px;
+    height: 40px;
+  }
+}
