@@ -1,6 +1,6 @@
 begin;
 
-select plan(14);
+select plan(16);
 
 -- Seed one row as the table owner so read and write checks have something to protect.
 insert into public.contact_reports (category, message)
@@ -29,9 +29,20 @@ select throws_ok(
   'anon cannot update submissions'
 );
 
+select throws_ok(
+  $$select public.submit_contact_report('quran-text', 2::smallint, 255::smallint, 'QUL Uthmani', 'Possible typo in this ayah text.', 'reader@example.test', 'hash-a')$$,
+  '42501',
+  null,
+  'anon cannot call the function directly with the public key'
+);
+
+-- From here on, submissions come from the server action, which uses the service role.
+reset role;
+set local role service_role;
+
 select lives_ok(
   $$select public.submit_contact_report('quran-text', 2::smallint, 255::smallint, 'QUL Uthmani', 'Possible typo in this ayah text.', 'reader@example.test', 'hash-a')$$,
-  'anon can submit through the function'
+  'the service role can submit through the function'
 );
 
 select throws_ok(
@@ -82,7 +93,7 @@ select throws_ok(
 reset role;
 insert into public.contact_reports (category, message)
 select 'other', 'Filler report number ' || n from generate_series(1, 99 - (select count(*)::int from public.contact_reports)) n;
-set local role anon;
+set local role service_role;
 
 select lives_ok(
   $$select public.submit_contact_report('bug', null, null, null, 'The hundredth submission this hour.', null, 'hash-g1')$$,
@@ -110,6 +121,13 @@ select throws_ok(
   '42501',
   null,
   'signed-in users cannot read submissions either'
+);
+
+select throws_ok(
+  $$select public.submit_contact_report('bug', null, null, null, 'A signed-in user calling the function directly.', null, 'hash-z')$$,
+  '42501',
+  null,
+  'signed-in users cannot call the function directly either'
 );
 
 select * from finish();
