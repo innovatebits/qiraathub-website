@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
+  createVoiceStatus,
   getSpeechRecognition,
   transcriptOf,
   VOICE_LANGUAGES,
-  voiceErrorMessage,
   type SpeechRecognitionLike,
   type VoiceLanguage,
 } from "@/lib/voice-search";
@@ -42,6 +42,7 @@ export function VoiceSearchButton({ onTranscript, onStatus }: Props) {
     const Recognition = getSpeechRecognition();
     if (!Recognition) return;
     const instance = new Recognition();
+    const status = createVoiceStatus(onStatus);
     instance.lang = language;
     instance.interimResults = true;
     instance.continuous = false;
@@ -50,19 +51,20 @@ export function VoiceSearchButton({ onTranscript, onStatus }: Props) {
       const last = event.results[event.results.length - 1];
       onTranscript(transcriptOf(event), last?.isFinal === true);
     };
-    instance.onerror = (event) => onStatus?.(voiceErrorMessage(event.error));
+    instance.onerror = (event) => status.error(event.error);
     instance.onend = () => {
+      status.ended();
       setListening(false);
       recognition.current = null;
     };
     recognition.current = instance;
-    onStatus?.("Listening…");
+    status.listening();
     setListening(true);
     try {
       instance.start();
     } catch {
       setListening(false);
-      onStatus?.(voiceErrorMessage("unknown"));
+      status.error("unknown");
     }
   }
 

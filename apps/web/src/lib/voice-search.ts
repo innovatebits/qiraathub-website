@@ -54,3 +54,24 @@ export function voiceErrorMessage(error: string): string {
       return "Voice search is unavailable right now.";
   }
 }
+
+/**
+ * Keeps the status line honest for one listening session: "Listening…" is cleared when the session
+ * ends unless an error message has replaced it, so it never outlives the microphone.
+ */
+export function createVoiceStatus(onStatus?: (message: string) => void) {
+  let failed = false;
+  return {
+    listening() {
+      failed = false;
+      onStatus?.("Listening…");
+    },
+    error(code: string) {
+      failed = true;
+      onStatus?.(voiceErrorMessage(code));
+    },
+    ended() {
+      if (!failed) onStatus?.("");
+    },
+  };
+}
