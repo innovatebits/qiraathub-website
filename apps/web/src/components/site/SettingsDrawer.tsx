@@ -15,6 +15,7 @@ import {
   THEME_PREFERENCES,
   type ThemePreference,
 } from "@/lib/theme";
+import { OPEN_SETTINGS_EVENT } from "@/lib/reader-events";
 import { useThemePreference } from "@/lib/use-theme";
 import {
   loadTranslationFile,
@@ -38,8 +39,6 @@ import {
   type WordClickAction,
   type WordHoverAction,
 } from "@/lib/reader-display";
-
-export const OPEN_SETTINGS_EVENT = "reader-settings:open";
 
 export type DrawerTranslation = Readonly<{
   id: string;

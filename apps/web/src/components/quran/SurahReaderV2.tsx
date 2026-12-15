@@ -22,7 +22,7 @@ import {
   useExtraTransliterationId,
   useExtraTranslationId,
 } from "@/lib/extra-translation";
-import { OPEN_SETTINGS_EVENT } from "@/components/site/SettingsDrawer";
+import { OPEN_SETTINGS_EVENT } from "@/lib/reader-events";
 import {
   dispatchPersonalAyahCommand,
   usePersonalAyahState,
