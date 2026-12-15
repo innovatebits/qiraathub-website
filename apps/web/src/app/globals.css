@@ -6278,3 +6278,40 @@ html[data-ui="quran"] .hx-bento--pair .hx-chips > li:last-child:nth-child(odd) {
     height: 40px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Tablet pass (561px to 955px): the hero search row and shortcuts, and the
+   home tiles, use the width instead of stacking full-width rows.
+   -------------------------------------------------------------------------- */
+
+/* Just above the two-column hero the board is too narrow for one search row: take the phone layout so
+   the Search button never sits alone on a second row. */
+@media (min-width: 901px) and (max-width: 955px) {
+  html[data-ui="quran"] .hx-hero__board .hx-search input[type="search"] {
+    flex-basis: 100%;
+  }
+
+  html[data-ui="quran"] .hx-hero__board .hx-search .voice-search__language,
+  html[data-ui="quran"] .hx-hero__board .hx-search button[type="submit"] {
+    flex: 1 1 auto;
+  }
+}
+
+/* Hero shortcuts sit side by side once the pad is full width. */
+@media (min-width: 561px) and (max-width: 900px) {
+  html[data-ui="quran"] .hx-hero__pad .hx-quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tiles pair up from 641px; a lone tile still takes the full row. */
+@media (min-width: 641px) and (max-width: 900px) {
+  html[data-ui="quran"] .hx-bento > *,
+  html[data-ui="quran"] .hx-bento--pair > * {
+    grid-column: span 3;
+  }
+
+  html[data-ui="quran"] .hx-bento > *:only-child {
+    grid-column: span 6;
+  }
+}
