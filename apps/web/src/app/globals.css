@@ -1055,8 +1055,10 @@ html[data-ui="quran"] .qh-actions {
 
 html[data-ui="quran"] .qh-text-action {
   color: var(--ink);
+  flex-shrink: 0;
   font-size: 1rem;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 html[data-ui="quran"] .qh-text-action:hover {
@@ -2860,6 +2862,7 @@ html[data-ui="quran"] .search-suggest__name small {
 }
 
 html[data-ui="quran"] .search-suggest__arabic {
+  font-family: "Noto Naskh Arabic", "Amiri", "Times New Roman", serif;
   font-size: 1.125rem;
 }
 
