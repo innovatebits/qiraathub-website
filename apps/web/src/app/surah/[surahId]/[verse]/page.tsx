@@ -68,7 +68,7 @@ export default async function VersePage({ params }: { params: Params }) {
           ),
         }}
       />
-      <nav aria-label="Breadcrumb" className="qv-back">
+      <nav aria-label="Breadcrumb" className="qv-back qr-backlink">
         <Link href={`/surah/${surah.number}#ayah-${ref.ayah}`}>← {surah.nameTransliteration}, in context</Link>
       </nav>
       <article aria-label={label} className="qv-card">
@@ -85,8 +85,17 @@ export default async function VersePage({ params }: { params: Params }) {
         <VerseActions copyText={copyText} path={versePath(ref)} />
       </article>
       <nav aria-label="Verse navigation" className="qv-nav">
-        {previous ? <Link href={versePath(previous)}>← {previous.surah}:{previous.ayah}</Link> : <span />}
-        {next ? <Link href={versePath(next)}>{next.surah}:{next.ayah} →</Link> : <span />}
+        {previous ? (
+          <Link aria-label={`Previous verse, ${previous.surah}:${previous.ayah}`} href={versePath(previous)} rel="prev">
+            <span aria-hidden="true">←</span> {previous.surah}:{previous.ayah}
+          </Link>
+        ) : <span />}
+        <Link className="qv-nav__info" href={`/surah/${surah.number}/info`}>Surah info</Link>
+        {next ? (
+          <Link aria-label={`Next verse, ${next.surah}:${next.ayah}`} href={versePath(next)} rel="next">
+            {next.surah}:{next.ayah} <span aria-hidden="true">→</span>
+          </Link>
+        ) : <span />}
       </nav>
     </main>
   );

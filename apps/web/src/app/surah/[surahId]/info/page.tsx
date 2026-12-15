@@ -28,6 +28,14 @@ export function generateStaticParams() {
   return getSurahIndex().map((surah) => ({ surahId: String(surah.number) }));
 }
 
+/** Al-Fatihah counts the bismillah as its first ayah and At-Tawbah has none; every other surah has it as a heading. */
+function bismillahNote(number: number, separateHeading: boolean): string {
+  if (separateHeading) return "Recited as a separate heading";
+  if (number === 1) return "Counted as ayah 1";
+  if (number === 9) return "Not recited";
+  return "Not a separate heading";
+}
+
 /** Factual surah details from the corpus metadata. Descriptive copy needs editorial review first. */
 export default async function SurahInfoPage({ params }: { params: Promise<{ surahId: string }> }) {
   const { surahId } = await params;
@@ -44,11 +52,11 @@ export default async function SurahInfoPage({ params }: { params: Promise<{ sura
     ["Ayahs", String(surah.ayahCount)],
   ];
   if (details.startJuz) facts.push(["Starts in juz", String(details.startJuz)]);
-  facts.push(["Opens with bismillah", details.bismillahPre ? "Yes, as a separate heading" : "No"]);
+  facts.push(["Bismillah", bismillahNote(surah.number, details.bismillahPre)]);
 
   return (
     <main className="mx-auto min-h-[60vh] max-w-[974px] px-5 pb-16 pt-5" id="main-content">
-      <nav aria-label="Breadcrumb" className="qr-info__back">
+      <nav aria-label="Breadcrumb" className="qr-info__back qr-backlink">
         <Link href={`/surah/${surah.number}`}>← Back to {surah.nameTransliteration}</Link>
       </nav>
       <section aria-labelledby="surah-info-title" className="qr-surah-card qr-info">
@@ -68,6 +76,14 @@ export default async function SurahInfoPage({ params }: { params: Promise<{ sura
             </div>
           ))}
         </dl>
+        <div className="qr-info__actions">
+          <Link className="qr-pill qr-pill--primary qr-action" href={`/surah/${surah.number}`}>
+            Read {surah.nameTransliteration}
+          </Link>
+          <Link className="qr-pill qr-action" href={`/surah/${surah.number}/1`}>
+            Ayah 1 on its own
+          </Link>
+        </div>
       </section>
     </main>
   );

@@ -28,6 +28,14 @@ describe("surah info page", () => {
     expect(markup).toContain('href="/surah/1"');
   });
 
+  it("explains the bismillah instead of a bare No, and offers a way into the reader", async () => {
+    const fatihah = await render("1");
+    expect(fatihah).toContain("Counted as ayah 1");
+    expect(fatihah).toContain("Read Al-F");
+    expect(await render("9")).toContain("Not recited");
+    expect(await render("2")).toContain("Recited as a separate heading");
+  });
+
   it("is not found for unknown surahs and when readerV2 is off", async () => {
     await expect(render("115")).rejects.toThrow("NEXT_NOT_FOUND");
     await expect(render("abc")).rejects.toThrow("NEXT_NOT_FOUND");
