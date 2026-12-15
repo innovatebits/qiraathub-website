@@ -12,8 +12,8 @@ describe("content rights report", () => {
     for (const source of sources) {
       expect(report.split(`(\`${source.id}\`)`)).toHaveLength(2);
     }
-    expect(report).toContain("Resource records: 14");
-    expect(report).toContain("Unresolved use permissions: 56");
+    expect(report).toContain("Resource records: 25");
+    expect(report).toContain("Unresolved use permissions: 100");
     expect(report).toContain("Release decision: NOT DETERMINED");
   });
 

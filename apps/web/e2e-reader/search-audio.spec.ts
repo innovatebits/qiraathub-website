@@ -74,7 +74,7 @@ test.describe("audio", () => {
     const player = page.getByRole("region", { name: "Ayah recitation" });
     await expect(player).toBeVisible();
     await expect(player.getByLabel("Reciter")).toBeVisible();
-    expect(await player.getByLabel("Reciter").locator("option").count()).toBe(5);
+    expect(await player.getByLabel("Reciter").locator("option").count()).toBe(16);
     await expect(player.getByLabel("Playback speed")).toHaveValue("1");
     await expect(player.getByRole("link", { name: "AlQuran Cloud source details" })).toHaveAttribute(
       "href",

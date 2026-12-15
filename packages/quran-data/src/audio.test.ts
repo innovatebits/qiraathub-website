@@ -33,17 +33,28 @@ describe("AlQuran Cloud recitation references", () => {
     expect(getAyahAudioUrl(2, 1, "ar.alafasy", true)).toBe(
       "https://cdn.islamic.network/quran/audio/128/ar.alafasy/8.mp3",
     );
-    expect(getStreamableQuranAudioReciters()).toHaveLength(5);
+    expect(getStreamableQuranAudioReciters()).toHaveLength(16);
   });
 
   it("uses the identifier and bitrate pairs the CDN actually serves", () => {
-    // Checked against the CDN: ar.sudais and ar.abdulbasit answer 403 at every bitrate.
+    // Each pair was probed on the CDN (first, middle and last ayah). ar.sudais and ar.abdulbasit answer 403 at every bitrate.
     expect(QURAN_AUDIO_RECITERS.map((reciter) => `${reciter.bitrate}/${reciter.identifier}`)).toEqual([
       "128/ar.alafasy",
       "128/ar.husary",
       "128/ar.minshawi",
       "192/ar.abdurrahmaansudais",
       "192/ar.abdulbasitmurattal",
+      "128/ar.mahermuaiqly",
+      "128/ar.hudhaify",
+      "192/ar.hanirifai",
+      "64/ar.saoodshuraym",
+      "128/ar.ahmedajamy",
+      "128/ar.muhammadayyoub",
+      "128/ar.muhammadjibreel",
+      "128/ar.shaatree",
+      "192/ar.abdullahbasfar",
+      "64/ar.aymanswoaid",
+      "128/ar.husarymujawwad",
     ]);
   });
 
