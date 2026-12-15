@@ -872,6 +872,7 @@ export function SurahReaderV2({
                 surahNumber={surah.number}
                 tafsirEnabled={features.tafsir && !features.verseResources}
                 wordByWordEnabled={features.wordByWord}
+                arabicText={ayah.textUthmani}
               />
             ) : null}
             {features.verseResources ? (

@@ -191,6 +191,7 @@ export function SurahReader({ surah, features, previousSurah, nextSurah }: Surah
                 surahNumber={surah.number}
                 tafsirEnabled={features.tafsir}
                 wordByWordEnabled={features.wordByWord}
+                arabicText={ayah.textUthmani}
               />
             ) : null}
           </article>

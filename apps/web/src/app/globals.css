@@ -6950,3 +6950,47 @@ html[data-ui="quran"] .qv-nav { align-items: center; gap: 12px; margin-top: 12px
 html[data-ui="quran"] .qv-nav .qv-nav__info { color: var(--muted); font-size: 0.9375rem; }
 
 html[data-ui="quran"] .qv-nav a { gap: 6px; }
+
+/* Reader: every control meets the 44px target; small visual pills keep their size and extend the hit area. */
+html[data-ui="quran"] .qr-verse .qr-icon-button {
+  width: 44px;
+  height: 44px;
+}
+
+html[data-ui="quran"] .qr-verse__lead .qr-verse__ref,
+html[data-ui="quran"] .qr-context__surah,
+html[data-ui="quran"] .qr-context__where a {
+  position: relative;
+}
+
+html[data-ui="quran"] .qr-verse__lead .qr-verse__ref::after,
+html[data-ui="quran"] .qr-context__where a::after {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+
+html[data-ui="quran"] .qr-verse__lead .qr-verse__ref::after { inset: -6px 0; }
+
+html[data-ui="quran"] .qr-verse .study-aid__toggle { min-height: 44px; }
+html[data-ui="quran"] .qr-context__surah { min-height: 44px; }
+
+@media (max-width: 640px) {
+  /* Eight 44px controls do not fit one row at 390px: the personal actions drop to a second row. */
+  html[data-ui="quran"] .qr-verse__toolbar { flex-wrap: wrap; padding-inline: 0; }
+  html[data-ui="quran"] .qr-verse__lead { gap: 0; }
+  html[data-ui="quran"] .qr-verse__actions { margin-inline-start: -10px; }
+
+  /* The selected verse takes the desktop treatment (a full outline), not a bar down one side. */
+  html[data-ui="quran"] .qr-verse[data-selected="true"]:not(.ayah-card--mushaf) {
+    border: 1px solid var(--brand);
+    border-radius: var(--r-lg);
+    padding-left: 0;
+    background: var(--tint);
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+}
+
+html[data-ui="quran"] :is(.qr-context__gear, .audio-bar__step, .audio-bar__tool) {
+  min-width: 44px;
+}
