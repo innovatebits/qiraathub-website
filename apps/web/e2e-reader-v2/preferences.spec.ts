@@ -54,7 +54,8 @@ test.describe("prefers-contrast: more", () => {
     }) => {
       await page.emulateMedia({ contrast: "more" });
       await page.goto(path);
-      await page.waitForLoadState("networkidle");
+      await expect(page.locator("main").first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
 
       const header = await page
         .locator("header.site-header")
