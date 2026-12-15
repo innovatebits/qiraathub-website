@@ -8,15 +8,24 @@ type StudyAidProps = {
   ayahNumber: number;
   tafsirEnabled: boolean;
   wordByWordEnabled: boolean;
+  /** The ayah's Arabic text; its words are shown beside the glosses when the two lists line up. */
+  arabicText?: string;
 };
 
 type LoadStatus = "idle" | "loading" | "ready" | "error";
+
+/** The Arabic word for each gloss position, or null for all when the counts differ (never guessed). */
+export function arabicWordsForGlosses(arabicText: string | undefined, glossCount: number): (string | null)[] {
+  const words = arabicText?.trim().split(/\s+/).filter(Boolean) ?? [];
+  return words.length === glossCount ? words : Array.from({ length: glossCount }, () => null);
+}
 
 export function StudyAid({
   surahNumber,
   ayahNumber,
   tafsirEnabled,
   wordByWordEnabled,
+  arabicText,
 }: StudyAidProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [studyAyah, setStudyAyah] = useState<QuranStudyAyahPublic | null>(null);
@@ -52,6 +61,8 @@ export function StudyAid({
   }, [ayahNumber, isOpen, studyAyah, surahNumber, tafsirEnabled, wordByWordEnabled]);
 
   if (!tafsirEnabled && !wordByWordEnabled) return null;
+
+  const arabicWords = arabicWordsForGlosses(arabicText, studyAyah?.words.length ?? 0);
 
   return (
     <section className="study-aid">
@@ -94,7 +105,7 @@ export function StudyAid({
               {wordByWordEnabled && studyAyah.words.length > 0 ? (
               <section aria-labelledby={`${panelId}-words-title`}>
                 <h3 className="font-semibold text-[var(--green)]" id={`${panelId}-words-title`}>
-                  English word-by-word glosses
+                  Arabic and English word-by-word glosses
                 </h3>
                 <p className="mt-1 text-xs text-[var(--muted)]">
                   Glosses follow the source’s word positions; missing glosses are not reconstructed.{" "}
@@ -103,12 +114,20 @@ export function StudyAid({
                   </a>
                 </p>
                 <ol className="mt-3 flex flex-wrap gap-2">
-                  {studyAyah.words.map((word) => (
-                    <li key={word.number} className="rounded-lg bg-[var(--paper)] px-3 py-2 text-sm">
-                      <span className="mr-2 text-xs text-[var(--muted)]">{word.number}</span>
-                      {word.gloss ?? <span className="text-[var(--muted)]">No gloss in source</span>}
-                    </li>
-                  ))}
+                  {studyAyah.words.map((word, index) => {
+                    const arabic = arabicWords[index];
+                    return (
+                      <li key={word.number} className="rounded-lg bg-[var(--paper)] px-3 py-2 text-sm">
+                        <span className="mr-2 text-xs text-[var(--muted)]">{word.number}</span>
+                        {arabic ? (
+                          <span className="arabic mr-2 text-lg" dir="rtl" lang="ar">
+                            {arabic}
+                          </span>
+                        ) : null}
+                        {word.gloss ?? <span className="text-[var(--muted)]">No gloss in source</span>}
+                      </li>
+                    );
+                  })}
                 </ol>
               </section>
               ) : null}
