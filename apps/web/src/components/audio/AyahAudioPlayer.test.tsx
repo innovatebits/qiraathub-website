@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { AyahAudioPlayer, ayahAfterEnded } from "./AyahAudioPlayer";
+import { AyahAudioPlayer, ayahAfterEnded, formatClock } from "./AyahAudioPlayer";
 
 describe("AyahAudioPlayer availability", () => {
   it("does not render playback controls when audio flag is false", () => {
@@ -50,14 +50,21 @@ describe("AyahAudioPlayer bar variant", () => {
       }),
     );
 
-  it("renders a compact bar with labelled previous/next buttons, native controls and options", () => {
-    const markup = bar();
+  it("renders a branded dock with labelled transport, a seek slider and playback options", () => {
+    const markup = bar({ surahName: "Al-Baqarah" });
     expect(markup).toContain("audio-bar");
+    expect(markup).toContain("Al-Baqarah");
+    expect(markup).toContain("Ayah 5 of 286");
     expect(markup).toContain('aria-label="Previous ayah"');
     expect(markup).toContain('aria-label="Next ayah"');
+    expect(markup).toContain('aria-label="Play recitation"');
+    expect(markup).toContain('aria-label="Seek within ayah"');
+    expect(markup).toContain('aria-label="Repeat ayah"');
     expect(markup).toContain("<audio");
-    expect(markup).toContain("controls");
+    // The browser's own control strip is replaced by the dock.
+    expect(markup).not.toMatch(/<audio[^>]*\scontrols/u);
     expect(markup).toContain("Playback options");
+    expect(markup).toContain('aria-label="Playback speed"');
     expect(markup).toContain("AlQuran Cloud source details");
     expect(markup).not.toContain("audio-player ");
   });
@@ -74,6 +81,16 @@ describe("AyahAudioPlayer bar variant", () => {
 
   it("is not rendered when audio is off", () => {
     expect(bar({ audioEnabled: false })).toContain("Recitation is not available right now.");
+  });
+});
+
+describe("formatClock", () => {
+  it("formats seconds as m:ss and treats unknown lengths as zero", () => {
+    expect(formatClock(0)).toBe("0:00");
+    expect(formatClock(7.9)).toBe("0:07");
+    expect(formatClock(65)).toBe("1:05");
+    expect(formatClock(Number.NaN)).toBe("0:00");
+    expect(formatClock(Number.POSITIVE_INFINITY)).toBe("0:00");
   });
 });
 
