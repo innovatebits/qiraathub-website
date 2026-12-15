@@ -483,8 +483,10 @@ export function SurahReaderV2({
             >
               <Icon>
                 <path
-                  d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm7.4 5.1.1-1.6-.1-1.6 1.8-1.4-1.8-3.1-2.2.8a7 7 0 0 0-2.7-1.6L14 2.5h-4l-.4 2.1a7 7 0 0 0-2.7 1.6l-2.2-.8-1.8 3.1 1.8 1.4-.1 1.6.1 1.6-1.8 1.4 1.8 3.1 2.2-.8a7 7 0 0 0 2.7 1.6l.4 2.1h4l.4-2.1a7 7 0 0 0 2.7-1.6l2.2.8 1.8-3.1-1.8-1.4Z"
-                  fill="currentColor"
+                  d="M4 8h9m4 0h3M4 16h3m4 0h9M15 5.5v5M9 13.5v5"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth="1.8"
                 />
               </Icon>
             </button>
@@ -554,7 +556,7 @@ export function SurahReaderV2({
         <div className="qr-surah-card__actions">
           {features.audio ? (
             <button
-              className="qr-pill"
+              className="qr-pill qr-pill--primary"
               onClick={() => {
                 selectAyah(1);
                 setPlayNonce((value) => value + 1);
@@ -631,6 +633,7 @@ export function SurahReaderV2({
           audioEnabled={features.audio}
           autoPlayNonce={playNonce}
           onAyahChange={selectAyah}
+          surahName={surah.nameTransliteration}
           surahNumber={surah.number}
           variant="bar"
         />

@@ -182,7 +182,7 @@ for (const theme of ["light", "dark"] as const) {
     { width: 1280, height: 900 },
     { width: 420, height: 900 },
   ] as const) {
-    test(`selected ayah rim and audio bar stay visible and flat, ${theme}, ${viewport.width}px`, async ({
+    test(`selected ayah rim and recitation dock stay visible and flat, ${theme}, ${viewport.width}px`, async ({
       page,
     }) => {
       await page.addInitScript(
@@ -215,22 +215,25 @@ for (const theme of ["light", "dark"] as const) {
           verse.borderTopColor === "rgba(0, 0, 0, 0)",
       ).toBe(false);
 
-      const groove = await page
-        .locator(".audio-bar__audio")
+      const dock = await page
+        .locator(".audio-bar")
         .first()
         .evaluate((element) => {
           const style = getComputedStyle(element);
-          const box = element.getBoundingClientRect();
+          const play = element.querySelector(".audio-bar__play")!.getBoundingClientRect();
           return {
             border: style.borderTopWidth,
             shadow: style.boxShadow,
-            height: Math.round(box.height),
+            playHeight: Math.round(play.height),
+            native: element.querySelector("audio")?.hasAttribute("controls") ?? false,
           };
         });
-      expect(Number.parseFloat(groove.border)).toBeGreaterThanOrEqual(1);
-      // Flat layer: a hairline edge, no inset embossing.
-      expect(groove.shadow).not.toContain("inset");
-      expect(groove.height).toBeGreaterThanOrEqual(32);
+      // Floating plane: lift in light, hairline in dark; never inset embossing.
+      expect(dock.shadow).not.toContain("inset");
+      if (theme === "dark") expect(Number.parseFloat(dock.border)).toBeGreaterThanOrEqual(1);
+      else expect(dock.shadow).not.toBe("none");
+      expect(dock.playHeight).toBeGreaterThanOrEqual(44);
+      expect(dock.native).toBe(false);
     });
   }
 }
