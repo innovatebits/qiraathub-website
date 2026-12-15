@@ -6242,7 +6242,7 @@ html[data-ui="quran"] .hx-bento--pair .hx-chip {
   padding: 0 16px;
 }
 
-@media (max-width: 400px) {
+@media (max-width: 359px) {
   html[data-ui="quran"] .hx-bento--pair .hx-chips {
     grid-template-columns: minmax(0, 1fr);
   }
