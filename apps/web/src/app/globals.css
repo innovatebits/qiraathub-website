@@ -1110,7 +1110,7 @@ html[data-ui="quran"] .site-brand__mark {
 }
 
 .nav-drawer::backdrop {
-  background: rgb(0 22 61 / 45%);
+  background: rgb(10 30 24 / 50%);
 }
 
 .nav-drawer__header {
@@ -2048,7 +2048,19 @@ html[data-ui="quran"] .qf-copyright {
   width: min(100% - 32px, 1180px);
   margin: 32px auto 0;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* Touch screens: footer links get the 44px target; the row gap is absorbed by it. */
+@media (pointer: coarse) {
+  html[data-ui="quran"] .qf-column ul {
+    gap: 0;
+  }
+  html[data-ui="quran"] .qf-column a {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+  }
 }
 
 /* Back to top: a fixed round control that appears after the page scrolls. It sits below the
@@ -4000,6 +4012,27 @@ html[data-ui="quran"] .qh-bar {
   html[data-ui="quran"] .qh-bar {
     width: min(100% - 96px, 1520px);
   }
+}
+
+/* Narrow phones: the brand plus four actions need ~350px, so tighten the gaps below 420px and
+   drop the wordmark (the mark keeps its "home" label) below 360px so the menu button never clips. */
+@media (max-width: 419px) {
+  html[data-ui="quran"] .qh-actions {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 359px) {
+  html[data-ui="quran"] .site-brand__name {
+    display: none;
+  }
+}
+
+/* Header text links meet the 44px target without changing the bar's width. */
+html[data-ui="quran"] :is(.qh-text-action, .site-header--quran .site-brand) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
 }
 
 /* Desktop top navigation: the Explore dropdown in the bar. */

@@ -47,7 +47,7 @@ function Brand() {
           <path d="M12 7.6v11" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </span>
-      <span className="text-[15px] font-semibold tracking-tight">{siteConfig.name}</span>
+      <span className="site-brand__name text-[15px] font-semibold tracking-tight">{siteConfig.name}</span>
     </Link>
   );
 }
