@@ -199,8 +199,9 @@ export default function PrivacyPage() {
           {facts.contactForm ? (
             <li>
               Contact and feedback messages are kept as long as needed to respond and to correct the content they
-              report. We do not currently delete them on an automatic schedule. They are not linked to any account, so
-              to have one deleted, email {legalConfig.privacyEmail} and tell us what it said and when you sent it.
+              report. Once we close a message, it is deleted automatically after 90 days. They are not linked to any
+              account, so to have one deleted sooner, email {legalConfig.privacyEmail} and tell us what it said and
+              when you sent it.
             </li>
           ) : null}
           <li>
