@@ -3,6 +3,13 @@
  *
  * Pages are statically rendered, so a per-request script nonce is not possible; scripts therefore allow
  * 'unsafe-inline' for Next.js hydration data. Every other directive is as tight as the app allows.
+ *
+ * Checked 2026-12-15 (Next experimental `sri` + a report-only policy without 'unsafe-inline', on a production
+ * build of /surah/1): SRI only adds `integrity` to the 8 external scripts. 14 inline scripts remained (theme
+ * init and `self.__next_f.push(...)` RSC payload chunks) and each was reported with its own hash, and the
+ * payload hashes differ per page, so a static header cannot list them. Dropping 'unsafe-inline' needs
+ * per-request nonces, which makes every page dynamic and gives up static/ISR caching. Revisit if Next adds
+ * hash support for inline hydration data.
  * Allowed third-party origins are exactly those the app uses:
  *   - Supabase (account API, from NEXT_PUBLIC_SUPABASE_URL)
  *   - Cloudflare Turnstile (contact form) and Cloudflare Web Analytics (optional)
