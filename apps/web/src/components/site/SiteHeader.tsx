@@ -72,14 +72,6 @@ export function SiteHeader({
             <ExploreMenu links={exploreLinks} />
           </nav>
           <div className="qh-actions">
-            <AccountMenu links={accountLinks} signInAvailable={hasEnabledAuthMethod()} />
-            {hasEnabledAuthMethod() ? (
-              <noscript>
-                <Link className="qh-text-action" href="/sign-in">
-                  Sign in
-                </Link>
-              </noscript>
-            ) : null}
             {searchLink ? (
               <SearchDialog
                 href={searchLink.href}
@@ -111,6 +103,14 @@ export function SiteHeader({
                     : undefined
                 }
               />
+            ) : null}
+            <AccountMenu links={accountLinks} signInAvailable={hasEnabledAuthMethod()} />
+            {hasEnabledAuthMethod() ? (
+              <noscript>
+                <Link className="qh-text-action" href="/sign-in">
+                  Sign in
+                </Link>
+              </noscript>
             ) : null}
             <NavDrawer accountLinks={accountLinks} links={links} secondaryLinks={visibleLinks(footerNav)} />
           </div>

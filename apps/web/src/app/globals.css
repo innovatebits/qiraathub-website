@@ -6994,3 +6994,42 @@ html[data-ui="quran"] .qr-context__surah { min-height: 44px; }
 html[data-ui="quran"] :is(.qr-context__gear, .audio-bar__step, .audio-bar__tool) {
   min-width: 44px;
 }
+
+/* Surah card controls: selects size to their content instead of spanning the card. */
+html[data-ui="quran"] .qr-surah-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+}
+
+html[data-ui="quran"] .qr-surah-card__actions > select.qr-pill--select {
+  grid-column: auto;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+}
+
+html[data-ui="quran"] .qr-surah-card__actions > #reader-translation {
+  min-width: 15rem;
+  max-width: min(100%, 22rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  html[data-ui="quran"] .qr-surah-card__actions > :is(.qr-pill:not(select), button) {
+    flex: 1 1 calc(50% - 5px);
+    grid-column: auto;
+  }
+
+  /* Row two: the ayah picker keeps its width and the translation picker takes the rest. */
+  html[data-ui="quran"] .qr-surah-card__actions > #reader-translation {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+html[data-ui="quran"] .qr-surah-card__actions > #reader-translation { margin: 0; }

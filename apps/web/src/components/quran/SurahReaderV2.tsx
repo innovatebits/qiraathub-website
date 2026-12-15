@@ -22,6 +22,7 @@ import {
   useExtraTransliterationId,
   useExtraTranslationId,
 } from "@/lib/extra-translation";
+import { TranslationSelect } from "@/components/site/SettingsDrawer";
 import { OPEN_SETTINGS_EVENT } from "@/lib/reader-events";
 import {
   dispatchPersonalAyahCommand,
@@ -65,7 +66,7 @@ type SurahReaderV2Props = {
   /** QPC V2 glyph words per ayah. When given, the Arabic is drawn from the per-page fonts in `glyphFonts`. */
   glyphs?: SurahGlyphs;
   /** Downloaded translations the reader can switch to (device-local choice); omitted when none were imported. */
-  translationChoices?: readonly { id: string; name: string; rtl: boolean }[];
+  translationChoices?: readonly { id: string; name: string; language: string; rtl: boolean }[];
   /** Downloaded transliterations (device-local choice); the bundled English one is used when none is chosen. */
   transliterationChoices?: readonly {
     id: string;
@@ -349,12 +350,6 @@ export function SurahReaderV2({
     ...describeLocation(locations?.[selectedAyah - 1]),
   };
   const placeLabel = details ? PLACE_LABEL[details.revelationPlace] : null;
-  const translationLabel =
-    showTranslation && extra
-      ? extra.name
-      : showTranslation && preferences.translationId === "saheeh-international"
-        ? "Saheeh International"
-        : null;
 
   return (
     <div
@@ -596,7 +591,17 @@ export function SurahReaderV2({
               </option>
             ))}
           </select>
-          {features.readerPreferences ? (
+          {features.translations ? (
+            <>
+              <label className="sr-only" htmlFor="reader-translation">
+                Translation
+              </label>
+              <TranslationSelect
+                id="reader-translation"
+                translations={translationChoices ?? []}
+              />
+            </>
+          ) : features.readerPreferences ? (
             <button
               className="qr-pill"
               onClick={() =>
@@ -604,9 +609,7 @@ export function SurahReaderV2({
               }
               type="button"
             >
-              {translationLabel
-                ? `Translation: ${translationLabel}`
-                : "Reading settings"}
+              Reading settings
               <svg
                 aria-hidden="true"
                 className="qr-pill__chevron"
