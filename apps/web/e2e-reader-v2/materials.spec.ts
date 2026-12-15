@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Guard rails for the material layer of the live shell (`readerV2` on): glass navigation, the one
- * brutalist plate, 44px targets, one 3px focus ring, and Arabic text with no material treatment.
+ * Guard rails for the flat layer of the live shell (`readerV2` on, see DESIGN.md "The Flat Layer"): glass
+ * navigation, one primary action on the home page, 44px targets, one 3px focus ring, and Arabic text with
+ * no material treatment.
  */
 test("the header is a translucent glass pane", async ({ page }) => {
   await page.goto("/");
@@ -13,16 +14,17 @@ test("the header is a translucent glass pane", async ({ page }) => {
   expect(blur).toContain("blur(");
 });
 
-test("exactly one brutalist plate is visible on the home page", async ({
+test("exactly one flat primary action is visible on the home page", async ({
   page,
 }) => {
   await page.goto("/");
-  const plates = page.locator(".hx-quick__primary");
-  await expect(plates).toHaveCount(1);
-  const radius = await plates
+  const primary = page.locator(".hx-quick__primary");
+  await expect(primary).toHaveCount(1);
+  // Flat layer: no embossing, no drop shadow on the primary action.
+  const shadow = await primary
     .first()
-    .evaluate((element) => getComputedStyle(element).borderRadius);
-  expect(radius).toBe("0px");
+    .evaluate((element) => getComputedStyle(element).boxShadow);
+  expect(shadow).toBe("none");
 });
 
 test("header icon buttons meet the 44px target", async ({ page }) => {
@@ -80,22 +82,29 @@ test("the home page reflows at 320px with no horizontal scroll", async ({
   ).toBe(true);
 });
 
-test("reduced motion removes movement and drops transitions to an instant", async ({
+test("reduced motion removes movement and keeps only short colour feedback", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const plate = page.locator(".hx-quick__primary");
-  const durationMs = await plate.evaluate((element) => {
-    const value = getComputedStyle(element).transitionDuration;
-    return value.endsWith("ms")
-      ? Number.parseFloat(value)
-      : Number.parseFloat(value) * 1000;
+  const primary = page.locator(".hx-quick__primary");
+  // globals.css keeps colour, fill and opacity feedback (120ms) but never animates movement.
+  const transition = await primary.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const toMs = (value: string) =>
+      value.endsWith("ms")
+        ? Number.parseFloat(value)
+        : Number.parseFloat(value) * 1000;
+    return {
+      properties: style.transitionProperty,
+      longestMs: Math.max(...style.transitionDuration.split(",").map((part) => toMs(part.trim()))),
+    };
   });
-  expect(durationMs).toBeLessThanOrEqual(0.01);
+  expect(transition.properties).not.toMatch(/\b(transform|all|translate|scale)\b/);
+  expect(transition.longestMs).toBeLessThanOrEqual(150);
 
-  await plate.hover();
-  const transform = await plate.evaluate(
+  await primary.hover();
+  const transform = await primary.evaluate(
     (element) => getComputedStyle(element).transform,
   );
   expect(transform).toBe("none");

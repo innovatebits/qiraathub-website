@@ -181,7 +181,7 @@ for (const theme of ["light", "dark"] as const) {
     { width: 1280, height: 900 },
     { width: 420, height: 900 },
   ] as const) {
-    test(`selected ayah rim and audio groove stay visible, ${theme}, ${viewport.width}px`, async ({
+    test(`selected ayah rim and audio bar stay visible and flat, ${theme}, ${viewport.width}px`, async ({
       page,
     }) => {
       await page.addInitScript(
@@ -227,7 +227,8 @@ for (const theme of ["light", "dark"] as const) {
           };
         });
       expect(Number.parseFloat(groove.border)).toBeGreaterThanOrEqual(1);
-      expect(groove.shadow).toContain("inset");
+      // Flat layer: a hairline edge, no inset embossing.
+      expect(groove.shadow).not.toContain("inset");
       expect(groove.height).toBeGreaterThanOrEqual(32);
     });
   }
