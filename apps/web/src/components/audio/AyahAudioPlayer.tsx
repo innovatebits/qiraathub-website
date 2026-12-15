@@ -80,7 +80,9 @@ export function AyahAudioPlayer({
     ? getAyahAudioUrl(surahNumber, ayahNumber, reciter.identifier, audioEnabled)
     : undefined;
   const unavailable = audioUrl !== undefined && failedUrl === audioUrl;
-  const autoPlaying = autoPlayNonce > 0;
+  // Pressing play on the dock also keeps going through the surah, not only the "Listen" button.
+  const [keepPlaying, setKeepPlaying] = useState(false);
+  const autoPlaying = autoPlayNonce > 0 || keepPlaying;
   // Playback state belongs to one <audio> element; a new ayah or reciter remounts it, so state from another key reads as idle.
   const audioKey = `${audioUrl}:${autoPlaying ? autoPlayNonce : 0}`;
   const idle: MediaState = { key: audioKey, playing: false, waiting: false, time: 0, duration: 0 };
@@ -147,8 +149,13 @@ export function AyahAudioPlayer({
     const togglePlay = () => {
       const element = audioRef.current;
       if (!element) return;
-      if (element.paused) void element.play().catch(() => undefined);
-      else element.pause();
+      if (element.paused) {
+        setKeepPlaying(true);
+        void element.play().catch(() => undefined);
+      } else {
+        setKeepPlaying(false);
+        element.pause();
+      }
     };
 
     return (
@@ -328,6 +335,7 @@ export function AyahAudioPlayer({
               patchMedia({ playing: false });
               const next = ayahAfterEnded(ayahNumber, ayahCount, autoPlaying, repeat);
               if (next !== null) onAyahChange(next);
+              else setKeepPlaying(false);
             }}
             onError={() => {
               if (audioUrl) setFailedUrl(audioUrl);
