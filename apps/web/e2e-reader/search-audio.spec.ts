@@ -88,8 +88,8 @@ test.describe("audio", () => {
     await expect(audio).toHaveAttribute("src", /\/ar\.alafasy\/2\.mp3$/u);
     await expect(player.getByRole("button", { name: "Previous ayah" })).toBeEnabled();
 
-    await player.getByLabel("Reciter").selectOption("ar.sudais");
-    await expect(audio).toHaveAttribute("src", /\/audio\/192\/ar\.sudais\/2\.mp3$/u);
+    await player.getByLabel("Reciter").selectOption("ar.abdurrahmaansudais");
+    await expect(audio).toHaveAttribute("src", /\/audio\/192\/ar\.abdurrahmaansudais\/2\.mp3$/u);
     // Nothing is fetched until the reader presses play (preload is none).
     expect(requested).toEqual([]);
   });
