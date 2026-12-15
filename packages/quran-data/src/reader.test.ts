@@ -62,7 +62,7 @@ describe("Quran reader data access", () => {
   it("includes each source and audio rights record exactly once", () => {
     const sources = getContentSources();
 
-    expect(sources).toHaveLength(14);
+    expect(sources).toHaveLength(25);
     expect(new Set(sources.map((source) => source.id)).size).toBe(sources.length);
     expect(sources.find((source) => source.id === "qul-surah-metadata")).toMatchObject({
       kind: "surah-metadata",
@@ -91,7 +91,7 @@ describe("Quran reader data access", () => {
       url: "https://qul.tarteel.ai/resources/translation/92",
       rightsReview: { permissions: { redistribution: "unknown" } },
     });
-    expect(sources.filter((source) => source.kind === "audio")).toHaveLength(6);
+    expect(sources.filter((source) => source.kind === "audio")).toHaveLength(17);
     expect(sources.find((source) => source.id === "audio-provider-terms")).toMatchObject({
       rightsReview: { reviewStatus: "unreviewed" },
       integrity: null,
