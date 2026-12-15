@@ -23,8 +23,9 @@ export const metadata: Metadata = {
   },
 };
 
-// The verse of the day changes daily, so refresh the static page at least hourly.
-export const revalidate = 3600;
+// The verse of the day changes daily. The Cloudflare build serves prerendered pages from a read-only cache that
+// cannot revalidate (open-next.config.ts), so this page must render per request to stay current.
+export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   if (featureFlags.readerV2) return <HomeV2 />;
