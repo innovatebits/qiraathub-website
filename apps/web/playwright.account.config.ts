@@ -41,7 +41,8 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL,
-    trace: "on-first-retry",
+    // Retries are off for this suite (shared database, destructive tests), so keep a trace of any failure.
+    trace: "retain-on-failure",
     ...devices["Desktop Chrome"],
   },
   webServer: {
