@@ -4452,7 +4452,8 @@ html[data-ui="quran"] .qr-context {
   margin-inline: -16px;
   padding-inline: 16px;
   border-bottom: 1px solid var(--line);
-  background: var(--glass);
+  /* Opaque: the translucent glass let verse text show through while scrolling. */
+  background: var(--glass-solid);
   box-shadow: none;
 }
 
