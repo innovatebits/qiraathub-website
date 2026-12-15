@@ -36,6 +36,17 @@ describe("AlQuran Cloud recitation references", () => {
     expect(getStreamableQuranAudioReciters()).toHaveLength(5);
   });
 
+  it("uses the identifier and bitrate pairs the CDN actually serves", () => {
+    // Checked against the CDN: ar.sudais and ar.abdulbasit answer 403 at every bitrate.
+    expect(QURAN_AUDIO_RECITERS.map((reciter) => `${reciter.bitrate}/${reciter.identifier}`)).toEqual([
+      "128/ar.alafasy",
+      "128/ar.husary",
+      "128/ar.minshawi",
+      "192/ar.abdurrahmaansudais",
+      "192/ar.abdulbasitmurattal",
+    ]);
+  });
+
   it("rejects invalid ayahs and unknown reciter identifiers", () => {
     expect(getGlobalAyahNumber(1, 8)).toBeUndefined();
     expect(getAyahAudioUrl(1, 1, "https://example.test/recording.mp3", true)).toBeUndefined();

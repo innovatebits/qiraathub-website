@@ -12,7 +12,7 @@ Prepared from the code and tests; **nothing here is a rights clearance or a qual
 | Provider terms review | `UNKNOWN_QURAN_RIGHTS_REVIEW` (not reviewed) |
 | Per-recording performance rights | `UNKNOWN_QURAN_RIGHTS_REVIEW` for every reciter (not reviewed) |
 
-Reciters offered: Mishary Rashid Alafasy (`ar.alafasy`, 128), Mahmoud Khalil Al-Husary (`ar.husary`, 128), Mohamed Siddiq al-Minshawi (`ar.minshawi`, 128), Abdul Rahman Al-Sudais (`ar.sudais`, 192), Abdul Basit Abdul Samad (`ar.abdulbasit`, 192). All are Murattal.
+Reciters offered: Mishary Rashid Alafasy (`ar.alafasy`, 128), Mahmoud Khalil Al-Husary (`ar.husary`, 128), Mohamed Siddiq al-Minshawi (`ar.minshawi`, 128), Abdul Rahman Al-Sudais (`ar.abdurrahmaansudais`, 192), Abdul Basit Abdul Samad (`ar.abdulbasitmurattal`, 192). All are Murattal.
 
 Behaviour tested end to end (`apps/web/e2e-reader/search-audio.spec.ts`, CDN intercepted, never contacted): the player shows only with `AUDIO` on; the stream URL matches the pattern above; Al-Baqarah 2:1 maps to global ayah 8; nothing is fetched until the reader presses play; a failed stream and an offline browser each show a message and reading continues; the credit link to the provider is shown; axe finds no violations. The Content Security Policy allows media only from the site itself, `blob:` and the CDN origin (`src/lib/security-headers.ts`).
 

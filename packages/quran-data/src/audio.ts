@@ -60,7 +60,7 @@ export const QURAN_AUDIO_RECITERS = QuranAudioReciterSchema.array().parse([
     recordingPerformanceRights: UNKNOWN_QURAN_RIGHTS_REVIEW,
   },
   {
-    identifier: "ar.sudais",
+    identifier: "ar.abdurrahmaansudais",
     englishName: "Abdul Rahman Al-Sudais",
     arabicName: "عبدالرحمن السديس",
     style: "Murattal",
@@ -68,7 +68,7 @@ export const QURAN_AUDIO_RECITERS = QuranAudioReciterSchema.array().parse([
     recordingPerformanceRights: UNKNOWN_QURAN_RIGHTS_REVIEW,
   },
   {
-    identifier: "ar.abdulbasit",
+    identifier: "ar.abdulbasitmurattal",
     englishName: "Abdul Basit Abdul Samad",
     arabicName: "عبد الباسط عبد الصمد",
     style: "Murattal",
