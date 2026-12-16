@@ -47,6 +47,20 @@ enable_confirmations = true
 otp_length = 6
 otp_expiry = 3600
 
+# Sender of every auth email. Without this block the local stack falls back to the Supabase default
+# `admin@email.com`. Values come from apps/web/src/lib/site-identity.ts (systemEmail, systemSenderName)
+# and are rewritten by `bun run build:auth-emails`; do not edit them by hand. Local mail is delivered to
+# Mailpit, so host/port/pass below are local-only placeholders. Hosted projects set the sender in the
+# dashboard (Authentication > SMTP Settings) and need a real SMTP provider with a verified domain.
+[auth.email.smtp]
+enabled = true
+host = "supabase_inbucket_qiraathub"
+port = 1025
+user = "local"
+pass = "local"
+admin_email = "no-reply@qiraathub.app"
+sender_name = "Qiraat Hub"
+
 # Email OTP and magic link share Supabase's email templates: a new address receives `confirmation`,
 # an existing one receives `magic_link`. The defaults contain only a link, so the 6-digit code the
 # "Email one-time code" form asks for was never sent (#10). Each template carries both the code

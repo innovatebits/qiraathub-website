@@ -2,9 +2,17 @@ import { featureFlags, type FeatureFlag } from "./features";
 import { hasInternships, hasOpenings } from "./careers-config";
 import { hasChangelog } from "./changelog-config";
 import { legalNav } from "./legal-config";
-import { buildContactEmail, resolveSiteUrl, siteConfig, siteDomain, siteUrl } from "./site-identity";
+import {
+  buildContactEmail,
+  resolveSiteUrl,
+  siteConfig,
+  siteDomain,
+  siteUrl,
+  systemEmail,
+  systemSenderName,
+} from "./site-identity";
 
-export { buildContactEmail, resolveSiteUrl, siteConfig, siteDomain, siteUrl };
+export { buildContactEmail, resolveSiteUrl, siteConfig, siteDomain, siteUrl, systemEmail, systemSenderName };
 
 export type NavLink = {
   label: string;

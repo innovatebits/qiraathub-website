@@ -19,6 +19,9 @@ export const siteConfig = {
 /** Canonical public hostname derived from siteConfig.defaultUrl. */
 export const siteDomain = new URL(siteConfig.defaultUrl).hostname;
 
+/** Local part of the address system-generated mail (auth emails etc.) is sent from. */
+export const systemSenderLocalPart = "no-reply";
+
 /** Build a purpose-specific public contact address on the canonical domain. */
 export function buildContactEmail(localPart: string, domain: string = siteDomain): string {
   const normalizedLocalPart = localPart.trim();
@@ -41,3 +44,9 @@ export function resolveSiteUrl(value: string | undefined): string {
 }
 
 export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_APP_URL);
+
+/** "From" address for system-generated mail, e.g. no-reply@<canonical domain>. */
+export const systemEmail = buildContactEmail(systemSenderLocalPart);
+
+/** Display name shown beside the system sender address. */
+export const systemSenderName = siteConfig.name;

@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { legalConfig } from "../apps/web/src/lib/legal-config";
-import { siteConfig } from "../apps/web/src/lib/site-identity";
+import { siteConfig, systemEmail, systemSenderName } from "../apps/web/src/lib/site-identity";
 
 const COLORS = {
   page: "#f7f6ef",
@@ -155,6 +155,18 @@ export function renderAll(): Record<EmailKind, string> {
   ) as Record<EmailKind, string>;
 }
 
+/** Rewrites the identity-derived values in supabase/config.toml (sender and per-email subjects). */
+export function syncConfigToml(toml: string): string {
+  let out = toml
+    .replace(/^admin_email = ".*"$/m, `admin_email = "${systemEmail}"`)
+    .replace(/^sender_name = ".*"$/m, `sender_name = "${systemSenderName}"`);
+  for (const kind of Object.keys(emails) as EmailKind[]) {
+    const re = new RegExp(`(\\[auth\\.email\\.template\\.${kind}\\]\\r?\\nsubject = )".*"`);
+    out = out.replace(re, `$1"${emails[kind].subject}"`);
+  }
+  return out;
+}
+
 const scriptPath = fileURLToPath(import.meta.url);
 if (process.argv[1] && path.resolve(process.argv[1]) === scriptPath) {
   const outDir = path.resolve(path.dirname(scriptPath), "../supabase/templates");
@@ -163,4 +175,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === scriptPath) {
     fs.writeFileSync(path.join(outDir, `${kind}.html`), html);
     console.log(`wrote supabase/templates/${kind}.html`);
   }
+  const tomlPath = path.resolve(path.dirname(scriptPath), "../supabase/config.toml");
+  fs.writeFileSync(tomlPath, syncConfigToml(fs.readFileSync(tomlPath, "utf8")));
+  console.log("synced supabase/config.toml");
 }
