@@ -858,6 +858,22 @@ main textarea:focus-visible {
   font-family: "Noto Naskh Arabic", "Amiri", "Times New Roman", serif;
 }
 
+/* Shared Quran text (QuranText): one line height, and the QPC glyph script when available, as in the reader. */
+.quran-text {
+  line-height: 2;
+}
+
+.quran-text--glyph {
+  line-height: 2.2;
+  font-feature-settings: "liga" 0;
+}
+
+.quran-text__glyphs {
+  display: inline;
+  font-size: 1.15em;
+  word-spacing: 0.15em;
+}
+
 @media (prefers-reduced-motion: reduce) {
 html {
     scroll-behavior: auto;
@@ -1422,11 +1438,9 @@ html[data-ui="quran"] .qr-icon {
 }
 
 html[data-ui="quran"] .qr-verse__arabic {
-  margin: 4px 0 10px;
   padding-inline: 4px;
   color: var(--ink);
   font-size: var(--qr-arabic-size, 1.875rem);
-  line-height: 1.8;
   text-align: right;
 }
 
@@ -2205,7 +2219,7 @@ html[data-ui="quran"] .search-dialog__ref {
 }
 
 html[data-ui="quran"] .search-dialog__arabic {
-  font-size: 1.375rem;
+  display: block;
   line-height: 1.9;
 }
 
@@ -2543,7 +2557,7 @@ html[data-ui="quran"] .hx-continue__arabic {
 }
 
 html[data-ui="quran"] .hx-votd__arabic {
-  font-size: 1.75rem;
+  display: block;
   line-height: 2;
 }
 
@@ -2665,8 +2679,6 @@ html[data-ui="quran"] .qv-ref {
 
 html[data-ui="quran"] .qv-arabic {
   margin: 0;
-  font-size: 2rem;
-  line-height: 2.1;
 }
 
 html[data-ui="quran"] .qv-translation,
@@ -6972,7 +6984,7 @@ html[data-ui="quran"] .qr-info__row dt { color: var(--muted); }
 
 html[data-ui="quran"] .qv-card { gap: 20px; padding: clamp(20px, 4vw, 32px); }
 html[data-ui="quran"] .qv-ref { font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: 0.01em; }
-html[data-ui="quran"] .qv-arabic { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 2.1; }
+html[data-ui="quran"] .qv-arabic { line-height: 2.1; }
 html[data-ui="quran"] .qv-transliteration { color: var(--muted); font-size: 0.9375rem; font-style: italic; }
 html[data-ui="quran"] .qv-translation { max-width: 62ch; color: var(--ink); font-size: 1.125rem; line-height: 1.65; text-wrap: pretty; }
 html[data-ui="quran"] .qv-actions { border-top: 1px solid var(--line); padding-top: 16px; }

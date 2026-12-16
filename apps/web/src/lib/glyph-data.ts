@@ -1,53 +1,49 @@
 import { featureFlags } from "./features";
-import { loadDevLayout, type RawLayout } from "./dev-mushaf";
+import glyphWordData from "../data/glyph-words.json";
+import { glyphFontUrl, glyphPagesOf, type GlyphWord } from "./glyph-font";
 
-/** One word of the QPC V2 glyph script: a private-use character drawn from that page's own font. */
-export type GlyphWord = Readonly<{ glyph: string; page: number }>;
+export { glyphFontUrl, glyphPagesOf };
+export type { GlyphWord };
 export type SurahGlyphs = Readonly<Record<number, readonly GlyphWord[]>>;
 
-const pageOfWordCache = new WeakMap<RawLayout, Uint16Array>();
-
-/** Page number of every word, indexed by word id (ids are 1-based and contiguous). */
-function pageOfWord(layout: RawLayout): Uint16Array {
-  const cached = pageOfWordCache.get(layout);
-  if (cached) return cached;
-  const pages = new Uint16Array(layout.words.length + 1);
-  for (const page of layout.pages) {
-    for (const line of page.lines) {
-      if (line.type !== "ayah" || line.firstWordId === null || line.lastWordId === null) continue;
-      for (let id = line.firstWordId; id <= line.lastWordId; id += 1) pages[id] = page.page;
-    }
-  }
-  pageOfWordCache.set(layout, pages);
-  return pages;
-}
+/** Compact stored form: per surah and ayah, the glyphs joined by spaces and the page of each word. */
+export type GlyphWordData = Readonly<Record<string, Readonly<Record<string, Readonly<{ g: string; p: readonly number[] }>>>>>;
 
 /**
- * Glyph words of every ayah in a surah, each tagged with its page, from a QUL page/line layout. The
- * ayah-end marker is one of the words. Returns null when a word has no page, so the reader falls back to
- * Unicode text instead of showing a broken verse.
+ * Glyph words of every ayah in a surah from the compact dataset, or null when the surah is absent or an
+ * ayah's glyph and page counts disagree (the reader then falls back to Unicode text instead of a broken verse).
  */
-export function buildSurahGlyphs(layout: RawLayout, surah: number): SurahGlyphs | null {
-  const pages = pageOfWord(layout);
+export function decodeSurahGlyphs(data: GlyphWordData, surah: number): SurahGlyphs | null {
+  const ayahs = data[String(surah)];
+  if (!ayahs) return null;
   const result: Record<number, GlyphWord[]> = {};
-  for (const word of layout.words) {
-    if (word.surah !== surah) continue;
-    const page = pages[word.id];
-    if (!page) return null;
-    (result[word.ayah] ??= []).push({ glyph: word.glyph, page });
+  for (const [ayah, value] of Object.entries(ayahs)) {
+    const glyphs = value.g.split(" ");
+    if (glyphs.length !== value.p.length) return null;
+    result[Number(ayah)] = glyphs.map((glyph, index) => ({ glyph, page: value.p[index]! }));
   }
   return Object.keys(result).length > 0 ? result : null;
 }
 
+const surahCache = new Map<number, SurahGlyphs | null>();
+
 /**
- * Glyph script for a surah, or null when `glyphScript` is off or the data is missing. The QUL layout and
- * fonts are rights-unconfirmed and git-ignored, so this only finds data in development; production builds
- * always fall back to the Unicode text until the licence is recorded and a delivery plan exists.
+ * Glyph script for a surah, or null when `glyphScript` is off. The data ships with the app
+ * (`src/data/glyph-words.json`, built by `scripts/generate-glyph-words.ts`) and the page fonts are static
+ * files under `public/fonts/qpc-v2/`, so development and production render the same script.
  */
 export function getSurahGlyphs(surah: number): SurahGlyphs | null {
   if (!featureFlags.glyphScript) return null;
-  const layout = loadDevLayout();
-  return layout ? buildSurahGlyphs(layout, surah) : null;
+  const cached = surahCache.get(surah);
+  if (cached !== undefined) return cached;
+  const built = decodeSurahGlyphs(glyphWordData as GlyphWordData, surah);
+  surahCache.set(surah, built);
+  return built;
+}
+
+/** Glyph words of one ayah, or null when the glyph script is unavailable (callers then show Unicode text). */
+export function getAyahGlyphs(surah: number, ayah: number): readonly GlyphWord[] | null {
+  return getSurahGlyphs(surah)?.[ayah] ?? null;
 }
 
 /** Pages whose font the surah needs, ascending. */
@@ -55,9 +51,4 @@ export function glyphPages(glyphs: SurahGlyphs): number[] {
   const pages = new Set<number>();
   for (const words of Object.values(glyphs)) for (const word of words) pages.add(word.page);
   return [...pages].sort((a, b) => a - b);
-}
-
-/** Where a page's font is served from: a CDN base when configured, otherwise the development route. */
-export function glyphFontUrl(page: number, base = process.env.NEXT_PUBLIC_QPC_FONT_BASE): string {
-  return base ? `${base.replace(/\/+$/u, "")}/p${page}.woff2` : `/api/dev/qpc-font/${page}`;
 }

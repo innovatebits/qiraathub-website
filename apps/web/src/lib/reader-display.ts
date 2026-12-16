@@ -45,6 +45,12 @@ export const clampScale = (value: number) =>
 
 /** Arabic text size in rem; scale 4 (the default) is the size the reader always used. */
 export const arabicSizeRem = (scale: number) => 0.875 + 0.25 * clampScale(scale);
+/**
+ * Multiplier for an Arabic size set at the default scale. Surfaces outside the reader keep their own base
+ * size and apply this, so the Arabic size setting reaches every place the Quran text is shown.
+ */
+export const arabicScaleFactor = (scale: number) =>
+  arabicSizeRem(scale) / arabicSizeRem(DEFAULT_DISPLAY.arabicScale);
 /** Translation text size in rem; scale 3 (the default) is 1.125rem. */
 export const translationSizeRem = (scale: number) =>
   0.75 + 0.125 * clampScale(scale);

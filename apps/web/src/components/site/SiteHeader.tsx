@@ -8,6 +8,7 @@ import { ExploreMenu } from "./ExploreMenu";
 import { NavDrawer } from "./NavDrawer";
 import { SearchDialog } from "./SearchDialog";
 import { getTransliterationLibrary, getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
+import { getAyahGlyphs } from "@/lib/glyph-data";
 import { SettingsDrawer, type DrawerPreview } from "./SettingsDrawer";
 
 type SiteHeaderProps = Readonly<{
@@ -24,16 +25,18 @@ function getSettingsPreview(): DrawerPreview | undefined {
     number: ayah.number,
     arabic: ayah.textUthmani,
     translation: featureFlags.translations ? ayah.translation : null,
+    glyphWords: getAyahGlyphs(1, ayah.number),
   }));
   const first = ayahs[0];
   if (!first) return undefined;
   const glosses = featureFlags.wordByWord ? firstAyahGlosses : undefined;
+  const firstGlyphs = first.glyphWords;
   const arabicWords = first.arabic.split(/\s+/u).filter(Boolean);
   // Words are only paired with glosses when the two lists line up.
   const words =
     glosses && glosses.length === arabicWords.length
-      ? arabicWords.map((arabic, index) => ({ arabic, gloss: glosses[index] ?? null }))
-      : arabicWords.map((arabic) => ({ arabic, gloss: null }));
+      ? arabicWords.map((arabic, index) => ({ arabic, gloss: glosses[index] ?? null, glyph: firstGlyphs?.[index] ?? null }))
+      : arabicWords.map((arabic) => ({ arabic, gloss: null, glyph: null }));
   return { ayahs, words };
 }
 
