@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { emails, renderAll, type EmailKind } from "../../../../scripts/build-auth-emails";
+import { emails, renderAll, syncConfigToml, type EmailKind } from "../../../../scripts/build-auth-emails";
 import { legalConfig } from "./legal-config";
+import { systemEmail, systemSenderName } from "./site-identity";
 
 const REPO_ROOT = path.resolve(__dirname, "../../../..");
 const config = fs.readFileSync(
@@ -68,5 +69,22 @@ describe("common auth email layout", () => {
     expect(rendered.reauthentication).toContain("{{ .Token }}");
     expect(rendered.reauthentication).not.toContain("{{ .ConfirmationURL }}");
     expect(rendered.email_change).toContain("{{ .NewEmail }}");
+  });
+});
+
+describe("system sender identity", () => {
+  it("is a no-reply address on the canonical domain, not the Supabase default", () => {
+    expect(systemEmail).toBe("no-reply@qiraathub.app");
+    expect(config).not.toContain(`admin_email = "admin@email.com"`);
+  });
+
+  it("matches the sender configured in supabase/config.toml", () => {
+    expect(config).toContain("[auth.email.smtp]");
+    expect(config).toContain(`admin_email = "${systemEmail}"`);
+    expect(config).toContain(`sender_name = "${systemSenderName}"`);
+  });
+
+  it("keeps config.toml in sync with the generator (run `bun run build:auth-emails`)", () => {
+    expect(syncConfigToml(config)).toBe(config);
   });
 });
