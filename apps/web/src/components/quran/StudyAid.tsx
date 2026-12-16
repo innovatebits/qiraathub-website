@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { QuranText } from "./QuranText";
+import { GlyphFontFaces } from "./GlyphFontFaces";
+import { glyphPagesOf, type GlyphWord } from "@/lib/glyph-font";
 import { QuranStudyAyahPublicSchema, type QuranStudyAyahPublic } from "@qiraathub/quran-data";
 
 type StudyAidProps = {
@@ -10,6 +13,8 @@ type StudyAidProps = {
   wordByWordEnabled: boolean;
   /** The ayah's Arabic text; its words are shown beside the glosses when the two lists line up. */
   arabicText?: string;
+  /** The ayah's glyph words; used per word, like the Arabic text, only when they line up with the glosses. */
+  glyphWords?: readonly GlyphWord[] | null;
 };
 
 type LoadStatus = "idle" | "loading" | "ready" | "error";
@@ -26,6 +31,7 @@ export function StudyAid({
   tafsirEnabled,
   wordByWordEnabled,
   arabicText,
+  glyphWords,
 }: StudyAidProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [studyAyah, setStudyAyah] = useState<QuranStudyAyahPublic | null>(null);
@@ -113,6 +119,7 @@ export function StudyAid({
                     Source details
                   </a>
                 </p>
+                <GlyphFontFaces pages={glyphPagesOf([glyphWords])} />
                 <ol className="mt-3 flex flex-wrap gap-2">
                   {studyAyah.words.map((word, index) => {
                     const arabic = arabicWords[index];
@@ -120,9 +127,13 @@ export function StudyAid({
                       <li key={word.number} className="rounded-lg bg-[var(--paper)] px-3 py-2 text-sm">
                         <span className="mr-2 text-xs text-[var(--muted)]">{word.number}</span>
                         {arabic ? (
-                          <span className="arabic mr-2 text-lg" dir="rtl" lang="ar">
-                            {arabic}
-                          </span>
+                          <QuranText
+                            as="span"
+                            baseRem={1.125}
+                            className="mr-2"
+                            glyphWords={glyphWords && glyphWords.length === studyAyah.words.length ? [glyphWords[index]!] : null}
+                            text={arabic}
+                          />
                         ) : null}
                         {word.gloss ?? <span className="text-[var(--muted)]">No gloss in source</span>}
                       </li>

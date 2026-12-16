@@ -9,6 +9,9 @@ import { siteConfig } from "@/lib/site-config";
 import { POPULAR_LINKS, popularHref } from "@/lib/popular";
 import { verseOfTheDay } from "@/lib/verse-of-the-day";
 import { VoiceSearchForm } from "@/components/site/VoiceSearchForm";
+import { QuranText } from "@/components/quran/QuranText";
+import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
+import { getAyahGlyphs, glyphPagesOf } from "@/lib/glyph-data";
 import { ContinueReading } from "./ContinueReading";
 import { ReadingGoal } from "./ReadingGoal";
 
@@ -26,6 +29,8 @@ export async function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
   const verseAyah = verseSurah?.ayahs.find(
     (ayah) => ayah.number === verse.ayah,
   );
+
+  const votdGlyphs = getAyahGlyphs(verse.surah, verse.ayah);
 
   return (
     <main className="hx" id="main-content">
@@ -102,9 +107,14 @@ export async function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {
               className="hx-votd"
               href={`/surah/${verse.surah}#ayah-${verse.ayah}`}
             >
-              <span className="hx-votd__arabic" dir="rtl" lang="ar">
-                {verseAyah.textUthmani}
-              </span>
+              <GlyphFontFaces pages={glyphPagesOf([votdGlyphs])} />
+              <QuranText
+                as="span"
+                baseRem={1.75}
+                className="hx-votd__arabic"
+                glyphWords={votdGlyphs}
+                text={verseAyah.textUthmani}
+              />
               {verseAyah.translation ? (
                 <span className="hx-votd__translation">
                   {verseAyah.translation}

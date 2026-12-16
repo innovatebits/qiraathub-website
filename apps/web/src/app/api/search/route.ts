@@ -3,6 +3,7 @@ import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 import { getFeatureAvailability } from "../../../lib/feature-availability";
 import { featureFlags } from "../../../lib/features";
 import { quranStore } from "../../../lib/quran-store";
+import { getAyahGlyphs } from "../../../lib/glyph-data";
 import { matchSurahs } from "../../../lib/surah-search";
 
 export const dynamic = "force-dynamic";
@@ -26,5 +27,9 @@ export async function GET(request: Request) {
     transliteration: features.transliteration,
   });
   const surahs = matchSurahs(query, getSurahIndex());
-  return NextResponse.json({ results, surahs }, { headers: { "Cache-Control": "no-store" } });
+  const withGlyphs = results.map((hit) => {
+    const glyphWords = getAyahGlyphs(hit.surahNumber, hit.ayahNumber);
+    return glyphWords ? { ...hit, glyphWords } : hit;
+  });
+  return NextResponse.json({ results: withGlyphs, surahs }, { headers: { "Cache-Control": "no-store" } });
 }

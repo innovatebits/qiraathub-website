@@ -8,6 +8,9 @@ import { quranStore } from "@/lib/quran-store";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { SearchSuggestions, SurahMatchList } from "@/components/site/SearchSuggestions";
 import { VoiceSearchForm } from "@/components/site/VoiceSearchForm";
+import { QuranText } from "@/components/quran/QuranText";
+import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
+import { getAyahGlyphs, glyphPagesOf } from "@/lib/glyph-data";
 import { matchSurahs } from "@/lib/surah-search";
 
 export const metadata: Metadata = {
@@ -95,17 +98,18 @@ export default async function SearchPage({
             {results.length} {results.length === 1 ? "result" : "results"} for “{query}”
           </h2>
           {results.length ? (
+            <>
+            <GlyphFontFaces pages={glyphPagesOf(results.map((r) => getAyahGlyphs(r.surahNumber, r.ayahNumber)))} />
             <ol className="search-results">
               {results.map((result) => (
                 <li className="search-result-entry" key={`${result.surahNumber}:${result.ayahNumber}`}>
                   <article className="search-result">
-                    <p
-                      className="arabic text-right text-2xl leading-[2] text-[var(--green)]"
-                      dir="rtl"
-                      lang="ar"
-                    >
-                      {result.textUthmani}
-                    </p>
+                    <QuranText
+                      baseRem={1.5}
+                      className="text-right text-[var(--green)]"
+                      glyphWords={getAyahGlyphs(result.surahNumber, result.ayahNumber)}
+                      text={result.textUthmani}
+                    />
                     {features.transliteration && result.transliteration ? (
                       <p className="mt-3 text-sm text-[var(--brand)]" lang="en-Latn">
                         {result.transliteration}
@@ -124,6 +128,7 @@ export default async function SearchPage({
                 </li>
               ))}
             </ol>
+            </>
           ) : (
             <p className="search-empty">
               No matching ayahs found. Try another word or phrase.

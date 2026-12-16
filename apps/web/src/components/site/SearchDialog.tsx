@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { searchResponseSchema, type SearchHit } from "@/lib/search-response";
 import type { SurahMatch } from "@/lib/surah-search";
+import { QuranText } from "@/components/quran/QuranText";
+import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
+import { glyphPagesOf } from "@/lib/glyph-font";
 import { SearchSuggestions, SurahMatchList, type SuggestedSurah } from "./SearchSuggestions";
 import { VoiceSearchButton } from "./VoiceSearchButton";
 
@@ -141,6 +144,7 @@ export function SearchDialog({
         ) : null}
         {visibleState.kind === "done" && visibleState.results.length > 0 ? (
           <>
+            <GlyphFontFaces pages={glyphPagesOf(visibleState.results.map((hit) => hit.glyphWords))} />
             <ul className="search-dialog__results">
               {visibleState.results.map((hit) => (
                 <li key={`${hit.surahNumber}:${hit.ayahNumber}`}>
@@ -148,9 +152,13 @@ export function SearchDialog({
                     <span className="search-dialog__ref">
                       {hit.surahName} {hit.surahNumber}:{hit.ayahNumber}
                     </span>
-                    <span className="search-dialog__arabic" dir="rtl" lang="ar">
-                      {hit.textUthmani}
-                    </span>
+                    <QuranText
+                      as="span"
+                      baseRem={1.375}
+                      className="search-dialog__arabic"
+                      glyphWords={hit.glyphWords}
+                      text={hit.textUthmani}
+                    />
                     {hit.translation ? <span className="search-dialog__translation">{hit.translation}</span> : null}
                   </Link>
                 </li>

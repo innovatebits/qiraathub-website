@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  arabicScaleFactor,
   arabicSizeRem,
   clampScale,
   DEFAULT_DISPLAY,
@@ -11,6 +12,12 @@ describe("reader display settings", () => {
   it("keeps the sizes the reader always used at the default steps", () => {
     expect(arabicSizeRem(DEFAULT_DISPLAY.arabicScale)).toBe(1.875);
     expect(translationSizeRem(DEFAULT_DISPLAY.translationScale)).toBe(1.125);
+  });
+
+  it("scales other surfaces relative to the default Arabic size", () => {
+    expect(arabicScaleFactor(DEFAULT_DISPLAY.arabicScale)).toBe(1);
+    expect(arabicScaleFactor(10)).toBeGreaterThan(1);
+    expect(arabicScaleFactor(1)).toBeLessThan(1);
   });
 
   it("clamps the scale to 1 through 10", () => {

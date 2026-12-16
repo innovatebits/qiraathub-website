@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
 import { quranStore } from "@/lib/quran-store";
 import { VerseActions } from "@/components/quran/VerseActions";
+import { QuranText } from "@/components/quran/QuranText";
+import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
+import { getAyahGlyphs, glyphPagesOf } from "@/lib/glyph-data";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/seo";
 import { neighbouringVerses, versePath } from "@/lib/verse-nav";
@@ -50,6 +53,7 @@ export default async function VersePage({ params }: { params: Params }) {
 
   const counts = getSurahIndex().map((item) => item.ayahCount);
   const { previous, next } = neighbouringVerses(ref, counts);
+  const glyphWords = getAyahGlyphs(ref.surah, ref.ayah);
   const label = `${surah.nameTransliteration} ${ref.surah}:${ref.ayah}`;
   const copyText = [ayah.textUthmani, ayah.translation, label].filter(Boolean).join("\n");
 
@@ -73,9 +77,8 @@ export default async function VersePage({ params }: { params: Params }) {
       </nav>
       <article aria-label={label} className="qv-card">
         <p className="qv-ref">{label}</p>
-        <p className="arabic qv-arabic" dir="rtl" lang="ar">
-          {ayah.textUthmani}
-        </p>
+        <GlyphFontFaces pages={glyphPagesOf([glyphWords])} />
+        <QuranText baseRem={2.4} className="qv-arabic" glyphWords={glyphWords} text={ayah.textUthmani} />
         {features.transliteration && ayah.transliteration ? (
           <p className="qv-transliteration" lang="en-Latn">
             {ayah.transliteration}

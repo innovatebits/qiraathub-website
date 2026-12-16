@@ -24,9 +24,13 @@ import {
   useExtraTransliterationId,
   useExtraTranslationId,
 } from "@/lib/extra-translation";
+import { QuranText } from "@/components/quran/QuranText";
+import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
+import { glyphPagesOf, type GlyphWord } from "@/lib/glyph-font";
 import {
   arabicSizeRem,
   clampScale,
+  DEFAULT_DISPLAY,
   MAX_SCALE,
   MIN_SCALE,
   resetDisplay,
@@ -59,8 +63,10 @@ export type DrawerPreview = Readonly<{
     number: number;
     arabic: string;
     translation: string | null;
+    /** QPC glyph words, so the preview shows the same script as the reader. */
+    glyphWords?: readonly GlyphWord[] | null;
   }[];
-  words: readonly { arabic: string; gloss: string | null }[];
+  words: readonly { arabic: string; gloss: string | null; glyph?: GlyphWord | null }[];
 }>;
 
 type TabId = "arabic" | "translation" | "words" | "reading" | "theme";
@@ -267,12 +273,12 @@ function PreviewBox({
   return (
     <div aria-label="Preview" className="settings-drawer__preview" role="group">
       <p className="settings-drawer__preview-title">Preview:</p>
+      <GlyphFontFaces pages={glyphPagesOf([first.glyphWords, ...preview.words.map((word) => (word.glyph ? [word.glyph] : null))])} />
       {tab === "words" ? (
         <p
-          className="settings-drawer__preview-words arabic"
+          className="settings-drawer__preview-words"
           dir="rtl"
           lang="ar"
-          style={{ fontSize: `${arabicSizeRem(display.arabicScale)}rem` }}
         >
           {preview.words.map((word, index) => (
             <span className="settings-drawer__word" key={index}>
@@ -287,7 +293,13 @@ function PreviewBox({
                   {word.gloss}
                 </span>
               ) : null}
-              <span>{word.arabic}</span>
+              <QuranText
+                as="span"
+                baseRem={arabicSizeRem(DEFAULT_DISPLAY.arabicScale)}
+                className="settings-drawer__word-text"
+                glyphWords={word.glyph ? [word.glyph] : null}
+                text={word.arabic}
+              />
               {display.wordBelow.includes("translation") && word.gloss ? (
                 <span
                   className="settings-drawer__word-below"
@@ -301,14 +313,12 @@ function PreviewBox({
           ))}
         </p>
       ) : (
-        <p
-          className="settings-drawer__preview-arabic arabic"
-          dir="rtl"
-          lang="ar"
-          style={{ fontSize: `${arabicSizeRem(display.arabicScale)}rem` }}
-        >
-          {first.arabic}
-        </p>
+        <QuranText
+          baseRem={arabicSizeRem(DEFAULT_DISPLAY.arabicScale)}
+          className="settings-drawer__preview-arabic"
+          glyphWords={first.glyphWords}
+          text={first.arabic}
+        />
       )}
       {showTranslation && tab === "translation"
         ? preview.ayahs.map((ayah) => {
