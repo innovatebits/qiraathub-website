@@ -24,9 +24,9 @@
     "@qiraathub/quran-data": "workspace:*",
     "@qiraathub/shared": "workspace:*",
     "@qiraathub/ui": "workspace:*",
-    "@supabase/ssr": "^0.7.0",
-    "@supabase/supabase-js": "^2.49.4",
-    "next": "^16.4.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
+    "next": "^16.5.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "zod": "^4.6.6"
@@ -36,10 +36,10 @@
     "@opennextjs/cloudflare": "1.21.2",
     "@tailwindcss/postcss": "^4.1.0",
     "eslint": "^9.25.0",
-    "eslint-config-next": "^16.4.0",
-    "fake-indexeddb": "^6.2.8",
+    "eslint-config-next": "^16.5.2",
+    "fake-indexeddb": "^6.2.9",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.3",
-    "wrangler": "^4.65.0"
+    "wrangler": "^4.175.0"
   }
 }
