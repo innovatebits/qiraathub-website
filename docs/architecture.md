@@ -124,21 +124,21 @@ Never expose a Supabase service-role key to browser code. Use only the publishab
 
 ## Offline and synchronization
 
-The PWA service worker caches the public application shell and selected public reader routes/assets only when the offline flag is enabled and each non-audio resource has reviewed `offlineCaching` permission. If the check fails, it does not cache and clears its prior application cache. It must never cache authenticated account responses, private study API responses or external audio streams.
+The PWA service worker caches the public application shell and selected public reader routes/assets when the offline flag is enabled (it is, under ADR-022). Rights status is recorded and credited, not a runtime caching gate; offline permission for cached resources remains unverified in the rights register. It must never cache authenticated account responses, private study API responses or external audio streams.
 
 IndexedDB stores owner-partitioned personal records with a durable outbox; it does not store public Surah content (the old `publicQuran` store is removed on upgrade, and public content is cached only by the service worker). See [`docs/OFFLINE_AND_SYNC.md`](OFFLINE_AND_SYNC.md) for the verified cache and sync matrices and known gaps. Synchronization is performed only for the currently authenticated owner. Operation identifiers make retries idempotent; timestamps and stable operation IDs provide deterministic conflict ordering. Tombstones represent deletions so that offline deletes can propagate.
 
-Account switching must never expose one user's local records to another. Guest device preferences are local-only unless the user explicitly signs in and requests synchronization. When enabled after rights review, offline reading works independently of Supabase availability.
+Account switching must never expose one user's local records to another. Guest device preferences are local-only unless the user explicitly signs in and requests synchronization. Offline reading works independently of Supabase availability; the rights review of cached resources continues under #9.
 
 ## Feature flags
 
-Optional capabilities are controlled centrally by `apps/web/src/lib/features.ts` and all default off. Flags are plain booleans in the `featureConfig` table in that file (not environment variables), so server-rendered and client-rendered surfaces always agree; enabling one is a reviewed code change. Rights-managed resources additionally require permission for the specific intended use, regardless of the flag. See the [complete flag inventory](feature-flags.md). Product identity (name, tagline, canonical URL) and navigation visibility live in `apps/web/src/lib/site-config.ts`; see ADR-005.
+Optional capabilities are controlled centrally by `apps/web/src/lib/features.ts`. Under the all-on owner policy (ADR-022), every optional capability is enabled except social OAuth, which needs separate approval. Flags are plain booleans in the `featureConfig` table in that file (not environment variables), so server-rendered and client-rendered surfaces always agree; changing one is a reviewed code change that must update the readiness record in the same commit. Content rights are recorded per resource and credited, not enforced as a runtime gate; unknown rights status is stated honestly and no clearance is claimed. See the [complete flag inventory](feature-flags.md). Product identity (name, tagline, canonical URL) and navigation visibility live in `apps/web/src/lib/site-config.ts`; see ADR-005.
 
-Flags cover content capabilities (translation, transliteration, tafsir, word-by-word, search, audio and offline support), reader presentation (Mushaf layout and Surah headers), personal capabilities (bookmarks, notes, reading progress, reader preferences and optional profile preferences), each authentication method/provider, and optional public site pages and services (about, FAQ, contact, sponsor, careers, internships, changelog, announcements and analytics). Optional capabilities remain off until their rights, dependencies, tests and release approvals are complete. Account-data export/deletion safeguards remain available to signed-in users and are not disabled by the profile-preferences flag. Legal pages and core reading are protected capabilities and are never flags.
+Flags cover content capabilities (translation, transliteration, tafsir, word-by-word, search, audio and offline support), reader presentation (Mushaf layout and Surah headers), personal capabilities (bookmarks, notes, reading progress, reader preferences and optional profile preferences), each authentication method/provider, and optional public site pages and services (about, FAQ, contact, sponsor, careers, internships, changelog, announcements and analytics). Enabled is an owner decision, not a readiness verdict: rights, dependency, test and release-approval evidence is tracked in FEATURE_READINESS.md and remains incomplete for every optional capability. Account-data export/deletion safeguards remain available to signed-in users and are not disabled by the profile-preferences flag. Legal pages and core reading are protected capabilities and are never flags.
 
 Feature flags are deployment configuration, not per-user preferences and not a security system. Every disabled capability must be hidden in navigation/UI and rejected or omitted at the corresponding server route/action/data accessor. Public static files should retain the source credit shown by the interface and preserve the source inventory. Database RLS remains mandatory regardless of flags. The core Quran reader and Arabic Quran text are deliberately not switchable off because they are the product's primary access guarantee.
 
-To change flags, set the relevant environment variables in local `.env.local` or in the environment that runs `bun run cf:build`, then rebuild/redeploy the application. The checked-in CI workflow neither forwards GitHub repository variables into a Cloudflare build nor deploys to Cloudflare; do not assume defining repository variables alone changes the built application. Do not expose an unauthenticated public admin endpoint for changing global flags. A future remotely managed feature-flag service would require authenticated administrative authorization, audit history, safe defaults and server-side enforcement.
+To change flags, edit `featureConfig` in `apps/web/src/lib/features.ts`, update the readiness record and flag inventory in the same commit, then rebuild/redeploy the application. Flags are not environment variables; defining repository or Cloudflare variables does not change them. The checked-in CI workflow runs checks only and does not deploy to Cloudflare. Do not expose an unauthenticated public admin endpoint for changing global flags. A future remotely managed feature-flag service would require authenticated administrative authorization, audit history, safe defaults and server-side enforcement.
 
 ## Security headers and rate limiting
 
@@ -161,7 +161,7 @@ Rate limiting today: the contact form is limited by Turnstile, a honeypot and da
 
 ## Quality gates
 
-The CI workflow runs dependency installation, type checking, linting, unit tests, Playwright browser tests, production build, Supabase migration linting and pgTAP RLS tests. Deployment to Cloudflare Workers is gated on the check and RLS jobs.
+The CI workflow runs dependency installation, type checking, linting, unit tests, Playwright browser tests, production build, Supabase migration linting and pgTAP RLS tests. Deployment to Cloudflare Workers is currently manual (`bun run cf:deploy`); there is no CD workflow yet, so CI green is a convention, not an enforced deployment gate.
 
 Changes to feature flags should include tests for defaults, explicit disablement and server-side enforcement. Authentication changes should include tests for method/provider allowlisting, invalid input, callback handling and guest access to public Quran routes.
 
@@ -173,7 +173,7 @@ Required web environment:
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `NEXT_PUBLIC_APP_URL`
 
-Optional capability flags are documented in `.env.example`. OAuth client credentials and email delivery settings are configured in Supabase Auth and the respective provider/SMTP consoles. Cloudflare deployment requires a scoped API token and account ID in GitHub Actions secrets.
+Feature flags are code values in `featureConfig`, not environment variables; `.env.example` documents only secrets and per-environment configuration. OAuth client credentials and email delivery settings are configured in Supabase Auth and the respective provider/SMTP consoles. Cloudflare deployment requires a scoped API token and account ID in GitHub Actions secrets.
 
 ## Future considerations
 
@@ -201,13 +201,13 @@ Root scripts expose the local lifecycle: `supabase:start`, `supabase:stop`, `sup
 
 Never link a local workflow to a hosted project by default. Do not use remote database commands from local scripts. Local environment values belong in `apps/web/.env.local`, populated from the local CLI status output; hosted credentials and service-role keys must never be copied there or committed. The public Quran reader and versioned Quran content must continue to work without local Supabase running.
 
-## Current-main alignment notes (2026-12-05)
+## Current-main alignment notes (updated 2026-12-19, Phase 0)
 
 - The current web package declares OpenNext for Cloudflare Workers and exposes build/preview/deploy scripts. ADR-003 remains Proposed pending a documented compatibility review and explicit acceptance; do not treat package presence as proof that the adapter decision is fully validated in production.
-- The central feature registry is implemented in `apps/web/src/lib/features.ts`; optional flags default off, and rights status is recorded as provenance rather than enforced at runtime (`eecee34`). See `docs/feature-flags.md`, the [capability inventory](CAPABILITY_MATRIX.md) and #112. Feature flags are availability controls, not authorization.
+- The central feature registry is implemented in `apps/web/src/lib/features.ts`; under ADR-022 every optional flag is enabled except social OAuth, and rights status is recorded as provenance with credit rather than enforced at runtime. See `docs/feature-flags.md`, the [capability inventory](CAPABILITY_MATRIX.md) and #112. Feature flags are availability controls, not authorization.
 - The current root layout mounts `ReaderPreferencesProvider` globally. It synchronizes with Supabase only when the reader-preferences flag is enabled and Supabase is configured; guest reading is not gated on the result. Account-switch isolation remains tracked under #17/#88/#103.
-- The homepage currently has no learning-path discovery or homepage section flags. #110 owns the redesign; do not infer planned sections are implemented.
-- Current App Router error files include error.tsx and not-found.tsx. A separate global-error.tsx was not found in the inspected tree. #109 owns a current-state audit and any required recovery UX; existing files should be preserved and regression-tested rather than duplicated.
+- The homepage has four section flags (`homeLearningPaths`, `homeResourceDiscovery`, `homePersonalization`, `homeTrustContent`), all enabled; the learning-paths section stays hidden while no approved destination exists. #110 owns the redesign.
+- Current App Router error files include error.tsx, global-error.tsx and not-found.tsx. #109 owns a current-state audit and any required recovery UX; existing files should be preserved and regression-tested rather than duplicated.
 - Cloudflare Web Analytics is the current cookieless analytics integration, gated by a build-time flag and token; #106 is a separate GA4 evaluation and does not mean GA4 is configured.
 
 These are source observations only. Production deployment settings, live Cloudflare/Supabase dashboards, rights clearance, and end-to-end browser behavior require separate evidence under #73/#74/#94.
