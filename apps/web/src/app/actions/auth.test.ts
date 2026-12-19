@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { createClient, flags } = vi.hoisted(() => ({
+const { createClient, flags, clientIpHeader } = vi.hoisted(() => ({
   createClient: vi.fn(),
   flags: {} as Record<string, boolean>,
+  clientIpHeader: { value: null as string | null },
 }));
 
 vi.mock("next/navigation", () => ({
@@ -11,12 +12,17 @@ vi.mock("next/navigation", () => ({
   },
 }));
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
+vi.mock("next/headers", () => ({
+  headers: async () =>
+    new Headers(clientIpHeader.value ? { "cf-connecting-ip": clientIpHeader.value } : {}),
+}));
 vi.mock("@/lib/features", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/features")>()),
   isFeatureEnabled: (name: string) => flags[name] ?? false,
   featureFlags: new Proxy({}, { get: (_target, name: string) => flags[name] ?? false }),
 }));
 
+import { RATE_LIMITS, resetRateLimitsForTests } from "@/lib/rate-limit";
 import {
   sendEmailOtpAction,
   sendMagicLinkAction,
@@ -73,6 +79,8 @@ function authClient(overrides: Record<string, unknown> = {}) {
 describe("authentication server actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    resetRateLimitsForTests();
+    clientIpHeader.value = null;
     for (const name of ALL_METHODS) flags[name] = false;
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "synthetic-test-key");
@@ -278,5 +286,62 @@ describe("authentication server actions", () => {
       "/account?notice=password-updated",
     );
     expect(auth.updateUser).toHaveBeenCalledWith({ password: "a-new-password" });
+  });
+});
+
+describe("credential rate limiting is failure-counted (ADR-025 amendment)", () => {
+  beforeEach(() => {
+    resetRateLimitsForTests();
+    clientIpHeader.value = "203.0.113.7";
+    flags.authEmailPassword = true;
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "synthetic-test-key");
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://app.example.test");
+  });
+
+  const credentials = () =>
+    form({ email: "user@example.test", password: "synthetic-password" });
+
+  it("allows many successful sign-ins from one IP", async () => {
+    const auth = authClient();
+    for (let attempt = 0; attempt < 25; attempt += 1) {
+      expect(await redirectOf(() => signInWithPasswordAction(credentials()))).toBe("/account");
+    }
+    expect(auth.signInWithPassword).toHaveBeenCalledTimes(25);
+  });
+
+  it("blocks after repeated failures, before calling Supabase again", async () => {
+    const auth = authClient({
+      signInWithPassword: vi
+        .fn()
+        .mockResolvedValue({ error: { message: "Invalid login credentials" } }),
+    });
+    for (let failure = 0; failure < RATE_LIMITS.authPassword.limit; failure += 1) {
+      expect(await redirectOf(() => signInWithPasswordAction(credentials()))).toBe(
+        "/sign-in?error=credentials",
+      );
+    }
+    expect(await redirectOf(() => signInWithPasswordAction(credentials()))).toBe(
+      "/sign-in?error=rate-limit",
+    );
+    expect(auth.signInWithPassword).toHaveBeenCalledTimes(RATE_LIMITS.authPassword.limit);
+  });
+
+  it("a success clears earlier failures", async () => {
+    const signIn = vi
+      .fn()
+      .mockResolvedValue({ error: { message: "Invalid login credentials" } });
+    authClient({ signInWithPassword: signIn });
+    for (let failure = 0; failure < RATE_LIMITS.authPassword.limit - 1; failure += 1) {
+      await redirectOf(() => signInWithPasswordAction(credentials()));
+    }
+    signIn.mockResolvedValue({ error: null });
+    expect(await redirectOf(() => signInWithPasswordAction(credentials()))).toBe("/account");
+    signIn.mockResolvedValue({ error: { message: "Invalid login credentials" } });
+    for (let failure = 0; failure < RATE_LIMITS.authPassword.limit - 1; failure += 1) {
+      expect(await redirectOf(() => signInWithPasswordAction(credentials()))).toBe(
+        "/sign-in?error=credentials",
+      );
+    }
   });
 });
