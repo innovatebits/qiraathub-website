@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { canAttemptRetry, classifyError, MAX_RETRY_ATTEMPTS } from "../lib/error-recovery";
+import { reportClientError } from "../lib/report-client-error";
 import { siteConfig } from "../lib/site-config";
 
 export default function GlobalError({
@@ -12,6 +13,10 @@ export default function GlobalError({
   reset: () => void;
 }>) {
   const [retryCount, setRetryCount] = useState(0);
+
+  useEffect(() => {
+    reportClientError(error);
+  }, [error]);
   const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
   const presentation = classifyError(error, { isOffline, context: "general" });
   const retryAllowed = presentation.canRetry && canAttemptRetry(retryCount, MAX_RETRY_ATTEMPTS);

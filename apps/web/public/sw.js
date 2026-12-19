@@ -1,4 +1,9 @@
-const CACHE_NAME = "qiraathub-public-v3";
+// Cache version comes from the release version (PwaRegistrar passes ?v=,
+// sourced from lib/version.ts), so each release starts a fresh cache and the
+// activate handler deletes the previous release's. Eviction within a cache
+// is bounded FIFO at MAX_CACHE_ENTRIES (see putInBoundedCache).
+const CACHE_VERSION = new URL(self.location.href).searchParams.get("v") || "v3";
+const CACHE_NAME = `qiraathub-public-${CACHE_VERSION}`;
 const MAX_CACHE_ENTRIES = 256;
 const OFFLINE_ENABLED = new URL(self.location.href).searchParams.get("offline") === "true";
 const PRECACHE_URLS = [
@@ -105,21 +110,44 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Cache-first: content-hashed or never-edited-under-the-same-name assets.
+  // Note /_quran-data/ is deliberately absent: those shards are never served
+  // publicly (proxy 404), so the client must never cache them. (The old
+  // "/quran-data/" rule matched nothing that exists.)
   const isPublicStaticAsset =
     url.pathname.startsWith("/_next/static/") ||
-    url.pathname.startsWith("/quran-data/") ||
+    url.pathname.startsWith("/fonts/") ||
     url.pathname.startsWith("/icons/") ||
     url.pathname === "/manifest.webmanifest";
+  // Stale-while-revalidate: bulk content JSON edited only by re-import +
+  // deploy under the same URL, so serve cache instantly but refresh behind it.
+  const isPublicContent =
+    url.pathname.startsWith("/translations/") ||
+    url.pathname.startsWith("/tafsir/") ||
+    url.pathname.startsWith("/transliterations/");
   const isPublicReaderData = isPublicReaderPath(url.pathname);
 
-  if (!isPublicStaticAsset && !isPublicReaderData) return;
+  if (!isPublicStaticAsset && !isPublicContent && !isPublicReaderData) return;
 
   event.respondWith((async () => {
     let cache;
     try {
       cache = await caches.open(CACHE_NAME);
       const cachedResponse = await cache.match(request);
-      if (cachedResponse) return cachedResponse;
+      if (cachedResponse && !isPublicContent) return cachedResponse;
+      if (cachedResponse && isPublicContent) {
+        // Serve stale, refresh in the background for the next visit.
+        event.waitUntil(
+          fetch(request)
+            .then(async (fresh) => {
+              if (fresh.ok && !fresh.headers.has("Set-Cookie")) {
+                await putInBoundedCache(cache, request, fresh);
+              }
+            })
+            .catch(() => undefined),
+        );
+        return cachedResponse;
+      }
     } catch {
       return fetch(request);
     }
@@ -127,7 +155,7 @@ self.addEventListener("fetch", (event) => {
     const response = await fetch(request);
     const cacheControl = response.headers.get("Cache-Control") ?? "";
     if (
-      isPublicStaticAsset &&
+      (isPublicStaticAsset || isPublicContent) &&
       response.ok &&
       !/private|no-store/i.test(cacheControl) &&
       !response.headers.has("Set-Cookie")

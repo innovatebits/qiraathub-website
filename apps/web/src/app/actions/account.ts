@@ -3,6 +3,7 @@
 import { isDeleteConfirmed } from "../../lib/account-export";
 import { isSupabaseConfigured } from "../../lib/supabase/env";
 import { createClient } from "../../lib/supabase/server";
+import { checkRateLimit } from "../../lib/rate-limit";
 
 export type DeleteAccountState = { status: "idle" | "deleted" | "error"; message?: string };
 
@@ -21,6 +22,10 @@ export async function deleteAccountAction(_previous: DeleteAccountState, formDat
   const client = await createClient();
   const { data, error: authError } = await client.auth.getUser();
   if (authError || !data.user) return { status: "error", message: "Sign in again to delete your account." };
+
+  if (!checkRateLimit("deletion", data.user.id).allowed) {
+    return { status: "error", message: "Too many attempts right now. Please try again later." };
+  }
 
   const { error } = await client.rpc("delete_my_account");
   if (error) return { status: "error", message: "We could not delete your account. Nothing was changed. Please try again." };

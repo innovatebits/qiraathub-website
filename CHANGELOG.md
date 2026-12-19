@@ -7,6 +7,39 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.4.0] - Unreleased
+
+Phase 2 of the architecture plan: platform hardening. No feature-flag
+changes (ADR-022 all-on policy unchanged) and no migration changes.
+
+### Added
+
+- Proxy session refresh: signed-in requests refresh the Supabase session
+  server-side and persist rotated cookies; guests skip it and failures
+  fail open. Account e2e proves sign-in survives access-token expiry.
+- App-level rate limits for password/email auth, contact, export, deletion
+  and client-error intake (ADR-025); CSP `form-action 'self'` + Supabase.
+- Structured JSON logs with request IDs, env-gated Sentry error tracking
+  (no DSN = no-op), `GET /api/health`, client-error intake (ADR-026).
+- `_headers` cache policy per content class; service worker caches bulk
+  content JSON stale-while-revalidate under a release-versioned cache
+  (dead `/quran-data/` rule removed; `/_quran-data/` stays unserved).
+- Encrypted hosted-backup script, restore-drill evidence template,
+  free→paid tier triggers, incident runbook, reader load-check script.
+- ADR-024 (service-role blast radius), ADR-025 (edge security), ADR-026
+  (observability), ADR-027 (incremental cache).
+
+### Security
+
+- `server-only` guards on service-role, Supabase server and Quran-store
+  modules; service-role key narrowed to a single-operation contact wrapper.
+
+### Owner-pending (not live until docs/DEPLOYMENT.md Phase 2 checklist)
+
+- Cloudflare edge rate-limiting rules + live verification (#92), Sentry
+  project/`SENTRY_DSN` + alert, uptime monitor, first hosted backup +
+  schedule, restore drill into staging, budget ceiling D4.
+
 ## [0.3.0] - Unreleased
 
 Phase 1 of the architecture plan: delivery pipeline. No user-facing behaviour
@@ -49,10 +82,9 @@ change and no feature-flag changes (ADR-022 all-on policy unchanged).
 
 ### Owner-pending (not live until the owner completes docs/DEPLOYMENT.md)
 
-- CodeQL and CD workflow files (`.github/workflows/codeql.yml`,
-  `.github/workflows/deploy.yml`) and the updated `ci.yml`: the automation
-  integration cannot write workflow files on this repository (403), so they
-  are pasted via the GitHub web UI.
+- ~~CodeQL and CD workflow files~~ pasted by the owner 2026-12-20 and live
+  (CodeQL green; Deploy staging fails on missing staging/secrets, production
+  skipped). The updated `ci.yml` making `bun audit` blocking is still to paste.
 - Staging Cloudflare Worker + staging Supabase project (free tier, decision
   D2), GitHub environment secrets, and secret-scanning enablement.
 

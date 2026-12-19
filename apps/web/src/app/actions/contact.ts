@@ -14,7 +14,8 @@ import { isFeatureEnabled } from "@/lib/features";
 import { siteUrl } from "@/lib/site-config";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
-import { createServiceClient } from "@/lib/supabase/service";
+import { checkRateLimit } from "@/lib/rate-limit";
+import { submitContactReportViaServiceRole } from "@/lib/supabase/contact-service";
 
 const unavailable: ContactFormState = {
   status: "error",
@@ -50,6 +51,15 @@ export async function submitContactAction(
     requestHeaders.get("x-forwarded-for");
   const address = forwarded?.split(",")[0]?.trim() || null;
 
+  // App-level brake in front of Turnstile + database caps (per-isolate; the
+  // authoritative edge limit is the Cloudflare rule in docs/DEPLOYMENT.md).
+  if (address && !checkRateLimit("contact", address).allowed) {
+    return {
+      status: "error",
+      message: "Too many submissions right now. Please try again later.",
+    };
+  }
+
   const token = formData.get("cf-turnstile-response");
   const verification = await verifyTurnstile(
     typeof token === "string" ? token : "",
@@ -75,20 +85,33 @@ export async function submitContactAction(
   // The service-role client is what lets the database accept submissions only from this server, after
   // Turnstile. Until SUPABASE_SERVICE_ROLE_KEY is set (and the revoke migration applied) the public client
   // still works, so deploying this code before the secret exists does not break the form.
-  const supabase = createServiceClient() ?? (await createClient());
   const { data } = parsed;
-  const { error } = await supabase.rpc("submit_contact_report", {
-    p_category: data.category,
-    p_surah_number: data.surah,
-    p_ayah_number: data.ayah,
-    p_edition: data.edition,
-    p_message: data.message,
-    p_reply_email: data.email,
-    p_client_hash: clientHash,
+  const viaServiceRole = await submitContactReportViaServiceRole({
+    category: data.category,
+    surahNumber: data.surah,
+    ayahNumber: data.ayah,
+    edition: data.edition,
+    message: data.message,
+    replyEmail: data.email,
+    clientHash,
   });
+  let errorMessage = viaServiceRole?.errorMessage ?? null;
+  if (viaServiceRole === null) {
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("submit_contact_report", {
+      p_category: data.category,
+      p_surah_number: data.surah,
+      p_ayah_number: data.ayah,
+      p_edition: data.edition,
+      p_message: data.message,
+      p_reply_email: data.email,
+      p_client_hash: clientHash,
+    });
+    errorMessage = error ? error.message : null;
+  }
 
-  if (error) {
-    if (error.message.includes("rate_limited")) {
+  if (errorMessage) {
+    if (errorMessage.includes("rate_limited")) {
       return {
         status: "error",
         message: "Too many submissions right now. Please try again later.",

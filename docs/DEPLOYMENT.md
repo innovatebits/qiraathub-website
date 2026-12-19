@@ -312,3 +312,46 @@ repository, in issues, or in chat.
    staging and record it (G16).
 8. **Tag and release v0.3.0** per the procedure above, with release notes
    stating honestly which of CodeQL/CD/staging are live by then.
+
+## Phase 2 platform hardening (v0.4.0): live vs owner-pending
+
+Live in the Phase 2 PR (repo side): proxy session refresh + request IDs,
+`server-only` guards and the single-operation service-role wrapper
+(ADR-024), app-level rate limits + CSP `form-action` (ADR-025), structured
+logs + env-gated Sentry client + `/api/health` + client-error intake
+(ADR-026), `_headers` cache classes, service-worker content caching with
+release-versioned cache, backup script + tier triggers + incident runbook
+(docs/BACKUP_AND_RECOVERY.md §9, docs/TIER_TRIGGERS.md,
+docs/INCIDENT_RUNBOOK.md), incremental-cache decision (ADR-027).
+
+Owner-pending (account actions; nothing here is live until done):
+
+1. **Cloudflare rate-limiting rules** (authoritative edge limit, ADR-025).
+   Dashboard → qiraathub.app zone → Security → WAF → Rate limiting rules.
+   Create, in order, action **Block** (or Managed Challenge for auth) with
+   the default mitigation timeout:
+   - Auth: expression `(http.request.uri.path eq "/sign-in" and http.request.method eq "POST")`,
+     20 requests / 5 minutes per IP. (Server actions POST to the page URL.)
+   - Contact/feedback: `(http.request.uri.path in {"/contact" "/feedback"} and http.request.method eq "POST")`,
+     10 requests / 10 minutes per IP.
+   - Export: `(http.request.uri.path eq "/account/export")`,
+     20 requests / 1 hour per IP.
+   - Client-error intake: `(http.request.uri.path eq "/api/client-error" and http.request.method eq "POST")`,
+     60 requests / 5 minutes per IP.
+     Verify live with a burst test from a non-owner IP and record the date
+     here; #92 closes only after that verification. Note the free plan's
+     rate-limiting rule count/period limits — if they block the set above,
+     that is a TIER_TRIGGERS.md decision, not a reason to skip silently.
+2. **Sentry** (D3): create the Sentry project (free tier), set Worker
+   secret `SENTRY_DSN` (and optionally `SENTRY_ENVIRONMENT`), configure an
+   issue alert to the owner, then induce a test error and confirm it is
+   seen + alerted. Until then error tracking is logs-only.
+3. **Uptime check**: external monitor on `GET /api/health` and `/surah/1`
+   (1–5 min interval) alerting the owner.
+4. **Backup**: first `bun run backup:hosted` run, choose the schedule
+   (BACKUP_AND_RECOVERY.md §9), name operator + passphrase holder.
+5. **Restore drill** into staging once staging exists; fill the evidence
+   table in BACKUP_AND_RECOVERY.md §9. Depends on staging (checklist item
+   5 above) and the migration-history baseline.
+6. **Budget ceiling D4**: set the monthly ceiling in docs/TIER_TRIGGERS.md
+   so triggers can fire without a fresh decision.

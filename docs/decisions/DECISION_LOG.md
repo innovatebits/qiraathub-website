@@ -114,3 +114,12 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-023](ADR-023-approval-gated-cd-and-delivery-pipeline.md) | Accepted | Approval-gated CD: staging first (free Supabase, D2), manual approval before production until two clean weeks, migrations from CI under expand/contract, CI ratchets enforced via existing script entry points, CodeQL/CD workflow files owner-pasted (integration 403 on workflow writes), root package.json single version source. Live only after owner steps in docs/DEPLOYMENT.md. |
+
+## 2026-12-20 — ADR-024, ADR-025, ADR-026, ADR-027 (Phase 2 platform hardening)
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-024](ADR-024-service-role-blast-radius.md) | Accepted | Service-role key narrowed to one sanctioned operation (contact RPC wrapper); server-only guards; leaked-secret blast radius stated, rotation is the response. |
+| [ADR-025](ADR-025-edge-security-rate-limiting-and-csp.md) | Accepted | Layered rate limiting: app-level per-isolate brake now, Cloudflare edge rules authoritative once owner configures them (#92 repo side). CSP form-action 'self' + Supabase; script-src unsafe-inline accepted with rationale. |
+| [ADR-026](ADR-026-observability-sentry-and-structured-logs.md) | Accepted | Structured JSON logs + request IDs, env-gated Sentry envelope client (D3 free tier; no DSN = no-op), dependency-free /api/health. Tracking/alerts live only after owner Sentry + uptime setup. |
+| [ADR-027](ADR-027-incremental-cache-static-read-only.md) | Accepted | Static read-only incremental cache stays; deploy is the content-publishing mechanism; named freshness trigger forces R2/KV re-evaluation. |

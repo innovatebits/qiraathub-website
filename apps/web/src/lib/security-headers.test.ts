@@ -21,6 +21,7 @@ describe("content security policy", () => {
     expect(directive(production, "object-src")).toEqual(["'none'"]);
     expect(directive(production, "base-uri")).toEqual(["'self'"]);
     expect(directive(production, "frame-ancestors")).toEqual(["'none'"]);
+    expect(directive(production, "form-action")).toEqual(["'self'", "https://abc.supabase.co"]);
     expect(production).toContain("upgrade-insecure-requests");
   });
 

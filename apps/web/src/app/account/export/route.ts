@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { buildAccountExport, exportFileName } from "../../../lib/account-export";
 import { isSupabaseConfigured } from "../../../lib/supabase/env";
 import { createClient } from "../../../lib/supabase/server";
+import { checkRateLimit } from "../../../lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,16 @@ export async function GET() {
     return NextResponse.json({ error: "Sign in to export your data." }, { status: 401, headers: privateHeaders });
   }
   const user = authData.user;
+  const limit = checkRateLimit("export", user.id);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Too many exports right now. Please try again later." },
+      {
+        status: 429,
+        headers: { ...privateHeaders, "Retry-After": String(limit.retryAfterSeconds) },
+      },
+    );
+  }
 
   // Row level security limits every query to the signed-in user's own records.
   async function fetchAll(table: "bookmarks" | "user_notes") {

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import { APP_VERSION } from "../lib/version";
 
 export function getServiceWorkerUrl(offlineEnabled: boolean) {
-  return `/sw.js?offline=${offlineEnabled ? "true" : "false"}`;
+  return `/sw.js?offline=${offlineEnabled ? "true" : "false"}&v=${APP_VERSION}`;
 }
 
 export function PwaRegistrar({ offlineRequested }: { offlineRequested: boolean }) {

@@ -102,3 +102,42 @@ Communication: the release checklist's known-limitations and announcement mechan
 5. Whether to rehearse on a free separate Supabase project, or accept the local drill plus a documented limitation (no paid project without approval).
 6. Confirm the actual Supabase plan, pause behaviour and available backup features on the account.
 7. Rehearse a Worker rollback (a gap shared with G16).
+
+## 9. Scripted hosted backup and restore drill (Phase 2D, #75)
+
+`scripts/backup-hosted-supabase.sh` (`bun run backup:hosted`) implements
+section 3 as a script: `pg_dump` custom format from `DATABASE_URL`, GPG
+AES-256 symmetric encryption with `BACKUP_PASSPHRASE`, SHA-256 sidecar,
+plaintext deleted. Secrets come from the environment only. It has **not**
+been run against the hosted project yet; first run is an owner action, and
+the migration-history baseline (docs/DEPLOYMENT.md) should land first so
+`supabase migration list` agreement can be recorded with the backup.
+
+Schedule options on the free tier (owner picks; none is live until set up):
+
+- Manual weekly run by the named operator (simplest; RPO = 7 days).
+- Cron on the owner's machine / a small always-on host running the script
+  and copying the encrypted file to owner storage.
+- GitHub Actions scheduled workflow is **not** recommended: it would put
+  the database connection string and backup passphrase in CI secrets for a
+  job that produces a full database dump as an artifact.
+
+### Restore-drill evidence template (staging)
+
+The drill itself is owner/staging-pending: it needs the staging Supabase
+project (decision D2) and a real backup file. Record each drill here:
+
+| Field | Value |
+| --- | --- |
+| Date / operator | |
+| Backup file + SHA-256 verified | |
+| Restored into | staging project ref (never production) |
+| Restore duration | |
+| Row counts vs backup log | |
+| `bun run db:test` result | |
+| Synthetic sign-in + isolation check | |
+| Guest reader unaffected check | |
+| Gaps found / follow-ups | |
+
+G12 stays not passed until a drill row above is filled from a hosted
+backup restored into staging.

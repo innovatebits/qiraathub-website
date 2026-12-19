@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   canAttemptRetry,
   classifyError,
   MAX_RETRY_ATTEMPTS,
 } from "../../lib/error-recovery";
 import { featureFlags } from "../../lib/features";
+import { reportClientError } from "../../lib/report-client-error";
 
 type ErrorRecoveryProps = Readonly<{
   error: Error & { digest?: string };
@@ -17,6 +18,10 @@ type ErrorRecoveryProps = Readonly<{
 
 export function ErrorRecovery({ error, reset, context = "general" }: ErrorRecoveryProps) {
   const [retryCount, setRetryCount] = useState(0);
+
+  useEffect(() => {
+    reportClientError(error);
+  }, [error]);
   const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
   const presentation = classifyError(error, { isOffline, context });
   const retryAllowed = presentation.canRetry && canAttemptRetry(retryCount, MAX_RETRY_ATTEMPTS);

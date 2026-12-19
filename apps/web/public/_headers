@@ -2,7 +2,16 @@
 # https://developers.cloudflare.com/workers/static-assets/headers
 # https://opennext.js.org/cloudflare/caching#static-assets-caching
 #
-# /_next/static/* files are content-hashed, so they never change under the same URL.
+# Cache policy by content class (Phase 2E):
+# - Content-hashed or never-edited-under-the-same-name files: immutable, 1 year.
+# - Bulk Quran content JSON (translations/tafsir/transliterations): edited only
+#   by re-import + deploy under the same URL, so 1 day fresh + a week of
+#   stale-while-revalidate instead of immutable.
+# - Icons/manifest/og-image/offline page: 1 day.
+# - sw.js: never cached, so service-worker updates are picked up immediately.
+# /_quran-data/* is deliberately absent: it is never served publicly
+# (run_worker_first + proxy 404); do not add a cache rule for it.
+
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
   X-Content-Type-Options: nosniff
@@ -11,3 +20,35 @@
 /fonts/qpc-v2/*
   Cache-Control: public,max-age=31536000,immutable
   X-Content-Type-Options: nosniff
+
+/fonts/*
+  Cache-Control: public,max-age=31536000,immutable
+  X-Content-Type-Options: nosniff
+
+/translations/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+  X-Content-Type-Options: nosniff
+
+/tafsir/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+  X-Content-Type-Options: nosniff
+
+/transliterations/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+  X-Content-Type-Options: nosniff
+
+/icons/*
+  Cache-Control: public,max-age=86400
+  X-Content-Type-Options: nosniff
+
+/manifest.webmanifest
+  Cache-Control: public,max-age=86400
+
+/og-image.png
+  Cache-Control: public,max-age=86400
+
+/offline.html
+  Cache-Control: public,max-age=3600
+
+/sw.js
+  Cache-Control: no-cache

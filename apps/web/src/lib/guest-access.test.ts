@@ -48,9 +48,9 @@ describe("guest-first public routes", () => {
     expect(violations).toEqual([]);
   });
 
-  it("are not redirected or blocked by the request proxy without a session", () => {
+  it("are not redirected or blocked by the request proxy without a session", async () => {
     for (const path of ["/", "/quran", "/surah/1", "/juz/1", "/search?q=mercy", "/privacy"]) {
-      const response = proxy(new NextRequest(`https://app.example.test${path}`));
+      const response = await proxy(new NextRequest(`https://app.example.test${path}`));
       expect(response.status, path).toBe(200);
       expect(response.headers.get("location"), path).toBeNull();
     }
