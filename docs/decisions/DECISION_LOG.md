@@ -108,3 +108,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-022](ADR-022-all-on-enablement-and-rights-non-gating.md) | Accepted | Formalizes all-on enablement (40 of 43 flags true; social OAuth off pending separate approval). Enabled is not Ready for release. Content rights are recorded and credited, unknown status honest, no clearance claimed, not a runtime gate; ADR-017 boundary preserved; #9/#74/#93/#94 gates remain. Flag flips require same-commit readiness-record updates, snapshot-tested. Amends ADR-010 enablement points and ADR-005 default-off expectation; ADR-005 stays Proposed. |
+
+## 2026-12-19 — ADR-023
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-023](ADR-023-approval-gated-cd-and-delivery-pipeline.md) | Accepted | Approval-gated CD: staging first (free Supabase, D2), manual approval before production until two clean weeks, migrations from CI under expand/contract, CI ratchets enforced via existing script entry points, CodeQL/CD workflow files owner-pasted (integration 403 on workflow writes), root package.json single version source. Live only after owner steps in docs/DEPLOYMENT.md. |

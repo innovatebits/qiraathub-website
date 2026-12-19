@@ -1,0 +1,239 @@
+# Deployment and delivery pipeline
+
+Phase 1 of the architecture plan (v0.3.0). This document describes the
+pipeline **as it actually is**, distinguishing what is live from what is
+owner-pending. Do not read a pending item as a guarantee: if it is listed
+under "Owner-pending", it does not protect production yet. Go-live authority
+remains [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) (#74); this document is
+the mechanism, not the go/no-go decision.
+
+## What is live today
+
+### CI (`.github/workflows/ci.yml`, existing workflow)
+
+Runs on pull requests to `main` and pushes to `main`, three jobs:
+
+- `checks`: frozen Bun install, typecheck (all packages), lint, unit tests,
+  Quran corpus structural validation, Playwright suites (default, enabled,
+  reader, reader-v2, offline, Cloudflare-cookie), production build.
+- `account-e2e`: signed-in export/deletion against a seeded local Supabase.
+- `rls`: local Supabase start, migration lint, pgTAP RLS tests.
+
+Phase 1 ratchets are enforced **through the script entry points this
+workflow already runs**, because the automation integration cannot write
+`.github/workflows/*` on this repository (verified 2026-12-19: tree creation
+returns `403 Resource not accessible by integration`, same restriction as on
+the maintainer's personal repos). So `bun run lint` and `bun run test` are
+the gates:
+
+| Gate                | Command (run by CI)                  | What it enforces                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Lint, every package | `bun run lint` → `turbo run lint`    | ESLint in `apps/web` (Next.js config) and in every `packages/*` (shared root `eslint.config.mjs`). Before Phase 1 only `apps/web` linted.                                                                                                                                                                                                                                                                                                                                                        |
+| Format              | `bun run format:check` (in `lint`)   | Prettier over source/config/docs scope. Imported Quran content data, vendored skill packs and lockfiles are excluded in `.prettierignore`, together with a dated baseline of pre-existing unformatted files. New files must be formatted; substantially rewriting a baseline file means formatting it and deleting its baseline line in the same commit (small fixes should not reformat a whole file; a dedicated formatting PR can burn the list down in bulk). The baseline must only shrink. |
+| Migration dates     | `bun run check:migrations`           | A migration filename must not be dated after the current UTC date. One grandfathered exception (`20261220000000_...`, already merged before the gate; renaming an applied migration is worse than the future date).                                                                                                                                                                                                                                                                              |
+| Version sync        | `bun run check:version`              | Root `package.json` version is the single source of truth; any workspace `package.json` version that reappears must equal it.                                                                                                                                                                                                                                                                                                                                                                    |
+| Unit-test coverage  | `bun run test` (Vitest `--coverage`) | Coverage floors in each package's Vitest config, set slightly below the measured 2026-12-19 values (see the config comments). Ratchet the floors up as coverage improves; never lower them to make a red build green without recording why in the PR.                                                                                                                                                                                                                                            |
+
+### Dependabot (`.github/dependabot.yml`, live on merge)
+
+Weekly version-update PRs for Bun workspaces (minor/patch grouped) and
+GitHub Actions. Known limitation: GitHub's dependency graph does not read
+`bun.lock`, so Dependabot **alerts** cover direct dependencies from
+`package.json` only, and Bun security-update PRs are not supported by
+Dependabot today. `bun audit` is the compensating check for transitive
+vulnerabilities; it is included in the owner-pasted `ci.yml` update below
+and can be run locally at any time.
+
+### Cloudflare Workers Builds (connected, behaviour not fully verified)
+
+PR checks include a "Workers Builds: qiraathub-website" check (observed on
+PR #242, success in 1m28s), so a Cloudflare Git integration is connected to
+this repository and builds the Worker (`apps/web/wrangler.jsonc`, Worker
+name `qiraathub-website`, `previews: {}` present). What that integration
+deploys — preview version per PR, production on merge to `main`, or build
+only — is **account configuration that cannot be verified from the
+repository**. The owner must confirm it in the Cloudflare dashboard
+(Workers & Pages → `qiraathub-website` → Settings → Builds: production
+branch, build command, deploy command, non-production branch builds) and
+record the result here. Until then, do not claim PR preview URLs or
+merge-to-production deploys exist. Production deployment that is known to
+work is manual: `bun run cf:deploy` from a checkout of the intended commit.
+
+### Branch protection
+
+`main` requires a pull request and at least one approving review from a
+write-access account other than the PR author (observed on PR #242). Keep
+it that way; the CD design below assumes it.
+
+## Owner-pending (prepared, not live)
+
+The following are prepared and ready, but each needs an owner account action.
+Exact steps are in the owner checklist at the end of this document.
+
+1. **Workflow files.** `codeql.yml` (CodeQL `javascript-typescript` +
+   `actions`, `security-extended`, PR/push/weekly), `deploy.yml` (CD, see
+   below), and an updated `ci.yml` (explicit format/coverage/migration-date
+   steps, `bun audit`, Node 22 action bumps) must be pasted via the GitHub
+   web UI because the integration cannot write workflow files. Until
+   `codeql.yml` is on `main`, there is **no CodeQL gate**; until
+   `deploy.yml` is on `main` and its secrets exist, there is **no CD**.
+2. **Staging environment** (decision D2 default: free tier). A staging
+   Cloudflare Worker (`qiraathub-website-staging`) and a second, free
+   Supabase project for staging. Neither exists until the owner creates
+   them.
+3. **GitHub environments and secrets** for `staging` and `production`
+   (names in the checklist; values are owner-only and never committed).
+4. **Secret scanning** (and push protection) enablement in repository
+   settings. For a public repository secret scanning is available; it is a
+   settings toggle the integration cannot set.
+5. **Workers Builds confirmation** (above) and, once CD exists, deciding
+   whether Workers Builds or the CD workflow owns production deploys —
+   exactly one of them must, or they will race.
+
+## CD design (ADR-023, live only after owner steps 1–3)
+
+`deploy.yml` on merge to `main` (and manual dispatch):
+
+1. `verify`: the same gates as CI `checks` + `rls` must pass on the exact
+   commit (the workflow re-runs them; it does not trust a stale PR run).
+2. `staging`: apply hosted migrations to staging Supabase
+   (`supabase db push` with the staging project ref), deploy the staging
+   Worker, run smoke checks against the staging URL (guest reader home,
+   a surah page, sign-in page render).
+3. `production`: requires **manual approval** in the GitHub `production`
+   environment (ADR-023: approval gate until two clean weeks, then revisit
+   auto-deploy). On approval: apply hosted migrations to production, deploy
+   the production Worker, run the same smoke checks against
+   `https://qiraathub.app`.
+
+Migrations deploy from CI so Worker and schema cannot drift. The
+expand/contract rule below is what makes that safe with an approval gate
+between staging and production.
+
+### Hosted migration rules
+
+- Migrations are forward-only. Every migration carries rollback notes in
+  its header comment (existing convention).
+- **Expand/contract:** a release may only add schema the previous Worker
+  version tolerates (new tables/columns/policies). Destructive changes
+  (drop/rename/narrow) ship in a later release, after the code that needs
+  the new shape is live and the old shape is unused. Never put a
+  destructive migration in the same release as the code that depends on it.
+- Filename dates must not run ahead of the authoring date (CI gate above).
+- Before `supabase db push` against production, confirm a current export
+  exists (see [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md), #75);
+  until automated backups land, that export is a manual owner step.
+
+## Rollback runbook
+
+Decide first which layer is broken; roll back only that layer.
+
+### Bad Worker release (code/config)
+
+1. Cloudflare dashboard → Workers & Pages → `qiraathub-website` →
+   Deployments: roll back to the previous known-good version. (Wrangler
+   equivalent from a checkout: `bunx wrangler rollback` in `apps/web`.)
+   This is the fastest path and needs no rebuild.
+2. If dashboard rollback is unavailable, redeploy the previous known-good
+   commit: check it out and run `bun run cf:deploy`.
+3. Verify: guest reader home and a surah page load signed out; sign-in page
+   renders; response headers still match `security-headers.ts`.
+4. Record what happened in the release record
+   ([RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) section 5) and open/fix
+   the issue before re-deploying.
+
+A flag misbehaving is a code change, not a live toggle (ADR-022): set the
+flag to `false` in `featureConfig`, update the readiness record in the same
+commit, merge, redeploy — or roll back the Worker version as above.
+Existing user data is kept either way.
+
+### Bad migration
+
+Migrations are forward-only; do not edit or delete an applied migration.
+Ship a new corrective migration. If data was lost, restore from the export
+taken before the push (backup procedure #75). The expand/contract rule is
+what guarantees the previous Worker version keeps working against the new
+schema while you do this.
+
+### Rehearsal
+
+Rollback is **not yet rehearsed** (release gate G16). First rehearsal:
+deploy a trivial change to the staging Worker once it exists, roll it back
+via the dashboard, time it, and record date/result in the release
+checklist. Repeat on production with a no-op version before go-live.
+
+## Release and tagging procedure
+
+Versioning: root `package.json` only; bump it in the release PR together
+with the `CHANGELOG.md` entry (move Unreleased items under the new version
+with the release date). `v1.0.0` is reserved for MVP #93 exit criteria.
+
+After the release PR merges to `main` and main CI is green, the owner tags
+and releases (tagging unmerged code is not allowed):
+
+```bash
+git checkout main && git pull
+git tag -a v0.3.0 -m "v0.3.0 — delivery pipeline (Phase 1)"
+git push origin v0.3.0
+```
+
+Then GitHub → Releases → Draft a new release → choose tag `v0.3.0`, title
+`v0.3.0 — delivery pipeline`, body from the CHANGELOG entry for the version.
+Draft release notes for v0.3.0 are prepared with the Phase 1 PR; adjust the
+date and the owner-pending list to what is actually live at tag time — the
+release notes must not claim CodeQL/CD/staging if those steps are still
+pending.
+
+## Owner checklist (in order)
+
+Account actions only the owner can do. No secret values belong in this
+repository, in issues, or in chat.
+
+1. **Approve and merge the Phase 1 PR** as `innovatebits` (branch
+   protection requires an approving review from a write-access account
+   other than the PR author), then confirm main CI is green.
+2. **Paste the workflow files** via the GitHub web UI (signed in as
+   `innovatebits`): repository → Add file / edit each of
+   `.github/workflows/codeql.yml` (new), `.github/workflows/deploy.yml`
+   (new), `.github/workflows/ci.yml` (replace). Prepared contents and
+   click-by-click steps are supplied with the Phase 1 PR report. Commit
+   each directly to `main` or via a PR; if via PR, approve as
+   `innovatebits`. Confirm the CodeQL check appears on the next PR and in
+   Security → Code scanning.
+3. **Enable secret scanning**: repository Settings → Code security →
+   Secret scanning → Enable, and enable push protection. Also confirm
+   Dependabot alerts are enabled (Settings → Code security) knowing the
+   `bun.lock` transitive-alert limitation above.
+4. **Confirm Workers Builds behaviour** in the Cloudflare dashboard (see
+   above) and record the finding in this document. Decide: Workers Builds
+   owns production deploys, or the CD workflow does (recommended once
+   staging exists: CD owns it; set Workers Builds to build/preview only so
+   they cannot race).
+5. **Create staging** (D2: free tier): a second Supabase project
+   (e.g. `qiraathub-staging`) and a Cloudflare Worker
+   `qiraathub-website-staging`. Apply migrations to staging
+   (`supabase link --project-ref <staging-ref>` then `supabase db push`
+   from a clean checkout — or let the first CD run do it). Set staging
+   Supabase Auth site URL/redirects to the staging Worker URL. Staging
+   must never hold production user data.
+6. **Create GitHub environments** `staging` and `production`
+   (Settings → Environments). On `production`, add required reviewers
+   (yourself) — this is the ADR-023 approval gate. Add environment secrets
+   (names only; values from the provider dashboards):
+   - `CLOUDFLARE_API_TOKEN` (scoped: Workers Scripts edit for the account;
+     separate token per environment if you want staging/production
+     isolation), `CLOUDFLARE_ACCOUNT_ID`.
+   - `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF` (staging ref in the
+     `staging` environment, production ref in `production`),
+     `SUPABASE_DB_PASSWORD` (per environment).
+   - Worker runtime secrets/vars per environment (`NEXT_PUBLIC_SUPABASE_URL`,
+     `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_APP_URL`,
+     Turnstile and service-role secrets per `.env.example`) are set in
+     Cloudflare per Worker, not in GitHub, unless the CD workflow is
+     extended to push them.
+7. **First CD run**: merge a trivial change or dispatch `deploy.yml`
+   manually; watch staging deploy + smoke pass; approve production;
+   verify `https://qiraathub.app`. Then do the rollback rehearsal on
+   staging and record it (G16).
+8. **Tag and release v0.3.0** per the procedure above, with release notes
+   stating honestly which of CodeQL/CD/staging are live by then.

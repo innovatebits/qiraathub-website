@@ -1,6 +1,5 @@
 {
   "name": "@qiraathub/web",
-  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0 --port 3300",
@@ -8,7 +7,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run src",
+    "test": "vitest run src --coverage",
     "test:e2e": "playwright test",
     "test:e2e:enabled": "playwright test --config playwright.enabled.config.ts",
     "test:e2e:reader": "playwright test --config playwright.reader.config.ts",

@@ -9,7 +9,7 @@ import { QURAN_AUDIO_RECITERS, QURAN_AUDIO_SOURCE } from "./audio";
 import { lazy } from "./lazy";
 import { getSurahDetails, getSurahIndex, getSurahSummary, type QuranSurahDetails, type QuranSurahSummary } from "./catalog";
 import { normalizeSearch, scoreSearchField } from "./search-normalize";
-import { getJuzForAyah, getJuzResource } from "./juz";
+import { getJuzResource } from "./juz";
 import {
   QuranRightsReviewSchema,
   SURAH_AYAH_COUNTS,
