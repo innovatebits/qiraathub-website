@@ -12,7 +12,7 @@ import {
 export type TafsirChoice = Readonly<{ id: string; name: string; url: string }>;
 type Props = { surahNumber: number; ayahNumber: number; tafsirSources?: readonly TafsirChoice[] };
 // A number is an alias to another ayah's entry (shared tafsir text).
-const surahTafsirSchema = z.record(z.union([z.string(), z.number()]));
+const surahTafsirSchema = z.record(z.string(), z.union([z.string(), z.number()]));
 type SurahTafsir = z.infer<typeof surahTafsirSchema>;
 
 // One surah file per tafsir, shared by every verse row on the page.

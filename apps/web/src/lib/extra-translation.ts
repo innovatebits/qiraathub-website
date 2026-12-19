@@ -64,7 +64,7 @@ export const useExtraTranslationId = translationChoice.use;
 export const setExtraTransliterationId = transliterationChoice.set;
 export const useExtraTransliterationId = transliterationChoice.use;
 
-const surahTextsSchema = z.record(z.string());
+const surahTextsSchema = z.record(z.string(), z.string());
 
 /** One surah file per resource, shared by every consumer on the page. */
 const files = new Map<string, Promise<Record<string, string>>>();

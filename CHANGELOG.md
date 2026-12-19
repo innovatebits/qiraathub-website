@@ -35,6 +35,18 @@ change and no feature-flag changes (ADR-022 all-on policy unchanged).
 - `bun run format` now formats the scoped source/config/docs set instead of
   the whole tree (imported Quran content data must never be reformatted).
 
+### Security
+
+- Dependency vulnerability fixes (`bun audit`: 17 findings — 3 critical,
+  4 high, 9 moderate, 1 low — down to zero known advisories): zod 3 → 4.6.7
+  (production), vitest/@vitest/coverage-v8 3 → 4.1.12 (drops vulnerable
+  tinypool), @opennextjs/cloudflare 1.20.18 → 1.21.2 (glob 14; upstream
+  fixed the cookie-import issue, so the local @opennextjs/aws patch is no
+  longer applied), typescript-eslint 8.74 → 8.76, and scoped overrides for
+  cross-spawn, minimatch 11, terser, and ws. Web coverage floor
+  re-baselined for Vitest 4's stricter AST-aware coverage counting (same
+  653 tests; see apps/web/vitest.config.ts).
+
 ### Owner-pending (not live until the owner completes docs/DEPLOYMENT.md)
 
 - CodeQL and CD workflow files (`.github/workflows/codeql.yml`,

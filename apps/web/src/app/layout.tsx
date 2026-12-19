@@ -1,3 +1,4 @@
+import "@/lib/zod-config";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AnnouncementBanner } from "@/components/site/AnnouncementBanner";

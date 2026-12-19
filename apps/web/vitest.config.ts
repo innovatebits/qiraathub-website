@@ -17,15 +17,19 @@ export default defineConfig({
       reporter: ["text-summary", "json-summary"],
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.d.ts"],
-      // Phase 1 floor: measured 2026-12-19 at statements/lines 60.58%,
-      // branches 81.07%, functions 68.27% (107 files / 653 tests). Floor set
-      // slightly below. Ratchet up as coverage improves; do not lower to
-      // green a build without recording why in the PR.
+      // Phase 1 floor originally measured 2026-12-19 (Vitest 3) at
+      // statements/lines 60.58%, branches 81.07%, functions 68.27%.
+      // Re-baselined 2026-12-20 for Vitest 4 (security update): its
+      // AST-aware coverage remapping counts branches/functions more
+      // strictly, measuring statements 55.86%, branches 50.19%,
+      // functions 49.67%, lines 56.97% for the same 107 files / 653
+      // tests. Floor set slightly below the new measurement; ratchet
+      // up as coverage improves.
       thresholds: {
-        statements: 58,
-        branches: 78,
-        functions: 65,
-        lines: 58,
+        statements: 53,
+        branches: 47,
+        functions: 47,
+        lines: 54,
       },
     },
   },
