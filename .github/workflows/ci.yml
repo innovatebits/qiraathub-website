@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Reused by deploy.yml so CD verifies the exact commit with the same gates.
+  workflow_call:
 
 permissions:
   contents: read
@@ -33,10 +35,29 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
-      - name: Lint
-        run: bun run lint
+      # Phase 1 ratchets. These also run inside `bun run lint`/`bun run test`
+      # so they were enforced before this workflow update could land; the
+      # explicit steps here name them in the checks UI.
+      - name: Format check
+        run: bun run format:check
 
-      - name: Unit tests
+      - name: Migration filename dates
+        run: bun run check:migrations
+
+      - name: Version sync
+        run: bun run check:version
+
+      - name: Lint (every package)
+        run: bunx turbo run lint
+
+      # Transitive-vulnerability check compensating for Dependabot not
+      # reading bun.lock. Non-blocking until the first clean run on GitHub;
+      # then remove continue-on-error to make it a gate (docs/DEPLOYMENT.md).
+      - name: Dependency audit
+        continue-on-error: true
+        run: bun audit
+
+      - name: Unit tests with coverage floors
         run: bun run test
 
       # Structural/source-integrity baseline only. Canonical comparison and
