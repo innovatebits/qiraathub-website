@@ -18,7 +18,13 @@ export async function clientIp(): Promise<string> {
   return forwarded?.split(",")[0]?.trim() || "unknown";
 }
 
-import { checkRateLimit, type RateLimitResult } from "./rate-limit";
+import {
+  checkRateLimit,
+  clearRateLimit,
+  peekRateLimit,
+  recordRateLimitFailure,
+  type RateLimitResult,
+} from "./rate-limit";
 
 /**
  * IP rate limit for server actions. When no edge IP is present (local dev,
@@ -32,4 +38,36 @@ export async function rateLimitByIp(
   const ip = await clientIp();
   if (ip === "unknown") return { allowed: true, retryAfterSeconds: 0 };
   return checkRateLimit(bucket, ip);
+}
+
+export type FailureRateLimitGate = {
+  allowed: boolean;
+  recordFailure: () => void;
+  clear: () => void;
+};
+
+/**
+ * Failure-counted IP gate for credential checks (ADR-025 amendment):
+ * peeking consumes nothing, only a failed attempt counts, and a success
+ * clears the bucket — so legitimate sign-ins from a shared IP (NAT,
+ * loopback e2e) never trip the credential-stuffing brake. Unknown IP
+ * (no edge header) skips, matching rateLimitByIp; production traffic
+ * always carries cf-connecting-ip from Cloudflare.
+ */
+export async function failureRateLimitByIp(
+  bucket: Parameters<typeof peekRateLimit>[0],
+): Promise<FailureRateLimitGate> {
+  const ip = await clientIp();
+  if (ip === "unknown") {
+    return { allowed: true, recordFailure: () => undefined, clear: () => undefined };
+  }
+  return {
+    allowed: peekRateLimit(bucket, ip).allowed,
+    recordFailure: () => {
+      recordRateLimitFailure(bucket, ip);
+    },
+    clear: () => {
+      clearRateLimit(bucket, ip);
+    },
+  };
 }

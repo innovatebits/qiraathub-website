@@ -38,3 +38,23 @@ was documented in code but not in an ADR.
 - Auth/contact abuse costs more before reaching Supabase; legitimate users
   behind one NAT share an IP bucket, so limits are set generously.
 - Local dev and CI e2e (no edge IP) skip IP limits by design.
+
+## Amendment (2026-12-20): credential limiting is failure-counted
+
+CI on the Phase 2 merge proved attempt counting wrong for credential
+checks: the account e2e suite's ~20 successful UI sign-ins from loopback
+(127.0.0.1, via the `x-forwarded-for` fallback) exhausted the
+10/5 min/IP password bucket mid-suite and every later sign-in was
+redirected to `rate-limit`. The same flaw would lock out legitimate
+users sharing one NAT/office IP in production.
+
+Password sign-in and OTP verify now count **failed attempts only**
+(10 failures/5 min/IP): peeking consumes nothing, a failure records,
+a success clears the bucket. That is the credential-stuffing threat
+the limit exists for; successful authentication is not abuse. Sign-up
+and OAuth initiation keep attempt counting in their own `authSignup`
+bucket (10/5 min/IP, account-spam brake), and email-sending, contact,
+export, deletion and client-error limits are unchanged. No test-only
+bypass and no limit increase: production behaviour behind Cloudflare
+(real client IP via `cf-connecting-ip`) is strictly more correct, and
+the unknown-IP skip for local dev/CI is unchanged.

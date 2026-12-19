@@ -29,6 +29,20 @@ changes (ADR-022 all-on policy unchanged) and no migration changes.
 - ADR-024 (service-role blast radius), ADR-025 (edge security), ADR-026
   (observability), ADR-027 (incremental cache).
 
+### Fixed
+
+- Main CI after the Phase 2 + Dependabot merges: TypeScript 7 no longer
+  auto-includes `@types` packages, so `@qiraathub/quran-data` (whose tests
+  use `node:crypto`/`node:fs`/`node:path`) now declares `types: ["node"]`
+  and an explicit `@types/node` devDependency; TypeScript is pinned back
+  to 5.9.3 because typescript-eslint (latest) peers `typescript <6.1.0`
+  and hard-fails lint on TS 7 (Dependabot major bumps for typescript are
+  ignored until that support lands); `@vitest/coverage-v8` is likewise
+  pinned back to 4.1.12 to match vitest 4 (5.x reports 0% coverage). Credential rate limiting
+  is failure-counted (ADR-025 amendment): successful sign-ins no longer
+  consume the bucket that locked out the account e2e suite and would
+  lock out users sharing one IP; sign-up/OAuth keep attempt counting.
+
 ### Security
 
 - `server-only` guards on service-role, Supabase server and Quran-store

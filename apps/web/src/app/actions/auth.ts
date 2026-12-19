@@ -6,7 +6,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getOAuthCallbackUrl } from "@/lib/auth-oauth";
 import { isFeatureEnabled } from "@/lib/features";
 import { describeAuthError, isRateLimited } from "@/lib/auth-errors";
-import { rateLimitByIp } from "@/lib/client-ip";
+import { failureRateLimitByIp, rateLimitByIp } from "@/lib/client-ip";
 import { logEvent } from "@/lib/observability";
 import { isSocialAuthProvider } from "../sign-in/providers";
 
@@ -49,14 +49,14 @@ function requireAuthSetup() {
 }
 
 /** App-level abuse brake in front of Supabase Auth limits (ADR-025). */
-async function requireRateLimit(bucket: "authPassword" | "authEmail") {
+async function requireRateLimit(bucket: "authSignup" | "authEmail") {
   const result = await rateLimitByIp(bucket);
   if (!result.allowed) redirect("/sign-in?error=rate-limit");
 }
 
 export async function signInWithProviderAction(formData: FormData) {
   requireAuthSetup();
-  await requireRateLimit("authPassword");
+  await requireRateLimit("authSignup");
   const provider = value(formData, "provider");
   if (!isSocialAuthProvider(provider)) redirect("/sign-in?error=method-disabled");
 
@@ -78,11 +78,15 @@ export async function signInWithProviderAction(formData: FormData) {
 
 export async function signInWithPasswordAction(formData: FormData) {
   requireAuthSetup();
-  await requireRateLimit("authPassword");
   if (!isFeatureEnabled("authEmailPassword")) redirect("/sign-in?error=method-disabled");
   const email = value(formData, "email").toLowerCase();
   const password = rawValue(formData, "password");
   if (!validEmail(email) || !password) redirect("/sign-in?error=invalid-input");
+  // Failure-counted (ADR-025 amendment): only wrong credentials consume
+  // the bucket; a success clears it. Attempt counting locked out
+  // legitimate sign-ins sharing one IP.
+  const gate = await failureRateLimitByIp("authPassword");
+  if (!gate.allowed) redirect("/sign-in?error=rate-limit");
 
   let failed = false;
   let failure: unknown = null;
@@ -95,13 +99,17 @@ export async function signInWithPasswordAction(formData: FormData) {
     failed = true;
     failure = error;
   }
-  if (failed) failAuth("sign-in", failure, "credentials");
+  if (failed) {
+    gate.recordFailure();
+    failAuth("sign-in", failure, "credentials");
+  }
+  gate.clear();
   redirect("/account");
 }
 
 export async function signUpWithPasswordAction(formData: FormData) {
   requireAuthSetup();
-  await requireRateLimit("authPassword");
+  await requireRateLimit("authSignup");
   if (!isFeatureEnabled("authEmailPassword")) redirect("/sign-in?error=method-disabled");
   const email = value(formData, "email").toLowerCase();
   const password = rawValue(formData, "password");
@@ -157,11 +165,12 @@ export async function sendEmailOtpAction(formData: FormData) {
 
 export async function verifyEmailOtpAction(formData: FormData) {
   requireAuthSetup();
-  await requireRateLimit("authPassword");
   if (!isFeatureEnabled("authEmailOtp")) redirect("/sign-in?error=method-disabled");
   const email = value(formData, "email").toLowerCase();
   const token = value(formData, "token").replace(/\s+/gu, "");
   if (!validEmail(email) || !/^\d{6,8}$/u.test(token)) redirect("/sign-in?error=invalid-input");
+  const gate = await failureRateLimitByIp("authPassword");
+  if (!gate.allowed) redirect("/sign-in?error=rate-limit");
 
   let failed = false;
   try {
@@ -171,7 +180,11 @@ export async function verifyEmailOtpAction(formData: FormData) {
   } catch {
     failed = true;
   }
-  if (failed) redirect("/sign-in?error=otp");
+  if (failed) {
+    gate.recordFailure();
+    redirect("/sign-in?error=otp");
+  }
+  gate.clear();
   redirect("/account");
 }
 
