@@ -1,9 +1,11 @@
 /**
  * Central feature-flag registry.
  *
- * - Flags are managed IN CODE, in `featureConfig` below. Set a flag to `true` when the capability is fully
- *   functional and approved for release (see docs/FEATURE_READINESS.md); keep it `false` otherwise.
- *   Changing a flag is a normal reviewed code change that ships with the next build and deploy.
+ * - Flags are managed IN CODE, in `featureConfig` below. Owner policy (ADR-022): every optional capability
+ *   is enabled except social OAuth, which needs separate approval. Enabled is not "Ready for release" —
+ *   readiness evidence is tracked separately in docs/FEATURE_READINESS.md, and content rights are recorded
+ *   and credited, not a runtime gate. Changing a flag is a normal reviewed code change that ships with the
+ *   next build and deploy, and must update the readiness record in the same commit.
  * - Flags are NOT environment variables. Environment variables are for secrets and per-environment
  *   configuration (Supabase keys, Turnstile secret, analytics token, app URL).
  * - Flags are product availability switches, not authorization; Supabase RLS still applies.
@@ -42,7 +44,8 @@ export type ProtectedCapability = (typeof protectedCapabilities)[number];
 
 /**
  * THE source of truth for which optional capabilities are live. Edit this table to enable or disable a
- * feature. Every optional capability stays `false` until its readiness evidence is complete.
+ * feature. Per ADR-022 every optional capability is enabled except social OAuth; a flip must update
+ * docs/FEATURE_READINESS.md and docs/feature-flags.md in the same commit (snapshot-tested).
  */
 export const featureConfig = {
   // Owner decision: every optional capability is enabled. Content rights and release-readiness records

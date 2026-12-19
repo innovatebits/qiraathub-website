@@ -28,8 +28,10 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-018 | Accepted — presentation policy; UI implementation pending                                             | [User-facing provenance, attribution and rights-status presentation](ADR-018-user-facing-provenance-and-attribution-presentation.md) |
 | ADR-019 | Decided in direction 2026-12-08 — design notes outstanding for retention (hard delete) and conflicts  | [Offline sync data lifecycle and conflict policy](ADR-019-offline-sync-data-lifecycle-and-conflict-policy.md)                        |
 | ADR-020 | Accepted 2026-12-08 — base-version design for hard delete and note conflicts; step 1 of 4 in progress | [Offline sync base-version design](ADR-020-offline-sync-base-version-design.md)                                                      |
+| ADR-021 | Accepted — implemented | [Material language for the reader shell](ADR-021-material-language-for-the-reader-shell.md) |
+| ADR-022 | Accepted — all-on enablement; rights recorded/credited, not a runtime gate | [All-on enablement policy and rights non-gating](ADR-022-all-on-enablement-and-rights-non-gating.md) |
 
-Current implementation note: optional capabilities default off; since 2026-12-07 (`eecee34`) Quran source rights are recorded as provenance with visible credit and are not a runtime gate (availability comes from the flags); signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
+Current implementation note (2026-12-19): under ADR-022 every optional capability is enabled in code except social OAuth (separate approval); enabled is not Ready for release. Quran source rights are recorded as provenance with visible credit and are not a runtime gate (availability comes from the flags); unknown rights status is stated honestly and no clearance is claimed. Signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
 
 ## Original decision register (historical summaries)
 
@@ -68,7 +70,7 @@ Current implementation note: optional capabilities default off; since 2026-12-07
 
 - Status: Proposed
 - Context: Flags were scattered across env reads with no shared site identity or navigation config, and the launch constraints (`docs/product-scope.md`) rule out paid flag or admin infrastructure. Issue #20 asks for centralised branding and feature controls; issue #29 implements the first step.
-- Decision: Keep identity, navigation and flags in version-controlled typed modules (`apps/web/src/lib/site-config.ts`, `apps/web/src/lib/features.ts`) with flags set as booleans in code (`featureConfig`), not environment variables (amended 2026-12-13). Core reading, Arabic text and legal pages are protected capabilities, not flags. New public pages default off until they ship. Changing a flag is a code change and ships with the next deploy.
+- Decision: Keep identity, navigation and flags in version-controlled typed modules (`apps/web/src/lib/site-config.ts`, `apps/web/src/lib/features.ts`) with flags set as booleans in code (`featureConfig`), not environment variables (amended 2026-12-13). Core reading, Arabic text and legal pages are protected capabilities, not flags. New public pages default off until they ship (amended by ADR-022: current optional capabilities are enabled by owner decision; a new flag's starting value is an explicit recorded decision). Changing a flag is a code change and ships with the next deploy.
 - Alternatives considered: (1) Supabase table read at runtime: adds a Supabase dependency to public reading, which ADR-001 forbids, and needs an admin authorization model. (2) Cloudflare KV: no rebuild needed, but needs an admin write path, audit history and safe defaults. (3) Paid flag SaaS: excluded by launch cost constraints.
 - Rationale: Simplest option that meets launch needs, keeps guest reading independent of Supabase and avoids new attack surface.
 - Consequences: No instant kill-switch; use a redeploy or rollback. Revisit a Cloudflare KV-backed read-only override only if redeploy latency becomes a real operational problem, behind authenticated admin access with audit history.
@@ -78,7 +80,7 @@ Current implementation note: optional capabilities default off; since 2026-12-07
 
 - Status: Proposed (requires the product owner's acceptance before the page is enabled)
 - Context: `docs/product-scope.md` defers subscriptions and ads and requires a near-zero recurring cost at launch. The project still has real costs (domain registration, possible future hosting upgrades, content review) and wants a transparent way to accept voluntary support. Issue #31.
-- Decision: Provide an optional `/sponsor` page (behind `pageSponsor`, off by default) that explains costs without publishing figures the owner has not confirmed, lists voluntary support links to third-party pages from `apps/web/src/lib/support-config.ts` (absolute https only), and names supporters only with their permission. The app does not collect, process or store payment data.
+- Decision: Provide an optional `/sponsor` page (behind `pageSponsor`; enabled under ADR-022 while this ADR remains Proposed) that explains costs without publishing figures the owner has not confirmed, lists voluntary support links to third-party pages from `apps/web/src/lib/support-config.ts` (absolute https only), and names supporters only with their permission. The app does not collect, process or store payment data.
 - Alternatives considered: (1) In-app payments or subscriptions: adds payment-data and compliance burden and conflicts with the deferred scope. (2) Ads or sponsored content: rejected by product scope and unsuitable for Quran reading. (3) No support page: leaves costs unexplained.
 - Rationale: Lowest risk and effort; keeps Quran access independent of support (ADR-001).
 - Consequences: Choice of donation provider, any tax or legal-entity implications and acceptance wording are the owner's decision and need review. Update the Privacy Policy if a provider is linked. Supersede this ADR if in-app payments are ever introduced.
@@ -179,3 +181,9 @@ Current implementation note: optional capabilities default off; since 2026-12-07
 - Status: Accepted on 2026-12-08, staged in four steps (step 1 in progress; the one-off tombstone removal and the notice wording remain the owner's). Date: 2026-12-08
 - Summary: One mechanism (each queued edit records the server version it was based on) for the two things ADR-019 left open: stopping hard-deleted records from being recreated by an older queued write, and keeping both versions of a conflicting note. Compares four options, recommends the base-version check, stages it in four small steps and states the residual risks.
 - Record: [ADR-020](ADR-020-offline-sync-base-version-design.md)
+
+## ADR-022: All-on enablement; rights recorded and credited, not a runtime gate
+
+- Status: Accepted (2026-12-19; formalizes the 2026-12-14 owner decision)
+- Decision: Every optional capability is enabled in code except social OAuth, which needs separate approval. Enabled is not Ready for release; readiness evidence keeps being tracked honestly. Content rights are recorded per resource and credited, unknown status stated, no clearance claimed, and rights are not a runtime gate. ADR-017's acceptance-≠-clearance boundary is preserved; #9/#74/#93/#94 gates remain for go-live claims. Any flag flip updates the readiness record in the same commit, enforced by a snapshot test.
+- Record: [ADR-022](ADR-022-all-on-enablement-and-rights-non-gating.md)

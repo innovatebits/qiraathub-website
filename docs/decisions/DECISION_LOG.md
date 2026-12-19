@@ -102,3 +102,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-020](ADR-020-offline-sync-base-version-design.md) | Accepted | Each queued bookmark or note edit carries the server version it was based on, so a hard-deleted record is not silently recreated by an older queued write and conflicting notes keep both versions. Four small steps; step 1 changes no behavior. The one-off removal of existing tombstones and the notice wording remain undecided. |
+
+## 2026-12-19 — ADR-022
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-022](ADR-022-all-on-enablement-and-rights-non-gating.md) | Accepted | Formalizes all-on enablement (40 of 43 flags true; social OAuth off pending separate approval). Enabled is not Ready for release. Content rights are recorded and credited, unknown status honest, no clearance claimed, not a runtime gate; ADR-017 boundary preserved; #9/#74/#93/#94 gates remain. Flag flips require same-commit readiness-record updates, snapshot-tested. Amends ADR-010 enablement points and ADR-005 default-off expectation; ADR-005 stays Proposed. |
