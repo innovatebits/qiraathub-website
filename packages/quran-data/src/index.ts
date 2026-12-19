@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+// Zod 4 JIT-compiles schemas with the Function constructor, which the
+// site CSP (no 'unsafe-eval') blocks in the browser; jitless keeps
+// validation working under the policy.
+z.config({ jitless: true });
+
 export const EXPECTED_SURAH_COUNT = 114;
 export const EXPECTED_AYAH_COUNT = 6236;
 
