@@ -31,7 +31,7 @@ otherwise as `?offline=false`.
 
 Cache lifecycle:
 
-- One cache, `qiraathub-public-v3`, capped at 256 entries; when exceeded the oldest entries by insertion order are deleted.
+- One cache, `qiraathub-public-<release version>` (the version PwaRegistrar passes as `?v=` to `sw.js`, from `lib/version.ts`; each release starts a fresh cache and activation deletes the previous one), capped at 256 entries; when exceeded the oldest entries by insertion order are deleted.
 - On `activate` every other cache starting `qiraathub-` or `muslim-ayat-` is deleted, and, when offline is off, the current
   cache as well. The worker calls `skipWaiting` and `clients.claim`.
 - Storage or cache failures fall back to a plain network fetch (unit-tested), so online reading is not broken.
@@ -158,7 +158,7 @@ closed loopback port, so nothing leaves the machine. Each test uses a fresh brow
 
 | Scenario (issue #11) | Test |
 |---|---|
-| 1 First visit online | The worker installs, takes control, and precaches only the public shell; the only cache is `qiraathub-public-v3` |
+| 1 First visit online | The worker installs, takes control, and precaches only the public shell; the only cache is `qiraathub-public-<release version>` |
 | 4 Repeat visit offline | A surah read online, the Quran index, and a precached page load while offline |
 | 2 First visit offline (worker installed, page never read) | An unread surah shows `/offline.html`, not a broken reader |
 | FR-01 Private data never cached | After visiting sign-in, account, an API route and the export, none is in any cache; offline `/account` shows the offline page |

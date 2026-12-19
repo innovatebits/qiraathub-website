@@ -52,7 +52,7 @@ DevTools, Application, Cache Storage.
 
 | ID | Steps | Expected |
 |---|---|---|
-| C1 | After N1, list the caches. | Only `qiraathub-public-v3` among the app's caches. |
+| C1 | After N1, list the caches. | Only `qiraathub-public-<release version>` among the app's caches. |
 | C2 | Inspect its entries. | Only `/offline.html`, icons, `/manifest.webmanifest`, `/quran`, `/surah/<n>` pages you read, `/_next/static/` assets and `/quran-data/` files. |
 | C3 | Sign in as A, visit `/account`, `/sign-in`, trigger `/account/export` and `/api/offline-availability`, then list the entries again. | None of `/account`, `/sign-in`, `/account/export`, `/api/…`, `/auth/…` appears. |
 | C4 | Read as many surahs as you reasonably can. Whether this reaches the 256-entry cap is not measured; if the count gets there, check it. | The entry count never exceeds 256; older entries are dropped. |

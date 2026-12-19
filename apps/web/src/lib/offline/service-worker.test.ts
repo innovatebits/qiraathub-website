@@ -163,4 +163,52 @@ describe("public reader service worker", () => {
     });
     expect(responded).toBe(false);
   });
+
+  it("names the cache from the ?v= release version and deletes the previous release cache on activation", async () => {
+    const listeners = new Map<string, (event: unknown) => void>();
+    const cache = { addAll: vi.fn().mockResolvedValue(undefined) };
+    const caches = {
+      delete: vi.fn().mockResolvedValue(true),
+      keys: vi
+        .fn()
+        .mockResolvedValue(["qiraathub-public-v3", "qiraathub-public-0.4.0", "unrelated-cache"]),
+      match: vi.fn(),
+      open: vi.fn().mockResolvedValue(cache),
+    };
+    const self = {
+      addEventListener: (type: string, listener: (event: unknown) => void) => listeners.set(type, listener),
+      clients: { claim: vi.fn().mockResolvedValue(undefined) },
+      location: {
+        href: "https://example.test/sw.js?offline=true&v=0.4.0",
+        origin: "https://example.test",
+      },
+      skipWaiting: vi.fn().mockResolvedValue(undefined),
+    };
+
+    runInNewContext(serviceWorkerSource, { caches, Promise, Response, self, URL });
+
+    let installPromise: Promise<void> | undefined;
+    (listeners.get("install") as ((event: { waitUntil: (promise: Promise<void>) => void }) => void) | undefined)?.({
+      waitUntil: (promise) => (installPromise = promise),
+    });
+    await installPromise;
+    expect(caches.open).toHaveBeenCalledWith("qiraathub-public-0.4.0");
+    expect(cache.addAll).toHaveBeenCalledWith([
+      "/offline.html",
+      "/icons/icon.svg",
+      "/manifest.webmanifest",
+      "/quran",
+      "/surah/1",
+    ]);
+    expect(self.skipWaiting).toHaveBeenCalled();
+
+    let activatePromise: Promise<void> | undefined;
+    (listeners.get("activate") as ((event: { waitUntil: (promise: Promise<void>) => void }) => void) | undefined)?.({
+      waitUntil: (promise) => (activatePromise = promise),
+    });
+    await activatePromise;
+    expect(caches.delete).toHaveBeenCalledTimes(1);
+    expect(caches.delete).toHaveBeenCalledWith("qiraathub-public-v3");
+    expect(self.clients.claim).toHaveBeenCalled();
+  });
 });

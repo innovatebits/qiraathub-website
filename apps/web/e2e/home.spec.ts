@@ -256,7 +256,7 @@ test("does not register or cache the public shell while offline rights are unres
   });
   expect(appWorkerRegistered).toBe(false);
   const appCacheExists = await page.evaluate(async () =>
-    (await caches.keys()).includes("qiraathub-public-v3"),
+    (await caches.keys()).some((name) => name.startsWith("qiraathub-public-")),
   );
   expect(appCacheExists).toBe(false);
 });

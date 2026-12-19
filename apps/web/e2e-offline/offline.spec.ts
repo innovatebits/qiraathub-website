@@ -1,11 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
+import { APP_VERSION } from "../src/lib/version";
 
 /**
  * Browser-level offline behavior of the public-content service worker (issue #11, docs/OFFLINE_AND_SYNC.md).
  * Offline is simulated with the browser context's offline switch. These tests do not cover real network loss,
  * storage eviction or browsers other than Chromium.
  */
-const CACHE_NAME = "qiraathub-public-v3";
+// Phase 2 (ADR-027) versioned the cache by release: PwaRegistrar registers
+// /sw.js?v=<APP_VERSION> and sw.js names the cache qiraathub-public-<version>.
+// Derive it from the same source so a release bump cannot stale this predicate
+// again (the hard-coded qiraathub-public-v3 name timed out every test here).
+const CACHE_NAME = `qiraathub-public-${APP_VERSION}`;
 
 async function waitForControlledWorker(page: Page) {
   // The worker registers asynchronously after the page loads, so poll until it is active, controls this page
