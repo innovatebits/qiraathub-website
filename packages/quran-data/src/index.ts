@@ -621,7 +621,6 @@ export function buildQulCorpus(input: unknown, source: QuranSource): QuranCorpus
   }
 
   const parsedExport = QulExportSchema.parse(input);
-  const entries = Object.keys(parsedExport);
 
   let expectedId = 1;
   const surahs = SURAH_AYAH_COUNTS.map((ayahCount, surahIndex) => {

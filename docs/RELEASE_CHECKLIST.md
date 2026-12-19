@@ -116,7 +116,9 @@ Copy into the release issue or PR for each release. Leave a field blank rather t
 ### Post-release verification: date, who, results
 ```
 
-## 6. Rollback procedure (proposed, not yet rehearsed)
+## 6. Rollback procedure (runbook in DEPLOYMENT.md, not yet rehearsed)
+
+The operational runbook is [DEPLOYMENT.md](DEPLOYMENT.md) (Worker version rollback, expand/contract migration rule, rehearsal steps; ADR-023). It remains **not rehearsed** (G16) until the staging rehearsal there is recorded below.
 
 1. **Optional capability misbehaving:** set its flag to `false` in `featureConfig` (`apps/web/src/lib/features.ts`), merge and redeploy, or redeploy the previous known-good commit. Flags are compiled into the build, so there is no live toggle. Existing user data is kept.
 2. **Bad release:** redeploy the previous known-good commit or Worker version through Cloudflare. Which exact mechanism the account supports, and the time it takes, are **not verified** and must be rehearsed (G16).
@@ -126,7 +128,7 @@ Copy into the release issue or PR for each release. Leave a field blank rather t
 
 ## 7. Release notes and versioning
 
-The changelog page exists behind `pageChangelog` and the `announcementBanner` flag, with content in `apps/web/src/lib/changelog-config.ts` and `announcement-config.ts`. No version numbering scheme or communication plan is recorded; see section 8.
+The changelog page exists behind `pageChangelog` and the `announcementBanner` flag, with content in `apps/web/src/lib/changelog-config.ts` and `announcement-config.ts`. Since Phase 1 (v0.3.0), versioning is recorded: root `package.json` is the single version source, [CHANGELOG.md](../CHANGELOG.md) is the release record, and tagging/release steps are in [DEPLOYMENT.md](DEPLOYMENT.md). The in-app changelog config still needs entries added per release before `pageChangelog` shows real content.
 
 ## 8. Decisions that need the owner
 

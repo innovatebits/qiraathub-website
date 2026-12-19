@@ -161,7 +161,7 @@ Rate limiting today: the contact form is limited by Turnstile, a honeypot and da
 
 ## Quality gates
 
-The CI workflow runs dependency installation, type checking, linting, unit tests, Playwright browser tests, production build, Supabase migration linting and pgTAP RLS tests. Deployment to Cloudflare Workers is currently manual (`bun run cf:deploy`); there is no CD workflow yet, so CI green is a convention, not an enforced deployment gate.
+The CI workflow runs dependency installation, type checking, linting, unit tests, Playwright browser tests, production build, Supabase migration linting and pgTAP RLS tests. Since Phase 1 (v0.3.0, ADR-023), the lint/test entry points CI runs also enforce the delivery-pipeline ratchets: Prettier format check (scoped, with a shrinking baseline in `.prettierignore`), ESLint in every workspace package, Vitest coverage floors, a migration-filename date gate and a version-sync gate (root `package.json` is the single version source). Deployment is described in [DEPLOYMENT.md](DEPLOYMENT.md), which distinguishes what is live from owner-pending: production deployment is still manual (`bun run cf:deploy`) and a Cloudflare Workers Builds Git integration reports as a PR check with unverified deploy behaviour, while CodeQL, the approval-gated CD workflow (staging first, migrations from CI), staging environments and secret scanning are prepared but owner-pending. Do not claim CD, CodeQL or staging exist until the owner checklist in DEPLOYMENT.md is completed.
 
 Changes to feature flags should include tests for defaults, explicit disablement and server-side enforcement. Authentication changes should include tests for method/provider allowlisting, invalid input, callback handling and guest access to public Quran routes.
 

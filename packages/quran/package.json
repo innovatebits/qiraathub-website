@@ -1,13 +1,13 @@
 {
   "name": "@qiraathub/quran",
   "private": true,
-  "version": "0.2.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --config ../../eslint.config.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

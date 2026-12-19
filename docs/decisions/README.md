@@ -187,3 +187,9 @@ Current implementation note (2026-12-19): under ADR-022 every optional capabilit
 - Status: Accepted (2026-12-19; formalizes the 2026-12-14 owner decision)
 - Decision: Every optional capability is enabled in code except social OAuth, which needs separate approval. Enabled is not Ready for release; readiness evidence keeps being tracked honestly. Content rights are recorded per resource and credited, unknown status stated, no clearance claimed, and rights are not a runtime gate. ADR-017's acceptance-≠-clearance boundary is preserved; #9/#74/#93/#94 gates remain for go-live claims. Any flag flip updates the readiness record in the same commit, enforced by a snapshot test.
 - Record: [ADR-022](ADR-022-all-on-enablement-and-rights-non-gating.md)
+
+## ADR-023: Approval-gated CD, staging first, migrations from CI
+
+- Status: Accepted (2026-12-19, Phase 1; live only after the owner steps in `docs/DEPLOYMENT.md`)
+- Decision: Merge to `main` deploys to a free-tier staging Worker + staging Supabase after CI/RLS gates and smoke checks; production requires manual approval in the GitHub `production` environment until two clean weeks. Migrations deploy from CI under the expand/contract rule. Format/lint/coverage/migration-date/version gates are enforced through the script entry points existing CI runs; CodeQL needs its workflow file pasted by the owner (integration cannot write workflow files). Root `package.json` is the single version source.
+- Record: [ADR-023](ADR-023-approval-gated-cd-and-delivery-pipeline.md)

@@ -24,5 +24,19 @@
       "head_sampling_rate": 0.1
     }
   },
-  "previews": {}
+  "previews": {},
+  // Phase 1 staging Worker (docs/DEPLOYMENT.md). The staging Worker does not
+  // exist until the owner creates it; this env only names it and keeps the
+  // self-reference binding pointed at staging, not production.
+  "env": {
+    "staging": {
+      "name": "qiraathub-website-staging",
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "qiraathub-website-staging"
+        }
+      ]
+    }
+  }
 }

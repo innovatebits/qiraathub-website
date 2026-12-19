@@ -1,14 +1,14 @@
 {
   "name": "@qiraathub/shared",
-  "version": "0.2.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --config ../../eslint.config.mjs"
   },
   "dependencies": {
     "zod": "^3.24.2"
