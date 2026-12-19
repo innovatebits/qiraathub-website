@@ -5,7 +5,12 @@ import { defineConfig } from "vitest/config";
 // "@/lib/..." can be exercised directly in unit/integration tests.
 export default defineConfig({
   resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      // The real package throws outside React Server Components; unit tests
+      // import server modules directly. Next builds resolve it normally.
+      "server-only": fileURLToPath(new URL("./src/test/server-only-stub.ts", import.meta.url)),
+    },
   },
   test: {
     // Coverage instrumentation (Phase 1 gate, `vitest run src --coverage`)

@@ -15,8 +15,9 @@
  *   - Cloudflare Turnstile (contact form) and Cloudflare Web Analytics (optional)
  *   - the recitation audio CDN
  *
- * `form-action` is intentionally not set: sign-in forms redirect through Supabase to social providers, and
- * browsers apply form-action to redirects.
+ * `form-action` is `'self'` plus the Supabase origin (Phase 2B, ADR-025): every form posts to a server
+ * action on this origin, and the OAuth action's redirect to Supabase Auth is the one cross-origin hop a
+ * form submission can trigger; the provider hop after that is a Supabase redirect, not a form action.
  *
  * Rollback: set CSP_MODE=report-only at build time to ship the policy as report-only without code changes.
  */
@@ -52,6 +53,9 @@ export function buildContentSecurityPolicy({ supabaseUrl, isDevelopment = false 
 
   const connectSrc = ["'self'", ANALYTICS_CONNECT_ORIGIN];
   if (supabase) connectSrc.push(supabase);
+
+  const formAction = ["'self'"];
+  if (supabase) formAction.push(supabase);
   if (isDevelopment) connectSrc.push("ws:", "wss:");
 
   const directives: Record<string, string[]> = {
@@ -68,6 +72,7 @@ export function buildContentSecurityPolicy({ supabaseUrl, isDevelopment = false 
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "frame-ancestors": ["'none'"],
+    "form-action": formAction,
   };
 
   const policy = Object.entries(directives)

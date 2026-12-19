@@ -6,6 +6,8 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getOAuthCallbackUrl } from "@/lib/auth-oauth";
 import { isFeatureEnabled } from "@/lib/features";
 import { describeAuthError, isRateLimited } from "@/lib/auth-errors";
+import { rateLimitByIp } from "@/lib/client-ip";
+import { logEvent } from "@/lib/observability";
 import { isSocialAuthProvider } from "../sign-in/providers";
 
 function value(formData: FormData, name: string) {
@@ -33,8 +35,12 @@ function getCallbackUrl() {
  * message so a person is not told their details are wrong when the project is simply throttling email.
  */
 function failAuth(action: string, error: unknown, fallbackCode: string): never {
-  const log = isRateLimited(error) ? console.error : console.warn;
-  log(`[auth] ${action} failed`, describeAuthError(error));
+  const described = describeAuthError(error);
+  logEvent(isRateLimited(error) ? "error" : "warn", "auth.action_failed", {
+    action,
+    code: described.code,
+    status: described.status,
+  });
   redirect(isRateLimited(error) ? "/sign-in?error=rate-limit" : `/sign-in?error=${fallbackCode}`);
 }
 
@@ -42,8 +48,15 @@ function requireAuthSetup() {
   if (!isSupabaseConfigured()) redirect("/sign-in?error=setup");
 }
 
+/** App-level abuse brake in front of Supabase Auth limits (ADR-025). */
+async function requireRateLimit(bucket: "authPassword" | "authEmail") {
+  const result = await rateLimitByIp(bucket);
+  if (!result.allowed) redirect("/sign-in?error=rate-limit");
+}
+
 export async function signInWithProviderAction(formData: FormData) {
   requireAuthSetup();
+  await requireRateLimit("authPassword");
   const provider = value(formData, "provider");
   if (!isSocialAuthProvider(provider)) redirect("/sign-in?error=method-disabled");
 
@@ -65,6 +78,7 @@ export async function signInWithProviderAction(formData: FormData) {
 
 export async function signInWithPasswordAction(formData: FormData) {
   requireAuthSetup();
+  await requireRateLimit("authPassword");
   if (!isFeatureEnabled("authEmailPassword")) redirect("/sign-in?error=method-disabled");
   const email = value(formData, "email").toLowerCase();
   const password = rawValue(formData, "password");
@@ -87,6 +101,7 @@ export async function signInWithPasswordAction(formData: FormData) {
 
 export async function signUpWithPasswordAction(formData: FormData) {
   requireAuthSetup();
+  await requireRateLimit("authPassword");
   if (!isFeatureEnabled("authEmailPassword")) redirect("/sign-in?error=method-disabled");
   const email = value(formData, "email").toLowerCase();
   const password = rawValue(formData, "password");
@@ -116,6 +131,7 @@ export async function signUpWithPasswordAction(formData: FormData) {
 
 export async function sendEmailOtpAction(formData: FormData) {
   requireAuthSetup();
+  await requireRateLimit("authEmail");
   if (!isFeatureEnabled("authEmailOtp")) redirect("/sign-in?error=method-disabled");
   const email = value(formData, "email").toLowerCase();
   if (!validEmail(email)) redirect("/sign-in?error=invalid-input");
@@ -141,6 +157,7 @@ export async function sendEmailOtpAction(formData: FormData) {
 
 export async function verifyEmailOtpAction(formData: FormData) {
   requireAuthSetup();
+  await requireRateLimit("authPassword");
   if (!isFeatureEnabled("authEmailOtp")) redirect("/sign-in?error=method-disabled");
   const email = value(formData, "email").toLowerCase();
   const token = value(formData, "token").replace(/\s+/gu, "");
@@ -160,6 +177,7 @@ export async function verifyEmailOtpAction(formData: FormData) {
 
 export async function sendMagicLinkAction(formData: FormData) {
   requireAuthSetup();
+  await requireRateLimit("authEmail");
   if (!isFeatureEnabled("authMagicLink")) redirect("/sign-in?error=method-disabled");
   const email = value(formData, "email").toLowerCase();
   if (!validEmail(email)) redirect("/sign-in?error=invalid-input");
@@ -188,6 +206,7 @@ export async function sendMagicLinkAction(formData: FormData) {
 
 export async function sendPasswordResetAction(formData: FormData) {
   requireAuthSetup();
+  await requireRateLimit("authEmail");
   if (!isFeatureEnabled("authPasswordReset") || !isFeatureEnabled("authEmailPassword")) {
     redirect("/sign-in?error=method-disabled");
   }

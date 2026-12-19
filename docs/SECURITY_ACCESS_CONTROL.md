@@ -83,8 +83,9 @@ subject (`auth.uid()` is null), and reaches server code as a failed `auth.getUse
   `search_path = ''`, execute revoked from `public`/`anon`) and `submit_contact_report`
   (`search_path = ''`, execute grants limited by its migration). The three `sync_*` functions are
   `SECURITY INVOKER`, so RLS applies to them as well as the explicit `auth.uid()` check.
-- **Service role:** no application code path uses a service-role key; only the publishable key is read
-  (`apps/web/src/lib/supabase/env.ts`).
+- **Service role:** exactly one sanctioned operation — contact-report submission through
+  `lib/supabase/contact-service.ts` (ADR-024), `server-only`-guarded; everything else reads only the
+  publishable key (`apps/web/src/lib/supabase/env.ts`).
 
 ## Findings
 

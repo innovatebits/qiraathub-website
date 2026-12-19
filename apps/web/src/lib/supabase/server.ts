@@ -1,3 +1,4 @@
+import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@qiraathub/database";
 import { cookies } from "next/headers";

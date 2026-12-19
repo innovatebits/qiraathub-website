@@ -1,3 +1,4 @@
+import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { SHARD_BASE_PATH } from "@qiraathub/quran-data/shards";
 import { createQuranStore, type ShardReader } from "@qiraathub/quran-data/store";

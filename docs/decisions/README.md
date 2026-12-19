@@ -30,6 +30,11 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-020 | Accepted 2026-12-08 — base-version design for hard delete and note conflicts; step 1 of 4 in progress | [Offline sync base-version design](ADR-020-offline-sync-base-version-design.md)                                                      |
 | ADR-021 | Accepted — implemented | [Material language for the reader shell](ADR-021-material-language-for-the-reader-shell.md) |
 | ADR-022 | Accepted — all-on enablement; rights recorded/credited, not a runtime gate | [All-on enablement policy and rights non-gating](ADR-022-all-on-enablement-and-rights-non-gating.md) |
+| ADR-023 | Accepted — live only after owner steps | [Approval-gated CD, staging first, migrations from CI](ADR-023-approval-gated-cd-and-delivery-pipeline.md) |
+| ADR-024 | Accepted | [Service-role key blast radius — one sanctioned operation](ADR-024-service-role-blast-radius.md) |
+| ADR-025 | Accepted — edge rules owner-pending | [Edge security — layered rate limiting, CSP form-action](ADR-025-edge-security-rate-limiting-and-csp.md) |
+| ADR-026 | Accepted — Sentry live only after owner DSN | [Observability — structured logs, env-gated Sentry, health probe](ADR-026-observability-sentry-and-structured-logs.md) |
+| ADR-027 | Accepted | [Incremental cache stays static read-only until a freshness trigger](ADR-027-incremental-cache-static-read-only.md) |
 
 Current implementation note (2026-12-19): under ADR-022 every optional capability is enabled in code except social OAuth (separate approval); enabled is not Ready for release. Quran source rights are recorded as provenance with visible credit and are not a runtime gate (availability comes from the flags); unknown rights status is stated honestly and no clearance is claimed. Signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
 
