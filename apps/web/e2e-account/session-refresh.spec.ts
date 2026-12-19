@@ -17,7 +17,7 @@ function decodeSession(cookies: SessionCookie[]): Record<string, unknown> {
   const joined = cookies
     .slice()
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map((cookie) => cookie.value)
+    .map((cookie) => decodeURIComponent(cookie.value))
     .join("");
   const encoded = joined.startsWith("base64-") ? joined.slice("base64-".length) : joined;
   return JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as Record<string, unknown>;
@@ -55,7 +55,7 @@ test("expired access token is refreshed by the proxy across navigation", async (
 
   // Soft navigation to an account page: proxy must refresh, not sign out.
   await page.goto("/profile");
-  await expect(page.getByRole("main").getByText(seedUsers.a.email)).toBeVisible();
+  await expect(page.getByRole("main").getByText(seedUsers.a.email).first()).toBeVisible();
 
   const refreshed = (await context.cookies()).filter((cookie) =>
     /^sb-.+-auth-token(\.\d+)?$/u.test(cookie.name),
