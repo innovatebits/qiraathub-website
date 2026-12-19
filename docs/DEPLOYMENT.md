@@ -124,6 +124,81 @@ between staging and production.
   exists (see [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md), #75);
   until automated backups land, that export is a manual owner step.
 
+### Supabase Preview check failure: missing migration history (diagnosed 2026-12-20)
+
+Symptom: the `Supabase Preview` check fails in ~15 s on every `main`
+commit with `relation "profiles" already exists (SQLSTATE 42P07)` on
+`create table public.profiles`, and is `skipped` on pull requests.
+
+Root cause: this is not a preview-branch replay and not a duplicate
+migration. `public.profiles` is created exactly once, in
+`20261124000000_initial_schema.sql` line 1. The hosted project's schema
+was applied manually on 2026-12-07 by running
+`docs/development/hosted-bootstrap/01-apply.sql` in the SQL editor (see
+`docs/development/hosted-supabase-verification.md`), which deliberately
+does not create `supabase_migrations.schema_migrations`. The Supabase
+GitHub integration's "Deploy to production" therefore sees an empty
+migration history on merge to `main` and tries to apply every migration
+from the first one, against a database that already has the schema. PR
+checks are `skipped` because preview branching is not active on this
+project (Free plan), so the failure only surfaces after merge. The CI
+`rls` job applying the same migrations to a fresh local database passes,
+which confirms the migration files themselves are consistent.
+
+Do not "fix" this by editing the initial migration (e.g. adding
+`IF NOT EXISTS`): the replay would then fail on the next object, and
+editing applied migrations breaks history integrity. The fix is to
+baseline the hosted migration history. Owner steps, in order:
+
+1. Decide the single migration-deploy owner. ADR-023 gives that role to
+   the CD workflow (`supabase db push`); if the Supabase GitHub
+   integration also deploys on merge, the two will race. Either disable
+   "Deploy to production" in Supabase dashboard → Project Settings →
+   Integrations → GitHub (recommended, keeps ADR-023), or keep the
+   integration and remove the `db push` steps from `deploy.yml`. The
+   baseline below is required either way before the first `db push`.
+2. Confirm which migrations the hosted project actually has. The
+   bootstrap snapshot covered the 9 migrations up to `20261207000000`.
+   Whether the 9 later migrations (`20261208000000` …
+   `20261220000000`) were applied manually afterwards is not recorded;
+   check before marking anything applied, e.g. in the SQL editor:
+
+   ```sql
+   select to_regclass('public.reading_days') as reading_days_20261215,
+          exists (select 1 from information_schema.columns
+                  where table_schema = 'public'
+                    and table_name = 'contact_reports'
+                    and column_name = 'closed_at') as closed_at_20261219,
+          to_regprocedure('public.clamp_client_updated_at()')
+            as clamp_fn_20261208;
+   ```
+
+3. Baseline only the versions confirmed applied (at minimum the
+   bootstrap 9), from a checkout with the Supabase CLI linked to the
+   hosted project (`supabase link --project-ref <ref>`):
+
+   ```bash
+   supabase migration repair --status applied \
+     20261124000000 20261125000000 20261125000001 20261125000002 \
+     20261125000003 20261125000004 20261204000000 20261204000001 \
+     20261207000000
+   supabase migration list   # local vs remote must agree on those 9
+   ```
+
+   Add any later version to the repair command only if step 2 (or the
+   dashboard migration list) proves it is already applied.
+
+4. Preview what remains, then apply it (export first, per the rule
+   above): `supabase db push --dry-run`, review the pending list, then
+   `supabase db push`. If a pending migration fails with "already
+   exists", it was applied manually without history: stop, verify its
+   objects, repair that single version as applied, and repeat — do not
+   edit the migration file.
+5. Verify: `supabase migration list` shows all 18 versions applied
+   locally and remotely, and the next merge to `main` gets a green (or,
+   if integration deploy was disabled in step 1, absent/skipped)
+   `Supabase Preview` check.
+
 ## Rollback runbook
 
 Decide first which layer is broken; roll back only that layer.
