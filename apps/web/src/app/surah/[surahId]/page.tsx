@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SurahReader } from "@/components/quran/SurahReader";
 import { SurahReaderV2 } from "@/components/quran/SurahReaderV2";
 import { getSurahDetails, getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
 import { quranStore } from "@/lib/quran-store";
@@ -69,7 +68,7 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
   const nextSurah = surahs[surahNumber];
 
   return (
-    <main id="main-content" className={features.readerV2 ? "qr-page" : "mx-auto min-h-[60vh] max-w-5xl px-5 pb-16 pt-6 sm:px-8"}>
+    <main id="main-content" className="qr-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -83,8 +82,7 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
         }}
       />
 
-      {features.readerV2 ? (
-        <SurahReaderV2
+      <SurahReaderV2
           details={getSurahDetails(surahNumber)}
           features={features}
           description={surahInfo?.shortText}
@@ -101,14 +99,6 @@ export default async function SurahPage({ params }: { params: Promise<{ surahId:
           translatedName={surahInfo?.translatedName}
           wordGlosses={wordGlosses}
         />
-      ) : (
-        <SurahReader
-          features={features}
-          nextSurah={nextSurah}
-          previousSurah={previousSurah}
-          surah={surah}
-        />
-      )}
     </main>
   );
 }

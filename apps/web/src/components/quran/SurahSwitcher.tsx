@@ -41,7 +41,7 @@ export function filterSurahs(surahs: readonly SwitcherSurah[], query: string): r
 }
 
 /**
- * Surah and Juz switcher (feature flag `readerV2`): a left side panel opened from the reading bar or
+ * Surah and Juz switcher: a left side panel opened from the reading bar or
  * the home page so another surah is one tap away. Plain links inside a native modal <dialog> (focus
  * trap, Escape and inert background come from the platform). Data comes from the bundled corpus.
  */

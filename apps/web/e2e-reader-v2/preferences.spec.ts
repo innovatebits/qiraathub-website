@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Accessibility preference fallbacks for the live shell (`readerV2` on).
+ * Accessibility preference fallbacks for the live shell.
  *
  * Chromium can emulate `prefers-contrast: more` and `forced-colors: active`. It cannot switch off
  * `backdrop-filter` support, so the "blur unavailable" path is checked by measuring the glass tint

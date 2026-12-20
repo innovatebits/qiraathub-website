@@ -13,8 +13,6 @@ import { SettingsDrawer, type DrawerPreview } from "./SettingsDrawer";
 
 type SiteHeaderProps = Readonly<{
   links?: readonly NavLink[];
-  /** "quran" is the redesigned compact bar (feature flag `readerV2`). */
-  variant?: "default" | "quran";
 }>;
 
 /** The first verses of Al-Fatihah, for the settings Preview box. */
@@ -55,12 +53,8 @@ function Brand() {
   );
 }
 
-export function SiteHeader({
-  links = visibleLinks(primaryNav),
-  variant = featureFlags.readerV2 ? "quran" : "default",
-}: SiteHeaderProps) {
+export function SiteHeader({ links = visibleLinks(primaryNav) }: SiteHeaderProps) {
   const accountLinks = visibleLinks(accountNav, getFeatureAvailability());
-  if (variant === "quran") {
     const searchLink = links.find((link) => link.href === "/search");
     const settingsLink = links.find((link) => link.href === "/settings");
     const exploreLinks: NavLink[] = links.filter((link) => ["/quran", "/juz"].includes(link.href));
@@ -120,23 +114,4 @@ export function SiteHeader({
         </div>
       </header>
     );
-  }
-
-  return (
-    <header className="site-header border-b">
-      <div className="site-header__inner mx-auto max-w-7xl px-5 sm:px-8">
-        <Brand />
-        <span className="site-header__account">
-          <AccountMenu links={accountLinks} signInAvailable={hasEnabledAuthMethod()} />
-        </span>
-        <nav aria-label="Main navigation" className="site-nav text-sm">
-          {links.map((link) => (
-            <Link className="site-nav__link" href={link.href} key={link.href}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-    </header>
-  );
 }

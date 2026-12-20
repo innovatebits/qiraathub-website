@@ -9,7 +9,7 @@ vi.mock("@/lib/features", async (importOriginal) => ({
 }));
 vi.mock("@/lib/feature-availability", async () => {
   const { buildFeatureFlags } = await import("@/lib/features");
-  return { getFeatureAvailability: () => buildFeatureFlags({ audio: "true", readerV2: "true" }) };
+  return { getFeatureAvailability: () => buildFeatureFlags({ audio: "true" }) };
 });
 vi.mock("next/navigation", () => ({
   notFound: () => {

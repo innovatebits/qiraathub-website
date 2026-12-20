@@ -14,7 +14,7 @@ import { ReaderPreferencesProvider } from "./ReaderPreferences";
 import { SurahReaderV2 } from "./SurahReaderV2";
 
 function render(flags: Record<string, string>) {
-  const features = buildFeatureFlags({ readerV2: "true", translations: "true", ...flags });
+  const features = buildFeatureFlags({ translations: "true", ...flags });
   const surah = getSurah(1, { translations: true })!;
   return renderToStaticMarkup(
     createElement(

@@ -15,28 +15,20 @@ test("home page leads with guest Quran reading", async ({ page }) => {
   const canonicalHref = await page.locator('link[rel="canonical"]').getAttribute("href");
   expect(canonicalHref).not.toBeNull();
   expect(new URL(canonicalHref ?? "", page.url()).pathname).toBe("/");
-  await expect(page.getByRole("heading", { name: "Read the Quran. Learn at your own pace." })).toBeVisible();
-  await expect(page.getByText("No account required. Start reading immediately.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Read the Quran" })).toHaveAttribute("href", "/quran");
-  await expect(page.getByRole("heading", { name: "Choose a Surah" })).toBeVisible();
-  await expect(page.locator('a[href="/surah/1"]')).toBeVisible();
-  await expect(page.getByRole("link", { name: "Surah 1: Al-Fātiĥah 7 ayahs" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "All 114 surahs" })).toHaveAttribute("href", "/quran");
-  await expect(page.getByRole("link", { name: "Explore the 30 Juz" })).toHaveAttribute("href", "/juz");
-  await expect(page.getByRole("heading", { name: "Explore the Quran" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Read and study the Quran" })).toBeVisible();
+  await expect(page.getByText(/Open any surah in Arabic without an account/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse by Juz" })).toHaveAttribute("href", "/juz");
+  await expect(page.getByRole("heading", { name: "Popular" })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Surahs" }).locator('a[href="/surah/1"]')).toBeVisible();
 
-  await page.getByRole("link", { name: "Read the Quran" }).click();
-  await expect(page).toHaveURL(/\/quran$/);
+  await page.getByRole("link", { name: "Browse by Juz" }).click();
+  await expect(page).toHaveURL(/\/juz$/);
   await expect(page.getByRole("heading", { name: "The Quran" })).toBeVisible();
 
   await page.goto("/");
-  await page.locator('a[href="/surah/1"]').click();
+  await page.getByRole("list", { name: "Surahs" }).locator('a[href="/surah/1"]').click();
   await expect(page).toHaveURL(/\/surah\/1$/);
   await expect(page.getByRole("heading", { name: "Al-Fātiĥah" })).toBeVisible();
-
-  await page.goto("/");
-  await page.getByRole("link", { name: "Explore the 30 Juz" }).click();
-  await expect(page).toHaveURL(/\/juz$/);
 });
 
 test("home page keeps optional sections hidden until their flags and dependencies are approved", async ({ page }) => {
@@ -54,10 +46,10 @@ test("home page reflows at narrow mobile width and keeps keyboard focus visible"
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: "Read the Quran. Learn at your own pace." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Read and study the Quran" })).toBeVisible();
   const stackedIndex = await page.evaluate(() => {
-    const copy = document.querySelector(".home-hero__copy")?.getBoundingClientRect();
-    const index = document.querySelector(".home-hero__index")?.getBoundingClientRect();
+    const copy = document.querySelector(".hx-hero__board")?.getBoundingClientRect();
+    const index = document.querySelector(".hx-hero__pad")?.getBoundingClientRect();
     return { copyBottom: copy?.bottom ?? 0, indexTop: index?.top ?? 0 };
   });
   expect(stackedIndex.indexTop).toBeGreaterThanOrEqual(stackedIndex.copyBottom);
@@ -129,13 +121,13 @@ test("reader remains navigable at mobile width with visible keyboard focus", asy
   expect(focusedOutline).not.toBe("none");
 });
 
-test("reader lists surahs and guides users to future resources", async ({ page }) => {
+test("reader lists surahs in the tabbed index", async ({ page }) => {
   await page.goto("/quran");
 
   await expect(page.getByRole("heading", { name: "The Quran" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Index views" })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Surahs" }).getByRole("listitem")).toHaveCount(114);
   await expect(page.locator('a[href="/surah/1"]')).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Study resources and future additions" })).toBeVisible();
-  await expect(page.getByText("Content editions and sources")).toHaveCount(0);
 });
 
 test("surah reader keeps Arabic available while unapproved companions stay hidden", async ({ page }) => {

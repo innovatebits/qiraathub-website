@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 /**
- * Accessibility scan of the live shell (`readerV2` on). The default suite pins every flag off, so it
+ * Accessibility scan of the live shell. The default suite pins every flag off, so it
  * scans the pre-v2 interface; this file scans what production runs, in both themes.
  *
  * Automated checks find only part of the issues. They do not replace keyboard, screen-reader, RTL and

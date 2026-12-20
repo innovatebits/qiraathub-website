@@ -76,7 +76,7 @@ export function getLegalFacts(
         available.readingHistory ||
         available.learningPlans),
     preferenceSync: accounts && available.readerPreferences && available.accountProfile,
-    readerLocalState: available.readerV2,
+    readerLocalState: true,
     offline: available.offline,
     audio: available.audio,
     analytics,

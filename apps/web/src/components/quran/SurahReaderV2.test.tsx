@@ -7,7 +7,7 @@ import { ReaderPreferencesProvider } from "./ReaderPreferences";
 import { SurahReaderV2 } from "./SurahReaderV2";
 
 function render(surahNumber: number, flags: Record<string, string> = {}) {
-  const features = buildFeatureFlags({ readerV2: "true", translations: "true", ...flags });
+  const features = buildFeatureFlags({ translations: "true", ...flags });
   const surah = getSurah(surahNumber, { translations: features.translations })!;
   const index = getSurahIndex();
   return renderToStaticMarkup(
@@ -49,7 +49,7 @@ describe("SurahReaderV2", () => {
   it("omits the surah switcher unless its data is passed, and includes it when it is", () => {
     expect(markup).not.toContain("surah-switcher");
     const index = getSurahIndex();
-    const features = buildFeatureFlags({ readerV2: "true" });
+    const features = buildFeatureFlags({});
     const withSwitcher = renderToStaticMarkup(
       createElement(
         ReaderPreferencesProvider,
@@ -104,7 +104,7 @@ describe("SurahReaderV2", () => {
   });
 
   it("shows the page and juz of the selected ayah in the context bar when locations are given", () => {
-    const features = buildFeatureFlags({ readerV2: "true", readerPreferences: "true" });
+    const features = buildFeatureFlags({ readerPreferences: "true" });
     const html = renderToStaticMarkup(
       createElement(
         ReaderPreferencesProvider,
@@ -123,7 +123,7 @@ describe("SurahReaderV2", () => {
   });
 
   it("shows the translated name and description only when they are supplied", () => {
-    const features = buildFeatureFlags({ readerV2: "true" });
+    const features = buildFeatureFlags({});
     const html = renderToStaticMarkup(
       createElement(
         ReaderPreferencesProvider,
@@ -153,7 +153,7 @@ describe("SurahReaderV2", () => {
   });
 
   it("draws the Arabic from per-page glyph fonts when glyph data is given, keeping the plain text for readers", () => {
-    const features = buildFeatureFlags({ readerV2: "true", mushafLayout: "true" });
+    const features = buildFeatureFlags({ mushafLayout: "true" });
     const surah = getSurah(1)!;
     const glyphs = Object.fromEntries(surah.ayahs.map((ayah) => [ayah.number, [{ glyph: "\uFB51", page: 1 }]]));
     const html = renderToStaticMarkup(

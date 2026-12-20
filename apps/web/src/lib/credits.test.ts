@@ -7,7 +7,7 @@ const ids = (flags: Record<string, string> = {}) => getCredits(buildFeatureFlags
 describe("getCredits", () => {
   it("always credits the Arabic text, surah names and juz sources, and never lists an empty entry", () => {
     const credits = getCredits(buildFeatureFlags({}));
-    expect(credits.map((credit) => credit.id)).toEqual(["qul", "quran-com-api", "barlow"]);
+    expect(credits.map((credit) => credit.id)).toEqual(["qul", "quran-com-api", "figtree"]);
     expect(credits[0]?.provides).toEqual(["Arabic text (Uthmani Simple)", "Surah names"]);
     for (const credit of credits) {
       expect(credit.provides.length).toBeGreaterThan(0);
@@ -34,9 +34,8 @@ describe("getCredits", () => {
     expect(text({ surahHeaders: "true", mushafLayout: "true" })).toContain("Naveed Ahmad and Muath Ahmed Ibn-Hassan");
   });
 
-  it("credits the font that is in use for the active design", () => {
-    expect(ids({ readerV2: "true" })).toContain("figtree");
-    expect(ids({ readerV2: "true" })).not.toContain("barlow");
-    expect(ids()).toContain("barlow");
+  it("credits the font that is in use", () => {
+    expect(ids()).toContain("figtree");
+    expect(ids()).not.toContain("barlow");
   });
 });

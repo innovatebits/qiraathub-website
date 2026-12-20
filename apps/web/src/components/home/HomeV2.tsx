@@ -16,7 +16,7 @@ import { ContinueReading } from "./ContinueReading";
 import { ReadingGoal } from "./ReadingGoal";
 
 /**
- * Home page for the redesigned shell (feature flag `readerV2`): search, continue reading, verse of the
+ * Home page for the reader shell: search, continue reading, verse of the
  * day, popular links and the tabbed index. Copy is original to this site.
  */
 export async function HomeV2({ date = new Date() }: Readonly<{ date?: Date }>) {

@@ -7,6 +7,17 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.5.0] - Unreleased
+
+Phase 3 batch 3A of the architecture plan: one reader. Behaviour-preserving
+for the live shell; no migration changes. The `readerV2` feature flag is
+removed (42 flags remain, ADR-022 all-on policy unchanged for the rest):
+the redesigned shell/reader is now the only interface, and the legacy
+reader, legacy home and their exclusive components are deleted.
+`SurahReaderV2` and `SettingsDrawer` are split into feature components/hooks
+with no file over ~15 KB. Remaining Phase 3 batches: 3B package boundaries,
+3C offline sync scope freeze, 3D data-driven catalogue/i18n, 3E ratchets.
+
 ## [0.4.0] - Unreleased
 
 Phase 2 of the architecture plan: platform hardening. No feature-flag

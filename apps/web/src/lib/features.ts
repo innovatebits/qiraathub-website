@@ -70,9 +70,6 @@ export const featureConfig = {
   audio: true,
   offline: true,
 
-  // Interface. Visual only; enables no content capability.
-  readerV2: true,
-
   // Personalisation.
   bookmarks: true,
   notes: true,

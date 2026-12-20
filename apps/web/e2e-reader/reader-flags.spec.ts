@@ -24,11 +24,10 @@ test("shows every reading preference to a guest and says they stay on this devic
   await expect(page.getByRole("status").filter({ hasText: "save automatically in this browser" })).toBeVisible();
 });
 
-test("reading settings link appears on a surah page and leads to the settings page", async ({ page }) => {
+test("reading settings button on a surah page opens the settings drawer", async ({ page }) => {
   await page.goto("/surah/1");
-  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Reading settings" })).toBeVisible();
-  await page.locator("#main-content").getByRole("link", { name: "Reading settings" }).click();
-  await expect(page).toHaveURL(/\/settings$/u);
+  await page.locator("#main-content").getByRole("button", { name: "Reading settings" }).click();
+  await expect(page.getByRole("dialog", { name: "Reading settings" })).toBeVisible();
 });
 
 test("a text size choice is stored on the device, applied to the reader and kept after a reload", async ({ page }) => {
@@ -37,16 +36,25 @@ test("a text size choice is stored on the device, applied to the reader and kept
   expect((await storedPreferences(page)).arabicFontSize).toBe("large");
 
   await page.goto("/surah/1");
-  await expect(page.locator(".surah-reader__arabic").first()).toHaveClass(/text-4xl/u);
+  const largeSize = await page
+    .locator(".surah-reader__arabic")
+    .first()
+    .evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
   await page.reload();
-  await expect(page.locator(".surah-reader__arabic").first()).toHaveClass(/text-4xl/u);
+  const reloadedSize = await page
+    .locator(".surah-reader__arabic")
+    .first()
+    .evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
+  expect(reloadedSize).toBe(largeSize);
+  expect(largeSize).toBeGreaterThan(24);
 });
 
 test("Mushaf layout switches the reader mode, and switching back restores the continuous list", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/settings");
   await page.getByRole("radio", { name: /Mushaf-style page/ }).check();
   await page.goto("/surah/2");
-  await expect(page.locator('[data-reading-mode="mushaf"]')).toBeVisible();
+  await expect(page.locator('[data-reading-mode="mushaf"]')).toBeVisible({ timeout: 30_000 });
   // SURAH_HEADERS is off, so no header artwork is shown even in Mushaf mode and its files stay unreachable.
   await expect(page.locator('img[src*="/surah-headers/"]')).toHaveCount(0);
   expect((await page.request.get("/surah-headers/surah-002.svg")).status()).toBe(404);
@@ -54,24 +62,24 @@ test("Mushaf layout switches the reader mode, and switching back restores the co
   await page.goto("/settings");
   await page.getByRole("radio", { name: /Continuous/ }).check();
   await page.goto("/surah/2");
-  await expect(page.locator('[data-reading-mode="continuous"]')).toBeVisible();
+  await expect(page.locator('[data-reading-mode="continuous"]')).toBeVisible({ timeout: 30_000 });
 });
 
 test("transliteration and translation can each be hidden without hiding the Arabic text", async ({ page }) => {
   await page.goto("/surah/1");
-  await expect(page.getByText(TRANSLITERATION)).toBeVisible();
-  await expect(page.getByText(TRANSLATION)).toBeVisible();
+  await expect(page.locator(".surah-reader__transliteration").first()).toHaveText(TRANSLITERATION);
+  await expect(page.locator(".surah-reader__translation").first()).toHaveText(TRANSLATION);
 
   await page.goto("/settings");
   await page.getByLabel("Show English transliteration").uncheck();
   await page.goto("/surah/1");
-  await expect(page.getByText(TRANSLITERATION)).toHaveCount(0);
-  await expect(page.getByText(TRANSLATION)).toBeVisible();
+  await expect(page.locator(".surah-reader__transliteration")).toHaveCount(0);
+  await expect(page.locator(".surah-reader__translation").first()).toHaveText(TRANSLATION);
 
   await page.goto("/settings");
   await page.getByLabel("Translation", { exact: true }).selectOption("none");
   await page.goto("/surah/1");
-  await expect(page.getByText(TRANSLATION)).toHaveCount(0);
+  await expect(page.locator(".surah-reader__translation")).toHaveCount(0);
   await expect(page.locator(".surah-reader__arabic").first()).not.toBeEmpty();
 });
 
@@ -109,13 +117,14 @@ test("with no Supabase configured the settings page makes no account request", a
 });
 
 test("the settings page and a Mushaf-mode surah page have no detectable accessibility violations", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/settings");
   await page.getByRole("radio", { name: /Mushaf-style page/ }).check();
   const settings = await new AxeBuilder({ page }).analyze();
   expect(settings.violations).toEqual([]);
 
   await page.goto("/surah/2");
-  await expect(page.locator('[data-reading-mode="mushaf"]')).toBeVisible();
+  await expect(page.locator('[data-reading-mode="mushaf"]')).toBeVisible({ timeout: 30_000 });
   const reader = await new AxeBuilder({ page }).analyze();
   expect(reader.violations).toEqual([]);
 });

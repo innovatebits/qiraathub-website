@@ -50,8 +50,8 @@ export function buildSitemapEntries(
 
   const entries: SitemapEntry[] = [entry("/", "monthly", 1), entry("/quran", "monthly", 0.9), entry("/juz", "monthly", 0.8)];
   for (let number = 1; number <= surahCount; number += 1) entries.push(entry(`/surah/${number}`, "yearly", 0.7));
-  // Info pages only exist with the v2 reader. Verse pages are left out: they render on demand, not at build time.
-  if (flags.readerV2) for (let number = 1; number <= surahCount; number += 1) entries.push(entry(`/surah/${number}/info`, "yearly", 0.4));
+  // Verse pages are left out: they render on demand, not at build time.
+  for (let number = 1; number <= surahCount; number += 1) entries.push(entry(`/surah/${number}/info`, "yearly", 0.4));
   for (const link of visibleLinks(footerNav, flags)) entries.push(entry(link.href, "yearly", 0.3));
   return entries;
 }

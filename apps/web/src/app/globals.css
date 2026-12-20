@@ -912,7 +912,7 @@ html {
 }
 
 /* ==========================================================================
-   Reader/shell parity tokens (feature flag `readerV2`, html[data-ui="quran"])
+   Reader/shell parity tokens (html[data-ui="quran"])
 
    Values come from measuring quran.com/al-fatihah (docs/QURAN_COM_PARITY_SPEC.md).
    The existing token names are reused, so every legacy component re-themes
@@ -979,7 +979,7 @@ html[data-ui="quran"] {
   --announce: #123d32;
 }
 
-/* Dark theme (readerV2). Text and focus colours are lightened to keep contrast on the dark surface;
+/* Dark theme. Text and focus colours are lightened to keep contrast on the dark surface;
    --brand-solid is a filled-control colour that keeps white text legible. */
 html[data-ui="quran"][data-theme="dark"] {
   color-scheme: dark;
@@ -1187,7 +1187,7 @@ html[data-ui="quran"] .site-footer {
 }
 
 /* ==========================================================================
-   Surah page (readerV2) — measured from quran.com/al-fatihah at 1024px:
+   Surah page — measured from quran.com/al-fatihah at 1024px:
    surah card #f4f5f6 / radius 15 / padding 20px 30px / gap 20; pills 27px
    high, radius 320, 14px/500; verse column 812px; verse row padding
    10px 0 20px; icon buttons 35px circles.
@@ -1547,7 +1547,7 @@ html[data-ui="quran"] .qr-surah-card {
 
 }
 
-/* Reader settings drawer (readerV2): reuses the 384px navigation drawer shell. */
+/* Reader settings drawer: reuses the 384px navigation drawer shell. */
 .settings-drawer {
   display: none;
   flex-direction: column;
@@ -1845,7 +1845,7 @@ html[data-ui="quran"] .qr-pill--primary {
   color: var(--on-brand);
 }
 
-/* Per-verse bookmark/note buttons and the notes bottom sheet (readerV2). */
+/* Per-verse bookmark/note buttons and the notes bottom sheet. */
 html[data-ui="quran"] .qr-icon-button {
   position: relative;
 }
@@ -1884,7 +1884,7 @@ html[data-ui="quran"] .personal-actions--sheet {
   box-shadow: 0 -4px 16px rgb(0 22 61 / 8%);
 }
 
-/* Reading view: page-accurate Mushaf (development data only, readerV2). */
+/* Reading view: page-accurate Mushaf (development data only). */
 html[data-ui="quran"] .mushaf-view {
   max-width: 620px;
   margin: 0 auto;
@@ -1958,7 +1958,7 @@ html[data-ui="quran"] .mushaf-view__nav {
   font-size: 0.9375rem;
 }
 
-/* Footer (readerV2): brand and tagline, then labelled link columns, then a copyright line.
+/* Footer: brand and tagline, then labelled link columns, then a copyright line.
    Structure follows quran.com's footer; copy and links are QiraatHub's own. */
 html[data-ui="quran"] .site-footer--quran {
   margin-top: 40px;
@@ -2147,7 +2147,7 @@ body:has(.audio-bar) .back-to-top {
 
 }
 
-/* Header search dialog (readerV2): quick live results; full results stay on /search. */
+/* Header search dialog: quick live results; full results stay on /search. */
 html[data-ui="quran"] .search-dialog {
   width: min(640px, calc(100vw - 24px));
   max-height: 80vh;
@@ -2248,7 +2248,7 @@ html[data-ui="quran"] .button-primary:hover {
   filter: brightness(1.12);
 }
 
-/* Surah info page (readerV2). */
+/* Surah info page. */
 html[data-ui="quran"] .qr-info__back {
   margin-bottom: 12px;
   font-size: 0.875rem;
@@ -2282,7 +2282,7 @@ html[data-ui="quran"] .qr-info__row dd {
   text-align: end;
 }
 
-/* Quran index (readerV2): tabbed Surah / Juz / Revelation Order grid. */
+/* Quran index: tabbed Surah / Juz / Revelation Order grid. */
 html[data-ui="quran"] .qx-page {
   width: min(100% - 40px, 1000px);
   min-height: 60vh;
@@ -2406,7 +2406,7 @@ html[data-ui="quran"] .qx-grid {
 
 }
 
-/* Home page (readerV2): search hero, continue reading, verse of the day, popular, index. */
+/* Home page: search hero, continue reading, verse of the day, popular, index. */
 html[data-ui="quran"] .hx {
   width: min(100% - 40px, 1000px);
   min-height: 60vh;
@@ -2608,7 +2608,7 @@ html[data-ui="quran"] .hx-chip:focus-visible {
   outline-offset: 2px;
 }
 
-/* Verse "More" menu and the single-verse page (readerV2). */
+/* Verse "More" menu and the single-verse page. */
 html[data-ui="quran"] .qr-more {
   position: relative;
 }
@@ -2706,7 +2706,7 @@ html[data-ui="quran"] .qv-nav {
 }
 
 
-/* Word-by-word and tafsir panel (readerV2): quiet toggle, gloss chips on theme tokens. */
+/* Word-by-word and tafsir panel: quiet toggle, gloss chips on theme tokens. */
 html[data-ui="quran"] .qr-verse .study-aid {
   margin-top: 12px;
   border: 0;
@@ -2741,7 +2741,7 @@ html[data-ui="quran"] .qr-verse .study-aid ol > li {
 }
 
 /*
- * Notice colours (readerV2, dark theme). Account, sign-in, bookmarks, contact and legal pages use
+ * Notice colours (dark theme). Account, sign-in, bookmarks, contact and legal pages use
  * fixed light palette classes for warnings and errors, which glare on the dark surface. Re-tone them
  * as translucent tints with readable text; light theme keeps the original colours.
  */
@@ -2765,7 +2765,7 @@ html[data-ui="quran"][data-theme="dark"] :is(.text-rose-900, .text-rose-800, .te
   color: #f4a8ad;
 }
 
-/* Daily reading goal (readerV2 home). Device-local. */
+/* Daily reading goal (reader home). Device-local. */
 html[data-ui="quran"] .hx-goal {
   display: grid;
   gap: 12px;
@@ -2803,7 +2803,7 @@ html[data-ui="quran"] .hx-goal__remove {
   cursor: pointer;
 }
 
-/* Surah header artwork in the readerV2 surah card. The SVGs are dark line art, so invert them on dark. */
+/* Surah header artwork in the reader surah card. The SVGs are dark line art, so invert them on dark. */
 html[data-ui="quran"] .qr-surah-card__art {
   margin: 0 0 8px;
 }
@@ -3045,7 +3045,7 @@ html[data-ui="quran"] .surah-switcher .qx-tab {
   font-family: inherit;
 }
 
-/* Context bar and surah card, quran.com layout (readerV2): dropdown | page / juz / hizb | tabs + gear. */
+/* Context bar and surah card, quran.com layout: dropdown | page / juz / hizb | tabs + gear. */
 html[data-ui="quran"] .qr-context {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -6230,7 +6230,7 @@ html[data-ui="quran"] .hx-bento--pair .hx-chips > li:last-child:nth-child(odd) {
 
 
 /* ==========================================================================
-   Surah page: the title plate and the recitation dock (readerV2)
+   Surah page: the title plate and the recitation dock
    The plate is a card plane (tint, hairline, no lift). The dock is the one
    floating plane on the page: surface, lift 3 in light, a hairline in dark.
    ========================================================================== */

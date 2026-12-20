@@ -73,9 +73,10 @@ test.describe("audio", () => {
 
     const player = page.getByRole("region", { name: "Ayah recitation" });
     await expect(player).toBeVisible();
+    await player.getByLabel("Playback options").click();
     await expect(player.getByLabel("Reciter")).toBeVisible();
     expect(await player.getByLabel("Reciter").locator("option").count()).toBe(16);
-    await expect(player.getByLabel("Playback speed")).toHaveValue("1");
+    await expect(player.getByRole("radio", { name: "1×" })).toBeChecked();
     await expect(player.getByRole("link", { name: "AlQuran Cloud source details" })).toHaveAttribute(
       "href",
       "https://alquran.cloud/cdn",
@@ -88,6 +89,9 @@ test.describe("audio", () => {
     await expect(audio).toHaveAttribute("src", /\/ar\.alafasy\/2\.mp3$/u);
     await expect(player.getByRole("button", { name: "Previous ayah" })).toBeEnabled();
 
+    if (!(await player.getByLabel("Reciter").isVisible())) {
+      await player.getByLabel("Playback options").click();
+    }
     await player.getByLabel("Reciter").selectOption("ar.abdurrahmaansudais");
     await expect(audio).toHaveAttribute("src", /\/audio\/192\/ar\.abdurrahmaansudais\/2\.mp3$/u);
     // Nothing is fetched until the reader presses play (preload is none).
@@ -109,7 +113,7 @@ test.describe("audio", () => {
     await player.locator("audio").evaluate((el: HTMLAudioElement) => {
       el.load();
     });
-    await expect(player.getByRole("status")).toContainText("This stream is unavailable right now", { timeout: 15_000 });
+    await expect(player).toContainText("Stream unavailable. Try another reciter", { timeout: 15_000 });
     await expect(page.locator(".surah-reader__arabic").first()).not.toBeEmpty();
   });
 

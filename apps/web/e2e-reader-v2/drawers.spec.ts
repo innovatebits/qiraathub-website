@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Navigation and settings drawers in the live shell (`readerV2` on).
+ * Navigation and settings drawers in the live shell.
  *
  * Proves the parts a screenshot cannot: keyboard operation, focus containment and restore, the 44px
  * row target, the single 3px focus ring, and that neither drawer overflows at 1280px or 420px.

@@ -50,12 +50,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const activeAnnouncement = featureFlags.announcementBanner ? getActiveAnnouncement(announcement) : null;
   return (
-    <html data-ui={featureFlags.readerV2 ? "quran" : undefined} lang={siteConfig.locale} suppressHydrationWarning>
-      {featureFlags.readerV2 ? (
-        <head>
-          <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        </head>
-      ) : null}
+    <html data-ui="quran" lang={siteConfig.locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         <ReaderPreferencesProvider>
           <PwaRegistrar offlineRequested={featureFlags.offline} />
@@ -74,7 +72,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {activeAnnouncement ? <AnnouncementBanner announcement={activeAnnouncement} /> : null}
           <SiteHeader />
           {children}
-          <SiteFooter variant={featureFlags.readerV2 ? "quran" : "default"} />
+          <SiteFooter />
           <BackToTop />
         </ReaderPreferencesProvider>
       </body>

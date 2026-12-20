@@ -24,7 +24,7 @@ Design for a global audience across desktop and mobile, different levels of Qura
 
 The app uses Tailwind CSS 4 and a CSS-variable foundation in `apps/web/src/app/globals.css`. Two layers exist:
 
-- **Live reader shell** (`readerV2`, on): material tokens under `html[data-ui="quran"]`, in a light and a dark theme.
+- **Live reader shell** (only interface since Phase 3A): material tokens under `html[data-ui="quran"]`, in a light and a dark theme.
 - **Pre-v2 pages** (legal, contact, search, account, and the flag-off test run): the workbook variables on the same palette.
 
 The palette is warm ivory and deep forest with muted gold. See `apps/web/DESIGN.md` and ADR-021 for the full token table and the contrast ratios. Do not hard-code a colour that is not a token.
