@@ -99,6 +99,7 @@ export function VerseCard({
               }
               aria-pressed={personal.bookmarkedAyahs.has(ayah.number)}
               className="qr-icon-button"
+              disabled={!personal.ready}
               onClick={() => {
                 onSelectAyah(ayah.number);
                 dispatchPersonalAyahCommand({
@@ -126,6 +127,7 @@ export function VerseCard({
             <button
               aria-label={`Notes for ayah ${ayah.number}${personal.noteCounts[ayah.number] ? ` (${personal.noteCounts[ayah.number]})` : ""}`}
               className="qr-icon-button"
+              disabled={!personal.ready}
               onClick={() => {
                 onSelectAyah(ayah.number);
                 dispatchPersonalAyahCommand({
@@ -153,6 +155,7 @@ export function VerseCard({
             <button
               aria-label={`Save reading position at ayah ${ayah.number}`}
               className="qr-icon-button"
+              disabled={!personal.ready}
               onClick={() => {
                 onSelectAyah(ayah.number);
                 dispatchPersonalAyahCommand({

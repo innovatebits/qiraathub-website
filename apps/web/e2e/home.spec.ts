@@ -219,7 +219,7 @@ test("guest Arabic reading remains available while offline and personal features
   await page.goto("/surah/1");
   await expect(page.getByRole("heading", { name: "Al-Fātiĥah" })).toBeVisible();
   await expect(page.locator(".surah-reader__arabic").first()).not.toBeEmpty();
-  await expect(page.getByRole("button", { name: "Save bookmark" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Bookmark ayah/u })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /study/ })).toHaveCount(0);
   const publicStudyResponse = await page.request.get("/api/study/2/181");
   expect(publicStudyResponse.status()).toBe(404);

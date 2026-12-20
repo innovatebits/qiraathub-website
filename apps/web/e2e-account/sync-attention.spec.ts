@@ -42,7 +42,7 @@ test.describe("changes that need attention", () => {
     await rejectBookmarkSyncs(page);
     await signInThroughUi(page, user.email, user.password);
     await page.goto("/surah/1");
-    await page.getByRole("button", { name: "Save bookmark" }).first().click();
+    await page.getByRole("button", { name: "Bookmark ayah 1" }).click();
     // The refused change is set aside: nothing is left queued, and the reader is pointed to the account page.
     await expect.poll(() => queuedChanges(page, userId), { timeout: 15_000 }).toBe(0);
     await expect(page.getByRole("link", { name: "See what happened" }).first()).toBeVisible();

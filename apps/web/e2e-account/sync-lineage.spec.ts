@@ -38,7 +38,7 @@ test.describe("lineage of edits", () => {
     const api = await openUserApi(user.email, user.password);
     await signInThroughUi(page, user.email, user.password);
     await page.goto("/surah/1");
-    await page.getByRole("button", { name: "Save bookmark" }).first().click();
+    await page.getByRole("button", { name: "Bookmark ayah 1" }).click();
     await expect.poll(async () => (await api.rows<BookmarkRow>("bookmarks")).length, { timeout: 15_000 }).toBe(1);
     const [created] = await api.rows<BookmarkRow>("bookmarks");
     expect(created?.is_deleted).toBe(false);
@@ -48,7 +48,7 @@ test.describe("lineage of edits", () => {
 
     // Offline, the app saves locally and sends nothing; this is deterministic, unlike aborting one request.
     await page.context().setOffline(true);
-    await page.getByRole("button", { name: "Remove bookmark" }).first().click();
+    await page.getByRole("button", { name: "Remove bookmark from ayah 1" }).click();
     // The status text appears before the write finishes, so wait for the change to be in the device queue.
     await expect.poll(() => queuedChanges(page, userId), { timeout: 15_000 }).toBe(1);
     await page.context().setOffline(false);

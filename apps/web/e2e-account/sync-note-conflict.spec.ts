@@ -44,7 +44,7 @@ test.describe("note conflicts", () => {
     const api = await openUserApi(user.email, user.password);
     await signInThroughUi(page, user.email, user.password);
     await page.goto("/surah/1");
-    await page.getByRole("button", { name: /^Notes \(/u }).first().click();
+    await page.getByRole("button", { name: /^Notes for ayah 1/u }).click();
     await page.getByLabel("Add a private note").first().fill("written here");
     await page.getByRole("button", { name: "Save note" }).first().click();
     await expect.poll(async () => (await api.rows<NoteRow>("user_notes")).length, { timeout: 15_000 }).toBe(1);
@@ -80,7 +80,7 @@ test.describe("note conflicts", () => {
     expect(rows[0]).toMatchObject({ content: "edited on another device", is_deleted: false });
 
     // And the device shows it, instead of the note it deleted.
-    await page.getByRole("button", { name: /^Notes \(/u }).first().click();
+    await page.getByRole("button", { name: /^Notes for ayah 1/u }).click();
     await expect(page.getByText("edited on another device").first()).toBeVisible();
 
     // The reader is told, on the account page, and can dismiss it.

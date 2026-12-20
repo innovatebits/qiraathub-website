@@ -46,10 +46,12 @@ async function localCounts(page: Page, ownerId: string) {
 async function queueOneChange(page: Page) {
   await page.route("**/rest/v1/rpc/sync_bookmark*", (route) => route.abort());
   await page.goto("/surah/1");
-  const save = page.getByRole("button", { name: "Save bookmark" }).first();
+  const save = page.getByRole("button", { name: "Bookmark ayah 1" });
   await expect(save).toBeEnabled();
   await save.click();
-  await expect(page.getByText("Saved locally. Changes will sync when your account is online.").first()).toBeVisible();
+  const remove = page.getByRole("button", { name: "Remove bookmark from ayah 1" });
+  await expect(remove).toBeVisible();
+  await expect(remove).toHaveAttribute("aria-pressed", "true");
 }
 
 test.describe("sign-out and local data", () => {
