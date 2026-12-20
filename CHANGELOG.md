@@ -17,6 +17,10 @@ reader, legacy home and their exclusive components are deleted.
 `SurahReaderV2` and `SettingsDrawer` are split into feature components/hooks
 with no file over ~15 KB. Remaining Phase 3 batches: 3B package boundaries,
 3C offline sync scope freeze, 3D data-driven catalogue/i18n, 3E ratchets.
+Account e2e now exercises the live reader's per-verse personal buttons
+("Bookmark ayah N" / "Notes for ayah N") instead of the retired legacy
+controls it previously pinned via the removed flag; those buttons stay
+disabled until the owner's local data has loaded.
 
 ## [0.4.0] - Unreleased
 

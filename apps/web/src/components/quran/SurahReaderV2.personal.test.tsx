@@ -48,8 +48,17 @@ describe("SurahReaderV2 per-verse personal buttons", () => {
     expect(markup).toContain('aria-pressed="false"');
   });
 
+  it("keeps personal buttons disabled until the owner's data has loaded", () => {
+    // Server render uses the empty store snapshot (ready: false), so every
+    // per-verse personal button (7 ayahs x bookmark/notes/position) is disabled
+    // and the bookmark control carries its live accessible name.
+    const loading = render({ bookmarks: "true", notes: "true", readingProgress: "true" });
+    expect(loading).toContain('aria-label="Bookmark ayah 1"');
+    expect(loading.match(/disabled=""/gu)).toHaveLength(21);
+  });
+
   it("is not affected by state published for a different surah", () => {
-    setPersonalAyahState({ surahNumber: 2, bookmarkedAyahs: new Set([1]), noteCounts: { 1: 3 } });
+    setPersonalAyahState({ surahNumber: 2, ready: true, bookmarkedAyahs: new Set([1]), noteCounts: { 1: 3 } });
     const markup = render({ bookmarks: "true", notes: "true" });
     expect(markup).not.toContain("Remove bookmark");
     expect(markup).not.toContain("(3)");

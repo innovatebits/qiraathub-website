@@ -50,6 +50,7 @@ export function PersonalAyahControls({
   const [status, setStatus] = useState<OfflineStatus>("loading");
   const [notesOpen, setNotesOpen] = useState(false);
   const [needsAttention, setNeedsAttention] = useState(false);
+  const [personalReady, setPersonalReady] = useState(false);
   const [showAccountPrompt, setShowAccountPrompt] = useState(false);
   const activeOwnerRef = useRef<string | null>(null);
   const loadedOwnerRef = useRef<string | null>(null);
@@ -145,8 +146,12 @@ export function PersonalAyahControls({
       setNotes([]);
       setStatus(userId ? "loading" : "local-only");
       setNotesOpen(false);
+      setPersonalReady(false);
 
-      if (!userId) return;
+      if (!userId) {
+        setPersonalReady(true);
+        return;
+      }
 
       try {
         const data = await getOwnerOfflineData(userId);
@@ -154,13 +159,17 @@ export function PersonalAyahControls({
         loadedOwnerRef.current = userId;
         setBookmarks(data.bookmarks);
         setNotes(data.notes);
+        setPersonalReady(true);
         if (client && navigator.onLine) {
           await syncOwnerData(userId, userId);
         } else {
           setStatus("pending");
         }
       } catch {
-        if (active && generation === currentGeneration) setStatus("error");
+        if (active && generation === currentGeneration) {
+          setStatus("error");
+          setPersonalReady(true);
+        }
       }
     }
 
@@ -206,6 +215,7 @@ export function PersonalAyahControls({
   useEffect(() => {
     setPersonalAyahState({
       surahNumber,
+      ready: personalReady,
       bookmarkedAyahs: new Set(
         bookmarks.filter((item) => item.surahNumber === surahNumber).map((item) => item.ayahNumber),
       ),
@@ -216,7 +226,7 @@ export function PersonalAyahControls({
           return counts;
         }, {}),
     });
-  }, [bookmarks, notes, surahNumber]);
+  }, [bookmarks, notes, personalReady, surahNumber]);
 
   useEffect(() => clearPersonalAyahState, []);
 

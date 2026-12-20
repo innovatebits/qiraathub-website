@@ -7,6 +7,8 @@ import { useSyncExternalStore } from "react";
  */
 export type PersonalAyahState = Readonly<{
   surahNumber: number | null;
+  /** True once the owner's local data has loaded; personal buttons stay disabled until then. */
+  ready: boolean;
   bookmarkedAyahs: ReadonlySet<number>;
   noteCounts: Readonly<Record<number, number>>;
 }>;
@@ -21,6 +23,7 @@ export const PERSONAL_AYAH_COMMAND_EVENT = "personal-ayah:command";
 
 const EMPTY_STATE: PersonalAyahState = {
   surahNumber: null,
+  ready: false,
   bookmarkedAyahs: new Set(),
   noteCounts: {},
 };
