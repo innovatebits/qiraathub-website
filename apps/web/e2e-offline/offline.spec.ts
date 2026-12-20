@@ -112,7 +112,7 @@ test("recovers from the offline page once the connection returns", async ({ page
   await page.getByRole("link", { name: "Try again" }).click();
 
   await expect(page).toHaveURL(/\/$/u);
-  await expect(page.getByRole("heading", { name: "Read the Quran. Learn at your own pace." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Read and study the Quran" })).toBeVisible();
 });
 
 test("removes obsolete app caches on activation and leaves unrelated caches alone", async ({ page }) => {

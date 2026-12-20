@@ -1,5 +1,5 @@
 /**
- * Colour theme for the redesigned shell (feature flag `readerV2`). The choice is device-local
+ * Colour theme for the reader shell. The choice is device-local
  * (localStorage) and deliberately not part of the synced reader preferences.
  */
 export type ThemePreference = "light" | "dark" | "system";

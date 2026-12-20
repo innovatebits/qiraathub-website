@@ -54,14 +54,13 @@ describe("SiteFooter", () => {
   });
 });
 
-describe("SiteFooter quran variant", () => {
+describe("SiteFooter columns", () => {
   it("groups links into labelled Explore and About columns with a copyright line", () => {
     const flags = buildFeatureFlags({ pageAbout: "true" });
     const markup = renderToStaticMarkup(
       createElement(SiteFooter, {
         links: visibleLinks(footerNav, flags),
         exploreLinks: visibleLinks(primaryNav, flags),
-        variant: "quran",
         year: 2026,
       }),
     );
@@ -74,18 +73,18 @@ describe("SiteFooter quran variant", () => {
   });
 
   it("omits a column when it has no links", () => {
-    const markup = renderToStaticMarkup(createElement(SiteFooter, { links: [], exploreLinks: [], variant: "quran", year: 2026 }));
+    const markup = renderToStaticMarkup(createElement(SiteFooter, { links: [], exploreLinks: [], year: 2026 }));
     expect(markup).not.toContain("<nav");
   });
 });
 
-describe("SiteHeader quran variant", () => {
+describe("SiteHeader compact bar", () => {
   const flags = buildFeatureFlags({ search: "true", readerPreferences: "true" });
   const markup = renderToStaticMarkup(
     createElement(
       ReaderPreferencesProvider,
       null,
-      createElement(SiteHeader, { links: visibleLinks(primaryNav, flags), variant: "quran" }),
+      createElement(SiteHeader, { links: visibleLinks(primaryNav, flags) }),
     ),
   );
 
@@ -105,7 +104,7 @@ describe("SiteHeader quran variant", () => {
 
   it("omits the search icon when search is disabled", () => {
     const off = renderToStaticMarkup(
-      createElement(SiteHeader, { links: visibleLinks(primaryNav, buildFeatureFlags({})), variant: "quran" }),
+      createElement(SiteHeader, { links: visibleLinks(primaryNav, buildFeatureFlags({})) }),
     );
     expect(off).not.toContain('aria-label="Search"');
   });
@@ -118,7 +117,7 @@ describe("SiteHeader search dialog", () => {
       createElement(
         ReaderPreferencesProvider,
         null,
-        createElement(SiteHeader, { links: visibleLinks(primaryNav, flags), variant: "quran" }),
+        createElement(SiteHeader, { links: visibleLinks(primaryNav, flags) }),
       ),
     );
     expect(markup).toContain('aria-label="Search" class="qh-icon-button" href="/search"');

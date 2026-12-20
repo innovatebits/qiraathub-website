@@ -159,7 +159,6 @@ apps/web/src/components/quran/StudyAid.tsx
 apps/web/src/components/quran/SurahReader.tsx
 apps/web/src/components/quran/SurahReaderV2.personal.test.tsx
 apps/web/src/components/quran/SurahReaderV2.test.tsx
-apps/web/src/components/quran/SurahReaderV2.tsx
 apps/web/src/components/quran/SurahSwitcher.test.tsx
 apps/web/src/components/quran/SurahSwitcher.tsx
 apps/web/src/components/quran/VerseActions.tsx
@@ -173,7 +172,6 @@ apps/web/src/components/site/NavDrawer.tsx
 apps/web/src/components/site/SearchDialog.tsx
 apps/web/src/components/site/SearchSuggestions.test.tsx
 apps/web/src/components/site/SettingsDrawer.test.tsx
-apps/web/src/components/site/SettingsDrawer.tsx
 apps/web/src/components/site/SiteFooter.tsx
 apps/web/src/components/site/SiteHeader.tsx
 apps/web/src/components/site/VoiceSearchButton.tsx

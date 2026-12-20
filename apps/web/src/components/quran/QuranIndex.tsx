@@ -15,7 +15,7 @@ export function parseQuranIndexView(value: string | string[] | undefined): Quran
 }
 
 /**
- * Tabbed index of the Quran (feature flag `readerV2`): Surah, Juz and Revelation Order. The tabs are
+ * Tabbed index of the Quran: Surah, Juz and Revelation Order. The tabs are
  * plain links, so every view works without JavaScript. Data comes from the bundled corpus only.
  */
 export function QuranIndex({ view }: Readonly<{ view: QuranIndexView }>) {

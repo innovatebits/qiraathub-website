@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Guard rails for the flat layer of the live shell (`readerV2` on, see DESIGN.md "The Flat Layer"): glass
+ * Guard rails for the flat layer of the live shell (see DESIGN.md "The Flat Layer"): glass
  * navigation, one primary action on the home page, 44px targets, one 3px focus ring, and Arabic text with
  * no material treatment.
  */

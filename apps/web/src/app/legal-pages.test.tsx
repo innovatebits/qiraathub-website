@@ -81,8 +81,8 @@ describe("legal pages", () => {
     expect(terms).toContain("Your account and notes");
   });
 
-  it("states the device-only storage used by the redesigned reader when it is on", async () => {
-    vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", "readerV2");
+  it("states the device-only storage used by the reader", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TEST_FEATURES", "");
     vi.resetModules();
     const cookies = renderToStaticMarkup(createElement((await import("./cookies/page")).default));
     const privacy = renderToStaticMarkup(createElement((await import("./privacy/page")).default));

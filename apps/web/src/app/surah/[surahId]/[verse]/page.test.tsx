@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const availability = vi.hoisted(() => ({ readerV2: true, translations: true, transliteration: false }));
+const availability = vi.hoisted(() => ({ translations: true, transliteration: false }));
 
 vi.mock("@/lib/feature-availability", () => ({ getFeatureAvailability: () => availability }));
 vi.mock("next/navigation", () => ({
@@ -17,7 +17,6 @@ const render = async (surahId: string, verse: string) =>
 
 describe("verse page", () => {
   beforeEach(() => {
-    availability.readerV2 = true;
     availability.translations = true;
   });
 
@@ -41,12 +40,10 @@ describe("verse page", () => {
     expect(markup).toContain('href="/surah/2/1"');
   });
 
-  it("is not found for missing verses, bad input, and when readerV2 is off", async () => {
+  it("is not found for missing verses and bad input", async () => {
     for (const [surah, verse] of [["1", "8"], ["1", "0"], ["115", "1"], ["x", "1"], ["1", "x"]] as const) {
       await expect(render(surah, verse)).rejects.toThrow("NEXT_NOT_FOUND");
     }
-    availability.readerV2 = false;
-    await expect(render("1", "1")).rejects.toThrow("NEXT_NOT_FOUND");
   });
 
   it("builds metadata for real verses and renders on demand rather than at build time", async () => {

@@ -7,7 +7,7 @@ const ids = (flags: Record<string, string> = {}) => topics(flags).map((topic) =>
 
 describe("getHelpTopics", () => {
   it("always explains reading, and nothing for features that are off", () => {
-    expect(ids()).toEqual(["reading"]);
+    expect(ids()).toEqual(["reading", "place"]);
   });
 
   it("adds a topic only when its feature is on", () => {
@@ -15,16 +15,14 @@ describe("getHelpTopics", () => {
     expect(ids({ search: "true" })).toContain("searching");
     expect(ids({ readerPreferences: "true" })).toContain("settings");
     expect(ids({ offline: "true" })).toContain("offline");
-    expect(ids({ readerV2: "true" })).toContain("place");
     expect(ids()).not.toContain("listening");
   });
 
-  it("only mentions the verse menu and tabs when they exist", () => {
+  it("mentions the verse menu, and the reading tabs only when mushaf layout is on", () => {
     const plain = topics()[0]!.steps.join(" ");
-    expect(plain).not.toContain("···");
+    expect(plain).toContain("···");
     expect(plain).not.toContain("Verse by Verse");
-    const rich = topics({ readerV2: "true", mushafLayout: "true" })[0]!.steps.join(" ");
-    expect(rich).toContain("···");
+    const rich = topics({ mushafLayout: "true" })[0]!.steps.join(" ");
     expect(rich).toContain("Verse by Verse");
   });
 
@@ -37,7 +35,7 @@ describe("getHelpTopics", () => {
   });
 
   it("has unique ids and no empty topics", () => {
-    const all = topics({ audio: "true", search: "true", readerPreferences: "true", readerV2: "true", offline: "true" });
+    const all = topics({ audio: "true", search: "true", readerPreferences: "true", offline: "true" });
     expect(new Set(all.map((topic) => topic.id)).size).toBe(all.length);
     for (const topic of all) expect(topic.steps.length).toBeGreaterThan(0);
   });

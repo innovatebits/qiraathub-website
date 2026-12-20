@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSurahDetails, getSurahSummary } from "@qiraathub/quran-data/catalog";
 import { buildMushafPage, isValidMushafPage, loadDevLayout, MUSHAF_PAGE_COUNT } from "@/lib/dev-mushaf";
-import { featureFlags } from "@/lib/features";
 
 // Reads git-ignored, rights-unconfirmed QUL data, so it is rendered per request and never in production.
 export const dynamic = "force-dynamic";
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 export default async function MushafPage({ params }: { params: Promise<{ page: string }> }) {
   const { page } = await params;
   const pageNumber = /^\d+$/u.test(page) ? Number(page) : 0;
-  const layout = featureFlags.readerV2 && isValidMushafPage(pageNumber) ? loadDevLayout() : null;
+  const layout = isValidMushafPage(pageNumber) ? loadDevLayout() : null;
   const mushafPage = layout ? buildMushafPage(layout, pageNumber) : null;
   if (!mushafPage) notFound();
 

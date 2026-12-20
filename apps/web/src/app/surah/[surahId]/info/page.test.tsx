@@ -1,9 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-const availability = vi.hoisted(() => ({ readerV2: true }));
-
-vi.mock("@/lib/feature-availability", () => ({ getFeatureAvailability: () => availability }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("NEXT_NOT_FOUND");
@@ -16,10 +13,6 @@ const render = async (surahId: string) =>
   renderToStaticMarkup(await SurahInfoPage({ params: Promise.resolve({ surahId }) }));
 
 describe("surah info page", () => {
-  beforeEach(() => {
-    availability.readerV2 = true;
-  });
-
   it("lists corpus facts for a surah", async () => {
     const markup = await render("1");
     expect(markup).toContain("Revealed in");
@@ -36,11 +29,9 @@ describe("surah info page", () => {
     expect(await render("2")).toContain("Recited as a separate heading");
   });
 
-  it("is not found for unknown surahs and when readerV2 is off", async () => {
+  it("is not found for unknown surahs", async () => {
     await expect(render("115")).rejects.toThrow("NEXT_NOT_FOUND");
     await expect(render("abc")).rejects.toThrow("NEXT_NOT_FOUND");
-    availability.readerV2 = false;
-    await expect(render("1")).rejects.toThrow("NEXT_NOT_FOUND");
   });
 
   it("pre-renders all 114 surahs", () => {

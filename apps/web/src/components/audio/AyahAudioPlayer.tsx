@@ -17,7 +17,7 @@ type AyahAudioPlayerProps = {
   title?: string;
   /** Transliterated surah name shown on the dock ("Al-Fātiĥah"); the dock falls back to the surah number. */
   surahName?: string;
-  /** "bar" is the compact sticky player for the redesigned reader (feature flag `readerV2`). */
+  /** "bar" is the compact sticky player for the reader. */
   variant?: "card" | "bar";
   /**
    * Playback starts on its own while this is above zero, and a new value restarts the current ayah.

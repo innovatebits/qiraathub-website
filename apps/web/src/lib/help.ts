@@ -18,19 +18,13 @@ export function getHelpTopics(features: FeatureFlags): HelpTopic[] {
       title: "Reading the Quran",
       steps: [
         "Open Quran from the menu to choose a surah, or Juz to start from a juz.",
-        ...(features.readerV2
-          ? ["The Quran page also has tabs for Surah, Juz and Revelation order."]
-          : []),
+        "The Quran page also has tabs for Surah, Juz and Revelation order.",
         "Use the Jump to ayah menu on a surah page to go straight to a verse.",
         ...(features.mushafLayout
           ? ["Switch between Verse by Verse and Reading using the tabs at the top of the surah."]
           : []),
-        ...(features.readerV2
-          ? [
-              "Open the ··· menu on a verse to open its own page or copy a link to it.",
-              "On a verse page, use the arrows at the bottom to move to the previous or next verse.",
-            ]
-          : []),
+        "Open the ··· menu on a verse to open its own page or copy a link to it.",
+        "On a verse page, use the arrows at the bottom to move to the previous or next verse.",
       ],
     },
   ];
@@ -68,14 +62,13 @@ export function getHelpTopics(features: FeatureFlags): HelpTopic[] {
         "Open the Reading settings button in the header to change the Arabic text size" +
           (features.translations ? ", the translation" : "") +
           ".",
-        ...(features.readerV2 ? ["Choose light, dark or match-device under the Theme tab."] : []),
+        "Choose light, dark or match-device under the Theme tab.",
         "These choices are kept on your device.",
       ],
     });
   }
 
-  if (features.readerV2) {
-    topics.push({
+  topics.push({
       id: "place",
       title: "Your place and daily goal",
       steps: [
@@ -83,8 +76,7 @@ export function getHelpTopics(features: FeatureFlags): HelpTopic[] {
         "Pick a daily goal on the home page to see how many ayahs you opened today and a streak of days the goal was met.",
         "Both are saved in this browser only and are not sent to us. Clearing your browser data removes them.",
       ],
-    });
-  }
+  });
 
   if (hasEnabledAuthMethod(features) && (features.bookmarks || features.notes || features.readingProgress)) {
     topics.push({

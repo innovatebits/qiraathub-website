@@ -152,11 +152,12 @@ components:
 
 Qiraat Hub is a warm ivory, deep-green study room for adults. The live interface is flat: one hairline edge, at most one soft shadow per plane, no embossing, and a single accent. Calm geometry does the work that material effects did in the first shell pass, so the Arabic text is never competing with decoration.
 
-The live interface is the **reader shell**, which `readerV2` in `apps/web/src/lib/features.ts` turns on. It keeps a compact header, a green search hero, short index tiles and a wide reading column.
+The live interface is the **reader shell**, the only interface since Phase 3A removed the `readerV2` flag and the legacy reader/home. It keeps a compact header, a green search hero, short index tiles and a wide reading column.
 
 **Scope.** This file describes the live reader shell (`html[data-ui="quran"]`). The unscoped rules in `apps/web/src/app/globals.css` and the restored block at its end are the pre-v2 layer, described at the end of this file as legacy.
 
 **Key characteristics**
+
 - Warm ivory page, white surfaces, deep-green ink and a flat green hero panel; muted-gold function accents.
 - Flat by default: hairline borders, no inset embossing, no layered page gradients.
 - Bento tiles for browsing; ruled rows for long lists.
@@ -168,14 +169,14 @@ The live interface is the **reader shell**, which `readerV2` in `apps/web/src/li
 
 The shell rewrite (`2e71409`) replaced the first shell pass's materials (paper sheet, clay pad, carved field, printed plate, heavy glass) with a flat layer. The block that starts at "Reach, size and grid" in `globals.css` is where it is defined.
 
-| Plane | Treatment | Used for |
-| --- | --- | --- |
-| Page | One flat colour (`page`), no gradients | The background |
-| Card | `surface`, 1px `line` edge, no shadow | Index tiles, Surah cards, chips |
-| Reading row | Transparent with a 1px bottom rule | Verses |
-| Hero panel | Flat `brand-solid` green, 20px radius, lift 2 | The home search hero |
-| Floating | `surface` or `glass`, lift 3–4 | Drawers, dialogs, the audio bar |
-| Bar | `glass` at 82%, 14px blur, 1px bottom hairline | The header |
+| Plane       | Treatment                                      | Used for                        |
+| ----------- | ---------------------------------------------- | ------------------------------- |
+| Page        | One flat colour (`page`), no gradients         | The background                  |
+| Card        | `surface`, 1px `line` edge, no shadow          | Index tiles, Surah cards, chips |
+| Reading row | Transparent with a 1px bottom rule             | Verses                          |
+| Hero panel  | Flat `brand-solid` green, 20px radius, lift 2  | The home search hero            |
+| Floating    | `surface` or `glass`, lift 3–4                 | Drawers, dialogs, the audio bar |
+| Bar         | `glass` at 82%, 14px blur, 1px bottom hairline | The header                      |
 
 **The One Plane Rule.** An element sits on one plane and gets that plane's treatment. A card does not also get a lift, and a reading row is never a card.
 
@@ -184,6 +185,7 @@ The shell rewrite (`2e71409`) replaced the first shell pass's materials (paper s
 Every value below is contrast-tested against `--surface` (`#ffffff`). Ratios are in the comments in `globals.css`.
 
 ### Light theme
+
 - **Deep Forest** (`brand` `#123d32`): headings, primary actions, active links.
 - **Muted Gold** (`accent` `#81672f`): focus ring, large accents. 5.05:1.
 - **Gold Ink** (`accent-ink` `#6b5423`): small accent text on clay. 7.13:1 on surface, 5.94:1 on clay.
@@ -195,6 +197,7 @@ Every value below is contrast-tested against `--surface` (`#ffffff`). Ratios are
 - **Deletion Red** (`danger` `#9a3329`): destructive account actions only.
 
 ### Dark theme
+
 - Page `#0f1613`, paper `#141c18`, surface `#151d19`, ink `#ece7d8`.
 - Muted `#b9c4b8` (9.55:1), accent `#e0bb7c`, strong rule `#6f8377` (4.25:1).
 - Notices: dark-theme warning and danger notices use `#b7791f` / `#c2535b` borders with `#f6d58f` / `#f4a8ad` text.
@@ -211,6 +214,7 @@ Every value below is contrast-tested against `--surface` (`#ffffff`). Ratios are
 **Legacy interface font:** Barlow Semi Condensed (`legacy-interface`) remains the base face of the pre-v2 pages and the document default; the Quran UI (`data-ui="quran"`) overrides it with Figtree. It is retained until those pages migrate, then removed. No new typeface is added by the flat layer.
 
 ### Hierarchy
+
 - **Display** (600, clamp 2–3rem, 1.08, −0.03em): the home promise on the green board. Carries a 1px dark text-shadow.
 - **Headline** (600, 1.5rem, 1.25): page and section headings.
 - **Title** (600, 1.0625rem): tile and card headings.
@@ -278,17 +282,20 @@ Depth is a short scale of soft shadows, used only to say a thing floats. Cards a
 ## Components
 
 ### Buttons
+
 - **Primary:** solid `brand-solid`, `on-brand` text, 44px minimum height, no border.
 - **On the green hero:** the hero key, a pill in warm paper (`hero-key`) with ink text, 48px.
 - **Secondary:** `surface` with a 1px `line-strong` edge and ink text.
 - **Danger:** `danger` red, destructive account actions only.
 
 ### Navigation
+
 - Header: 60px glass bar, 1px bottom hairline, no shadow. The Explore menu is a disclosure that holds Quran, Juz and Revelation Order; a menu button opens the drawer below 901px.
 - Drawers: right-hand panes with a left hairline and lift 4, platform focus trap.
 - Index tabs: a flat rail with an active tab.
 
 ### Cards and containers
+
 - **Hero:** flat green panel, lift 2.
 - **Bento tile and index tile:** `surface`, 1px `line`, no shadow; the first Quran index tile is 2×2.
 - **Verse of the day and continue reading:** cards in the bento grid, Arabic at 28px and 24px.
@@ -296,16 +303,18 @@ Depth is a short scale of soft shadows, used only to say a thing floats. Cards a
 - **Audio bar:** `surface` with a 1px edge and a soft upward shade.
 
 ### Chips and fields
+
 - **Chip:** `surface`, 1px `line`, pill; hover moves the edge to `line-strong` and fills `tint`.
 - **Search field:** light field inside the green hero, 12px radius.
 
 ## Legacy layer (pre-v2)
 
-`featureFlags.readerV2` is `true`, so the shell above is what users see. With the flag off, the older `.home-hero`, `.surah-index`, `.mushaf-page`, `.panel` and `.field` classes still render; their rules were restored at the end of `globals.css` (`d50fbc4`). They are kept for the tests that pin every flag off and for pages that have not moved to the shell. They must not be styled from this document.
+The shell above is what users see; there is no flag-off interface. Some older `.panel` and `.field` classes still render on pages that have not moved to the shell; their rules sit at the end of `globals.css`. They must not be styled from this document.
 
 ## Do's and Don'ts
 
 ### Do
+
 - Keep public reading, search, Surah browsing, Juz browsing and listening available without an account.
 - Give the guest reading action the strongest position in the hero.
 - Use data-backed Surah names, counts and routes.
@@ -315,6 +324,7 @@ Depth is a short scale of soft shadows, used only to say a thing floats. Cards a
 - Test both themes, 320px reflow and reduced motion for every change.
 
 ### Don't
+
 - Fabricate Surah text, Arabic decoration, listening progress, reading history, learning availability or rights.
 - Put account-bound actions above guest reading.
 - Replace the ivory and forest palette with a cool blue-paper system.

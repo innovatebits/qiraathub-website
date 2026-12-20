@@ -45,7 +45,7 @@ export default async function VersePage({ params }: { params: Params }) {
   const features = getFeatureAvailability();
   const { surahId, verse } = await params;
   const ref = parse(surahId, verse);
-  if (!features.readerV2 || !ref) notFound();
+  if (!ref) notFound();
 
   const surah = await quranStore.getSurah(ref.surah, { translations: features.translations, transliteration: features.transliteration });
   const ayah = surah?.ayahs.find((item) => item.number === ref.ayah);

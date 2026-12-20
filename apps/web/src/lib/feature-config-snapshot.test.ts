@@ -26,7 +26,6 @@ const PINNED_FEATURE_CONFIG = {
   searchVoice: true,
   audio: true,
   offline: true,
-  readerV2: true,
   bookmarks: true,
   notes: true,
   readingProgress: true,
@@ -63,7 +62,7 @@ const REPO_ROOT = path.resolve(__dirname, "../../../..");
 describe("feature config snapshot (ADR-022)", () => {
   it("pins every live flag value; a flip must update this record and the readiness docs in the same commit", () => {
     expect(featureConfig).toEqual(PINNED_FEATURE_CONFIG);
-    expect(Object.keys(featureConfig)).toHaveLength(43);
+    expect(Object.keys(featureConfig)).toHaveLength(42);
   });
 
   it("pins the protected capabilities", () => {
@@ -96,6 +95,6 @@ describe("feature config snapshot (ADR-022)", () => {
       expect(doc).toContain("owner decision, not a readiness verdict");
     }
     expect(readiness).toContain("enabled in code by owner decision");
-    expect(inventory).toContain("40 of the 43 values in `featureConfig` are `true`");
+    expect(inventory).toContain("39 of the 42 values in `featureConfig` are `true`");
   });
 });

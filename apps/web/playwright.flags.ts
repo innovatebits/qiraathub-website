@@ -20,7 +20,6 @@ export const featureFlagNames = [
   "ACCOUNT_HUB",
   "READING_HISTORY",
   "LEARNING_PLANS",
-  "READER_V2",
   "AUTH_EMAIL_PASSWORD",
   "AUTH_PASSWORD_RESET",
   "AUTH_EMAIL_OTP",

@@ -57,21 +57,12 @@ export function getCredits(features: FeatureFlags): Credit[] {
     });
   }
 
-  credits.push(
-    features.readerV2
-      ? {
-          id: "figtree",
-          name: "The Figtree Project Authors",
-          url: "https://github.com/erikdkennedy/figtree",
-          provides: ["The Figtree typeface (SIL Open Font License 1.1)"],
-        }
-      : {
-          id: "barlow",
-          name: "The Barlow Project Authors",
-          url: "https://github.com/jpt/barlow",
-          provides: ["The Barlow Semi Condensed typeface (SIL Open Font License 1.1)"],
-        },
-  );
+  credits.push({
+    id: "figtree",
+    name: "The Figtree Project Authors",
+    url: "https://github.com/erikdkennedy/figtree",
+    provides: ["The Figtree typeface (SIL Open Font License 1.1)"],
+  });
 
   return credits;
 }

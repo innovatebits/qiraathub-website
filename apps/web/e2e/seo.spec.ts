@@ -86,7 +86,7 @@ test("Juz are not separate URLs: the sitemap has no per-Juz pages and Juz links 
   expect((await request.get("/juz/1")).status()).toBe(404);
 
   await page.goto("/juz");
-  const hrefs = await page.getByRole("list", { name: "Juz reading divisions" }).getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+  const hrefs = await page.getByRole("list", { name: "Juz", exact: true }).getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
   expect(hrefs).toHaveLength(30);
   for (const href of hrefs) expect(href.startsWith("/surah/") && href.includes("#ayah-")).toBe(true);
 });

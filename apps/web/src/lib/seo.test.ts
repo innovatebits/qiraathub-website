@@ -46,12 +46,10 @@ describe("Juz and sitemap shape", () => {
 });
 
 describe("structured data and social cards", () => {
-  it("lists surah info pages only when the v2 reader is on", () => {
-    const off = buildSitemapEntries(2, buildFeatureFlags({}), origin).map((entry) => entry.url);
-    expect(off.some((url) => url.endsWith("/info"))).toBe(false);
-    const on = buildSitemapEntries(2, buildFeatureFlags({ readerV2: "true" }), origin).map((entry) => entry.url);
-    expect(on).toContain(`${origin}/surah/1/info`);
-    expect(on).toContain(`${origin}/surah/2/info`);
+  it("lists surah info pages", () => {
+    const urls = buildSitemapEntries(2, buildFeatureFlags({}), origin).map((entry) => entry.url);
+    expect(urls).toContain(`${origin}/surah/1/info`);
+    expect(urls).toContain(`${origin}/surah/2/info`);
   });
 
   it("builds an ordered breadcrumb list with absolute URLs", () => {

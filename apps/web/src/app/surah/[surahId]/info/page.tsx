@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSurahDetails, getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
-import { getFeatureAvailability } from "@/lib/feature-availability";
 import { defaultOpenGraph, twitterFor } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -39,7 +38,7 @@ function bismillahNote(number: number, separateHeading: boolean): string {
 /** Factual surah details from the corpus metadata. Descriptive copy needs editorial review first. */
 export default async function SurahInfoPage({ params }: { params: Promise<{ surahId: string }> }) {
   const { surahId } = await params;
-  if (!getFeatureAvailability().readerV2 || !/^\d+$/u.test(surahId)) notFound();
+  if (!/^\d+$/u.test(surahId)) notFound();
 
   const surah = getSurahSummary(Number(surahId));
   const details = getSurahDetails(Number(surahId));

@@ -2,10 +2,10 @@ import { defineConfig, devices } from "@playwright/test";
 import { featureFlagEnv } from "./playwright.flags";
 
 /**
- * Live shell end-to-end tests (`readerV2` on).
+ * Live shell end-to-end tests.
  *
- * The default config pins every flag off, so it scans the pre-v2 interface. This config builds and
- * serves the shell that production actually runs, on its own port and dist directory, so the two
+ * The default config pins every optional flag off. This config builds and serves the shell with
+ * reader capabilities on, on its own port and dist directory, so the two
  * runs never collide. Supabase is not configured, so only guest, device-local behaviour is covered.
  */
 const portValue = process.env.PLAYWRIGHT_READER_V2_PORT ?? "3106";
@@ -38,7 +38,6 @@ export default defineConfig({
     reuseExistingServer: process.env.PLAYWRIGHT_REUSE_SERVER === "1",
     env: {
       ...featureFlagEnv([
-        "READER_V2",
         "SEARCH",
         "TRANSLATIONS",
         "TRANSLITERATION",
