@@ -58,7 +58,7 @@
     "load:check": "node scripts/load-check.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.0.0",
@@ -67,8 +67,8 @@
     "fflate": "^0.8.4",
     "prettier": "^3.10.3",
     "sharp": "^0.35.6",
-    "supabase": "3.6.0",
-    "turbo": "^2.11.16",
+    "supabase": "3.7.0",
+    "turbo": "^2.11.17",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^4.1.12"
