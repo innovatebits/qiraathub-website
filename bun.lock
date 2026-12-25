@@ -27,7 +27,6 @@
         "@qiraathub/database": "workspace:*",
         "@qiraathub/quran-data": "workspace:*",
         "@qiraathub/shared": "workspace:*",
-        "@qiraathub/ui": "workspace:*",
         "@supabase/ssr": "^0.12.7",
         "@supabase/supabase-js": "^2.120.1",
         "next": "^16.5.2",
@@ -51,12 +50,6 @@
     "packages/database": {
       "name": "@qiraathub/database",
     },
-    "packages/quran": {
-      "name": "@qiraathub/quran",
-      "devDependencies": {
-        "typescript": "^5.9.3",
-      },
-    },
     "packages/quran-data": {
       "name": "@qiraathub/quran-data",
       "dependencies": {
@@ -70,12 +63,6 @@
       "name": "@qiraathub/shared",
       "dependencies": {
         "zod": "^4.6.6",
-      },
-    },
-    "packages/ui": {
-      "name": "@qiraathub/ui",
-      "peerDependencies": {
-        "react": ">=19.0.0",
       },
     },
   },
@@ -494,13 +481,9 @@
 
     "@qiraathub/database": ["@qiraathub/database@workspace:packages/database"],
 
-    "@qiraathub/quran": ["@qiraathub/quran@workspace:packages/quran"],
-
     "@qiraathub/quran-data": ["@qiraathub/quran-data@workspace:packages/quran-data"],
 
     "@qiraathub/shared": ["@qiraathub/shared@workspace:packages/shared"],
-
-    "@qiraathub/ui": ["@qiraathub/ui@workspace:packages/ui"],
 
     "@qiraathub/web": ["@qiraathub/web@workspace:apps/web"],
 

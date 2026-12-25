@@ -1,7 +1,7 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { SHARD_BASE_PATH } from "../packages/quran-data/src/shards";
-import { buildShardFiles } from "../packages/quran-data/src/shards-build";
+import { SHARD_BASE_PATH } from "@qiraathub/quran-data/shards";
+import { buildShardFiles } from "@qiraathub/quran-data/shards-build";
 
 // Served as static assets by the app (and read from disk under Node). Regenerated from packages/quran-data/src/data.
 const outDir = resolve("apps/web/public", SHARD_BASE_PATH);

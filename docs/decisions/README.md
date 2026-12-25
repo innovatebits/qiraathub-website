@@ -35,6 +35,7 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-025 | Accepted — edge rules owner-pending | [Edge security — layered rate limiting, CSP form-action](ADR-025-edge-security-rate-limiting-and-csp.md) |
 | ADR-026 | Accepted — Sentry live only after owner DSN | [Observability — structured logs, env-gated Sentry, health probe](ADR-026-observability-sentry-and-structured-logs.md) |
 | ADR-027 | Accepted | [Incremental cache stays static read-only until a freshness trigger](ADR-027-incremental-cache-static-read-only.md) |
+| ADR-028 | Accepted | [Collapse stub packages; three leaf packages with lint-enforced boundaries](ADR-028-package-boundaries-collapse-stubs.md) |
 
 Current implementation note (2026-12-19): under ADR-022 every optional capability is enabled in code except social OAuth (separate approval); enabled is not Ready for release. Quran source rights are recorded as provenance with visible credit and are not a runtime gate (availability comes from the flags); unknown rights status is stated honestly and no clearance is claimed. Signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
 

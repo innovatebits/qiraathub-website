@@ -36,10 +36,11 @@ The Cloudflare adapter is an implementation choice, not a domain dependency. Kee
 
 - `apps/web`: Next.js routes, page composition, PWA integration, Supabase client factories, server actions and UI components.
 - `packages/quran-data`: versioned Quran corpus, companion translations and transliteration, Surah metadata, study resources, audio references, provenance and import/validation logic. It has no Supabase or Cloudflare dependency.
-- `packages/shared`: shared schemas and types, including reader preference validation.
-- `packages/database`: generated/maintained Supabase database types.
-- `packages/ui`: reusable UI primitives.
-- `packages/quran`: Quran domain types and contracts retained for domain-level reuse.
+- `packages/shared`: shared schemas, types and Quran domain contracts (including reader preference validation and the canonical `AyahReference`).
+- `packages/database`: generated Supabase database types (`supabase gen types` format, drift-guarded in CI; ADR-028).
+
+The three packages are leaves: none imports another `@qiraathub/*` package, and consumers use declared entrypoints only — both lint-enforced (ADR-028). The former `@qiraathub/quran` and `@qiraathub/ui` stub packages were collapsed in Phase 3B; UI primitives live in `apps/web/src/components/ui`.
+
 - `scripts`: QUL import, validation, derived-index and PWA asset generation.
 - `supabase/migrations`: schema, indexes, RPC synchronization functions and RLS policies.
 - `supabase/tests`: database security and synchronization tests.

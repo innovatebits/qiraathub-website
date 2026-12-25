@@ -123,3 +123,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | [ADR-025](ADR-025-edge-security-rate-limiting-and-csp.md) | Accepted | Layered rate limiting: app-level per-isolate brake now, Cloudflare edge rules authoritative once owner configures them (#92 repo side). CSP form-action 'self' + Supabase; script-src unsafe-inline accepted with rationale. |
 | [ADR-026](ADR-026-observability-sentry-and-structured-logs.md) | Accepted | Structured JSON logs + request IDs, env-gated Sentry envelope client (D3 free tier; no DSN = no-op), dependency-free /api/health. Tracking/alerts live only after owner Sentry + uptime setup. |
 | [ADR-027](ADR-027-incremental-cache-static-read-only.md) | Accepted | Static read-only incremental cache stays; deploy is the content-publishing mechanism; named freshness trigger forces R2/KV re-evaluation. |
+
+## 2026-12-25 — ADR-028 (Phase 3B package boundaries)
+
+| ADR | Status | Decision summary |
+|---|---|---|
+| [ADR-028](ADR-028-package-boundaries-collapse-stubs.md) | Accepted | D5 collapse stubs: `@qiraathub/quran` contracts move to `@qiraathub/shared` (AyahReference unified on the schema shape), `@qiraathub/ui` Button folds into apps/web; three leaf packages remain (quran-data/shared/database), boundaries lint-enforced, database types in `supabase gen types` format with a CI drift guard. lib regrouping deferred to 3B2. |

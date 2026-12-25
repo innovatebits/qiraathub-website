@@ -23,7 +23,6 @@
     "@qiraathub/database": "workspace:*",
     "@qiraathub/quran-data": "workspace:*",
     "@qiraathub/shared": "workspace:*",
-    "@qiraathub/ui": "workspace:*",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "next": "^16.5.2",

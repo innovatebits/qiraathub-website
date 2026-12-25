@@ -14,6 +14,13 @@ export const AyahReferenceSchema = z
 
 export type AyahReference = z.infer<typeof AyahReferenceSchema>;
 
+export type {
+  AyahNumber,
+  ContentProvenance,
+  SurahMetadata,
+  SurahNumber,
+} from "./contracts";
+
 export const ProfilePreferencesSchema = z
   .object({
     preferredLanguage: z.string().trim().regex(/^[A-Za-z]{2}(?:-[A-Za-z0-9]{2,8})*$/u).max(35),
