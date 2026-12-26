@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { deleteAccountAction, type DeleteAccountState } from "@/app/actions/account";
-import { DELETE_CONFIRMATION_WORD } from "@/lib/account-export";
+import { DELETE_CONFIRMATION_WORD } from "@/lib/auth/account-export";
 import { clearOwnerOfflineData } from "@/lib/offline/repository";
 
 const initialState: DeleteAccountState = { status: "idle" };

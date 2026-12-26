@@ -23,7 +23,7 @@ import {
   PERSONAL_AYAH_COMMAND_EVENT,
   setPersonalAyahState,
   type PersonalAyahCommand,
-} from "@/lib/personal-ayah-store";
+} from "@/lib/personal/personal-ayah-store";
 
 type OfflineStatus = "loading" | "local-only" | "pending" | "syncing" | "synced" | "error";
 

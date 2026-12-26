@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Phase 3B2 guard: apps/web/src/lib is being regrouped into feature
- * subfolders (site/ 3B2a, reader/ 3B2b done; auth/personal/offline follow).
+ * subfolders (site/ 3B2a, reader/ 3B2b, auth/ + personal/ 3B2c done;
+ * platform/misc follow, offline already grouped).
  * No NEW flat files may land at the lib root: every root .ts file must be
  * on the allowlist below, which only shrinks as batches move files into
  * feature folders. Runs inside `bun run lint` (CI) from the repo root;
@@ -17,19 +18,9 @@ const libDir = join(repoRoot, "apps/web/src/lib");
 
 // Remaining flat files awaiting their 3B2 batch. Shrink-only.
 const ALLOWLIST = new Set([
-  "account-export.test.ts",
-  "account-export.ts",
-  "account-gate.ts",
-  "account-identity.test.ts",
-  "account-identity.ts",
   "analytics-env.ts",
   "analytics.test.ts",
   "analytics.ts",
-  "auth-email-templates.test.ts",
-  "auth-errors.test.ts",
-  "auth-errors.ts",
-  "auth-oauth.test.ts",
-  "auth-oauth.ts",
   "backup-recovery.test.ts",
   "brand-audit.test.ts",
   "capability-matrix.test.ts",
@@ -49,35 +40,18 @@ const ALLOWLIST = new Set([
   "features.ts",
   "feedback.test.ts",
   "feedback.ts",
-  "guest-access.test.ts",
   "home-content.ts",
-  "last-position.test.ts",
-  "last-position.ts",
-  "learning-plans.test.ts",
-  "learning-plans.ts",
   "mvp-scope.test.ts",
   "observability.test.ts",
   "observability.ts",
-  "personal-ayah-store.ts",
-  "personal-data.ts",
   "rate-limit.test.ts",
   "rate-limit.ts",
-  "reading-data.ts",
-  "reading-goal.test.ts",
-  "reading-goal.ts",
-  "reading-recorder.test.ts",
-  "reading-recorder.ts",
-  "reading-stats.test.ts",
-  "reading-stats.ts",
   "release-checklist.test.ts",
   "report-client-error.ts",
   "search-response.test.ts",
   "search-response.ts",
   "security-headers.test.ts",
   "security-headers.ts",
-  "use-auth-session.ts",
-  "use-reading-goal.ts",
-  "use-record-reading.ts",
   "version.ts",
   "zod-config.ts",
 ]);

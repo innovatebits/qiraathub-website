@@ -3,9 +3,9 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { getOAuthCallbackUrl } from "@/lib/auth-oauth";
+import { getOAuthCallbackUrl } from "@/lib/auth/auth-oauth";
 import { isFeatureEnabled } from "@/lib/features";
-import { describeAuthError, isRateLimited } from "@/lib/auth-errors";
+import { describeAuthError, isRateLimited } from "@/lib/auth/auth-errors";
 import { failureRateLimitByIp, rateLimitByIp } from "@/lib/client-ip";
 import { logEvent } from "@/lib/observability";
 import { isSocialAuthProvider } from "../sign-in/providers";

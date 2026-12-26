@@ -107,7 +107,7 @@ No P0 or P1 vulnerability was found. Severity is by this audit's judgement and n
 | Per-method flag fail-closed, provider allowlist, input validation, uniform errors, redirect origin, recovery | `apps/web/src/app/actions/auth.test.ts` |
 | Callback: replayed/invalid/missing code, cancelled consent, open redirect, unconfigured | `apps/web/src/app/auth/callback/route.test.ts` |
 | Account switch, sign-out, revoked session, expiry during sync, idempotent replay, owner partitioning | `apps/web/src/lib/offline/account-isolation.test.ts` |
-| Public routes independent of Supabase and session | `apps/web/src/lib/guest-access.test.ts` |
+| Public routes independent of Supabase and session | `apps/web/src/lib/auth/guest-access.test.ts` |
 
 ## Limitations and Layer 2 (hosted) verification still required
 

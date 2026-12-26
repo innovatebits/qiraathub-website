@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { dateKey, GOAL_TARGETS, goalProgress } from "@/lib/reading-goal";
-import { useReadingGoal } from "@/lib/use-reading-goal";
+import { dateKey, GOAL_TARGETS, goalProgress } from "@/lib/personal/reading-goal";
+import { useReadingGoal } from "@/lib/personal/use-reading-goal";
 
 const noopSubscribe = () => () => undefined;
 

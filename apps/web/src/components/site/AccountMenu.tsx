@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, type KeyboardEvent } from "react";
 import { SignOutForm } from "@/components/account/SignOutForm";
-import { useAuthSession } from "@/lib/use-auth-session";
+import { useAuthSession } from "@/lib/auth/use-auth-session";
 import type { NavLink } from "@/lib/site/site-config";
 
 /**

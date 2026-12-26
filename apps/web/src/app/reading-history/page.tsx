@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { noIndex } from "@/lib/site/seo";
 import { AccountPageShell } from "@/components/account/AccountPageShell";
-import { getAccountGate } from "@/lib/account-gate";
+import { getAccountGate } from "@/lib/auth/account-gate";
 import { featureFlags } from "@/lib/features";
-import { getReadingDays } from "@/lib/reading-data";
-import { dateKey } from "@/lib/reading-goal";
+import { getReadingDays } from "@/lib/personal/reading-data";
+import { dateKey } from "@/lib/personal/reading-goal";
 import {
   computeStreak,
   formatDuration,
@@ -15,7 +15,7 @@ import {
   totalsForRange,
   weekProgress,
   type StatsRange,
-} from "@/lib/reading-stats";
+} from "@/lib/personal/reading-stats";
 
 export const dynamic = "force-dynamic";
 

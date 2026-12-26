@@ -2,7 +2,10 @@
 
 import type { QuranReaderAyah } from "@qiraathub/quran-data/reader";
 import type { FeatureFlags } from "@/lib/features";
-import { dispatchPersonalAyahCommand, type PersonalAyahState } from "@/lib/personal-ayah-store";
+import {
+  dispatchPersonalAyahCommand,
+  type PersonalAyahState,
+} from "@/lib/personal/personal-ayah-store";
 import type { SurahGlyphs } from "@/lib/reader/glyph-data";
 import { StudyAid } from "../StudyAid";
 import { VerseResources, type TafsirChoice } from "../VerseResources";

@@ -9,7 +9,7 @@ import {
   PERSONAL_AYAH_COMMAND_EVENT,
   setPersonalAyahState,
   type PersonalAyahCommand,
-} from "../../lib/personal-ayah-store";
+} from "../../lib/personal/personal-ayah-store";
 import { ReaderPreferencesProvider } from "./ReaderPreferences";
 import { SurahReaderV2 } from "./SurahReaderV2";
 

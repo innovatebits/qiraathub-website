@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import type { NavLink } from "../../lib/site/site-config";
 import { wrapDialogFocus } from "../../lib/dialog-focus";
-import { useAuthSession } from "../../lib/use-auth-session";
+import { useAuthSession } from "../../lib/auth/use-auth-session";
 
 /**
  * Right-hand navigation drawer. Uses a native modal <dialog>, which provides focus trapping,

@@ -5,10 +5,10 @@ import { DeleteAccountForm } from "@/components/account/DeleteAccountForm";
 import { AccountPageShell } from "@/components/account/AccountPageShell";
 import { SignOutForm } from "@/components/account/SignOutForm";
 import { SyncAttention } from "@/components/account/SyncAttention";
-import { getPersonalData } from "@/lib/personal-data";
-import { getAccountIdentityLabel } from "@/lib/account-identity";
+import { getPersonalData } from "@/lib/personal/personal-data";
+import { getAccountIdentityLabel } from "@/lib/auth/account-identity";
 import { getFeatureAvailability } from "@/lib/feature-availability";
-import type { AccountGate } from "@/lib/account-gate";
+import type { AccountGate } from "@/lib/auth/account-gate";
 import { hasEnabledAuthMethod } from "@/lib/features";
 
 export const dynamic = "force-dynamic";

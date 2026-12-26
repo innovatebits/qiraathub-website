@@ -5,10 +5,10 @@ import { noIndex } from "@/lib/site/seo";
 import { completePlanDayAction, enrollInPlanAction, leavePlanAction } from "@/app/actions/learning-plans";
 import { AccountPageShell } from "@/components/account/AccountPageShell";
 import { getSurahIndex } from "@qiraathub/quran-data/catalog";
-import { getAccountGate } from "@/lib/account-gate";
+import { getAccountGate } from "@/lib/auth/account-gate";
 import { featureFlags } from "@/lib/features";
-import { getLearningPlan, learningPlans, planProgress, type AyahRef } from "@/lib/learning-plans";
-import { getEnrollments } from "@/lib/reading-data";
+import { getLearningPlan, learningPlans, planProgress, type AyahRef } from "@/lib/personal/learning-plans";
+import { getEnrollments } from "@/lib/personal/reading-data";
 
 export const dynamic = "force-dynamic";
 
