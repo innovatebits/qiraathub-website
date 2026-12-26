@@ -19,6 +19,11 @@ inside `bun run lint`) bans new flat files at the lib root. Remaining
 flat files move in 3B2b+ batches (auth, reader, personal; offline already
 grouped).
 
+Fixed: `#ayah-N` deep links now scroll instantly instead of inheriting the
+stylesheet's smooth scroll. Animating tens of thousands of pixels down a
+long surah raced layout growth and could end with the target ayah outside
+the viewport (intermittent Juz e2e failure); in-page jumps stay smooth.
+
 ## [0.5.1] - Unreleased
 
 Phase 3 batch 3B of the architecture plan: package boundaries (ADR-028,

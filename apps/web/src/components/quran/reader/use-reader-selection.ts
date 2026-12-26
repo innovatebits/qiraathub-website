@@ -33,8 +33,14 @@ export function useReaderSelection(surah: QuranReaderSurah) {
       const isValidAyah =
         Number.isInteger(ayahNumber) && ayahNumber >= 1 && ayahNumber <= surah.ayahs.length;
       setSelectedAyah(isValidAyah ? ayahNumber : 1);
+      // Instant, not the stylesheet's smooth scroll: a deep link can land tens of thousands of
+      // pixels down a long surah, and animating that distance races layout growth (fonts,
+      // hydration) — the scroll can end with the ayah outside the viewport. In-page jumps via
+      // selectAyah stay smooth.
       if (isValidAyah)
-        document.getElementById(`ayah-${ayahNumber}`)?.scrollIntoView({ block: "start" });
+        document
+          .getElementById(`ayah-${ayahNumber}`)
+          ?.scrollIntoView({ behavior: "instant", block: "start" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [surah]);
