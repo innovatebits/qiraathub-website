@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({ on: true }));
 
-vi.mock("@/lib/features", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/features")>()),
+vi.mock("@/lib/features/features", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/features/features")>()),
   isFeatureEnabled: (flag: string) => flag === "pageContact" && state.on,
 }));
 vi.mock("next/navigation", () => ({

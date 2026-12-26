@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { beaconConfig, shouldTrackPath, visitorOptedOut } from "../../lib/analytics";
+import { beaconConfig, shouldTrackPath, visitorOptedOut } from "../../lib/platform/analytics";
 
 /** Loads the cookieless Cloudflare Web Analytics beacon on public pages only. */
 export function Analytics({ token }: Readonly<{ token: string }>) {

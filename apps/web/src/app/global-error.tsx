@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { canAttemptRetry, classifyError, MAX_RETRY_ATTEMPTS } from "../lib/error-recovery";
-import { reportClientError } from "../lib/report-client-error";
+import { canAttemptRetry, classifyError, MAX_RETRY_ATTEMPTS } from "../lib/platform/error-recovery";
+import { reportClientError } from "../lib/platform/report-client-error";
 import { siteConfig } from "../lib/site/site-config";
 
 export default function GlobalError({

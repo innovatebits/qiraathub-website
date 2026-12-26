@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApplyLink } from "@/components/careers/OpeningsList";
 import { internshipProgramme } from "@/lib/site/careers-config";
-import { isFeatureEnabled } from "@/lib/features";
+import { isFeatureEnabled } from "@/lib/features/features";
 import { legalConfig } from "@/lib/site/legal-config";
 import { siteConfig } from "@/lib/site/site-config";
 

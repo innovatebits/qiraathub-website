@@ -17,7 +17,7 @@ import { attentionCopy } from "@/lib/offline/attention-copy";
 import { synchronizeOfflineData } from "@/lib/offline/sync";
 import { getRetryDelayMs, resetSyncBackoff } from "@/lib/offline/sync-backoff";
 import { attentionCount, displayStatusForSyncRun } from "@/lib/offline/sync-status";
-import { featureFlags } from "@/lib/features";
+import { featureFlags } from "@/lib/features/features";
 import {
   clearPersonalAyahState,
   PERSONAL_AYAH_COMMAND_EVENT,

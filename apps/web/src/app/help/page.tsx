@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getFeatureAvailability } from "@/lib/feature-availability";
-import { isFeatureEnabled } from "@/lib/features";
+import { getFeatureAvailability } from "@/lib/features/feature-availability";
+import { isFeatureEnabled } from "@/lib/features/features";
 import { getHelpTopics } from "@/lib/site/help";
 import { siteConfig } from "@/lib/site/site-config";
 

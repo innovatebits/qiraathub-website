@@ -1,4 +1,4 @@
-import "@/lib/zod-config";
+import "@/lib/platform/zod-config";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AnnouncementBanner } from "@/components/site/AnnouncementBanner";
@@ -8,9 +8,9 @@ import { ReaderPreferencesProvider } from "@/components/quran/ReaderPreferences"
 import { BackToTop } from "@/components/site/BackToTop";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { analyticsToken } from "@/lib/analytics-env";
+import { analyticsToken } from "@/lib/platform/analytics-env";
 import { announcement, getActiveAnnouncement } from "@/lib/site/announcement-config";
-import { featureFlags } from "@/lib/features";
+import { featureFlags } from "@/lib/features/features";
 import { THEME_INIT_SCRIPT } from "@/lib/site/theme";
 import { defaultOpenGraph } from "@/lib/site/seo";
 import { siteConfig, siteUrl } from "@/lib/site/site-config";

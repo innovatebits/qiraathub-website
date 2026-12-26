@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { APP_VERSION } from "@/lib/version";
+import { APP_VERSION } from "@/lib/platform/version";
 import { GET } from "./route";
 
 describe("GET /api/health", () => {

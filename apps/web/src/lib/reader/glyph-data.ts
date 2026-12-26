@@ -1,4 +1,4 @@
-import { featureFlags } from "../features";
+import { featureFlags } from "../features/features";
 import glyphWordData from "../../data/glyph-words.json";
 import { glyphFontUrl, glyphPagesOf, type GlyphWord } from "./glyph-font";
 

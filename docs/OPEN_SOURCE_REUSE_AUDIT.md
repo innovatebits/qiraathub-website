@@ -39,12 +39,12 @@ The best opportunities are targeted: clear the outstanding content rights, compl
 
 ### Feature flags and defaults
 
-`apps/web/src/lib/features.ts` centralizes flags. Every flag defaults to **enabled** when unset; only the case-insensitive exact string `false` disables it. `.env.example` explicitly sets all listed flags to `true`. These are build/deployment settings, not authorization controls. Quran reading and Arabic text are not feature-flagged.
+`apps/web/src/lib/features/features.ts` centralizes flags. Every flag defaults to **enabled** when unset; only the case-insensitive exact string `false` disables it. `.env.example` explicitly sets all listed flags to `true`. These are build/deployment settings, not authorization controls. Quran reading and Arabic text are not feature-flagged.
 
 - **Content and reader:** `translations`, `mushafLayout`, `surahHeaders`, `transliteration`, `tafsir`, `wordByWord`, `search`, `audio`, `offline`.
 - **Personalization:** `bookmarks`, `notes`, `readingProgress`, `readerPreferences`, `accountProfile`.
 - **Authentication methods/providers:** `authEmailPassword`, `authPasswordReset`, `authEmailOtp`, `authMagicLink`, `authGoogle`, `authMicrosoft`, `authFacebook`.
-- The flag implementation is in `apps/web/src/lib/features.ts`; deployment values are listed in `.env.example` and forwarded by `.github/workflows/ci.yml`.
+- The flag implementation is in `apps/web/src/lib/features/features.ts`; deployment values are listed in `.env.example` and forwarded by `.github/workflows/ci.yml`.
 
 ### Domain packages and data models
 
@@ -71,7 +71,7 @@ Core persistent records are `profiles`, `bookmarks`, `user_notes`, and `reading_
 
 - The app uses Tailwind CSS and a small set of CSS variables/focus styles in `apps/web/src/app/globals.css`; the theme is currently light-only. Reader behavior is concentrated in `apps/web/src/components/quran/SurahReader.tsx`, preferences in `ReaderPreferences.tsx`/`ReaderSettings.tsx`, study in `StudyAid.tsx`, and audio in `apps/web/src/components/audio/AyahAudioPlayer.tsx`.
 - Pages use responsive Tailwind layouts, semantic headings/nav/forms, Arabic `lang="ar"`/`dir="rtl"`, focus-visible outlines, and reduced-motion CSS. `apps/web/e2e/home.spec.ts` checks guest reading, narrow-screen reader layout, focus, source disclosures, and PWA manifest icons.
-- Tests include data/schema and import validation (`packages/quran-data/src/{index,companions,metadata,qul,reader,study,study-import,audio}.test.ts`), feature defaults (`apps/web/src/lib/features.test.ts`), auth helpers, offline repository/sync tests, and database RLS tests. `.github/workflows/ci.yml` runs typecheck, lint, unit/e2e tests, build, migration lint, and RLS tests.
+- Tests include data/schema and import validation (`packages/quran-data/src/{index,companions,metadata,qul,reader,study,study-import,audio}.test.ts`), feature defaults (`apps/web/src/lib/features/features.test.ts`), auth helpers, offline repository/sync tests, and database RLS tests. `.github/workflows/ci.yml` runs typecheck, lint, unit/e2e tests, build, migration lint, and RLS tests.
 - Gaps evidenced by current source/tests: no juz navigation/domain model; `features.test.ts` checks enabled defaults and typed lookup but not the `false` environment override; no app caller reads public Quran from IndexedDB; no explicit PWA cache/fallback test was found; search coverage checks representative exact/diacritic/blank cases but not Arabic orthographic variants or relevance ranking; no personal learning-history model.
 
 ## Ummah Library: source review and reuse assessment

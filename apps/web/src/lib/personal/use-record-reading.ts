@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { recordReadingAction } from "@/app/actions/reading";
-import { featureFlags } from "../features";
+import { featureFlags } from "../features/features";
 import { dateKey } from "./reading-goal";
 import { createReadingRecorder } from "./reading-recorder";
 import { useAuthSession } from "../auth/use-auth-session";

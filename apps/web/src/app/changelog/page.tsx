@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { changeKindLabels, formatEntryDate, sortedEntries } from "../../lib/site/changelog-config";
-import { isFeatureEnabled } from "../../lib/features";
+import { isFeatureEnabled } from "../../lib/features/features";
 import { siteConfig } from "../../lib/site/site-config";
 
 export const metadata: Metadata = {

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { PlanSlugSchema } from "@qiraathub/shared";
-import { isFeatureEnabled } from "@/lib/features";
+import { isFeatureEnabled } from "@/lib/features/features";
 import { getLearningPlan } from "@/lib/personal/learning-plans";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { requireUser } from "@/lib/supabase/require-user";

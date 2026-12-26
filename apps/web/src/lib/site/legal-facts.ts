@@ -1,6 +1,6 @@
-import { analyticsEnabled } from "../analytics-env";
-import { getFeatureAvailability } from "../feature-availability";
-import { featureFlags, hasEnabledAuthMethod, type FeatureFlags } from "../features";
+import { analyticsEnabled } from "../platform/analytics-env";
+import { getFeatureAvailability } from "../features/feature-availability";
+import { featureFlags, hasEnabledAuthMethod, type FeatureFlags } from "../features/features";
 
 /**
  * What the service actually does right now, derived from the feature flags.

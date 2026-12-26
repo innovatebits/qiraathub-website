@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { rateLimitByIp } from "@/lib/client-ip";
-import { captureError } from "@/lib/observability";
+import { rateLimitByIp } from "@/lib/platform/client-ip";
+import { captureError } from "@/lib/platform/observability";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ const reportSchema = z.object({
   path: z.string().max(200).startsWith("/"),
 });
 
-/** Intake for error-boundary reports; see lib/report-client-error.ts. */
+/** Intake for error-boundary reports; see lib/platform/report-client-error.ts. */
 export async function POST(request: Request) {
   const limit = await rateLimitByIp("clientError");
   if (!limit.allowed) {

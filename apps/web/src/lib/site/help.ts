@@ -1,5 +1,5 @@
-import type { FeatureFlags } from "../features";
-import { hasEnabledAuthMethod } from "../features";
+import type { FeatureFlags } from "../features/features";
+import { hasEnabledAuthMethod } from "../features/features";
 
 export type HelpTopic = Readonly<{
   id: string;

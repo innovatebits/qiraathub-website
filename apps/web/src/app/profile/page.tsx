@@ -7,9 +7,9 @@ import { SignOutForm } from "@/components/account/SignOutForm";
 import { SyncAttention } from "@/components/account/SyncAttention";
 import { getPersonalData } from "@/lib/personal/personal-data";
 import { getAccountIdentityLabel } from "@/lib/auth/account-identity";
-import { getFeatureAvailability } from "@/lib/feature-availability";
+import { getFeatureAvailability } from "@/lib/features/feature-availability";
 import type { AccountGate } from "@/lib/auth/account-gate";
-import { hasEnabledAuthMethod } from "@/lib/features";
+import { hasEnabledAuthMethod } from "@/lib/features/features";
 
 export const dynamic = "force-dynamic";
 

@@ -3,12 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({ flags: {} as Record<string, boolean> }));
 
-vi.mock("@/lib/features", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/features")>()),
+vi.mock("@/lib/features/features", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/features/features")>()),
   isFeatureEnabled: (flag: string) => state.flags[flag] === true,
 }));
-vi.mock("@/lib/feature-availability", async () => {
-  const { buildFeatureFlags } = await import("@/lib/features");
+vi.mock("@/lib/features/feature-availability", async () => {
+  const { buildFeatureFlags } = await import("@/lib/features/features");
   return { getFeatureAvailability: () => buildFeatureFlags({ audio: "true" }) };
 });
 vi.mock("next/navigation", () => ({

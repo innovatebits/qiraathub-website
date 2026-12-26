@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { noIndex } from "@/lib/site/seo";
 import { ReaderSettings } from "@/components/quran/ReaderSettings";
-import { featureFlags } from "@/lib/features";
-import { getFeatureAvailability } from "@/lib/feature-availability";
+import { featureFlags } from "@/lib/features/features";
+import { getFeatureAvailability } from "@/lib/features/feature-availability";
 
 export const metadata: Metadata = {
   robots: noIndex,

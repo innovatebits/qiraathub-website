@@ -4,7 +4,7 @@ import { noIndex } from "@/lib/site/seo";
 import { verifyEmailOtpAction } from "@/app/actions/auth";
 import { SignInCard } from "@/components/auth/SignInCard";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { featureFlags } from "@/lib/features";
+import { featureFlags } from "@/lib/features/features";
 import { siteConfig } from "@/lib/site/site-config";
 import { getEnabledSocialAuthProviders } from "./providers";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { FeatureFlags } from "@/lib/features";
+import type { FeatureFlags } from "@/lib/features/features";
 import {
   useReaderPreferences,
   type ReaderPreferences,

@@ -5,7 +5,7 @@
 
 ## 1. Error Taxonomy & Sanitization
 
-Defined in [apps/web/src/lib/error-recovery.ts](../apps/web/src/lib/error-recovery.ts):
+Defined in [apps/web/src/lib/platform/error-recovery.ts](../apps/web/src/lib/platform/error-recovery.ts):
 
 - `not_found`: Missing route or invalid Surah identifier (`not-found.tsx` / `surah/[surahId]/not-found.tsx`, HTTP 404).
 - `network_offline`: Detected when `navigator.onLine === false`; explains connectivity is unavailable while noting guest reading and any cached pages remain accessible.

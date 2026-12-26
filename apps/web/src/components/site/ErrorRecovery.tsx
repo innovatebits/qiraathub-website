@@ -6,9 +6,9 @@ import {
   canAttemptRetry,
   classifyError,
   MAX_RETRY_ATTEMPTS,
-} from "../../lib/error-recovery";
-import { featureFlags } from "../../lib/features";
-import { reportClientError } from "../../lib/report-client-error";
+} from "../../lib/platform/error-recovery";
+import { featureFlags } from "../../lib/features/features";
+import { reportClientError } from "../../lib/platform/report-client-error";
 
 type ErrorRecoveryProps = Readonly<{
   error: Error & { digest?: string };

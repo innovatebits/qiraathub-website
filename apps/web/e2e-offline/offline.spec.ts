@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { APP_VERSION } from "../src/lib/version";
+import { APP_VERSION } from "../src/lib/platform/version";
 
 /**
  * Browser-level offline behavior of the public-content service worker (issue #11, docs/OFFLINE_AND_SYNC.md).

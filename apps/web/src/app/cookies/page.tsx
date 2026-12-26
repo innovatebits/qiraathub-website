@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "../../components/legal/LegalPage";
 import { announcement, getActiveAnnouncement } from "../../lib/site/announcement-config";
-import { featureFlags } from "../../lib/features";
+import { featureFlags } from "../../lib/features/features";
 import { getLegalFacts } from "../../lib/site/legal-facts";
 import { legalConfig } from "../../lib/site/legal-config";
 import { siteConfig } from "../../lib/site/site-config";

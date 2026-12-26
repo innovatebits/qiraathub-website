@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useReaderPreferences } from "@/components/quran/ReaderPreferences";
-import { wrapDialogFocus } from "@/lib/dialog-focus";
+import { wrapDialogFocus } from "@/lib/platform/dialog-focus";
 import { setThemePreference } from "@/lib/site/theme";
 import { OPEN_SETTINGS_EVENT } from "@/lib/reader/reader-events";
 import { useThemePreference } from "@/lib/site/use-theme";

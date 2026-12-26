@@ -6,7 +6,7 @@ import { quranStore } from "@/lib/reader/quran-store";
 import { buildSwitcherData } from "@/lib/reader/switcher-data";
 import { buildAyahLocations } from "@/lib/reader/ayah-locations";
 import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/site/seo";
-import { getFeatureAvailability } from "@/lib/feature-availability";
+import { getFeatureAvailability } from "@/lib/features/feature-availability";
 import { getSurahGlyphs, glyphFontUrl, glyphPages } from "@/lib/reader/glyph-data";
 import { getHizbForAyah } from "@qiraathub/quran-data/hizb";
 import { getTransliterationLibrary, getTranslationLibrary } from "@qiraathub/quran-data/translation-library";

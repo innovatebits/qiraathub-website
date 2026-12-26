@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const availability = vi.hoisted(() => ({ translations: true, transliteration: false }));
 
-vi.mock("@/lib/feature-availability", () => ({ getFeatureAvailability: () => availability }));
+vi.mock("@/lib/features/feature-availability", () => ({ getFeatureAvailability: () => availability }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("NEXT_NOT_FOUND");

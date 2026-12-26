@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSurahIndex } from "@qiraathub/quran-data/catalog";
-import { getFeatureAvailability } from "../../../lib/feature-availability";
-import { featureFlags } from "../../../lib/features";
+import { getFeatureAvailability } from "../../../lib/features/feature-availability";
+import { featureFlags } from "../../../lib/features/features";
 import { quranStore } from "../../../lib/reader/quran-store";
 import { getAyahGlyphs } from "../../../lib/reader/glyph-data";
 import { matchSurahs } from "../../../lib/reader/surah-search";

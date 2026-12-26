@@ -1,4 +1,4 @@
-import { featureFlags, type FeatureFlags } from "../../lib/features";
+import { featureFlags, type FeatureFlags } from "../../lib/features/features";
 
 export const socialAuthProviders = [
   { id: "google", name: "Google", feature: "authGoogle" },

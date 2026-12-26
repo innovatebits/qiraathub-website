@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { featureFlags } from "./lib/features";
-import { logEvent, newRequestId } from "./lib/observability";
+import { featureFlags } from "./lib/features/features";
+import { logEvent, newRequestId } from "./lib/platform/observability";
 import { getPublicSupabaseEnv, isSupabaseConfigured } from "./lib/supabase/env";
 
 function parseImageSourceUrl(source: string | null, requestUrl: string) {

@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { getSurah, getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/reader";
-import { buildFeatureFlags } from "../../lib/features";
+import { buildFeatureFlags } from "../../lib/features/features";
 import { ReaderPreferencesProvider } from "./ReaderPreferences";
 import { SurahReaderV2 } from "./SurahReaderV2";
 

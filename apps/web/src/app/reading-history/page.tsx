@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { noIndex } from "@/lib/site/seo";
 import { AccountPageShell } from "@/components/account/AccountPageShell";
 import { getAccountGate } from "@/lib/auth/account-gate";
-import { featureFlags } from "@/lib/features";
+import { featureFlags } from "@/lib/features/features";
 import { getReadingDays } from "@/lib/personal/reading-data";
 import { dateKey } from "@/lib/personal/reading-goal";
 import {

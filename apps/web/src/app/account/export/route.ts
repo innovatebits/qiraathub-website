@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { buildAccountExport, exportFileName } from "../../../lib/auth/account-export";
 import { isSupabaseConfigured } from "../../../lib/supabase/env";
 import { createClient } from "../../../lib/supabase/server";
-import { checkRateLimit } from "../../../lib/rate-limit";
+import { checkRateLimit } from "../../../lib/platform/rate-limit";
 
 export const dynamic = "force-dynamic";
 

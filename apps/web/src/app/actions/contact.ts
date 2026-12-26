@@ -9,12 +9,12 @@ import {
   turnstileHostnames,
   verifyTurnstile,
   type ContactFormState,
-} from "@/lib/contact";
-import { isFeatureEnabled } from "@/lib/features";
+} from "@/lib/site/contact";
+import { isFeatureEnabled } from "@/lib/features/features";
 import { siteUrl } from "@/lib/site/site-config";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/platform/rate-limit";
 import { submitContactReportViaServiceRole } from "@/lib/supabase/contact-service";
 
 const unavailable: ContactFormState = {
