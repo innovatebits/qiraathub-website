@@ -25,7 +25,10 @@
     "./catalog": "./src/catalog.ts",
     "./store": "./src/store.ts",
     "./shards": "./src/shards.ts",
-    "./shards-build": "./src/shards-build.ts"
+    "./shards-build": "./src/shards-build.ts",
+    "./header-data-build": "./src/header-data-build.ts",
+    "./data/translation-listing.json": "./src/data/translation-listing.json",
+    "./data/transliteration-listing.json": "./src/data/transliteration-listing.json"
   },
   "scripts": {
     "test": "vitest run --coverage",

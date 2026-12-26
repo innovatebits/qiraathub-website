@@ -106,7 +106,7 @@ Glass keeps an opaque fallback without `backdrop-filter` and under `prefers-redu
 
 ## Components and interaction patterns
 
-Build on existing app-local components and `packages/ui`. Promote a component into the shared package only when multiple screens genuinely need the same stable behavior.
+Build on existing app-local components (`apps/web/src/components/ui` holds shared primitives such as `Button`; the `@qiraathub/ui` stub package was collapsed in Phase 3B, ADR-028). Promote a component into `components/ui` only when multiple screens genuinely need the same stable behavior.
 
 | Pattern | Guidance |
 |---|---|

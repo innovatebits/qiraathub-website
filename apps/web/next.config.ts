@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
     "@qiraathub/database",
     "@qiraathub/quran-data",
     "@qiraathub/shared",
-    "@qiraathub/ui",
   ],
   async headers() {
     const publicContent = [{ key: "X-Qiraathub-Cache", value: "public" }];

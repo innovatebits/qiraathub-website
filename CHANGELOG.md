@@ -7,6 +7,22 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.5.1] - Unreleased
+
+Phase 3 batch 3B of the architecture plan: package boundaries (ADR-028,
+decision D5). Behaviour-preserving; no feature-flag, rights-enforcement or
+migration changes. The `@qiraathub/quran` and `@qiraathub/ui` stub
+packages are deleted — domain contracts move to `@qiraathub/shared`
+(`AyahReference` unified on the schema shape), the `Button` primitive
+folds into `apps/web/src/components/ui`. Three leaf packages remain
+(quran-data/shared/database) with lint-enforced boundaries (no
+cross-package imports, declared entrypoints only). Database types are now
+in `supabase gen types` format covering every table/function (the
+hand-written types had missed `contact_reports`), regenerated with
+`bun run db:types` and drift-guarded in CI by
+`bun run check:database-types`. `apps/web/src/lib` feature regrouping is
+deferred to batch 3B2 as its own move-only diff.
+
 ## [0.5.0] - Unreleased
 
 Phase 3 batch 3A of the architecture plan: one reader. Behaviour-preserving

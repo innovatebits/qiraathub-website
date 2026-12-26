@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { strFromU8, unzipSync } from "fflate";
 import { UNKNOWN_QURAN_RIGHTS_REVIEW } from "@qiraathub/quran-data";
-import listing from "../packages/quran-data/src/data/translation-listing.json";
+import listing from "@qiraathub/quran-data/data/translation-listing.json";
 import { buildTranslationBySurah, TranslationLibrarySchema } from "@qiraathub/quran-data/translation-library";
 
 /**
