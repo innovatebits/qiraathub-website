@@ -1,6 +1,6 @@
 "use server";
 
-import { isDeleteConfirmed } from "../../lib/account-export";
+import { isDeleteConfirmed } from "../../lib/auth/account-export";
 import { isSupabaseConfigured } from "../../lib/supabase/env";
 import { createClient } from "../../lib/supabase/server";
 import { checkRateLimit } from "../../lib/rate-limit";

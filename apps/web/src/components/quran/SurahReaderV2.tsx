@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { AyahAudioPlayer } from "@/components/audio/AyahAudioPlayer";
 import { PersonalAyahControls } from "./PersonalAyahControls";
-import { usePersonalAyahState } from "@/lib/personal-ayah-store";
+import { usePersonalAyahState } from "@/lib/personal/personal-ayah-store";
 import { useReaderPreferences } from "./ReaderPreferences";
 import {
   arabicSizeRem,

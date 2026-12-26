@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLastPosition } from "@/lib/last-position";
+import { useLastPosition } from "@/lib/personal/last-position";
 
 type SurahName = Readonly<{ number: number; name: string; arabic: string; ayahCount: number }>;
 

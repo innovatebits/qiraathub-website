@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { AccountGate } from "@/lib/account-gate";
+import type { AccountGate } from "@/lib/auth/account-gate";
 
 /**
  * Shared frame for the account pages: a tinted banner with the page title, then either the page or the reason it

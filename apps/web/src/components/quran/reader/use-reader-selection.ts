@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { saveLastPosition } from "@/lib/last-position";
-import { recordAyahOpened } from "@/lib/use-reading-goal";
-import { useRecordReading } from "@/lib/use-record-reading";
+import { saveLastPosition } from "@/lib/personal/last-position";
+import { recordAyahOpened } from "@/lib/personal/use-reading-goal";
+import { useRecordReading } from "@/lib/personal/use-record-reading";
 import type { QuranReaderSurah } from "@qiraathub/quran-data/reader";
 
 /** Selected ayah, audio play requests, reading-position recording and the `#ayah-N` deep link. */

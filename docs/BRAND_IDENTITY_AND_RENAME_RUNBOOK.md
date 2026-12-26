@@ -22,7 +22,7 @@ Per ADR-011, a product rename must **not** mechanically rename technical identif
 | `apps/web/public/offline.html` | `Qiraat Hub` in `<title>` and `<p>` | Static HTML fallback served directly by `sw.js` when offline; cannot import TypeScript at runtime. Update manually during a rebrand (see Runbook). |
 | `apps/web/public/sw.js` | `qiraathub-public-<release version>`, `X-Qiraathub-Cache`, `qiraathub-` cache prefix | Service-worker cache/header technical identifiers; changing them is a cache-migration concern, not branding. |
 | `apps/web/src/components/quran/ReaderPreferences.tsx` | `qiraathub-reader-preferences-v1`, `qiraathub-reader-preferences-change` | Browser `localStorage` key and custom DOM event name; renaming would silently drop existing users' local reader preferences. |
-| `apps/web/src/lib/account-export.ts` | `qiraathub-account-export-v1`, `qiraathub-export-*.json` | Stable export schema identifier and download filename prefix. |
+| `apps/web/src/lib/auth/account-export.ts` | `qiraathub-account-export-v1`, `qiraathub-export-*.json` | Stable export schema identifier and download filename prefix. |
 | `apps/web/src/lib/site/announcement-config.ts`, `AnnouncementBanner.tsx` | `qiraathub:announcement-dismissed` | Browser storage key and DOM event prefix. |
 | `apps/web/src/lib/offline/repository.ts` | `qiraathub-offline-v1` | IndexedDB database name; renaming would orphan existing offline caches. |
 | `apps/web/src/app/actions/contact.ts` | `"qiraathub-contact"` fallback salt | Default rate-limit hash salt when `CONTACT_HASH_SALT` is unset. |

@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
-import { proxy } from "../proxy";
+import { proxy } from "../../proxy";
 
-const appDirectory = fileURLToPath(new URL("../app", import.meta.url));
+const appDirectory = fileURLToPath(new URL("../../app", import.meta.url));
 
 /** Routes that must work for a guest with no session and no Supabase (ADR-001). */
 const publicRoutes = [

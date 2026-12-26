@@ -7,6 +7,21 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.5.4] - Unreleased
+
+Phase 3 batch 3B2c of the architecture plan: `apps/web/src/lib` feature
+regrouping, third move-only batch. The account group moves to
+`apps/web/src/lib/auth/` (account-export/account-gate/account-identity/
+auth-email-templates/auth-errors/auth-oauth/guest-access/use-auth-session,
+12 files incl. tests) and the personal-data group to
+`apps/web/src/lib/personal/` (last-position/learning-plans/
+personal-ayah-store/personal-data/reading-data/reading-goal/
+reading-recorder/reading-stats/use-reading-goal/use-record-reading,
+15 files incl. tests); imports updated, behaviour and exports
+unchanged, no feature-flag, rights or migration changes. The
+shrink-only lib-structure guard allowlist drops from 63 to 36 flat
+files; the remaining batch is platform/misc (offline already grouped).
+
 ## [0.5.3] - Unreleased
 
 Phase 3 batch 3B2b of the architecture plan: `apps/web/src/lib` feature

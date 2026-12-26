@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { recordReadingAction } from "@/app/actions/reading";
-import { featureFlags } from "./features";
+import { featureFlags } from "../features";
 import { dateKey } from "./reading-goal";
 import { createReadingRecorder } from "./reading-recorder";
-import { useAuthSession } from "./use-auth-session";
+import { useAuthSession } from "../auth/use-auth-session";
 
 const TICK_MS = 5_000;
 const FLUSH_MS = 30_000;

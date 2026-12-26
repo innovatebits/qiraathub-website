@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { exchangeOAuthCode } from "@/lib/auth-oauth";
+import { exchangeOAuthCode } from "@/lib/auth/auth-oauth";
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
