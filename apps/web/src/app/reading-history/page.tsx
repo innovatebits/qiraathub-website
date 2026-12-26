@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { noIndex } from "@/lib/seo";
+import { noIndex } from "@/lib/site/seo";
 import { AccountPageShell } from "@/components/account/AccountPageShell";
 import { getAccountGate } from "@/lib/account-gate";
 import { featureFlags } from "@/lib/features";

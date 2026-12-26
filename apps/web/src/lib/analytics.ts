@@ -1,4 +1,4 @@
-import { privateRoutes } from "./seo";
+import { privateRoutes } from "./site/seo";
 
 /**
  * Privacy-friendly analytics (Cloudflare Web Analytics). Cookieless: the beacon does not use cookies, local

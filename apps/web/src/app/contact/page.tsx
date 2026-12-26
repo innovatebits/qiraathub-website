@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { isFeatureEnabled } from "@/lib/features";
-import { isPlaceholder, legalConfig } from "@/lib/legal-config";
-import { siteConfig } from "@/lib/site-config";
+import { isPlaceholder, legalConfig } from "@/lib/site/legal-config";
+import { siteConfig } from "@/lib/site/site-config";
 
 export const metadata: Metadata = {
   title: "Contact",

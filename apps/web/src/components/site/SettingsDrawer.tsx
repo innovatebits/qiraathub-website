@@ -3,9 +3,9 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useReaderPreferences } from "@/components/quran/ReaderPreferences";
 import { wrapDialogFocus } from "@/lib/dialog-focus";
-import { setThemePreference } from "@/lib/theme";
+import { setThemePreference } from "@/lib/site/theme";
 import { OPEN_SETTINGS_EVENT } from "@/lib/reader-events";
-import { useThemePreference } from "@/lib/use-theme";
+import { useThemePreference } from "@/lib/site/use-theme";
 import { resetDisplay, useReaderDisplay } from "@/lib/reader-display";
 import { PreviewBox } from "./settings-drawer/PreviewBox";
 import {

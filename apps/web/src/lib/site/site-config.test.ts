@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import manifest from "../app/manifest";
-import { buildFeatureFlags, featureFlags, type FeatureFlag } from "./features";
+import manifest from "../../app/manifest";
+import { buildFeatureFlags, featureFlags, type FeatureFlag } from "../features";
 import { defaultOpenGraph } from "./seo";
 import { accountNav, buildContactEmail, footerNav, primaryNav, resolveSiteUrl, siteConfig, siteDomain, visibleLinks } from "./site-config";
 

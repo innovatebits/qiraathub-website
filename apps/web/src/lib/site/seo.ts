@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { featureFlags, type FeatureFlag } from "./features";
+import { featureFlags, type FeatureFlag } from "../features";
 import { footerNav, siteConfig, siteUrl, visibleLinks } from "./site-config";
 
 /** Routes that hold personal data, auth flows or non-content endpoints. Never indexed, never in the sitemap. */

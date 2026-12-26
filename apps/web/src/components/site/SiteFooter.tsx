@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { legalNav } from "../../lib/legal-config";
-import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
+import { legalNav } from "../../lib/site/legal-config";
+import { footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site/site-config";
 
 export function SiteFooter({
   links = visibleLinks(footerNav),

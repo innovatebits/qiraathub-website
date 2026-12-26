@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import GlobalError from "../../app/global-error";
 import NotFound from "../../app/not-found";
 import SurahNotFound from "../../app/surah/[surahId]/not-found";
-import { siteConfig } from "../../lib/site-config";
+import { siteConfig } from "../../lib/site/site-config";
 import { ErrorRecovery } from "./ErrorRecovery";
 
 describe("error and recovery UI", () => {

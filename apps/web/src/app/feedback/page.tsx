@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { feedbackTopics } from "@/lib/feedback";
 import { isFeatureEnabled } from "@/lib/features";
-import { isPlaceholder, legalConfig } from "@/lib/legal-config";
-import { siteConfig } from "@/lib/site-config";
+import { isPlaceholder, legalConfig } from "@/lib/site/legal-config";
+import { siteConfig } from "@/lib/site/site-config";
 
 export const metadata: Metadata = {
   title: "Feedback",

@@ -1,4 +1,4 @@
-import { getApplyMethod, openingTypeLabels, type Opening } from "../../lib/careers-config";
+import { getApplyMethod, openingTypeLabels, type Opening } from "../../lib/site/careers-config";
 
 export function ApplyLink({ applyUrl, contactEnabled, supportEmail }: Readonly<{ applyUrl?: string; contactEnabled: boolean; supportEmail?: string }>) {
   const method = getApplyMethod(applyUrl, { contactEnabled, supportEmail });

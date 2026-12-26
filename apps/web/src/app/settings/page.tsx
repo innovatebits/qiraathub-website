@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { noIndex } from "@/lib/seo";
+import { noIndex } from "@/lib/site/seo";
 import { ReaderSettings } from "@/components/quran/ReaderSettings";
 import { featureFlags } from "@/lib/features";
 import { getFeatureAvailability } from "@/lib/feature-availability";

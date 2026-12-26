@@ -6,9 +6,9 @@
 
 ## 1. Authoritative Identity Architecture
 
-- **Public product identity & canonical domain:** [apps/web/src/lib/site-identity.ts](../apps/web/src/lib/site-identity.ts) (re-exported by [apps/web/src/lib/site-config.ts](../apps/web/src/lib/site-config.ts)).
+- **Public product identity & canonical domain:** [apps/web/src/lib/site/site-identity.ts](../apps/web/src/lib/site/site-identity.ts) (re-exported by [apps/web/src/lib/site/site-config.ts](../apps/web/src/lib/site/site-config.ts)).
   - Holds `siteConfig` (`name`, `shortName`, `compactName`, `tagline`, `description`, `shortDescription`, `defaultUrl`, `appId`, `locale`, `ogLocale`, `ogImage`), `siteDomain`, `buildContactEmail()`, `resolveSiteUrl()`, and `siteUrl`.
-- **Legal operator identity:** [apps/web/src/lib/legal-config.ts](../apps/web/src/lib/legal-config.ts).
+- **Legal operator identity:** [apps/web/src/lib/site/legal-config.ts](../apps/web/src/lib/site/legal-config.ts).
   - Kept separate from product branding (`entityName`, `jurisdiction`, `lastUpdated`).
   - Purpose-specific contact addresses (`supportEmail`, `privacyEmail`, `generalEmail`, `careersEmail`) are derived from `siteDomain` via `buildContactEmail(...)`.
 - **Automated regression guard:** [apps/web/src/lib/brand-audit.test.ts](../apps/web/src/lib/brand-audit.test.ts) runs in `bun run test` and fails if any user-facing brand name, canonical domain, or tagline literal is introduced in `apps/web/src` outside central config.
@@ -23,7 +23,7 @@ Per ADR-011, a product rename must **not** mechanically rename technical identif
 | `apps/web/public/sw.js` | `qiraathub-public-<release version>`, `X-Qiraathub-Cache`, `qiraathub-` cache prefix | Service-worker cache/header technical identifiers; changing them is a cache-migration concern, not branding. |
 | `apps/web/src/components/quran/ReaderPreferences.tsx` | `qiraathub-reader-preferences-v1`, `qiraathub-reader-preferences-change` | Browser `localStorage` key and custom DOM event name; renaming would silently drop existing users' local reader preferences. |
 | `apps/web/src/lib/account-export.ts` | `qiraathub-account-export-v1`, `qiraathub-export-*.json` | Stable export schema identifier and download filename prefix. |
-| `apps/web/src/lib/announcement-config.ts`, `AnnouncementBanner.tsx` | `qiraathub:announcement-dismissed` | Browser storage key and DOM event prefix. |
+| `apps/web/src/lib/site/announcement-config.ts`, `AnnouncementBanner.tsx` | `qiraathub:announcement-dismissed` | Browser storage key and DOM event prefix. |
 | `apps/web/src/lib/offline/repository.ts` | `qiraathub-offline-v1` | IndexedDB database name; renaming would orphan existing offline caches. |
 | `apps/web/src/app/actions/contact.ts` | `"qiraathub-contact"` fallback salt | Default rate-limit hash salt when `CONTACT_HASH_SALT` is unset. |
 | `packages/*/package.json`, `apps/web/package.json`, `tsconfig*`, imports | `@qiraathub/*` | Internal npm/workspace package scope and TypeScript path aliases. |
@@ -34,7 +34,7 @@ Per ADR-011, a product rename must **not** mechanically rename technical identif
 ## 3. Rename Runbook
 
 ### A. Code & Repository Changes
-1. **Update central identity:** Edit `siteConfig` in [apps/web/src/lib/site-identity.ts](../apps/web/src/lib/site-identity.ts) (`name`, `shortName`, `compactName`, `tagline`, `description`, `shortDescription`, `defaultUrl`).
+1. **Update central identity:** Edit `siteConfig` in [apps/web/src/lib/site/site-identity.ts](../apps/web/src/lib/site/site-identity.ts) (`name`, `shortName`, `compactName`, `tagline`, `description`, `shortDescription`, `defaultUrl`).
    - All Next.js page metadata, Open Graph/Twitter tags, PWA manifest, header/footer, support copy, and derived `legalConfig` emails update automatically.
 2. **Update static offline fallback:** Edit [apps/web/public/offline.html](../apps/web/public/offline.html) to match the new `siteConfig.name`.
 3. **Regenerate brand visual assets:**

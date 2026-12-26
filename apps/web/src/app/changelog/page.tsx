@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { changeKindLabels, formatEntryDate, sortedEntries } from "../../lib/changelog-config";
+import { changeKindLabels, formatEntryDate, sortedEntries } from "../../lib/site/changelog-config";
 import { isFeatureEnabled } from "../../lib/features";
-import { siteConfig } from "../../lib/site-config";
+import { siteConfig } from "../../lib/site/site-config";
 
 export const metadata: Metadata = {
   title: "What's new",

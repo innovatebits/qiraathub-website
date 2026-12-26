@@ -7,6 +7,18 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.5.2] - Unreleased
+
+Phase 3 batch 3B2a of the architecture plan: `apps/web/src/lib` feature
+regrouping, first move-only batch. The site group (announcement/careers/
+changelog/credits/faq/help/legal/seo/site-config/site-identity/support/
+theme, 26 files incl. tests) moves to `apps/web/src/lib/site/`; imports
+updated, behaviour and exports unchanged, no feature-flag, rights or
+migration changes. A shrink-only guard (`bun run check:lib-structure`,
+inside `bun run lint`) bans new flat files at the lib root. Remaining
+flat files move in 3B2b+ batches (auth, reader, personal; offline already
+grouped).
+
 ## [0.5.1] - Unreleased
 
 Phase 3 batch 3B of the architecture plan: package boundaries (ADR-028,
@@ -20,8 +32,7 @@ cross-package imports, declared entrypoints only). Database types are now
 in `supabase gen types` format covering every table/function (the
 hand-written types had missed `contact_reports`), regenerated with
 `bun run db:types` and drift-guarded in CI by
-`bun run check:database-types`. `apps/web/src/lib` feature regrouping is
-deferred to batch 3B2 as its own move-only diff.
+`bun run check:database-types`. `apps/web/src/lib` feature regrouping follows in batch 3B2.
 
 ## [0.5.0] - Unreleased
 

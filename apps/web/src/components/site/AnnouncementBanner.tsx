@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useSyncExternalStore } from "react";
-import { dismissedStorageKey, getActiveAnnouncement, type Announcement } from "../../lib/announcement-config";
+import { dismissedStorageKey, getActiveAnnouncement, type Announcement } from "../../lib/site/announcement-config";
 
 const DISMISS_EVENT = "qiraathub:announcement-dismissed";
 

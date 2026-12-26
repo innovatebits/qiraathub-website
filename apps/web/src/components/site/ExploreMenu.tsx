@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import type { NavLink } from "../../lib/site-config";
+import type { NavLink } from "../../lib/site/site-config";
 
 export function ExploreMenu({ links }: Readonly<{ links: readonly NavLink[] }>) {
   const [open, setOpen] = useState(false);

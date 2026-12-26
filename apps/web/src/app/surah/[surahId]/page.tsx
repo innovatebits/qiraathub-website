@@ -5,7 +5,7 @@ import { getSurahDetails, getSurahIndex, getSurahSummary } from "@qiraathub/qura
 import { quranStore } from "@/lib/quran-store";
 import { buildSwitcherData } from "@/lib/switcher-data";
 import { buildAyahLocations } from "@/lib/ayah-locations";
-import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/seo";
+import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/site/seo";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { getSurahGlyphs, glyphFontUrl, glyphPages } from "@/lib/glyph-data";
 import { getHizbForAyah } from "@qiraathub/quran-data/hizb";

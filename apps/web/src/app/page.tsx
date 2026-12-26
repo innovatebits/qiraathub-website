@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HomeV2 } from "@/components/home/HomeV2";
-import { defaultOpenGraph } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { defaultOpenGraph } from "@/lib/site/seo";
+import { siteConfig } from "@/lib/site/site-config";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { approvedHomeLearningEntry } from "@/lib/home-content";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getApplyMethod, hasInternships, hasOpenings, internshipProgramme, openings } from "./careers-config";
-import { buildFeatureFlags } from "./features";
+import { buildFeatureFlags } from "../features";
 import { footerNav, visibleLinks } from "./site-config";
 
 describe("careers config", () => {

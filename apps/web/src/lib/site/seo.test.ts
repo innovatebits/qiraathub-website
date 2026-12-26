@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFeatureFlags } from "./features";
+import { buildFeatureFlags } from "../features";
 import { breadcrumbJsonLd, buildSitemapEntries, privateRoutes, serializeJsonLd, twitterFor } from "./seo";
 
 const origin = "https://example.test";

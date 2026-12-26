@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFeatureFlags } from "./features";
+import { buildFeatureFlags } from "../features";
 import { getCredits } from "./credits";
 
 const ids = (flags: Record<string, string> = {}) => getCredits(buildFeatureFlags(flags)).map((credit) => credit.id);

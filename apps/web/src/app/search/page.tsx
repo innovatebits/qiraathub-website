@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { noIndex } from "@/lib/seo";
+import { noIndex } from "@/lib/site/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featureFlags } from "@/lib/features";

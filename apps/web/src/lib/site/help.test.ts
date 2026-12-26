@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFeatureFlags } from "./features";
+import { buildFeatureFlags } from "../features";
 import { getHelpTopics } from "./help";
 
 const topics = (flags: Record<string, string> = {}) => getHelpTopics(buildFeatureFlags(flags));

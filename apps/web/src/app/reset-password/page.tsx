@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { noIndex } from "@/lib/seo";
+import { noIndex } from "@/lib/site/seo";
 import Link from "next/link";
 import { updatePasswordAction } from "@/app/actions/auth";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { featureFlags } from "@/lib/features";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site/site-config";
 
 export const metadata: Metadata = {
   robots: noIndex,

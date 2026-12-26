@@ -2,7 +2,7 @@ import Link from "next/link";
 import { featureFlags, hasEnabledAuthMethod } from "../../lib/features";
 import { getFeatureAvailability } from "../../lib/feature-availability";
 import { AccountMenu } from "./AccountMenu";
-import { accountNav, footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site-config";
+import { accountNav, footerNav, primaryNav, siteConfig, visibleLinks, type NavLink } from "../../lib/site/site-config";
 import { getHeaderData } from "@qiraathub/quran-data/header-data";
 import { ExploreMenu } from "./ExploreMenu";
 import { NavDrawer } from "./NavDrawer";

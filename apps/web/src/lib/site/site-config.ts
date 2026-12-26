@@ -1,4 +1,4 @@
-import { featureFlags, type FeatureFlag } from "./features";
+import { featureFlags, type FeatureFlag } from "../features";
 import { hasInternships, hasOpenings } from "./careers-config";
 import { hasChangelog } from "./changelog-config";
 import { legalNav } from "./legal-config";

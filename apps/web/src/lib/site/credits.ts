@@ -1,5 +1,5 @@
 import { QURAN_AUDIO_RECITERS } from "@qiraathub/quran-data/audio";
-import type { FeatureFlags } from "./features";
+import type { FeatureFlags } from "../features";
 
 export type Credit = Readonly<{
   id: string;

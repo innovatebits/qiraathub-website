@@ -11,7 +11,7 @@ import {
   type ContactFormState,
 } from "@/lib/contact";
 import { isFeatureEnabled } from "@/lib/features";
-import { siteUrl } from "@/lib/site-config";
+import { siteUrl } from "@/lib/site/site-config";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { checkRateLimit } from "@/lib/rate-limit";

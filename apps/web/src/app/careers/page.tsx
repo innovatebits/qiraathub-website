@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OpeningsList } from "@/components/careers/OpeningsList";
-import { hasOpenings, openings } from "@/lib/careers-config";
+import { hasOpenings, openings } from "@/lib/site/careers-config";
 import { isFeatureEnabled } from "@/lib/features";
-import { legalConfig } from "@/lib/legal-config";
-import { siteConfig } from "@/lib/site-config";
+import { legalConfig } from "@/lib/site/legal-config";
+import { siteConfig } from "@/lib/site/site-config";
 
 export const metadata: Metadata = {
   title: "Careers and volunteering",
