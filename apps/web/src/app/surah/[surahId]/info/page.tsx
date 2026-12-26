@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSurahDetails, getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
-import { defaultOpenGraph, twitterFor } from "@/lib/seo";
+import { defaultOpenGraph, twitterFor } from "@/lib/site/seo";
 
 export const dynamic = "force-static";
 

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApplyLink } from "@/components/careers/OpeningsList";
-import { internshipProgramme } from "@/lib/careers-config";
+import { internshipProgramme } from "@/lib/site/careers-config";
 import { isFeatureEnabled } from "@/lib/features";
-import { legalConfig } from "@/lib/legal-config";
-import { siteConfig } from "@/lib/site-config";
+import { legalConfig } from "@/lib/site/legal-config";
+import { siteConfig } from "@/lib/site/site-config";
 
 export const metadata: Metadata = {
   title: "Internships",

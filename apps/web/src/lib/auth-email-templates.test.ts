@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { emails, renderAll, syncConfigToml, type EmailKind } from "../../../../scripts/build-auth-emails";
-import { legalConfig } from "./legal-config";
-import { systemEmail, systemSenderName } from "./site-identity";
+import { legalConfig } from "./site/legal-config";
+import { systemEmail, systemSenderName } from "./site/site-identity";
 
 const REPO_ROOT = path.resolve(__dirname, "../../../..");
 const config = fs.readFileSync(

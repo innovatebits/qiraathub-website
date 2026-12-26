@@ -5,7 +5,7 @@ import CookiesPage from "./cookies/page";
 import DisclaimerPage from "./disclaimer/page";
 import PrivacyPage from "./privacy/page";
 import TermsPage from "./terms/page";
-import { legalConfig } from "../lib/legal-config";
+import { legalConfig } from "../lib/site/legal-config";
 
 describe("legal pages", () => {
   const pages = [

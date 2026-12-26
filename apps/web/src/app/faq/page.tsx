@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getFaqItems, getFaqLink } from "@/lib/faq";
+import { getFaqItems, getFaqLink } from "@/lib/site/faq";
 import { isFeatureEnabled } from "@/lib/features";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site/site-config";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 
 export const metadata: Metadata = {

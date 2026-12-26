@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useRef, type KeyboardEvent } from "react";
 import { SignOutForm } from "@/components/account/SignOutForm";
 import { useAuthSession } from "@/lib/use-auth-session";
-import type { NavLink } from "@/lib/site-config";
+import type { NavLink } from "@/lib/site/site-config";
 
 /**
  * Header account control. Signed out: a "Sign in" link. Signed in: an avatar button that opens a menu with the

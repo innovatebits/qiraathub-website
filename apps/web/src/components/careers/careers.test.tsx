@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import type { Opening } from "../../lib/careers-config";
+import type { Opening } from "../../lib/site/careers-config";
 import { OpeningsList } from "./OpeningsList";
 
 const sample: Opening = {

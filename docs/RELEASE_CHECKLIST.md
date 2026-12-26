@@ -131,7 +131,7 @@ The operational runbook is [DEPLOYMENT.md](DEPLOYMENT.md) (Worker version rollba
 
 ## 7. Release notes and versioning
 
-The changelog page exists behind `pageChangelog` and the `announcementBanner` flag, with content in `apps/web/src/lib/changelog-config.ts` and `announcement-config.ts`. Since Phase 1 (v0.3.0), versioning is recorded: root `package.json` is the single version source, [CHANGELOG.md](../CHANGELOG.md) is the release record, and tagging/release steps are in [DEPLOYMENT.md](DEPLOYMENT.md). The in-app changelog config still needs entries added per release before `pageChangelog` shows real content.
+The changelog page exists behind `pageChangelog` and the `announcementBanner` flag, with content in `apps/web/src/lib/site/changelog-config.ts` and `announcement-config.ts`. Since Phase 1 (v0.3.0), versioning is recorded: root `package.json` is the single version source, [CHANGELOG.md](../CHANGELOG.md) is the release record, and tagging/release steps are in [DEPLOYMENT.md](DEPLOYMENT.md). The in-app changelog config still needs entries added per release before `pageChangelog` shows real content.
 
 ## 8. Decisions that need the owner
 

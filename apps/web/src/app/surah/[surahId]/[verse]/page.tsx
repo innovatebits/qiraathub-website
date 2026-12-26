@@ -8,7 +8,7 @@ import { QuranText } from "@/components/quran/QuranText";
 import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
 import { getAyahGlyphs, glyphPagesOf } from "@/lib/glyph-data";
 import { getFeatureAvailability } from "@/lib/feature-availability";
-import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/seo";
+import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/site/seo";
 import { neighbouringVerses, versePath } from "@/lib/verse-nav";
 
 // 6,236 verse pages are rendered on first request and then cached, not at build time.

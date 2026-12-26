@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { privateRoutes } from "@/lib/seo";
-import { siteUrl } from "@/lib/site-config";
+import { privateRoutes } from "@/lib/site/seo";
+import { siteUrl } from "@/lib/site/site-config";
 
 export const dynamic = "force-static";
 

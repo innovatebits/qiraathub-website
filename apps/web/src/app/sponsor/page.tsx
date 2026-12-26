@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isFeatureEnabled } from "@/lib/features";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site/site-config";
 import {
   costItems,
   getSupporters,
@@ -10,7 +10,7 @@ import {
   serviceNeeds,
   sponsorEmail,
   sponsorPrinciples,
-} from "@/lib/support-config";
+} from "@/lib/site/support-config";
 
 export const metadata: Metadata = {
   title: "Support us",

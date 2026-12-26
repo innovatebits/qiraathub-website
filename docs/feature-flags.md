@@ -60,7 +60,7 @@ The account-enabled launch methods are email/password, email OTP, magic link and
 | `pageCareers`        | Careers page                        | Build-time page flag; enabled under ADR-022, content/claims approval evidence outstanding.                                            |
 | `pageInternships`    | Internships page                    | Build-time page flag; enabled under ADR-022, content/claims approval evidence outstanding.                                            |
 | `pageChangelog`      | Changelog page                      | Build-time page flag; enabled under ADR-022, but the changelog data is empty so the page returns 404 until real entries exist.                                                             |
-| `announcementBanner` | Site-wide announcement banner       | Also requires a current announcement in `apps/web/src/lib/announcement-config.ts`.                               |
+| `announcementBanner` | Site-wide announcement banner       | Also requires a current announcement in `apps/web/src/lib/site/announcement-config.ts`.                               |
 | `homeLearningPaths` | Homepage learning section and action | Also requires an approved learning destination in `apps/web/src/lib/home-content.ts`; hidden while no reviewed journey exists (#61, #82, #85, #94). |
 | `homeResourceDiscovery` | Homepage translation/transliteration discovery | Also requires effective `translations` or `transliteration` availability and recorded source credit. |
 | `homePersonalization` | Homepage account prompt            | Also requires an enabled sign-in method, `accountProfile`, and at least one enabled account feature; guest reading is never gated. |

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { useReaderPreferences } from "@/components/quran/ReaderPreferences";
-import { setThemePreference, THEME_PREFERENCES, type ThemePreference } from "@/lib/theme";
+import { setThemePreference, THEME_PREFERENCES, type ThemePreference } from "@/lib/site/theme";
 import {
   updateDisplay,
   type ReaderDisplay,

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { isFeatureEnabled } from "@/lib/features";
-import { getHelpTopics } from "@/lib/help";
-import { siteConfig } from "@/lib/site-config";
+import { getHelpTopics } from "@/lib/site/help";
+import { siteConfig } from "@/lib/site/site-config";
 
 export const metadata: Metadata = {
   title: "Help",

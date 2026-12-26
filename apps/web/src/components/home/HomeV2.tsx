@@ -5,7 +5,7 @@ import { QuranIndex } from "@/components/quran/QuranIndex";
 import { SurahSwitcher } from "@/components/quran/SurahSwitcher";
 import { buildSwitcherData } from "@/lib/switcher-data";
 import { featureFlags } from "@/lib/features";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site/site-config";
 import { POPULAR_LINKS, popularHref } from "@/lib/popular";
 import { verseOfTheDay } from "@/lib/verse-of-the-day";
 import { VoiceSearchForm } from "@/components/site/VoiceSearchForm";

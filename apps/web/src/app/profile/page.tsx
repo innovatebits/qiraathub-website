@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { noIndex } from "@/lib/seo";
+import { noIndex } from "@/lib/site/seo";
 import { updateProfileAction } from "@/app/actions/personal-data";
 import { DeleteAccountForm } from "@/components/account/DeleteAccountForm";
 import { AccountPageShell } from "@/components/account/AccountPageShell";

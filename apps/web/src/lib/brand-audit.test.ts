@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const SRC_ROOT = path.resolve(__dirname, "..");
 
-const ALLOWED_SOURCE_FILES = new Set(["lib/site-identity.ts", "lib/site-config.ts"]);
+const ALLOWED_SOURCE_FILES = new Set(["lib/site/site-identity.ts", "lib/site/site-config.ts"]);
 
 /**
  * Technical identifiers that intentionally remain stable across product rebrands (ADR-011).

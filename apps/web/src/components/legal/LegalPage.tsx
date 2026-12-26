@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { legalConfig } from "../../lib/legal-config";
+import { legalConfig } from "../../lib/site/legal-config";
 
 export function LegalPage({ title, intro, children }: Readonly<{ title: string; intro: string; children: ReactNode }>) {
   return (

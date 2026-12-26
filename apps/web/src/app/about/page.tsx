@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCredits } from "@/lib/credits";
+import { getCredits } from "@/lib/site/credits";
 import { hasEnabledAuthMethod, isFeatureEnabled } from "@/lib/features";
 import { getFeatureAvailability } from "@/lib/feature-availability";
-import { isPlaceholder, legalConfig } from "@/lib/legal-config";
-import { siteConfig } from "@/lib/site-config";
+import { isPlaceholder, legalConfig } from "@/lib/site/legal-config";
+import { siteConfig } from "@/lib/site/site-config";
 
 export const metadata: Metadata = {
   title: "About",

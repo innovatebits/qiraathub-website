@@ -8,8 +8,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { legalConfig } from "../apps/web/src/lib/legal-config";
-import { siteConfig, systemEmail, systemSenderName } from "../apps/web/src/lib/site-identity";
+import { legalConfig } from "../apps/web/src/lib/site/legal-config";
+import { siteConfig, systemEmail, systemSenderName } from "../apps/web/src/lib/site/site-identity";
 
 const COLORS = {
   page: "#f7f6ef",

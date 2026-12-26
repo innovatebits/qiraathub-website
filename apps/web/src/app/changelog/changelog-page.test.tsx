@@ -10,8 +10,8 @@ vi.mock("next/navigation", () => ({
   },
 }));
 vi.mock("../../lib/features", () => ({ isFeatureEnabled: () => state.flagOn }));
-vi.mock("../../lib/changelog-config", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../../lib/changelog-config")>();
+vi.mock("../../lib/site/changelog-config", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../lib/site/changelog-config")>();
   return { ...actual, sortedEntries: () => state.entries };
 });
 
