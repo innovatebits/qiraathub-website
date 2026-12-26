@@ -5,7 +5,7 @@
 // The page fonts are copied separately to apps/web/public/fonts/qpc-v2/p<page>.woff2.
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { RawLayout } from "../apps/web/src/lib/dev-mushaf";
+import type { RawLayout } from "../apps/web/src/lib/reader/dev-mushaf";
 
 const layout = JSON.parse(await readFile(resolve(".staging/generated/glyph-layout.json"), "utf8")) as RawLayout;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { clampScale, MAX_SCALE, MIN_SCALE } from "@/lib/reader-display";
+import { clampScale, MAX_SCALE, MIN_SCALE } from "@/lib/reader/reader-display";
 
 /** The 1 to 10 size control: minus, the current step, plus. */
 export function SizeStepper({

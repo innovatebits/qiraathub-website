@@ -3,7 +3,7 @@
  * Reader-route cold-start / load check (Phase 2E).
  *
  * The regression this guards: intermittent 503s from Worker cold-start CPU
- * (see apps/web/src/lib/quran-store.ts). Run against a deployed origin:
+ * (see apps/web/src/lib/reader/quran-store.ts). Run against a deployed origin:
  *
  *   BASE_URL=https://qiraathub.app bun run load:check
  *

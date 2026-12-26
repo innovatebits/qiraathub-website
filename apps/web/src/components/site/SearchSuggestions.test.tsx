@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { getSurahIndex } from "@qiraathub/quran-data/reader";
-import { matchSurahs } from "../../lib/surah-search";
+import { matchSurahs } from "../../lib/reader/surah-search";
 import { SearchSuggestions, SurahMatchList } from "./SearchSuggestions";
 
 const surahs = getSurahIndex().map((surah) => ({

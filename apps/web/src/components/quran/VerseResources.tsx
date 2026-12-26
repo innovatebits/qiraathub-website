@@ -7,7 +7,7 @@ import {
   VERSE_RESOURCE_LABELS,
   type PublicVerseResource,
   type VerseResourceKind,
-} from "@/lib/verse-resource-types";
+} from "@/lib/reader/verse-resource-types";
 
 export type TafsirChoice = Readonly<{ id: string; name: string; url: string }>;
 type Props = { surahNumber: number; ayahNumber: number; tafsirSources?: readonly TafsirChoice[] };

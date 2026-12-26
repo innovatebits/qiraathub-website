@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSurahDetails, getSurahSummary } from "@qiraathub/quran-data/catalog";
-import { buildMushafPage, isValidMushafPage, loadDevLayout, MUSHAF_PAGE_COUNT } from "@/lib/dev-mushaf";
+import { buildMushafPage, isValidMushafPage, loadDevLayout, MUSHAF_PAGE_COUNT } from "@/lib/reader/dev-mushaf";
 
 // Reads git-ignored, rights-unconfirmed QUL data, so it is rendered per request and never in production.
 export const dynamic = "force-dynamic";

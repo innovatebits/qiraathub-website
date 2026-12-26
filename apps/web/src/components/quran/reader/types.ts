@@ -6,8 +6,8 @@ import type {
 import type { FeatureFlags } from "@/lib/features";
 import type { TafsirChoice } from "../VerseResources";
 import type { SwitcherJuz, SwitcherPage, SwitcherSurah } from "../SurahSwitcher";
-import type { AyahLocation } from "@/lib/ayah-locations";
-import type { SurahGlyphs } from "@/lib/glyph-data";
+import type { AyahLocation } from "@/lib/reader/ayah-locations";
+import type { SurahGlyphs } from "@/lib/reader/glyph-data";
 
 export type SurahReaderV2Props = {
   surah: QuranReaderSurah;

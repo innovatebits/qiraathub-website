@@ -1,4 +1,4 @@
-import type { GlyphWord } from "@/lib/glyph-font";
+import type { GlyphWord } from "@/lib/reader/glyph-font";
 
 export type DrawerTranslation = Readonly<{
   id: string;

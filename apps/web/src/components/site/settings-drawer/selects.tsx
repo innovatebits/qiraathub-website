@@ -6,7 +6,7 @@ import {
   setExtraTranslationId,
   useExtraTransliterationId,
   useExtraTranslationId,
-} from "@/lib/extra-translation";
+} from "@/lib/reader/extra-translation";
 import type { DrawerTranslation } from "./types";
 
 /** The translation choice: the bundled Saheeh International, Arabic only, and the downloaded translations by language. */

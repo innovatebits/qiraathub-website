@@ -10,7 +10,7 @@ import {
   type WordBelowAction,
   type WordClickAction,
   type WordHoverAction,
-} from "@/lib/reader-display";
+} from "@/lib/reader/reader-display";
 import { Chip, SizeStepper, toggle } from "./controls";
 import { TranslationSelect, TransliterationSelect } from "./selects";
 import type { DrawerFeatures, DrawerTranslation } from "./types";

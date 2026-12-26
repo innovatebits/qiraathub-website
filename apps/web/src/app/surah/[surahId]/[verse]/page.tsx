@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSurahIndex, getSurahSummary } from "@qiraathub/quran-data/catalog";
-import { quranStore } from "@/lib/quran-store";
+import { quranStore } from "@/lib/reader/quran-store";
 import { VerseActions } from "@/components/quran/VerseActions";
 import { QuranText } from "@/components/quran/QuranText";
 import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
-import { getAyahGlyphs, glyphPagesOf } from "@/lib/glyph-data";
+import { getAyahGlyphs, glyphPagesOf } from "@/lib/reader/glyph-data";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/site/seo";
-import { neighbouringVerses, versePath } from "@/lib/verse-nav";
+import { neighbouringVerses, versePath } from "@/lib/reader/verse-nav";
 
 // 6,236 verse pages are rendered on first request and then cached, not at build time.
 export const dynamicParams = true;

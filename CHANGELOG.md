@@ -7,6 +7,19 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.5.3] - Unreleased
+
+Phase 3 batch 3B2b of the architecture plan: `apps/web/src/lib` feature
+regrouping, second move-only batch. The reader group (ayah-locations/
+dev-mushaf/extra-translation/glyph-data/glyph-font/popular/quran-store/
+reader-display/reader-events/surah-search/switcher-data/verse-nav/
+verse-of-the-day/verse-resource-types/voice-search, 27 files incl.
+tests) moves to `apps/web/src/lib/reader/`; imports updated, behaviour
+and exports unchanged, no feature-flag, rights or migration changes.
+The shrink-only lib-structure guard allowlist drops from 90 to 63 flat
+files; remaining batches are auth and personal (offline already
+grouped).
+
 ## [0.5.2] - Unreleased
 
 Phase 3 batch 3B2a of the architecture plan: `apps/web/src/lib` feature

@@ -56,7 +56,7 @@ async function refreshSession(request: NextRequest, response: NextResponse): Pro
 export async function proxy(request: NextRequest) {
   const requestId = request.headers.get("x-request-id") ?? newRequestId();
 
-  // The per-surah Quran data files are read server-side (see lib/quran-store.ts), never served to the public: they are bulk
+  // The per-surah Quran data files are read server-side (see lib/reader/quran-store.ts), never served to the public: they are bulk
   // copies of content with source-rights terms, and the app itself reads them through the ASSETS binding, not over HTTP.
   if (request.nextUrl.pathname.startsWith("/_quran-data/")) {
     return new NextResponse(null, { status: 404, headers: { "x-request-id": requestId } });

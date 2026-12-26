@@ -1,6 +1,6 @@
 "use client";
 
-import type { SurahGlyphs } from "@/lib/glyph-data";
+import type { SurahGlyphs } from "@/lib/reader/glyph-data";
 
 /** The ayah's Arabic: glyph words or Unicode text, with each word's gloss when word-by-word is on. */
 export function ArabicText({

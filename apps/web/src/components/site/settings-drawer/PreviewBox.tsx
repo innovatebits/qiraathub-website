@@ -2,14 +2,14 @@
 
 import { QuranText } from "@/components/quran/QuranText";
 import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
-import { glyphPagesOf } from "@/lib/glyph-font";
+import { glyphPagesOf } from "@/lib/reader/glyph-font";
 import {
   arabicSizeRem,
   DEFAULT_DISPLAY,
   translationSizeRem,
   useReaderDisplay,
   wordSizeRem,
-} from "@/lib/reader-display";
+} from "@/lib/reader/reader-display";
 import type { DrawerPreview, TabId } from "./types";
 
 /** The live Preview box at the top of each tab; it follows the settings below it. */

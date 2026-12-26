@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { versePath } from "@/lib/verse-nav";
+import { versePath } from "@/lib/reader/verse-nav";
 
 /**
  * "More" menu for a verse row: open the verse's own page, or copy its link. Closes on Escape, on an

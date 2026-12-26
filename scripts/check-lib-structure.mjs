@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Phase 3B2 guard: apps/web/src/lib is being regrouped into feature
- * subfolders (site/ done in 3B2a; auth/reader/personal/offline follow).
+ * subfolders (site/ 3B2a, reader/ 3B2b done; auth/personal/offline follow).
  * No NEW flat files may land at the lib root: every root .ts file must be
  * on the allowlist below, which only shrinks as batches move files into
  * feature folders. Runs inside `bun run lint` (CI) from the repo root;
@@ -30,7 +30,6 @@ const ALLOWLIST = new Set([
   "auth-errors.ts",
   "auth-oauth.test.ts",
   "auth-oauth.ts",
-  "ayah-locations.ts",
   "backup-recovery.test.ts",
   "brand-audit.test.ts",
   "capability-matrix.test.ts",
@@ -38,14 +37,10 @@ const ALLOWLIST = new Set([
   "client-ip.ts",
   "contact.test.ts",
   "contact.ts",
-  "dev-mushaf.test.ts",
-  "dev-mushaf.ts",
   "dialog-focus.ts",
   "editorial-workflow.test.ts",
   "error-recovery.test.ts",
   "error-recovery.ts",
-  "extra-translation.test.ts",
-  "extra-translation.ts",
   "feature-availability.test.ts",
   "feature-availability.ts",
   "feature-config-snapshot.test.ts",
@@ -54,9 +49,6 @@ const ALLOWLIST = new Set([
   "features.ts",
   "feedback.test.ts",
   "feedback.ts",
-  "glyph-data.test.ts",
-  "glyph-data.ts",
-  "glyph-font.ts",
   "guest-access.test.ts",
   "home-content.ts",
   "last-position.test.ts",
@@ -68,15 +60,8 @@ const ALLOWLIST = new Set([
   "observability.ts",
   "personal-ayah-store.ts",
   "personal-data.ts",
-  "popular.ts",
-  "quran-bundle-guard.test.ts",
-  "quran-store.ts",
   "rate-limit.test.ts",
   "rate-limit.ts",
-  "reader-acceptance-matrix.test.ts",
-  "reader-display.test.ts",
-  "reader-display.ts",
-  "reader-events.ts",
   "reading-data.ts",
   "reading-goal.test.ts",
   "reading-goal.ts",
@@ -90,22 +75,10 @@ const ALLOWLIST = new Set([
   "search-response.ts",
   "security-headers.test.ts",
   "security-headers.ts",
-  "surah-search.test.ts",
-  "surah-search.ts",
-  "switcher-data.test.ts",
-  "switcher-data.ts",
   "use-auth-session.ts",
   "use-reading-goal.ts",
   "use-record-reading.ts",
-  "verse-nav.test.ts",
-  "verse-nav.ts",
-  "verse-of-the-day.test.ts",
-  "verse-of-the-day.ts",
-  "verse-resource-types.test.ts",
-  "verse-resource-types.ts",
   "version.ts",
-  "voice-search.test.ts",
-  "voice-search.ts",
   "zod-config.ts",
 ]);
 

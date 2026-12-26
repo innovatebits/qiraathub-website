@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { QuranText } from "./QuranText";
 import { GlyphFontFaces } from "./GlyphFontFaces";
-import { glyphPagesOf, type GlyphWord } from "@/lib/glyph-font";
+import { glyphPagesOf, type GlyphWord } from "@/lib/reader/glyph-font";
 import { QuranStudyAyahPublicSchema, type QuranStudyAyahPublic } from "@qiraathub/quran-data";
 
 type StudyAidProps = {

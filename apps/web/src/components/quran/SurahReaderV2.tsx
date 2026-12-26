@@ -10,8 +10,8 @@ import {
   translationSizeRem,
   useReaderDisplay,
   wordSizeRem,
-} from "@/lib/reader-display";
-import { describeLocation } from "@/lib/ayah-locations";
+} from "@/lib/reader/reader-display";
+import { describeLocation } from "@/lib/reader/ayah-locations";
 import type { SurahReaderV2Props } from "./reader/types";
 import { ReaderContextBar } from "./reader/ReaderContextBar";
 import { SurahCard } from "./reader/SurahCard";

@@ -4,14 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featureFlags } from "@/lib/features";
 import { getSurahIndex } from "@qiraathub/quran-data/catalog";
-import { quranStore } from "@/lib/quran-store";
+import { quranStore } from "@/lib/reader/quran-store";
 import { getFeatureAvailability } from "@/lib/feature-availability";
 import { SearchSuggestions, SurahMatchList } from "@/components/site/SearchSuggestions";
 import { VoiceSearchForm } from "@/components/site/VoiceSearchForm";
 import { QuranText } from "@/components/quran/QuranText";
 import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
-import { getAyahGlyphs, glyphPagesOf } from "@/lib/glyph-data";
-import { matchSurahs } from "@/lib/surah-search";
+import { getAyahGlyphs, glyphPagesOf } from "@/lib/reader/glyph-data";
+import { matchSurahs } from "@/lib/reader/surah-search";
 
 export const metadata: Metadata = {
   robots: noIndex,

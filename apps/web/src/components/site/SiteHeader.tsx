@@ -8,7 +8,7 @@ import { ExploreMenu } from "./ExploreMenu";
 import { NavDrawer } from "./NavDrawer";
 import { SearchDialog } from "./SearchDialog";
 import { getTransliterationLibrary, getTranslationLibrary } from "@qiraathub/quran-data/translation-library";
-import { getAyahGlyphs } from "@/lib/glyph-data";
+import { getAyahGlyphs } from "@/lib/reader/glyph-data";
 import { SettingsDrawer, type DrawerPreview } from "./SettingsDrawer";
 
 type SiteHeaderProps = Readonly<{

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { loadTranslationFile, useExtraTranslationId } from "@/lib/extra-translation";
+import { loadTranslationFile, useExtraTranslationId } from "@/lib/reader/extra-translation";
 import type { DrawerTranslation } from "./types";
 
 /** Al-Fatihah in the chosen downloaded translation, for the Preview box; null uses the bundled text. */
