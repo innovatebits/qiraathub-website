@@ -8,7 +8,7 @@ import {
   VOICE_LANGUAGES,
   type SpeechRecognitionLike,
   type VoiceLanguage,
-} from "@/lib/voice-search";
+} from "@/lib/reader/voice-search";
 
 const subscribe = () => () => {};
 

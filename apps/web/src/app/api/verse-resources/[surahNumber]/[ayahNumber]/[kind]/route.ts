@@ -5,7 +5,7 @@ import {
   type PublicVerseResource,
 } from "@qiraathub/quran-data/verse-resources";
 import { featureFlags } from "../../../../../../lib/features";
-import { quranStore } from "../../../../../../lib/quran-store";
+import { quranStore } from "../../../../../../lib/reader/quran-store";
 
 export async function GET(
   _request: Request,

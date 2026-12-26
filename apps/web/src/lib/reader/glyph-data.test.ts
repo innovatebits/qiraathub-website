@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import data from "../data/glyph-words.json";
+import data from "../../data/glyph-words.json";
 import { decodeSurahGlyphs, getAyahGlyphs, glyphFontUrl, glyphPages, type GlyphWordData } from "./glyph-data";
 
 const sample: GlyphWordData = {

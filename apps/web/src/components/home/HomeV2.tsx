@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { getSurahIndex } from "@qiraathub/quran-data/catalog";
-import { quranStore } from "@/lib/quran-store";
+import { quranStore } from "@/lib/reader/quran-store";
 import { QuranIndex } from "@/components/quran/QuranIndex";
 import { SurahSwitcher } from "@/components/quran/SurahSwitcher";
-import { buildSwitcherData } from "@/lib/switcher-data";
+import { buildSwitcherData } from "@/lib/reader/switcher-data";
 import { featureFlags } from "@/lib/features";
 import { siteConfig } from "@/lib/site/site-config";
-import { POPULAR_LINKS, popularHref } from "@/lib/popular";
-import { verseOfTheDay } from "@/lib/verse-of-the-day";
+import { POPULAR_LINKS, popularHref } from "@/lib/reader/popular";
+import { verseOfTheDay } from "@/lib/reader/verse-of-the-day";
 import { VoiceSearchForm } from "@/components/site/VoiceSearchForm";
 import { QuranText } from "@/components/quran/QuranText";
 import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
-import { getAyahGlyphs, glyphPagesOf } from "@/lib/glyph-data";
+import { getAyahGlyphs, glyphPagesOf } from "@/lib/reader/glyph-data";
 import { ContinueReading } from "./ContinueReading";
 import { ReadingGoal } from "./ReadingGoal";
 

@@ -6,7 +6,7 @@ import {
   loadTransliterationFile,
   useExtraTransliterationId,
   useExtraTranslationId,
-} from "@/lib/extra-translation";
+} from "@/lib/reader/extra-translation";
 import type { SurahReaderV2Props } from "./types";
 
 /**

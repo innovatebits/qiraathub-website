@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { verseOfTheDay } from "../../lib/verse-of-the-day";
+import { verseOfTheDay } from "../../lib/reader/verse-of-the-day";
 
 const date = new Date("2026-12-13T12:00:00Z");
 

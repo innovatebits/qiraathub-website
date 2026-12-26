@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { POPULAR_LINKS, popularHref } from "@/lib/popular";
-import { surahMatchHref, type SurahMatch } from "@/lib/surah-search";
+import { POPULAR_LINKS, popularHref } from "@/lib/reader/popular";
+import { surahMatchHref, type SurahMatch } from "@/lib/reader/surah-search";
 
 export type SuggestedSurah = Readonly<{ number: number; name: string; arabic: string }>;
 

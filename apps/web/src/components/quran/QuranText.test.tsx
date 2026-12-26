@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { glyphPagesOf } from "@/lib/glyph-font";
+import { glyphPagesOf } from "@/lib/reader/glyph-font";
 import { GlyphFontFaces } from "./GlyphFontFaces";
 import { QuranText } from "./QuranText";
 

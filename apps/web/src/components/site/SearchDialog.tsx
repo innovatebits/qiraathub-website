@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { searchResponseSchema, type SearchHit } from "@/lib/search-response";
-import type { SurahMatch } from "@/lib/surah-search";
+import type { SurahMatch } from "@/lib/reader/surah-search";
 import { QuranText } from "@/components/quran/QuranText";
 import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
-import { glyphPagesOf } from "@/lib/glyph-font";
+import { glyphPagesOf } from "@/lib/reader/glyph-font";
 import { SearchSuggestions, SurahMatchList, type SuggestedSurah } from "./SearchSuggestions";
 import { VoiceSearchButton } from "./VoiceSearchButton";
 

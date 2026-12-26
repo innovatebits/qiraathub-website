@@ -1,7 +1,7 @@
 "use client";
 
-import { arabicScaleFactor, useReaderDisplay } from "@/lib/reader-display";
-import type { GlyphWord } from "@/lib/glyph-font";
+import { arabicScaleFactor, useReaderDisplay } from "@/lib/reader/reader-display";
+import type { GlyphWord } from "@/lib/reader/glyph-font";
 
 type QuranTextProps = Readonly<{
   /** Unicode Uthmani text: the fallback, and the accessible text when glyphs are drawn. */

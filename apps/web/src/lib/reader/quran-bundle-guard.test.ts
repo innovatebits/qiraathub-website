@@ -19,7 +19,7 @@ function sourceFiles(dir: string): string[] {
 
 describe("Worker bundle guard", () => {
   it("no app source imports the in-bundle Quran reader or study modules as values", () => {
-    const root = join(__dirname, "..");
+    const root = join(__dirname, "..", "..");
     const offenders = sourceFiles(root).filter((file) => new RegExp(FORBIDDEN.source, "u").test(readFileSync(file, "utf8")));
     expect(offenders.map((file) => relative(root, file))).toEqual([]);
   });

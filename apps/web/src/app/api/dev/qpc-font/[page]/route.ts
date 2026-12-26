@@ -1,4 +1,4 @@
-import { isValidMushafPage, readDevFont } from "@/lib/dev-mushaf";
+import { isValidMushafPage, readDevFont } from "@/lib/reader/dev-mushaf";
 
 export const dynamic = "force-dynamic";
 
