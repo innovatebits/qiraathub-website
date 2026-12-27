@@ -77,12 +77,11 @@ Exact steps are in the owner checklist at the end of this document.
    web UI because the integration cannot write workflow files. Until
    `codeql.yml` is on `main`, there is **no CodeQL gate**; until
    `deploy.yml` is on `main` and its secrets exist, there is **no CD**.
-2. **Staging environment** (decision D2 default: free tier). A staging
-   Cloudflare Worker (`qiraathub-website-staging`) and a second, free
-   Supabase project for staging. Neither exists until the owner creates
-   them.
-3. **GitHub environments and secrets** for `staging` and `production`
-   (names in the checklist; values are owner-only and never committed).
+2. **No staging (owner decision 2026-12-28, ADR-023 amended).** There
+   is deliberately no staging Worker or staging Supabase project.
+3. **GitHub `production` environment and secrets** (names in the
+   checklist; values are owner-only and never committed), plus pasting
+   the prepared production-only `deploy.yml`.
 4. **Secret scanning** (and push protection) enablement in repository
    settings. For a public repository secret scanning is available; it is a
    settings toggle the integration cannot set.
@@ -90,25 +89,24 @@ Exact steps are in the owner checklist at the end of this document.
    whether Workers Builds or the CD workflow owns production deploys —
    exactly one of them must, or they will race.
 
-## CD design (ADR-023, live only after owner steps 1–3)
+## CD design (ADR-023 amended 2026-12-28: production-only, no staging)
 
 `deploy.yml` on merge to `main` (and manual dispatch):
 
 1. `verify`: the same gates as CI `checks` + `rls` must pass on the exact
    commit (the workflow re-runs them; it does not trust a stale PR run).
-2. `staging`: apply hosted migrations to staging Supabase
-   (`supabase db push` with the staging project ref), deploy the staging
-   Worker, run smoke checks against the staging URL (guest reader home,
-   a surah page, sign-in page render).
-3. `production`: requires **manual approval** in the GitHub `production`
-   environment (ADR-023: approval gate until two clean weeks, then revisit
-   auto-deploy). On approval: apply hosted migrations to production, deploy
-   the production Worker, run the same smoke checks against
-   `https://qiraathub.app`.
+2. `production`: requires **manual approval** in the GitHub `production`
+   environment. On approval: `supabase db push --dry-run`, then apply
+   hosted migrations to production, deploy the production Worker, run
+   smoke checks against `https://qiraathub.app` (home, `/quran`,
+   `/quran/1`, `/sign-in`, `/api/health`).
 
-Migrations deploy from CI so Worker and schema cannot drift. The
-expand/contract rule below is what makes that safe with an approval gate
-between staging and production.
+**Accepted risk:** with no pre-production environment, the first run of
+a migration/Worker combination is production. Mitigations are the full
+CI/account-e2e/RLS gates on the exact commit, the manual approval gate,
+expand/contract migrations, the in-job dry-run, a pre-push export,
+post-deploy smoke checks, and Worker-version rollback. Migrations deploy
+from CI so Worker and schema cannot drift.
 
 ### Hosted migration rules
 
@@ -241,10 +239,9 @@ schema while you do this.
 
 ### Rehearsal
 
-Rollback is **not yet rehearsed** (release gate G16). First rehearsal:
-deploy a trivial change to the staging Worker once it exists, roll it back
-via the dashboard, time it, and record date/result in the release
-checklist. Repeat on production with a no-op version before go-live.
+Rollback is **not yet rehearsed** (release gate G16). With no staging,
+rehearse on production with a no-op version: deploy, roll back via the
+dashboard, time it, and record date/result in the release checklist.
 
 ## Release and tagging procedure
 
@@ -265,7 +262,7 @@ Then GitHub → Releases → Draft a new release → choose tag `v0.3.0`, title
 `v0.3.0 — delivery pipeline`, body from the CHANGELOG entry for the version.
 Draft release notes for v0.3.0 are prepared with the Phase 1 PR; adjust the
 date and the owner-pending list to what is actually live at tag time — the
-release notes must not claim CodeQL/CD/staging if those steps are still
+release notes must not claim CodeQL/CD if those steps are still
 pending.
 
 ## Owner checklist (in order)
@@ -290,37 +287,31 @@ repository, in issues, or in chat.
    `bun.lock` transitive-alert limitation above.
 4. **Confirm Workers Builds behaviour** in the Cloudflare dashboard (see
    above) and record the finding in this document. Decide: Workers Builds
-   owns production deploys, or the CD workflow does (recommended once
-   staging exists: CD owns it; set Workers Builds to build/preview only so
-   they cannot race).
-5. **Create staging** (D2: free tier): a second Supabase project
-   (e.g. `qiraathub-staging`) and a Cloudflare Worker
-   `qiraathub-website-staging`. Apply migrations to staging
-   (`supabase link --project-ref <staging-ref>` then `supabase db push`
-   from a clean checkout — or let the first CD run do it). Set staging
-   Supabase Auth site URL/redirects to the staging Worker URL. Staging
-   must never hold production user data.
-6. **Create GitHub environments** `staging` and `production`
-   (Settings → Environments). On `production`, add required reviewers
-   (yourself) — this is the ADR-023 approval gate. Add environment secrets
-   (names only; values from the provider dashboards):
-   - `CLOUDFLARE_API_TOKEN` (scoped: Workers Scripts edit for the account;
-     separate token per environment if you want staging/production
-     isolation), `CLOUDFLARE_ACCOUNT_ID`.
-   - `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF` (staging ref in the
-     `staging` environment, production ref in `production`),
-     `SUPABASE_DB_PASSWORD` (per environment).
-   - Worker runtime secrets/vars per environment (`NEXT_PUBLIC_SUPABASE_URL`,
-     `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_APP_URL`,
-     Turnstile and service-role secrets per `.env.example`) are set in
-     Cloudflare per Worker, not in GitHub, unless the CD workflow is
-     extended to push them.
-7. **First CD run**: merge a trivial change or dispatch `deploy.yml`
-   manually; watch staging deploy + smoke pass; approve production;
-   verify `https://qiraathub.app`. Then do the rollback rehearsal on
-   staging and record it (G16).
+   owns production deploys, or the CD workflow does (recommended: CD owns
+   it; set Workers Builds to build/preview only so they cannot race).
+5. **No staging** (owner decision 2026-12-28): do not create a staging
+   Worker/Supabase project or `staging` GitHub environment.
+6. **Create GitHub environment** `production` only
+   (Settings → Environments), with yourself as required reviewer — this
+   is the ADR-023 approval gate. Add environment secrets (names only;
+   values from the provider dashboards): `CLOUDFLARE_API_TOKEN` (scoped:
+   Workers Scripts edit), `CLOUDFLARE_ACCOUNT_ID`,
+   `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF` (production ref),
+   `SUPABASE_DB_PASSWORD`; and environment variable `PRODUCTION_URL`
+   (`https://qiraathub.app`). Worker runtime secrets/vars
+   (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+   `NEXT_PUBLIC_APP_URL`, Turnstile and service-role secrets per
+   `.env.example`) stay in Cloudflare on the production Worker.
+7. **Paste production-only `deploy.yml`** (prepared paste pack supplied
+   by Muse; connector cannot write workflow files) over
+   `.github/workflows/deploy.yml` via the web UI as `innovatebits`,
+   after step 6 so the first run does not fail on missing secrets.
+   **First CD run**: dispatch `deploy.yml` manually; watch verify pass,
+   approve production, confirm migrate + deploy + smoke green and
+   `https://qiraathub.app` healthy. Then do the rollback rehearsal
+   (no-op production version) and record it (G16).
 8. **Tag and release v0.3.0** per the procedure above, with release notes
-   stating honestly which of CodeQL/CD/staging are live by then.
+   stating honestly which of CodeQL/CD are live by then.
 
 ## Phase 2 platform hardening (v0.4.0): live vs owner-pending
 
@@ -359,8 +350,9 @@ Owner-pending (account actions; nothing here is live until done):
    (1–5 min interval) alerting the owner.
 4. **Backup**: first `bun run backup:hosted` run, choose the schedule
    (BACKUP_AND_RECOVERY.md §9), name operator + passphrase holder.
-5. **Restore drill** into staging once staging exists; fill the evidence
-   table in BACKUP_AND_RECOVERY.md §9. Depends on staging (checklist item
-   5 above); the migration-history baseline completed 2026-12-28.
+5. **Restore drill** into a throwaway/local Supabase target (no staging
+   by owner decision); fill the evidence table in
+   BACKUP_AND_RECOVERY.md §9. The migration-history baseline completed
+   2026-12-28.
 6. **Budget ceiling D4**: set the monthly ceiling in docs/TIER_TRIGGERS.md
    so triggers can fire without a fresh decision.

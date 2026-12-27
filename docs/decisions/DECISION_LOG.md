@@ -109,6 +109,10 @@ Each new ADR must state status, decision date, owner where known, context, decis
 |---|---|---|
 | [ADR-022](ADR-022-all-on-enablement-and-rights-non-gating.md) | Accepted | Formalizes all-on enablement (40 of 43 flags true; social OAuth off pending separate approval). Enabled is not Ready for release. Content rights are recorded and credited, unknown status honest, no clearance claimed, not a runtime gate; ADR-017 boundary preserved; #9/#74/#93/#94 gates remain. Flag flips require same-commit readiness-record updates, snapshot-tested. Amends ADR-010 enablement points and ADR-005 default-off expectation; ADR-005 stays Proposed. |
 
+## 2026-12-28 — ADR-023 amendment
+
+Owner decided **no staging**: production-only CD (verify → production-environment approval → migrate + deploy + smoke). Paste-ready `deploy.yml` prepared outside the repo (workflow writes are connector-blocked); CD not live until owner pastes it and creates the `production` environment/secrets. Refs #103.
+
 ## 2026-12-19 — ADR-023
 
 | ADR | Status | Decision summary |
