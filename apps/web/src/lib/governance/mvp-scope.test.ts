@@ -64,6 +64,19 @@ describe("MVP scope record (#93)", () => {
     }
   });
 
+  it("reconciles enablement dispositions to ADR-022 all-on (#111)", () => {
+    expect(scope).toContain("ADR-022");
+    expect(scope).toContain("39 of 42 flags `true`");
+    for (const stale of [
+      "optional capabilities default off",
+      "Flags (all default `false`)",
+      "disabled in MVP pending release evidence",
+      "remains disabled even if its implementation issue is closed",
+    ]) {
+      expect(scope).not.toContain(stale);
+    }
+  });
+
   it("records the reconciled milestone boundary and release authority", () => {
     expect(scope).toMatch(/\| GitHub milestone\s+\| `MVP`/u);
     expect(scope).toMatch(/\| Due date\s+\| None/u);

@@ -9,6 +9,18 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+## [0.5.9] - Unreleased
+
+Docs reconciliation (#111) and test-tooling major: capability-matrix,
+MVP-scope, product-roadmap and child-safeguarding enablement dispositions
+reconciled to ADR-022 all-on truth (39 of 42 flags `true`, social OAuth
+`false`; enabled is not Ready, rights honest and non-gating), pinned by
+guard tests. Vitest 4.1.12 → 5.1.2 with `@vitest/coverage-v8` 5.1.2
+(supersedes Dependabot #257, which bumped vitest alone; coverage provider
+peers vitest exactly, so Dependabot now groups `vitest` + `@vitest/*` and
+the coverage-v8 major ignore is removed). Full unit + coverage gates pass
+unchanged. No feature-flag, rights or migration changes.
+
 Visibility pack refresh (Refs #40): README hero with live-site links,
 CI/CodeQL/licence badges pinned to `main`, preview image and feature
 summary; stale `lib/` paths corrected. No version bump (visibility-only;

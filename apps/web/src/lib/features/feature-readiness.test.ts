@@ -125,16 +125,16 @@ describe("feature readiness gate (#94)", () => {
     expect(matrix).toContain("Mapping to the #94 lifecycle");
     expect(matrix).toContain("Implemented, not verified");
     expect(matrix).toContain("Ready for release only when");
-    expect(matrix).toContain("A capability whose milestone association cannot be verified remains disabled");
+    expect(matrix).toContain("A capability whose milestone association cannot be verified is not Ready for release");
   });
 
   it("records the exact MVP enablement disposition", () => {
     const scope = read(MVP_SCOPE_PATH);
     expect(scope).toContain(
-      "MVP-enabled feature set and explicitly disabled capabilities",
+      "MVP feature set: enabled in code (ADR-022), release evidence pending",
     );
     expect(scope).toContain("Protected guest capabilities");
-    expect(scope).toContain("Optional capabilities disabled in MVP pending release evidence");
+    expect(scope).toContain("Optional capabilities enabled in code, release evidence pending");
     expect(scope).toContain("Explicitly deferred beyond MVP");
     expect(scope).toContain("FEATURE_READINESS.md");
 

@@ -33,7 +33,7 @@ It is **not** completion of those phases, and it is not every P0 issue.
 1. **Guest-first:** Quran reading, public discovery and the approved guest learning slice never require an account, Supabase session, CAPTCHA, email delivery or OAuth.
 2. **Source credit:** translations, transliteration, tafsir, word-by-word content, header artwork and audio identify their source or provider in the user-facing experience (#9).
 3. **Evidence before enablement:** each capability follows the #94 lifecycle (`Not started → In progress → Implemented, not verified → Ready for release → Released`).
-4. **Flags are controls, not authorization:** optional capabilities default off and server/route/data boundaries enforce the gate.
+4. **Flags are controls, not authorization:** per ADR-022 current optional capabilities are enabled in code (39 of 42 flags `true`; only social OAuth `authGoogle`/`authMicrosoft`/`authFacebook` is `false` pending separate approval). Enabled is not Ready for release (#94); server/route/data boundaries enforce the gate when a flag is off.
 5. **Explicit coverage:** MVP names the exact translation editions, transliteration edition and interface locale(s) it ships. No language-only label implies complete coverage.
 6. **Small learning slice:** letter recognition, letter forms/joining, basic harakat and sounding out, followed by an approved transition toward Quran reading. Educators determine the final sequence. No promise of a complete Arabic course.
 7. **No developer-facing scope:** QiraatHub is a learner-facing product, not a developer platform.
@@ -87,9 +87,9 @@ Milestone `MVP` contains the tickets below plus the governance tickets in sectio
 | [#83](https://github.com/innovatebits/qiraathub-website/issues/83) | MVP learning requirements and implementation breakdown     | 3 / #68       | Implementation gate                           | Not yet recorded                               |
 | [#85](https://github.com/innovatebits/qiraathub-website/issues/85) | Approved first beginner lesson/practice slice              | 3 / #68       | Only learning implementation selected for MVP | Blocked by #60–#62 and #82–#83; no code exists |
 
-### D. MVP-enabled feature set and explicitly disabled capabilities
+### D. MVP feature set: enabled in code (ADR-022), release evidence pending
 
-**Recorded against `main` on 2026-12-06.** No optional capability is currently **Ready for release** or **Released**. The release owner must not enable an optional flag until [FEATURE_READINESS.md](FEATURE_READINESS.md) records the evidence and #94 accepts the milestone review. This is the exact MVP enablement disposition at this revision.
+**Reconciled 2026-12-27 (#111) to ADR-022.** Optional capabilities are enabled in code (39 of 42 flags `true`; social OAuth off). No optional capability is thereby **Ready for release** or **Released**: [FEATURE_READINESS.md](FEATURE_READINESS.md) and #94 still govern release readiness, and the evidence column below states what remains pending. Rights status is recorded honestly (`unreviewed`/`unknown`) and is not a runtime gate (ADR-022).
 
 **Protected guest capabilities (never flag-gated):**
 
@@ -103,9 +103,9 @@ Milestone `MVP` contains the tickets below plus the governance tickets in sectio
 
 Their own release evidence remains mandatory (#9, #13, #35, #40, #74, #78); "protected" means they cannot be hidden behind an optional flag, not that their evidence is waived.
 
-**Optional capabilities disabled in MVP pending release evidence:**
+**Optional capabilities enabled in code, release evidence pending:**
 
-| Capability group            | Flags (all default `false`)                                                             | Enable only when                                                                                                                                                                                                    |
+| Capability group            | Flags (all `true` in code, ADR-022)                                                             | Enable only when                                                                                                                                                                                                    |
 | --------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Companion reading text      | `translations`, `transliteration`                                                       | Exact edition rights/attribution and coverage pass (#9, #81, #17); otherwise Arabic only                                                                                                                            |
 | Search                      | `search`                                                                                | Quality review and companion source credit recorded (#14, #9)                                                                                                                                                       |
@@ -121,7 +121,7 @@ Their own release evidence remains mandatory (#9, #13, #35, #40, #74, #78); "pro
 | Announcement banner         | `announcementBanner`                                                                    | A reviewed, current announcement exists and #94 accepts it                                                                                                                                                          |
 | Homepage sections           | `homeLearningPaths`, `homeResourceDiscovery`, `homePersonalization`, `homeTrustContent` | Learning has an approved destination (#61, #82, #85); resource discovery has cleared companion rights (#9, #81); personalization has an enabled auth method and account feature; trust copy is reviewed (#110, #94) |
 
-**Explicitly deferred beyond MVP:**
+**Explicitly deferred beyond MVP** (scope deferral, not flag state: these flags are `true` in code per ADR-022 except social OAuth, which is `false`):
 
 | Capability group              | Flags / issues                                                            | Reason                                                            |
 | ----------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -272,7 +272,7 @@ The actual release record is owned by #74 and must list, at minimum:
 - disabled/deferred capabilities;
 - rollback steps and post-release verification.
 
-A capability without recorded evidence remains disabled even if its implementation issue is closed.
+A capability without recorded evidence is not Ready for release even if its implementation issue is closed or its flag is enabled (ADR-022).
 
 ---
 
