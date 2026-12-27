@@ -1,14 +1,16 @@
 name: Deploy
 
-# Phase 1 CD (ADR-023): merge to main -> verify (CI gates on the exact
-# commit) -> staging (migrations + Worker + smoke) -> production behind a
-# manual approval in the GitHub `production` environment.
+# Production-only CD (ADR-023 as amended 2026-12-28): merge to main ->
+# verify (CI gates on the exact commit) -> production behind manual
+# approval in the GitHub `production` environment -> migrations + Worker
+# + smoke. There is deliberately NO staging environment (owner decision
+# 2026-12-28); see docs/DEPLOYMENT.md for the accepted risk/mitigations.
 #
-# Owner prerequisites (docs/DEPLOYMENT.md owner checklist): staging Worker +
-# staging Supabase project, GitHub environments `staging`/`production` with
-# required reviewers on production, and the environment secrets/vars named
-# below. Until those exist this workflow will fail at the staging job; it
-# does not deploy anything by being present alone.
+# Owner prerequisites: GitHub environment `production` with required
+# reviewer, and environment secrets CLOUDFLARE_API_TOKEN,
+# CLOUDFLARE_ACCOUNT_ID, SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF,
+# SUPABASE_DB_PASSWORD, plus variable PRODUCTION_URL. Until those exist
+# and this file is pasted via the web UI, CD is not live.
 on:
   push:
     branches: [main]
@@ -26,61 +28,9 @@ jobs:
     name: Verify (CI gates)
     uses: ./.github/workflows/ci.yml
 
-  staging:
-    name: Deploy staging
-    needs: verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    environment:
-      name: staging
-      url: ${{ vars.STAGING_URL }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version: 1.4.5
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Setup Supabase CLI
-        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
-        with:
-          version: 3.4.0
-
-      - name: Apply hosted migrations (staging)
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-        run: |
-          supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}" --password "$SUPABASE_DB_PASSWORD"
-          supabase db push
-
-      - name: Deploy staging Worker
-        working-directory: apps/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          bunx opennextjs-cloudflare build
-          bunx wrangler deploy --env staging
-
-      - name: Smoke checks (staging)
-        env:
-          BASE_URL: ${{ vars.STAGING_URL }}
-        run: |
-          for path in "/" "/quran" "/quran/1" "/sign-in"; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$BASE_URL$path")
-            echo "$path -> $code"
-            test "$code" = "200"
-          done
-
   production:
     name: Deploy production (approval required)
-    needs: staging
+    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
@@ -101,7 +51,7 @@ jobs:
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
         with:
-          version: 3.4.0
+          version: latest
 
       - name: Apply hosted migrations (production)
         env:
@@ -109,6 +59,7 @@ jobs:
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
           supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}" --password "$SUPABASE_DB_PASSWORD"
+          supabase db push --dry-run
           supabase db push
 
       - name: Deploy production Worker
@@ -124,7 +75,7 @@ jobs:
         env:
           BASE_URL: ${{ vars.PRODUCTION_URL }}
         run: |
-          for path in "/" "/quran" "/quran/1" "/sign-in"; do
+          for path in "/" "/quran" "/quran/1" "/sign-in" "/api/health"; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$BASE_URL$path")
             echo "$path -> $code"
             test "$code" = "200"
