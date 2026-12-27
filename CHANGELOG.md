@@ -7,6 +7,15 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [Unreleased]
+
+Visibility pack refresh (Refs #40): README hero with live-site links,
+CI/CodeQL/licence badges pinned to `main`, preview image and feature
+summary; stale `lib/` paths corrected. No version bump (visibility-only;
+version bumps happen in release PRs per docs/DEPLOYMENT.md), and no
+feature-flag, rights or migration changes. Repository About/topics/social
+preview and the first tagged release remain owner steps.
+
 ## [0.5.8] - Unreleased
 
 Phase 3E of the architecture plan: type/lint ratchets and axe expansion
