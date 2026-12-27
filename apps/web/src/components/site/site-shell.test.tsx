@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { buildFeatureFlags } from "../../lib/features";
+import { buildFeatureFlags } from "../../lib/features/features";
 import { footerNav, primaryNav, visibleLinks } from "../../lib/site/site-config";
 import { ReaderPreferencesProvider } from "../quran/ReaderPreferences";
 import { BACK_TO_TOP_THRESHOLD, shouldShowBackToTop } from "./BackToTop";

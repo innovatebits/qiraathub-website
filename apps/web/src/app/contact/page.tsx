@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { isFeatureEnabled } from "@/lib/features";
+import { isFeatureEnabled } from "@/lib/features/features";
 import { isPlaceholder, legalConfig } from "@/lib/site/legal-config";
 import { siteConfig } from "@/lib/site/site-config";
 

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-const REPO_ROOT = path.resolve(__dirname, "../../../..");
+const REPO_ROOT = path.resolve(__dirname, "../../../../..");
 const MVP_SCOPE_PATH = path.join(REPO_ROOT, "docs/MVP_SCOPE.md");
 
 const SCOPE_ISSUES = [

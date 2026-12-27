@@ -4,7 +4,7 @@ import { quranStore } from "@/lib/reader/quran-store";
 import { QuranIndex } from "@/components/quran/QuranIndex";
 import { SurahSwitcher } from "@/components/quran/SurahSwitcher";
 import { buildSwitcherData } from "@/lib/reader/switcher-data";
-import { featureFlags } from "@/lib/features";
+import { featureFlags } from "@/lib/features/features";
 import { siteConfig } from "@/lib/site/site-config";
 import { POPULAR_LINKS, popularHref } from "@/lib/reader/popular";
 import { verseOfTheDay } from "@/lib/reader/verse-of-the-day";

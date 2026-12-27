@@ -7,6 +7,25 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.5.5] - Unreleased
+
+Phase 3 batch 3B2d of the architecture plan: `apps/web/src/lib` feature
+regrouping, final move-only batch. The platform group moves to
+`apps/web/src/lib/platform/` (analytics/analytics-env/client-ip/
+dialog-focus/error-recovery/observability/rate-limit/
+report-client-error/search-response/security-headers/version/
+zod-config, 18 files incl. tests), the feature registry to
+`apps/web/src/lib/features/` (features/feature-availability/
+feature-config-snapshot/feature-readiness, 6 files incl. tests),
+contact/feedback/home-content join `apps/web/src/lib/site/` (5 files
+incl. tests), and the documentation-pinning tests to
+`apps/web/src/lib/governance/` (backup-recovery/brand-audit/
+capability-matrix/child-safeguarding/editorial-workflow/mvp-scope/
+release-checklist, 7 files); imports updated, behaviour and exports
+unchanged, no feature-flag, rights or migration changes. No flat
+files remain at the lib root; the lib-structure guard allowlist is
+now empty and stays empty.
+
 ## [0.5.4] - Unreleased
 
 Phase 3 batch 3B2c of the architecture plan: `apps/web/src/lib` feature

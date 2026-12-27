@@ -3,7 +3,7 @@
 import { isDeleteConfirmed } from "../../lib/auth/account-export";
 import { isSupabaseConfigured } from "../../lib/supabase/env";
 import { createClient } from "../../lib/supabase/server";
-import { checkRateLimit } from "../../lib/rate-limit";
+import { checkRateLimit } from "../../lib/platform/rate-limit";
 
 export type DeleteAccountState = { status: "idle" | "deleted" | "error"; message?: string };
 

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { feedbackTopics } from "@/lib/feedback";
-import { isFeatureEnabled } from "@/lib/features";
+import { feedbackTopics } from "@/lib/site/feedback";
+import { isFeatureEnabled } from "@/lib/features/features";
 import { isPlaceholder, legalConfig } from "@/lib/site/legal-config";
 import { siteConfig } from "@/lib/site/site-config";
 

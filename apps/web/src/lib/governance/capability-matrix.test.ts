@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { featureFlags, protectedCapabilities } from "./features";
+import { featureFlags, protectedCapabilities } from "../features/features";
 
-const REPO_ROOT = path.resolve(__dirname, "../../../..");
+const REPO_ROOT = path.resolve(__dirname, "../../../../..");
 const MATRIX_PATH = path.join(REPO_ROOT, "docs/CAPABILITY_MATRIX.md");
 const APP_ROOT = path.join(REPO_ROOT, "apps/web/src/app");
 

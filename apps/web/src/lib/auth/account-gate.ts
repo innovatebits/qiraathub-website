@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { hasEnabledAuthMethod } from "@/lib/features";
+import { hasEnabledAuthMethod } from "@/lib/features/features";
 
 export type AccountGate =
   | { kind: "not-configured" }

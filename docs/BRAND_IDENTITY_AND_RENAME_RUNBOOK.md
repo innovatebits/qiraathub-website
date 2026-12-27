@@ -11,7 +11,7 @@
 - **Legal operator identity:** [apps/web/src/lib/site/legal-config.ts](../apps/web/src/lib/site/legal-config.ts).
   - Kept separate from product branding (`entityName`, `jurisdiction`, `lastUpdated`).
   - Purpose-specific contact addresses (`supportEmail`, `privacyEmail`, `generalEmail`, `careersEmail`) are derived from `siteDomain` via `buildContactEmail(...)`.
-- **Automated regression guard:** [apps/web/src/lib/brand-audit.test.ts](../apps/web/src/lib/brand-audit.test.ts) runs in `bun run test` and fails if any user-facing brand name, canonical domain, or tagline literal is introduced in `apps/web/src` outside central config.
+- **Automated regression guard:** [apps/web/src/lib/governance/brand-audit.test.ts](../apps/web/src/lib/governance/brand-audit.test.ts) runs in `bun run test` and fails if any user-facing brand name, canonical domain, or tagline literal is introduced in `apps/web/src` outside central config.
 
 ## 2. Source Audit Report (Intentional Remaining Occurrences)
 

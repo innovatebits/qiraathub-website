@@ -7,7 +7,7 @@ import {
   protectedCapabilities,
 } from "./features";
 
-const REPO_ROOT = path.resolve(__dirname, "../../../..");
+const REPO_ROOT = path.resolve(__dirname, "../../../../..");
 const READINESS_PATH = path.join(REPO_ROOT, "docs/FEATURE_READINESS.md");
 const PR_TEMPLATE_PATH = path.join(REPO_ROOT, ".github/PULL_REQUEST_TEMPLATE.md");
 const ISSUE_TEMPLATE_PATH = path.join(

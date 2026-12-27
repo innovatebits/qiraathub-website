@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useActionState } from "react";
 import { submitContactAction } from "@/app/actions/contact";
-import { contactCategories, TURNSTILE_ACTION, type ContactFormState } from "@/lib/contact";
+import { contactCategories, TURNSTILE_ACTION, type ContactFormState } from "@/lib/site/contact";
 
 const initialState: ContactFormState = { status: "idle" };
 const fieldClass =

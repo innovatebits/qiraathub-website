@@ -6,7 +6,7 @@ import { completePlanDayAction, enrollInPlanAction, leavePlanAction } from "@/ap
 import { AccountPageShell } from "@/components/account/AccountPageShell";
 import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 import { getAccountGate } from "@/lib/auth/account-gate";
-import { featureFlags } from "@/lib/features";
+import { featureFlags } from "@/lib/features/features";
 import { getLearningPlan, learningPlans, planProgress, type AyahRef } from "@/lib/personal/learning-plans";
 import { getEnrollments } from "@/lib/personal/reading-data";
 

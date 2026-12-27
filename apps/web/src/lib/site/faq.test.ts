@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFeatureFlags } from "../features";
+import { buildFeatureFlags } from "../features/features";
 import { faqItems, getFaqItems, getFaqLink } from "./faq";
 
 describe("faq", () => {

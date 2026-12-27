@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { FeatureFlags } from "@/lib/features";
+import type { FeatureFlags } from "@/lib/features/features";
 import { OPEN_SETTINGS_EVENT } from "@/lib/reader/reader-events";
 import type { useReaderPreferences } from "../ReaderPreferences";
 import { SurahSwitcher } from "../SurahSwitcher";

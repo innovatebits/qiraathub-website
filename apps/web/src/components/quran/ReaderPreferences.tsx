@@ -14,7 +14,7 @@ import {
 import { ReaderPreferencesSchema, type ReaderPreferences } from "@qiraathub/shared";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { isFeatureEnabled } from "@/lib/features";
+import { isFeatureEnabled } from "@/lib/features/features";
 
 export type { ReaderPreferences } from "@qiraathub/shared";
 

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getFeatureAvailability } from "../../../lib/feature-availability";
+import { getFeatureAvailability } from "../../../lib/features/feature-availability";
 
 export const dynamic = "force-dynamic";
 

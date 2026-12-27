@@ -4,7 +4,7 @@ import Link from "next/link";
 import { updatePasswordAction } from "@/app/actions/auth";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { featureFlags } from "@/lib/features";
+import { featureFlags } from "@/lib/features/features";
 import { siteConfig } from "@/lib/site/site-config";
 
 export const metadata: Metadata = {

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import type { NavLink } from "../../lib/site/site-config";
-import { wrapDialogFocus } from "../../lib/dialog-focus";
+import { wrapDialogFocus } from "../../lib/platform/dialog-focus";
 import { useAuthSession } from "../../lib/auth/use-auth-session";
 
 /**

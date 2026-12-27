@@ -2,7 +2,7 @@
 
 import { ReadingActivitySchema } from "@qiraathub/shared";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { isFeatureEnabled } from "@/lib/features";
+import { isFeatureEnabled } from "@/lib/features/features";
 import { requireUser } from "@/lib/supabase/require-user";
 
 /**

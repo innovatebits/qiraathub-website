@@ -12,7 +12,7 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
-vi.mock("@/lib/features", () => ({ isFeatureEnabled: (name: string) => flags[name] ?? false }));
+vi.mock("@/lib/features/features", () => ({ isFeatureEnabled: (name: string) => flags[name] ?? false }));
 
 import { deleteBookmarkAction, deleteNoteAction, updateProfileAction } from "./personal-data";
 

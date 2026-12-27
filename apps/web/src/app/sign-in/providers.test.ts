@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFeatureFlags } from "../../lib/features";
+import { buildFeatureFlags } from "../../lib/features/features";
 import { getEnabledSocialAuthProviders, isSocialAuthProvider, socialAuthProviders } from "./providers";
 
 describe("social sign-in providers", () => {

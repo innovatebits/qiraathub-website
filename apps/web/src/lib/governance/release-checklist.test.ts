@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { featureConfig } from "./features";
+import { featureConfig } from "../features/features";
 
-const REPO_ROOT = path.resolve(__dirname, "../../../..");
+const REPO_ROOT = path.resolve(__dirname, "../../../../..");
 const checklist = fs.readFileSync(
   path.join(REPO_ROOT, "docs/RELEASE_CHECKLIST.md"),
   "utf8",

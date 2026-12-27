@@ -1,7 +1,7 @@
 "use client";
 
 import type { QuranReaderAyah } from "@qiraathub/quran-data/reader";
-import type { FeatureFlags } from "@/lib/features";
+import type { FeatureFlags } from "@/lib/features/features";
 import {
   dispatchPersonalAyahCommand,
   type PersonalAyahState,

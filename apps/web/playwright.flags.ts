@@ -1,5 +1,5 @@
 /**
- * Feature flags live in code (src/lib/features.ts). Playwright builds flip them through the test-only
+ * Feature flags live in code (src/lib/features/features.ts). Playwright builds flip them through the test-only
  * `NEXT_PUBLIC_TEST_FEATURES` hook, which next.config.ts forwards only when PLAYWRIGHT_NEXT_DIST_DIR is set.
  */
 export const featureFlagNames = [

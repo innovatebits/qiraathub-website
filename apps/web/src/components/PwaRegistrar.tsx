@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { APP_VERSION } from "../lib/version";
+import { APP_VERSION } from "../lib/platform/version";
 
 export function getServiceWorkerUrl(offlineEnabled: boolean) {
   return `/sw.js?offline=${offlineEnabled ? "true" : "false"}&v=${APP_VERSION}`;

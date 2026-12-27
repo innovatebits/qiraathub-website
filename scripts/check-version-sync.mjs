@@ -37,16 +37,19 @@ for (const base of ["apps", "packages"]) {
 // Phase 2: the runtime version constant (health endpoint, error-tracking
 // release, service-worker cache version) must mirror the root version.
 try {
-  const versionTs = readFileSync(join(process.cwd(), "apps/web/src/lib/version.ts"), "utf8");
+  const versionTs = readFileSync(
+    join(process.cwd(), "apps/web/src/lib/platform/version.ts"),
+    "utf8",
+  );
   const match = versionTs.match(/APP_VERSION = "([^"]+)"/u);
   if (!match || match[1] !== root.version) {
     console.error(
-      `apps/web/src/lib/version.ts APP_VERSION ${match?.[1]} != root version ${root.version}`,
+      `apps/web/src/lib/platform/version.ts APP_VERSION ${match?.[1]} != root version ${root.version}`,
     );
     failed = true;
   }
 } catch {
-  console.error("apps/web/src/lib/version.ts is missing");
+  console.error("apps/web/src/lib/platform/version.ts is missing");
   failed = true;
 }
 

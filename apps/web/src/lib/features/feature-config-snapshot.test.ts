@@ -57,7 +57,7 @@ const PINNED_FEATURE_CONFIG = {
   analytics: true,
 } as const;
 
-const REPO_ROOT = path.resolve(__dirname, "../../../..");
+const REPO_ROOT = path.resolve(__dirname, "../../../../..");
 
 describe("feature config snapshot (ADR-022)", () => {
   it("pins every live flag value; a flip must update this record and the readiness docs in the same commit", () => {

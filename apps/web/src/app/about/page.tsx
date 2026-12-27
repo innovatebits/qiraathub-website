@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCredits } from "@/lib/site/credits";
-import { hasEnabledAuthMethod, isFeatureEnabled } from "@/lib/features";
-import { getFeatureAvailability } from "@/lib/feature-availability";
+import { hasEnabledAuthMethod, isFeatureEnabled } from "@/lib/features/features";
+import { getFeatureAvailability } from "@/lib/features/feature-availability";
 import { isPlaceholder, legalConfig } from "@/lib/site/legal-config";
 import { siteConfig } from "@/lib/site/site-config";
 

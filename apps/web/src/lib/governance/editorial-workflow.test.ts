@@ -6,7 +6,7 @@ import {
   EDITORIAL_STATES,
 } from "@qiraathub/quran-data/editorial";
 
-const REPO_ROOT = path.resolve(__dirname, "../../../..");
+const REPO_ROOT = path.resolve(__dirname, "../../../../..");
 const doc = fs.readFileSync(
   path.join(REPO_ROOT, "docs/EDITORIAL_WORKFLOW.md"),
   "utf8",

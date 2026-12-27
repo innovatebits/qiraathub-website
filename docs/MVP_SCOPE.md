@@ -135,7 +135,7 @@ Their own release evidence remains mandatory (#9, #13, #35, #40, #74, #78); "pro
 | Learning implementation       | #85                                                                       | Blocked by #60–#62 and #82–#83                                    |
 | Page-accurate 604-page Mushaf | #12                                                                       | Explicitly deferred                                               |
 
-`apps/web/src/lib/feature-readiness.test.ts` fails if this section or [FEATURE_READINESS.md](FEATURE_READINESS.md) loses a registered flag or the protected-capability boundary.
+`apps/web/src/lib/features/feature-readiness.test.ts` fails if this section or [FEATURE_READINESS.md](FEATURE_READINESS.md) loses a registered flag or the protected-capability boundary.
 
 ---
 
@@ -302,7 +302,7 @@ Until then, #93 remains open as the scope and exit-criteria authority.
 - [docs/CONTENT_RIGHTS_REGISTER.md](CONTENT_RIGHTS_REGISTER.md) — per-resource rights status.
 - [docs/decisions/README.md](decisions/README.md) — ADR index and status.
 
-`apps/web/src/lib/mvp-scope.test.ts` fails if this document loses a required section, issue reference or acceptance criterion.
+`apps/web/src/lib/governance/mvp-scope.test.ts` fails if this document loses a required section, issue reference or acceptance criterion.
 
 ---
 

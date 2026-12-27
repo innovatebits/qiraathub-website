@@ -7,7 +7,7 @@ import { AccountPageShell } from "@/components/account/AccountPageShell";
 import { getSurahIndex } from "@qiraathub/quran-data/catalog";
 import { getAccountGate } from "@/lib/auth/account-gate";
 import { getPersonalData } from "@/lib/personal/personal-data";
-import { featureFlags } from "@/lib/features";
+import { featureFlags } from "@/lib/features/features";
 
 export const dynamic = "force-dynamic";
 

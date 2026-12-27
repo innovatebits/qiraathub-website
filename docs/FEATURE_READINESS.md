@@ -222,7 +222,7 @@ Because flags are build-time code values in `featureConfig`, disabling a capabil
 
 ## 9. Drift Protection
 
-`apps/web/src/lib/feature-readiness.test.ts` checks that:
+`apps/web/src/lib/features/feature-readiness.test.ts` checks that:
 
 - this document keeps the lifecycle, readiness checklist, enforcement boundaries and current enablement record;
 - the pull request template includes feature-readiness checks;
@@ -231,4 +231,4 @@ Because flags are build-time code values in `featureConfig`, disabling a capabil
 - [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) maps its inventory statuses to the #94 lifecycle;
 - [MVP_SCOPE.md](MVP_SCOPE.md) keeps the exact MVP-enabled and disabled/deferred dispositions.
 
-When adding a capability, update the feature issue, this record, the capability matrix, the MVP scope where applicable and the flag registry in the same change. Any flag flip must update this record and `docs/feature-flags.md` in the same commit; `apps/web/src/lib/feature-config-snapshot.test.ts` pins the values so a flip cannot land unrecorded (ADR-022).
+When adding a capability, update the feature issue, this record, the capability matrix, the MVP scope where applicable and the flag registry in the same change. Any flag flip must update this record and `docs/feature-flags.md` in the same commit; `apps/web/src/lib/features/feature-config-snapshot.test.ts` pins the values so a flip cannot land unrecorded (ADR-022).

@@ -3,7 +3,7 @@ import type {
   QuranSurahDetails,
   QuranSurahSummary,
 } from "@qiraathub/quran-data/reader";
-import type { FeatureFlags } from "@/lib/features";
+import type { FeatureFlags } from "@/lib/features/features";
 import type { TafsirChoice } from "../VerseResources";
 import type { SwitcherJuz, SwitcherPage, SwitcherSurah } from "../SurahSwitcher";
 import type { AyahLocation } from "@/lib/reader/ayah-locations";

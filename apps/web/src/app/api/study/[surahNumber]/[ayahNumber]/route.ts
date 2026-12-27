@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { featureFlags } from "../../../../../lib/features";
+import { featureFlags } from "../../../../../lib/features/features";
 import { quranStore } from "../../../../../lib/reader/quran-store";
 
 export async function GET(

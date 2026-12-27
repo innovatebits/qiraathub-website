@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { searchResponseSchema, type SearchHit } from "@/lib/search-response";
+import { searchResponseSchema, type SearchHit } from "@/lib/platform/search-response";
 import type { SurahMatch } from "@/lib/reader/surah-search";
 import { QuranText } from "@/components/quran/QuranText";
 import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";

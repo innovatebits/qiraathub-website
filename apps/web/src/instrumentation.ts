@@ -7,7 +7,7 @@ import type { Instrumentation } from "next";
  * module stays out of the edge/client bundles that do not need it.
  */
 export const onRequestError: Instrumentation.onRequestError = async (error, request) => {
-  const { captureError } = await import("./lib/observability");
+  const { captureError } = await import("./lib/platform/observability");
   await captureError({
     event: "server.request_error",
     message: error instanceof Error ? `${error.name}: ${error.message}` : "Unknown server error",

@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSurah, getSurahDetails, getSurahIndex } from "@qiraathub/quran-data/reader";
-import { buildFeatureFlags } from "../../lib/features";
+import { buildFeatureFlags } from "../../lib/features/features";
 import {
   clearPersonalAyahState,
   dispatchPersonalAyahCommand,

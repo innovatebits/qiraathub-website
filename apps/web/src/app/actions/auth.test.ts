@@ -16,13 +16,13 @@ vi.mock("next/headers", () => ({
   headers: async () =>
     new Headers(clientIpHeader.value ? { "cf-connecting-ip": clientIpHeader.value } : {}),
 }));
-vi.mock("@/lib/features", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/features")>()),
+vi.mock("@/lib/features/features", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/features/features")>()),
   isFeatureEnabled: (name: string) => flags[name] ?? false,
   featureFlags: new Proxy({}, { get: (_target, name: string) => flags[name] ?? false }),
 }));
 
-import { RATE_LIMITS, resetRateLimitsForTests } from "@/lib/rate-limit";
+import { RATE_LIMITS, resetRateLimitsForTests } from "@/lib/platform/rate-limit";
 import {
   sendEmailOtpAction,
   sendMagicLinkAction,

@@ -109,7 +109,7 @@ body:
     id: feature_flag
     attributes:
       label: Feature flag
-      description: The exact `featureConfig` key in `apps/web/src/lib/features.ts`, or "None — protected capability".
+      description: The exact `featureConfig` key in `apps/web/src/lib/features/features.ts`, or "None — protected capability".
       placeholder: exampleFeature
     validations:
       required: true

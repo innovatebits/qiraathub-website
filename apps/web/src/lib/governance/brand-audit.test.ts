@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-const SRC_ROOT = path.resolve(__dirname, "..");
+const SRC_ROOT = path.resolve(__dirname, "../..");
 
 const ALLOWED_SOURCE_FILES = new Set(["lib/site/site-identity.ts", "lib/site/site-config.ts"]);
 

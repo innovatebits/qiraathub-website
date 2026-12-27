@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildSecurityHeaders } from "./security-headers";
+import { buildSecurityHeaders } from "../platform/security-headers";
 
-const REPO_ROOT = path.resolve(__dirname, "../../../..");
+const REPO_ROOT = path.resolve(__dirname, "../../../../..");
 const doc = fs.readFileSync(
   path.join(REPO_ROOT, "docs/CHILD_SAFEGUARDING_AND_LEARNER_PRIVACY.md"),
   "utf8",

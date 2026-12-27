@@ -9,7 +9,7 @@ vi.mock("next/navigation", () => ({
     throw new Error("NEXT_NOT_FOUND");
   },
 }));
-vi.mock("../../lib/features", () => ({ isFeatureEnabled: () => state.flagOn }));
+vi.mock("../../lib/features/features", () => ({ isFeatureEnabled: () => state.flagOn }));
 vi.mock("../../lib/site/changelog-config", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../lib/site/changelog-config")>();
   return { ...actual, sortedEntries: () => state.entries };

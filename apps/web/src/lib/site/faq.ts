@@ -1,6 +1,6 @@
 import { getStreamableQuranAudioReciters } from "@qiraathub/quran-data/audio";
-import { analyticsEnabled } from "../analytics-env";
-import { featureFlags, type FeatureFlag } from "../features";
+import { analyticsEnabled } from "../platform/analytics-env";
+import { featureFlags, type FeatureFlag } from "../features/features";
 import { siteConfig } from "./site-config";
 
 export type FaqItem = {

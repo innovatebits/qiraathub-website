@@ -7,7 +7,7 @@ import { VerseActions } from "@/components/quran/VerseActions";
 import { QuranText } from "@/components/quran/QuranText";
 import { GlyphFontFaces } from "@/components/quran/GlyphFontFaces";
 import { getAyahGlyphs, glyphPagesOf } from "@/lib/reader/glyph-data";
-import { getFeatureAvailability } from "@/lib/feature-availability";
+import { getFeatureAvailability } from "@/lib/features/feature-availability";
 import { breadcrumbJsonLd, defaultOpenGraph, serializeJsonLd, twitterFor } from "@/lib/site/seo";
 import { neighbouringVerses, versePath } from "@/lib/reader/verse-nav";
 

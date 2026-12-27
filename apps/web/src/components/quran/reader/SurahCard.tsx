@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { QuranReaderSurah } from "@qiraathub/quran-data/reader";
-import type { FeatureFlags } from "@/lib/features";
+import type { FeatureFlags } from "@/lib/features/features";
 import { TranslationSelect } from "@/components/site/SettingsDrawer";
 import { OPEN_SETTINGS_EVENT } from "@/lib/reader/reader-events";
 import { Icon } from "./Icon";
