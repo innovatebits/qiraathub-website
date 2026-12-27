@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/innovatebits/qiraathub-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/innovatebits/qiraathub-website/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/innovatebits/qiraathub-website/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/innovatebits/qiraathub-website/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/v/release/innovatebits/qiraathub-website)](https://github.com/innovatebits/qiraathub-website/releases/latest)
 [![Licence: MIT (code)](https://img.shields.io/badge/Licence-MIT%20(code)-yellow.svg)](LICENSE)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
 ![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)
@@ -28,7 +29,7 @@ QiraatHub is a learning-first Quran reading and learning platform. It aims to he
 
 ## Project status
 
-Version **0.5.8** is on `main` (architecture-plan Phase 3, structure, is complete: one reader, package boundaries, grouped `lib/`, frozen offline-sync scope, data-driven content catalogue, strict-plus TypeScript and expanded accessibility scans). No tagged GitHub release has been published yet, and the approval-gated CD/staging pipeline is not live yet — both are owner-pending; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Content rights remain recorded per resource and largely unreviewed (see below); nothing here claims clearance.
+Version **0.5.9** is on `main` and published as the [latest GitHub release](https://github.com/innovatebits/qiraathub-website/releases/latest) (architecture-plan Phase 3, structure, is complete: one reader, package boundaries, grouped `lib/`, frozen offline-sync scope, data-driven content catalogue, strict-plus TypeScript and expanded accessibility scans). The approval-gated CD/staging pipeline is not live yet — owner-pending; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Content rights remain recorded per resource and largely unreviewed (see below); nothing here claims clearance.
 
 The current default branch includes a public Quran reader, QUL-based content/import pipeline, search and recitation components, study-resource packages, PWA/offline code, Supabase authentication flows and personal-data synchronization code. This is a source-presence summary, not a claim that every capability is fully tested, rights-cleared, provider-configured or enabled in production. The evidence-backed implementation inventory is [docs/CAPABILITY_MATRIX.md](docs/CAPABILITY_MATRIX.md), tracked by [#73](https://github.com/innovatebits/qiraathub-website/issues/73); production readiness and enablement are governed by [#74](https://github.com/innovatebits/qiraathub-website/issues/74) and [#94](https://github.com/innovatebits/qiraathub-website/issues/94).
 
