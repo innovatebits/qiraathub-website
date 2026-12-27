@@ -9,6 +9,11 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Repository visibility (Refs #40): About description, homepage and 20
+topics set; v0.5.9 published as the latest GitHub release; README now
+carries a live release badge and current status. No version bump, and
+no feature-flag, rights or migration changes.
+
 ## [0.5.9] - Unreleased
 
 Docs reconciliation (#111) and test-tooling major: capability-matrix,
