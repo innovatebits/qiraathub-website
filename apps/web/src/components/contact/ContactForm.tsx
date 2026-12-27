@@ -18,7 +18,7 @@ export type ContactTopic = Readonly<{ value: (typeof contactCategories)[number][
 export function ContactForm({
   turnstileSiteKey,
   topics = contactCategories,
-}: Readonly<{ turnstileSiteKey?: string; topics?: readonly ContactTopic[] }>) {
+}: Readonly<{ turnstileSiteKey?: string | undefined; topics?: readonly ContactTopic[] }>) {
   const [state, formAction, pending] = useActionState(submitContactAction, initialState);
   const errors = state.fieldErrors ?? {};
 

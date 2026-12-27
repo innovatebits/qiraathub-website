@@ -30,7 +30,7 @@ export function beaconConfig(token: string): string {
   return JSON.stringify({ token, spa: false });
 }
 
-export function visitorOptedOut(nav: { doNotTrack?: string | null; globalPrivacyControl?: boolean } | undefined): boolean {
+export function visitorOptedOut(nav: { doNotTrack?: string | null; globalPrivacyControl?: boolean | undefined } | undefined): boolean {
   if (!nav) return false;
   return nav.doNotTrack === "1" || nav.globalPrivacyControl === true;
 }

@@ -18,7 +18,11 @@ export function SearchSuggestions({
       <ul className="hx-chips">
         {POPULAR_LINKS.map((item) => (
           <li key={item.label}>
-            <Link className="hx-chip" href={popularHref(item)} onClick={onNavigate}>
+            <Link
+              className="hx-chip"
+              href={popularHref(item)}
+              {...(onNavigate ? { onClick: onNavigate } : {})}
+            >
               {item.label}
             </Link>
           </li>
@@ -28,7 +32,7 @@ export function SearchSuggestions({
       <ol aria-label="Surahs" className="search-suggest__surahs">
         {surahs.map((surah) => (
           <li key={surah.number}>
-            <Link href={`/surah/${surah.number}`} onClick={onNavigate}>
+            <Link href={`/surah/${surah.number}`} {...(onNavigate ? { onClick: onNavigate } : {})}>
               <span className="search-suggest__num">{surah.number}</span>
               <span className="search-suggest__name">{surah.name}</span>
               <span className="search-suggest__arabic" dir="rtl" lang="ar">
@@ -52,7 +56,7 @@ export function SurahMatchList({
     <ul aria-label="Matching surahs" className="search-surah-matches">
       {matches.map((match) => (
         <li key={`${match.surahNumber}:${match.ayahNumber ?? 0}`}>
-          <Link href={surahMatchHref(match)} onClick={onNavigate}>
+          <Link href={surahMatchHref(match)} {...(onNavigate ? { onClick: onNavigate } : {})}>
             <span className="search-surah-matches__go">Go to</span>
             <span className="search-surah-matches__name">
               {match.ayahNumber

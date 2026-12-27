@@ -38,6 +38,7 @@ The following decisions now have individual, version-controlled ADR files. This 
 | ADR-028 | Accepted | [Collapse stub packages; three leaf packages with lint-enforced boundaries](ADR-028-package-boundaries-collapse-stubs.md) |
 | ADR-029 | Accepted | [Offline sync scope freeze; reading history and learning plans stay online-only](ADR-029-offline-sync-scope-freeze.md) |
 | ADR-030 | Accepted | [Data-driven catalogue and i18n foundation; #81/#84 stay open](ADR-030-data-driven-catalogue-and-i18n-foundation.md) |
+| ADR-031 | Accepted | [Type ratchets (strict-plus) and axe expansion; #35 stays open](ADR-031-type-ratchets-and-axe-expansion.md) |
 
 Current implementation note (2026-12-19): under ADR-022 every optional capability is enabled in code except social OAuth (separate approval); enabled is not Ready for release. Quran source rights are recorded as provenance with visible credit and are not a runtime gate (availability comes from the flags); unknown rights status is stated honestly and no clearance is claimed. Signed-in export/deletion remain privacy safeguards. See the [feature inventory](../feature-flags.md) and ADR-005's implementation observation; this does not change ADR-005's Proposed status.
 

@@ -12,7 +12,7 @@ export type ErrorPresentation = {
   title: string;
   message: string;
   canRetry: boolean;
-  digest?: string;
+  digest?: string | undefined;
 };
 
 export const MAX_RETRY_ATTEMPTS = 3;

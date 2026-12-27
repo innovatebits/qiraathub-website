@@ -1,6 +1,6 @@
 import { getApplyMethod, openingTypeLabels, type Opening } from "../../lib/site/careers-config";
 
-export function ApplyLink({ applyUrl, contactEnabled, supportEmail }: Readonly<{ applyUrl?: string; contactEnabled: boolean; supportEmail?: string }>) {
+export function ApplyLink({ applyUrl, contactEnabled, supportEmail }: Readonly<{ applyUrl?: string | undefined; contactEnabled: boolean; supportEmail?: string | undefined }>) {
   const method = getApplyMethod(applyUrl, { contactEnabled, supportEmail });
   if (!method) return null;
   const external = method.kind === "url";
@@ -19,7 +19,7 @@ export function OpeningsList({
   openings,
   contactEnabled,
   supportEmail,
-}: Readonly<{ openings: readonly Opening[]; contactEnabled: boolean; supportEmail?: string }>) {
+}: Readonly<{ openings: readonly Opening[]; contactEnabled: boolean; supportEmail?: string | undefined }>) {
   return (
     <ul className="mt-5 space-y-5">
       {openings.map((opening) => (

@@ -56,11 +56,11 @@ export function SurahSwitcher({
   surahs: readonly SwitcherSurah[];
   juz: readonly SwitcherJuz[];
   /** Page index for the Page tab; the tab is hidden when absent or empty. Pages link to their first verse. */
-  pages?: readonly SwitcherPage[];
-  currentSurah?: number;
-  currentJuz?: number;
+  pages?: readonly SwitcherPage[] | undefined;
+  currentSurah?: number | undefined;
+  currentJuz?: number | undefined;
   /** The opener button; defaults to the reader's "Surahs" chip. */
-  trigger?: Readonly<{ label: string; className: string }>;
+  trigger?: Readonly<{ label: string | undefined; className: string }>;
 }>) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState<Tab>("surah");

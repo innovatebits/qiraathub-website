@@ -3,7 +3,7 @@ import type { QuranSurahSummary } from "@qiraathub/quran-data/reader";
 /** A surah (or a surah:ayah reference) offered as a "go to" suggestion in search. */
 export type SurahMatch = Readonly<{
   surahNumber: number;
-  ayahNumber?: number;
+  ayahNumber?: number | undefined;
   name: string;
   arabic: string;
   ayahCount: number;
