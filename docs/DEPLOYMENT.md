@@ -124,7 +124,7 @@ between staging and production.
   exists (see [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md), #75);
   until automated backups land, that export is a manual owner step.
 
-### Supabase Preview check failure: missing migration history (diagnosed 2026-12-20)
+### Supabase Preview check failure: missing migration history (diagnosed 2026-12-20; resolved 2026-12-28)
 
 Symptom: the `Supabase Preview` check fails in ~15 s on every `main`
 commit with `relation "profiles" already exists (SQLSTATE 42P07)` on
@@ -144,6 +144,15 @@ checks are `skipped` because preview branching is not active on this
 project (Free plan), so the failure only surfaces after merge. The CI
 `rls` job applying the same migrations to a fresh local database passes,
 which confirms the migration files themselves are consistent.
+
+**Resolved 2026-12-28 (owner step 3, Refs #103):** diagnostic SQL
+confirmed the later 9 migrations were absent hosted; the bootstrap 9
+were baselined with `migration repair --status applied`, a backup/dry-run
+preceded `db push --remote` applying the remaining 9, and
+`supabase migration list --remote` shows all 18 versions local = remote.
+Whether Supabase "Deploy to production" was disabled (step 1 below) is
+not yet confirmed — do not assume a single migration-deploy owner until
+that is verified. The procedure below is retained as the runbook record.
 
 Do not "fix" this by editing the initial migration (e.g. adding
 `IF NOT EXISTS`): the replay would then fail on the next object, and
@@ -352,6 +361,6 @@ Owner-pending (account actions; nothing here is live until done):
    (BACKUP_AND_RECOVERY.md §9), name operator + passphrase holder.
 5. **Restore drill** into staging once staging exists; fill the evidence
    table in BACKUP_AND_RECOVERY.md §9. Depends on staging (checklist item
-   5 above) and the migration-history baseline.
+   5 above); the migration-history baseline completed 2026-12-28.
 6. **Budget ceiling D4**: set the monthly ceiling in docs/TIER_TRIGGERS.md
    so triggers can fire without a fresh decision.

@@ -9,6 +9,14 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Hosted Supabase migration-history baseline completed 2026-12-28
+(Refs #103): diagnostic confirmed the later 9 migrations were absent
+hosted, bootstrap 9 repaired as applied, remaining 9 pushed after
+backup/dry-run, `migration list --remote` shows all 18 local = remote.
+Docs/status only in this change; no version bump, and no feature-flag,
+rights or migration-file changes. CD/staging remains owner-pending, and
+disabling Supabase "Deploy to production" is not yet confirmed.
+
 Repository visibility (Refs #40): About description, homepage and 20
 topics set; v0.5.9 published as the latest GitHub release; README now
 carries a static v0.5.9 release badge (the dynamic shields endpoint
