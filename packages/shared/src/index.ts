@@ -32,7 +32,12 @@ export type ProfilePreferences = z.infer<typeof ProfilePreferencesSchema>;
 export const ReaderPreferencesSchema = z
   .object({
     readingMode: z.enum(["continuous", "mushaf"]),
-    translationId: z.enum(["saheeh-international", "none"]),
+    // Data-driven catalogue id (ADR-030, #81): any edition slug or "none".
+    // The catalogue lives in @qiraathub/quran-data; this schema must not
+    // hard-code edition ids. Note the hosted DB constraint still limits
+    // synced values to saheeh-international/none until a migration widens
+    // it (extra editions stay device-local meanwhile).
+    translationId: z.string().regex(/^[a-z0-9-]+$/u).max(64),
     showTransliteration: z.boolean(),
     arabicFontSize: z.enum(["comfortable", "large"]),
   })

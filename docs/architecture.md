@@ -50,7 +50,7 @@ The three packages are leaves: none imports another `@qiraathub/*` package, and 
 
 ### Content pipeline
 
-Quran resources are sourced from the Quranic Universal Library (QUL) and other explicitly recorded sources. QUL is treated as a downloadable resource catalogue, not as a runtime API dependency.
+Shipped editions are exposed as a data-driven catalogue (`@qiraathub/quran-data/catalogue`, ADR-030) guard-pinned to the content under `apps/web/public/`; interface localization has an `en`-only foundation (`lib/site/i18n.ts`), no locale routing yet (#81/#84 stay open). Quran resources are sourced from the Quranic Universal Library (QUL) and other explicitly recorded sources. QUL is treated as a downloadable resource catalogue, not as a runtime API dependency.
 
 The current corpus includes:
 

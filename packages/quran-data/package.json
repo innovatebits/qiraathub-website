@@ -23,6 +23,7 @@
     "./surah-info": "./src/surah-info.ts",
     "./header-data": "./src/header-data.ts",
     "./catalog": "./src/catalog.ts",
+    "./catalogue": "./src/catalogue.ts",
     "./store": "./src/store.ts",
     "./shards": "./src/shards.ts",
     "./shards-build": "./src/shards-build.ts",

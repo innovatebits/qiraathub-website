@@ -39,6 +39,22 @@ describe("personal feature schemas", () => {
     ).toBe(true);
     expect(
       ReaderPreferencesSchema.safeParse({
+        readingMode: "mushaf",
+        translationId: "a-j-arberry",
+        showTransliteration: false,
+        arabicFontSize: "comfortable",
+      }).success,
+    ).toBe(true);
+    expect(
+      ReaderPreferencesSchema.safeParse({
+        readingMode: "mushaf",
+        translationId: "Not A Slug!",
+        showTransliteration: false,
+        arabicFontSize: "comfortable",
+      }).success,
+    ).toBe(false);
+    expect(
+      ReaderPreferencesSchema.safeParse({
         readingMode: "unsupported",
         translationId: "none",
         showTransliteration: true,

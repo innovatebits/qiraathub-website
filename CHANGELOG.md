@@ -7,6 +7,22 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.5.7] - Unreleased
+
+Phase 3D of the architecture plan: data-driven catalogue and i18n
+foundation (ADR-030, Refs #81, #84 — neither closes). Every shipped
+edition (49 translations, 4 transliterations, 4 tafsirs) is queryable
+from `@qiraathub/quran-data/catalogue` with rights metadata carried
+verbatim (all currently unreviewed/unknown; no runtime rights
+enforcement, ADR-022 unchanged), pinned by a guard test against the
+content shipped under `apps/web/public/`. The shared reader-preferences
+schema no longer hard-codes translation edition ids (`translationId` is
+a slug; the hosted DB constraint still limits synced values until a
+migration widens it). `apps/web/src/lib/site/i18n.ts` declares the
+supported interface locales (`en` only), resolution precedence and
+message registry — foundation only, no translated UI or locale routing.
+No feature-flag, rights or migration changes.
+
 ## [0.5.6] - Unreleased
 
 Phase 3C of the architecture plan: offline sync scope freeze (ADR-029).
