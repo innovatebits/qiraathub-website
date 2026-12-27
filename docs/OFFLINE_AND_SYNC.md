@@ -175,6 +175,11 @@ Two findings from writing these:
 - The worker registers asynchronously after the page loads, so a test (or a very quick offline switch) before it controls
   the page gets no offline support. Tests wait for control and for the precache to exist.
 
-## Reading history and learning plans (online-only)
+## Reading history and learning plans (online-only, ADR-029)
+
+The synced entity inventory is frozen by ADR-029: bookmarks, notes and reading
+progress only, declared in `apps/web/src/lib/offline/sync-contract.ts` and pinned
+by `sync-contract.test.ts` against the shared operation schema. Adding a synced
+entity type requires the simplicity review ADR-029 defines.
 
 `reading_days` (written through `record_reading()`) and `learning_plan_enrollments` are **not** part of the offline outbox. Reading activity is batched in the browser and sent while online; if a send fails it is dropped, and the guest reader and signed-in reading are never blocked by it. Enrolment changes are plain server actions. Both tables are removed with the account (`ON DELETE CASCADE`).
