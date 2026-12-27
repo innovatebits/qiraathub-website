@@ -129,3 +129,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision summary |
 |---|---|---|
 | [ADR-028](ADR-028-package-boundaries-collapse-stubs.md) | Accepted | D5 collapse stubs: `@qiraathub/quran` contracts move to `@qiraathub/shared` (AyahReference unified on the schema shape), `@qiraathub/ui` Button folds into apps/web; three leaf packages remain (quran-data/shared/database), boundaries lint-enforced, database types in `supabase gen types` format with a CI drift guard. lib regrouping deferred to 3B2. |
+
+## 2026-12-27 — ADR-029 (Phase 3C offline sync scope freeze)
+
+| ADR | Status | Decision |
+|---|---|---|
+| [ADR-029](ADR-029-offline-sync-scope-freeze.md) | Accepted | Sync contract frozen at three entity types (bookmark/note/progress, five operation types) pinned by a guard test against the shared schema; reading history and learning plans are online-only as product policy; no new synced entity without a simplicity review in a superseding ADR. `offline/repository.ts` split by entity behind the same barrel. |

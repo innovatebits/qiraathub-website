@@ -7,6 +7,20 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.5.6] - Unreleased
+
+Phase 3C of the architecture plan: offline sync scope freeze (ADR-029).
+The synced entity inventory is frozen at bookmarks, notes and reading
+progress (five operation types), declared in
+`apps/web/src/lib/offline/sync-contract.ts` and pinned by a guard test
+against the shared operation schema; reading history and learning plans
+are online-only as explicit product policy, and no new synced entity
+type may be added without the simplicity review ADR-029 defines.
+`offline/repository.ts` (30 KB) is split by entity under
+`offline/repository/` (database, bookmarks, notes, progress, outbox,
+owner-data) behind the same barrel exports. Behaviour-preserving; no
+feature-flag, rights or migration changes.
+
 ## [0.5.5] - Unreleased
 
 Phase 3 batch 3B2d of the architecture plan: `apps/web/src/lib` feature
