@@ -1,8 +1,9 @@
-# ADR-023: Approval-gated CD, staging first, migrations from CI
+# ADR-023: Approval-gated production-only CD, migrations from CI
 
-- Status: Accepted (2026-12-19, Phase 1 of the architecture plan; mechanism
-  live only after the owner steps in `docs/DEPLOYMENT.md` are completed)
-- Deciders: Product owner (plan decision D2 default adopted: free staging)
+- Status: Accepted (2026-12-19, Phase 1; **amended 2026-12-28: no
+  staging, production-only CD** — owner decision; mechanism live only
+  after the owner steps in `docs/DEPLOYMENT.md` are completed)
+- Deciders: Product owner (D2 superseded 2026-12-28: no staging)
 
 ## Context
 
@@ -18,17 +19,18 @@ repository (403), so workflow files land via the owner's web-UI paste.
 
 ## Decision
 
-1. **Staging first.** Every merge to `main` deploys to a staging Worker
-   backed by a separate, free-tier Supabase project (decision D2), after
-   the CI checks + RLS gates pass on the exact commit, followed by smoke
-   checks against the staging URL.
+1. **No staging (amended 2026-12-28).** The owner decided against a
+   staging Worker/Supabase project. Every merge to `main` runs the CI
+   checks + RLS gates on the exact commit, then waits for production
+   approval; there is no pre-production environment to preview on.
 2. **Manual approval before production.** Production deploy requires
    approval in the GitHub `production` environment until the pipeline has
    two clean weeks, at which point auto-deploy on merge is revisited.
    Exactly one system owns production deploys: the CD workflow once it is
    live; Workers Builds is then build/preview only, so the two cannot race.
-3. **Migrations deploy from CI** (`supabase db push` to staging, then to
-   production in the same run), under the expand/contract rule: a release
+3. **Migrations deploy from CI** (`supabase db push --dry-run`, then
+   `supabase db push` to production in the approved job), under the
+   expand/contract rule: a release
    may only add schema the previous Worker version tolerates; destructive
    changes ship in a later release. Migration filename dates must not run
    ahead of the authoring date (CI gate).
@@ -46,10 +48,14 @@ repository (403), so workflow files land via the owner's web-UI paste.
 
 ## Consequences
 
-- A change can be previewed on staging, promoted with one approval, and
-  rolled back by Worker version; rollback must still be rehearsed (G16).
-- Free-tier staging accepts the Phase 2 free→paid triggers (#103/#105);
-  staging may pause with inactivity and holds no production data.
+- **Accepted risk:** no pre-production environment, so the first run of
+  a migration/Worker combination is production. Mitigations: full CI +
+  account-e2e + RLS gates on the exact commit, manual production
+  approval, expand/contract migrations, `db push --dry-run` in the job,
+  pre-push export, post-deploy smoke checks, and Worker-version
+  rollback (rehearsal G16 still required, on production with a no-op).
+- Restore drills have no staging target; they need a throwaway/local
+  Supabase target instead (see DEPLOYMENT.md).
 - The approval gate adds owner latency to production deploys for at least
   two weeks; that is the accepted cost of trusting a new pipeline.
 - Dependabot covers Bun version updates and GitHub Actions; transitive
