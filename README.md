@@ -1,10 +1,34 @@
-# Qiraat Hub
+# Qiraat Hub — Read Quran Online with Translation, Transliteration & Audio
 
-**Read and learn the Quran.**
+[![CI](https://github.com/innovatebits/qiraathub-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/innovatebits/qiraathub-website/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/innovatebits/qiraathub-website/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/innovatebits/qiraathub-website/actions/workflows/codeql.yml)
+[![Licence: MIT (code)](https://img.shields.io/badge/Licence-MIT%20(code)-yellow.svg)](LICENSE)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare)
+
+**Read and learn the Quran — free, in your browser, no account needed.**
+
+### [▶ Read now at qiraathub.app](https://qiraathub.app) · [Browse all 114 surahs](https://qiraathub.app/quran) · [Surah Yaseen](https://qiraathub.app/surah/36)
+
+![Qiraat Hub — read and learn the Quran](apps/web/public/og-image.png)
+
+## Why Qiraat Hub?
+
+- **Read instantly** — open any surah or juz in Arabic without an account; your place is kept on your device
+- **Understand as you read** — translation, transliteration, word-by-word and tafsir alongside the Arabic text
+- **Listen** — per-ayah audio recitation in the reader
+- **Learn, not just look up** — a learning-first path from Arabic-script foundations to confident reading, with bookmarks, notes, reading progress and learning plans for signed-in users
+- **Works offline** — installable PWA with IndexedDB/service-worker offline support
+- **Open source** — MIT-licensed code, typed end to end, with Playwright/Vitest/pgTAP tests and CI on every push
+
+If Qiraat Hub helps your reading, please ⭐ star this repo — it helps other learners find it.
 
 QiraatHub is a learning-first Quran reading and learning platform. It aims to help learners progress from Arabic-script foundations toward reading the Quran with confidence and understanding, while keeping the Quran reader directly accessible to everyone. It is a Next.js web app with an optional offline capability. By owner decision (ADR-022) every optional capability is enabled in code except social OAuth; enabled is not the same as release-ready, and content rights are recorded and credited rather than runtime-gated. Quran content is versioned independently from accounts; Supabase stores authentication and user-owned data; Cloudflare Workers hosts the web application.
 
 ## Project status
+
+Version **0.5.8** is on `main` (architecture-plan Phase 3, structure, is complete: one reader, package boundaries, grouped `lib/`, frozen offline-sync scope, data-driven content catalogue, strict-plus TypeScript and expanded accessibility scans). No tagged GitHub release has been published yet, and the approval-gated CD/staging pipeline is not live yet — both are owner-pending; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Content rights remain recorded per resource and largely unreviewed (see below); nothing here claims clearance.
 
 The current default branch includes a public Quran reader, QUL-based content/import pipeline, search and recitation components, study-resource packages, PWA/offline code, Supabase authentication flows and personal-data synchronization code. This is a source-presence summary, not a claim that every capability is fully tested, rights-cleared, provider-configured or enabled in production. The evidence-backed implementation inventory is [docs/CAPABILITY_MATRIX.md](docs/CAPABILITY_MATRIX.md), tracked by [#73](https://github.com/innovatebits/qiraathub-website/issues/73); production readiness and enablement are governed by [#74](https://github.com/innovatebits/qiraathub-website/issues/74) and [#94](https://github.com/innovatebits/qiraathub-website/issues/94).
 
@@ -89,7 +113,7 @@ bun run db:test
 
 ## Public pages and flags
 
-Legal pages (`/privacy`, `/terms`, `/cookies`, `/disclaimer`) are always available. The other public pages are code-level flags (`featureConfig` in `apps/web/src/lib/features/features.ts`), all currently enabled under the all-on owner policy (ADR-022): `pageAbout`, `pageFaq`, `pageHelp`, `pageContact`, `pageSponsor`, `pageCareers`, `pageInternships` and `pageChangelog`. A disabled page returns 404 and disappears from navigation and the sitemap. The central registry is `apps/web/src/lib/features/features.ts`; product identity and navigation are centralized in `apps/web/src/lib/site-identity.ts` and `apps/web/src/lib/site-config.ts` (see [Brand identity & rename runbook](docs/BRAND_IDENTITY_AND_RENAME_RUNBOOK.md)); legal identity and derived contact addresses are in `apps/web/src/lib/legal-config.ts`.
+Legal pages (`/privacy`, `/terms`, `/cookies`, `/disclaimer`) are always available. The other public pages are code-level flags (`featureConfig` in `apps/web/src/lib/features/features.ts`), all currently enabled under the all-on owner policy (ADR-022): `pageAbout`, `pageFaq`, `pageHelp`, `pageContact`, `pageSponsor`, `pageCareers`, `pageInternships` and `pageChangelog`. A disabled page returns 404 and disappears from navigation and the sitemap. The central registry is `apps/web/src/lib/features/features.ts`; product identity and navigation are centralized in `apps/web/src/lib/site/site-identity.ts` and `apps/web/src/lib/site/site-config.ts` (see [Brand identity & rename runbook](docs/BRAND_IDENTITY_AND_RENAME_RUNBOOK.md)); legal identity and derived contact addresses are in `apps/web/src/lib/site/legal-config.ts`.
 
 The contact form needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public build variable) and `TURNSTILE_SECRET_KEY` (a server-only Cloudflare Worker secret, never committed). Without the secret the form fails closed. Cloudflare Web Analytics runs only when its flag is on and a token is set.
 
