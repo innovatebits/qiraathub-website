@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/innovatebits/qiraathub-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/innovatebits/qiraathub-website/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/innovatebits/qiraathub-website/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/innovatebits/qiraathub-website/actions/workflows/codeql.yml)
-[![Release](https://img.shields.io/github/v/release/innovatebits/qiraathub-website)](https://github.com/innovatebits/qiraathub-website/releases/latest)
+[![Release: v0.5.9](https://img.shields.io/badge/release-v0.5.9-blue.svg)](https://github.com/innovatebits/qiraathub-website/releases/latest)
 [![Licence: MIT (code)](https://img.shields.io/badge/Licence-MIT%20(code)-yellow.svg)](LICENSE)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
 ![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)
