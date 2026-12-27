@@ -135,3 +135,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision |
 |---|---|---|
 | [ADR-029](ADR-029-offline-sync-scope-freeze.md) | Accepted | Sync contract frozen at three entity types (bookmark/note/progress, five operation types) pinned by a guard test against the shared schema; reading history and learning plans are online-only as product policy; no new synced entity without a simplicity review in a superseding ADR. `offline/repository.ts` split by entity behind the same barrel. |
+
+## 2026-12-27 — ADR-030 (Phase 3D catalogue + i18n foundation)
+
+| ADR | Status | Decision |
+|---|---|---|
+| [ADR-030](ADR-030-data-driven-catalogue-and-i18n-foundation.md) | Accepted | Shipped editions queryable as data via `@qiraathub/quran-data/catalogue` with honest rights metadata (all unreviewed; non-gating per ADR-022), guard-pinned to shipped public content; shared schema drops hard-coded translation ids; i18n foundation declares `en`-only supported locales + resolution precedence, no translated UI/routing yet. Refs #81, #84 (both stay open). |

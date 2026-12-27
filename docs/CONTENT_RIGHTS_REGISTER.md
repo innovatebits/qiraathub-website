@@ -8,6 +8,14 @@ Use this register to record evidence and decisions for each content edition or p
 
 ## Current inventory
 
+Catalogue note (2026-12-27, ADR-030, #81): all shipped editions (49
+translations, 4 transliterations, 4 tafsirs) are queryable via
+`@qiraathub/quran-data/catalogue` with rights metadata carried verbatim
+from the library records — every entry currently `unreviewed` with
+`unknown` permissions. The catalogue reports status; it does not clear
+anything, and rights remain non-gating at runtime (ADR-022).
+
+
 Every permission below remains unverified unless primary evidence and the required reviews are recorded in the decision record. The source URLs identify the repository's recorded provenance; they are not themselves a license grant.
 
 | Resource | Current edition / source record | Evidence currently recorded in the repository | Rights and attribution status | Required follow-up |
