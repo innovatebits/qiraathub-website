@@ -137,6 +137,9 @@ export function buildQulWordByWordValidation(
       }
 
       const markerWordNumber = verse.markerWordNumbers[0];
+      if (markerWordNumber === undefined) {
+        throw new Error(`Expected one QUL verse marker for ayah ${verseKey}`);
+      }
       const wordCount = markerWordNumber - 1;
       if (wordCount < 1 || verse.wordNumbers.some((number) => number >= markerWordNumber)) {
         throw new Error(`Invalid QUL word positions for ayah ${verseKey}`);

@@ -56,7 +56,7 @@ describe("QUL surah metadata import", () => {
     );
 
     const invalidExport = makeSurahExport();
-    invalidExport["1"].verses_count = 8;
+    const first = invalidExport["1"]; if (!first) throw new Error("fixture missing surah 1"); first.verses_count = 8;
     expect(() => buildQulSurahMetadata(invalidExport, source)).toThrow(
       "Invalid QUL surah metadata 1",
     );

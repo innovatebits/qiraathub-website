@@ -38,9 +38,9 @@ export function SettingsDrawer({
   preview,
 }: Readonly<{
   features: DrawerFeatures;
-  translations?: readonly DrawerTranslation[];
-  transliterations?: readonly DrawerTranslation[];
-  preview?: DrawerPreview;
+  translations?: readonly DrawerTranslation[] | undefined;
+  transliterations?: readonly DrawerTranslation[] | undefined;
+  preview?: DrawerPreview | undefined;
 }>) {
   const { preferences, updatePreference, resetPreferences } = useReaderPreferences();
   const dialogRef = useRef<HTMLDialogElement>(null);

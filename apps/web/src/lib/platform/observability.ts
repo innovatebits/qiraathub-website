@@ -55,9 +55,9 @@ export type CapturedError = {
   /** Stable event name, e.g. "server.request_error" or "client.error_boundary". */
   event: string;
   message: string;
-  requestId?: string;
-  path?: string;
-  digest?: string;
+  requestId?: string | undefined;
+  path?: string | undefined;
+  digest?: string | undefined;
 };
 
 /**

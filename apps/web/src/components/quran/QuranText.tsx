@@ -7,7 +7,7 @@ type QuranTextProps = Readonly<{
   /** Unicode Uthmani text: the fallback, and the accessible text when glyphs are drawn. */
   text: string;
   /** QPC V2 glyph words for the same text; when present they are drawn instead, as in the surah reader. */
-  glyphWords?: readonly GlyphWord[] | null;
+  glyphWords?: readonly GlyphWord[] | null | undefined;
   /** Font size in rem at the default Arabic size setting; the user's setting scales it. */
   baseRem: number;
   as?: "p" | "span" | "div";

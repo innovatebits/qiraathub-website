@@ -141,3 +141,9 @@ Each new ADR must state status, decision date, owner where known, context, decis
 | ADR | Status | Decision |
 |---|---|---|
 | [ADR-030](ADR-030-data-driven-catalogue-and-i18n-foundation.md) | Accepted | Shipped editions queryable as data via `@qiraathub/quran-data/catalogue` with honest rights metadata (all unreviewed; non-gating per ADR-022), guard-pinned to shipped public content; shared schema drops hard-coded translation ids; i18n foundation declares `en`-only supported locales + resolution precedence, no translated UI/routing yet. Refs #81, #84 (both stay open). |
+
+## 2026-12-27 — ADR-031 (Phase 3E ratchets + axe)
+
+| ADR | Status | Decision |
+|---|---|---|
+| [ADR-031](ADR-031-type-ratchets-and-axe-expansion.md) | Accepted | `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes` on in base tsconfig for all packages, errors fixed without suppressions; web coverage floors raised to measured (57/51/51/58); axe gains settings/reset-password/search-results pages plus reader-settings-drawer and search-dialog interactive scans (no violations, no rules weakened). Refs #35 (stays open). |

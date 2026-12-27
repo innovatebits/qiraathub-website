@@ -59,7 +59,7 @@ function isHttpsUrl(value: string | undefined): value is string {
  */
 export function getApplyMethod(
   applyUrl: string | undefined,
-  options: { contactEnabled: boolean; supportEmail?: string } = { contactEnabled: false, supportEmail: legalConfig.supportEmail },
+  options: { contactEnabled: boolean; supportEmail?: string | undefined } = { contactEnabled: false, supportEmail: legalConfig.supportEmail },
 ): ApplyMethod | undefined {
   if (isHttpsUrl(applyUrl)) return { kind: "url", href: applyUrl, label: "Apply" };
   const email = options.supportEmail;

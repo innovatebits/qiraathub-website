@@ -31,10 +31,10 @@ export default defineConfig({
       // tests. Floor set slightly below the new measurement; ratchet
       // up as coverage improves.
       thresholds: {
-        statements: 53,
-        branches: 47,
-        functions: 47,
-        lines: 54,
+        statements: 57,
+        branches: 51,
+        functions: 51,
+        lines: 58,
       },
     },
   },

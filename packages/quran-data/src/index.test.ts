@@ -69,7 +69,7 @@ describe("Quran corpus integrity constants", () => {
 
   it("rejects a corpus missing an ayah", () => {
     const surahs = makeSurahs();
-    surahs[0].ayahs.pop();
+    surahs[0]?.ayahs.pop();
 
     const result = QuranCorpusSchema.safeParse({ source, surahs });
 

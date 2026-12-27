@@ -7,6 +7,19 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [0.5.8] - Unreleased
+
+Phase 3E of the architecture plan: type/lint ratchets and axe expansion
+(ADR-031, Refs #35 — manual a11y review remains open). Both
+`noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` are now on in
+`tsconfig.base.json` for every package (trial counts: quran-data 5, web 30
+errors, all fixed at declarations/call sites, no suppressions). Web
+coverage floors raised to measured (57/51/51/58). Axe page scans add
+settings, reset-password and search results; new interactive scans in the
+reader config cover the reader settings drawer and search dialog open —
+no violations found, no rules weakened. No feature-flag, rights or
+migration changes.
+
 ## [0.5.7] - Unreleased
 
 Phase 3D of the architecture plan: data-driven catalogue and i18n
