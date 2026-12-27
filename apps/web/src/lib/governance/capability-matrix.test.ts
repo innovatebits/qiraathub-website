@@ -89,6 +89,20 @@ describe("capability matrix traceability (#73)", () => {
     }
   });
 
+  it("reconciles enablement dispositions to ADR-022 all-on (#111)", () => {
+    expect(matrix).toContain("ADR-022");
+    expect(matrix).toContain("39 of 42 flags `true`");
+    for (const stale of [
+      "optional flags off",
+      "every optional flag defaults `false`",
+      "Keep off until",
+      "code present but off",
+      "pages exist but off",
+    ]) {
+      expect(matrix).not.toContain(stale);
+    }
+  });
+
   it("keeps rights status separate and records that no admin UI exists", () => {
     expect(matrix).toContain("Technical state");
     expect(matrix).toContain("Rights status");
