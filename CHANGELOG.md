@@ -11,7 +11,8 @@ All notable changes to QiraatHub are recorded here, following
 
 Repository visibility (Refs #40): About description, homepage and 20
 topics set; v0.5.9 published as the latest GitHub release; README now
-carries a live release badge and current status. No version bump, and
+carries a static v0.5.9 release badge (the dynamic shields endpoint
+returned 520; bump the badge per release) and current status. No version bump, and
 no feature-flag, rights or migration changes.
 
 ## [0.5.9] - Unreleased
