@@ -9,6 +9,22 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Corpus integrity validation extension (Refs #13): `bun run
+validate:quran-data` now also validates companion/metadata alignment
+read-only — bundled companions and all 49 shipped translation, 4
+transliteration and 4 tafsir per-surah editions against the 6,236 canonical
+verse keys (missing/duplicate/orphan rejected; tafsir grouped-commentary
+back-references pinned per edition), word-by-word position integrity with
+the three documented missing glosses (2:181:4, 8:6:5, 13:37:9) pinned as
+known gaps, Juz/Hizb/Rub/page-start boundary consistency, surah metadata,
+library manifests, recorded checksums for in-repo source exports, and audio
+reference shape — with synthetic negative fixtures per invariant class
+(`packages/quran-data/src/corpus-validation.ts`). Structural/alignment
+evidence only: canonical text equivalence remains unverified (Tanzil
+candidate still review-only), and rights/scholarly review stay separate
+gates (#9/#76). No Quran content, flag, workflow or version change; CI
+already invokes the validator.
+
 Lighthouse CI + performance budgets (Refs #39): version-controlled
 mobile (homepage, Quran index, Surah reader, Sources & Attributions) and
 desktop (homepage) Lighthouse configs in `apps/web/lighthouserc*.cjs`

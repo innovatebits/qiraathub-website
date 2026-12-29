@@ -112,3 +112,56 @@ Before treating this as authoritative, record the exact artifact and SHA-256, re
 **Reference status:** the manifest is marked `candidate-structure-only`. It holds counts, retrieval metadata and the SHA-256 of the Tanzil XML export it was built from, and no Quran text. The export itself is not committed; its storage and redistribution are for #9 to review. Rebuild with `bun run scripts/build-structure-reference.ts <tanzil-uthmani.xml> <retrieved-yyyy-mm-dd>`.
 
 **Text comparison is still open.** On 2026-12-13 the Tanzil plain-text variants (`uthmani`, `uthmani-min`, `simple`, `simple-clean`, `simple-min`, `simple-plain`) were compared exactly with the QUL "Uthmani Simple" corpus (resource 82): 0 to 1 of 6,236 ayahs matched for five variants and 362 for `simple-clean`. They are different orthographic conventions, so Tanzil cannot serve as an exact text oracle for this corpus without an approved, versioned representation mapping or a different reference (ADR-015; owner and qualified reviewer decision). The Tanzil plain-text export has no surah boundaries, so structure comes from its XML export.
+
+## Implemented: companion/metadata alignment validation (2026-12-30)
+
+`bun run validate:quran-data` (already a CI `checks` step) now also runs the
+companion/metadata validators in `packages/quran-data/src/corpus-validation.ts`,
+orchestrated read-only by `scripts/validate-quran-data.ts`. Diagnostics name
+the resource, a stable `surah:ayah` (or `surah:ayah:word`) identifier and the
+violated invariant, without dumping resource content. Synthetic negative
+fixtures for every invariant class live in
+`packages/quran-data/src/corpus-validation.test.ts`; they never read or mutate
+corpus files, and validation itself writes nothing.
+
+### Inventory validated on this main
+
+| Category                       | Shipped form                                                                          | Validation now                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Arabic corpus                  | `packages/quran-data/src/data/quran.json` + source export                             | Existing schema/counts, structure cross-check, source SHA-256 (unchanged)                                                                                                                                                                                                                                                                                                                       |
+| Bundled companions             | Saheeh International, English transliteration (Tajweed) in `companions.json`          | Exact 6,236 verse-key alignment, non-empty text, source-export SHA-256 re-verified                                                                                                                                                                                                                                                                                                              |
+| Translations                   | 49 editions × 114 per-surah files in `apps/web/public/translations/`                  | Exact verse-key alignment per surah (missing/duplicate/orphan rejected, duplicates detected in raw file text), non-empty text, manifest ↔ directory agreement, recorded source/edition/URL/SHA-256 presence                                                                                                                                                                                     |
+| Transliterations               | 4 editions × 114 files in `apps/web/public/transliterations/`                         | Same as translations                                                                                                                                                                                                                                                                                                                                                                            |
+| Tafsir                         | 4 editions × 114 files in `apps/web/public/tafsir/`                                   | Exact verse-key alignment; entries are non-empty text or an integer back-reference to the earlier ayah whose commentary covers it (target must hold text); per-edition back-reference counts pinned (abridged-explanation 20, ibn-kathir 4,334, jalalayn 0, maarif-ul-quran 3,159) so silent coverage changes fail                                                                              |
+| Word-by-word                   | `word-by-word-validation.json` + gloss shards in `apps/web/public/_quran-data/surah/` | Per-verse word counts, marker positions, totals (77,432 positions, 77,429 glosses, 6,236 markers); shipped shard keys exactly match recorded positions; the three documented missing glosses `2:181:4`, `8:6:5`, `13:37:9` are pinned known gaps — any other missing gloss fails, and filling a pinned gap fails until a reviewed provenance change updates the pin. Glosses are never invented |
+| Juz / Hizb / Rub / page starts | `juz-boundaries.json` (30), `hizb-rub.json` (60/240), `page-starts.json` (604)        | Counts, sequential numbering, canonical range, first boundary 1:1, strictly increasing starts; Juz ranges tile 1:1–114:6 contiguously. Internal consistency only — not edition/page fidelity (#12)                                                                                                                                                                                              |
+| Surah metadata/info            | `surah-metadata.json`, `surah-info.json` (114 rows each)                              | Ordering, ayah counts agree with corpus, revelation order is a permutation, place/name presence; surah-metadata source-export SHA-256 re-verified                                                                                                                                                                                                                                               |
+| Source exports in repo         | `packages/quran-data/src/data/source/`                                                | Recorded SHA-256 re-verified for the Arabic, Saheeh, transliteration, surah-metadata, word-by-word, abridged-tafsir and surah-header exports                                                                                                                                                                                                                                                    |
+| Audio references               | 16 AlQuran Cloud reciter references in `audio.ts`                                     | Identifier shape/uniqueness, supported bitrates, names present. Shape only: availability and rights are not inferred and no network probe runs                                                                                                                                                                                                                                                  |
+
+### Still unverified (explicit gaps)
+
+- **Canonical text equivalence**: no approved independent reference comparison
+  exists. The Tanzil Uthmani 1.1 candidate remains approved for review only;
+  qualified reviewer + owner final approval and representation rules are
+  outstanding (see above). Nothing here compares Arabic text to an oracle.
+- **Library-edition source checksums**: the 49/4/4 library editions record
+  source SHA-256 values, but their source exports are not in the repo, so the
+  hashes are checked for presence/format only, not re-verified against bytes.
+  The same applies to the recorded hizb and surah-info hashes. Juz and
+  page-start provenance records no checksum at all.
+- **Derived shards**: `_quran-data` surah shards are validated for gloss keys
+  (above); their ayah text and bundled translation/transliteration copies are
+  not yet cross-checked against `quran.json`/`companions.json`, and the
+  `_quran-data/tafsir` copy is not cross-checked against the public tafsir
+  edition. Regeneration reproducibility is not proven by this slice.
+- **Glyph/font assets**: QPC V2 glyph fonts (604 files) and header SVGs are
+  inventoried but not integrity-validated here beyond the header source
+  export checksum; glyph layout import tests already exist separately.
+- **Verse resources**: `verse-resources/*.json` currently ship empty
+  (no sources, no verses); nothing to align yet.
+- **Rights and scholarly review** remain separate gates (#9, #76): a pass
+  here is structural/alignment evidence only, never rights clearance or
+  scholarly correctness. Translation listing (52 entries) intentionally
+  supersets the shipped library (49); the three listing-only editions ship
+  no data and are not validated as editions.
