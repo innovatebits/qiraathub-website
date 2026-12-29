@@ -76,7 +76,7 @@ jobs:
           BASE_URL: ${{ vars.PRODUCTION_URL }}
         run: |
           for path in "/" "/quran" "/surah/1" "/sign-in" "/api/health"; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$BASE_URL$path")
+            code=$(curl -s -A "Mozilla/5.0 (compatible; QiraatHub-Smoke/1.0)" -o /dev/null -w "%{http_code}" --max-time 30 "$BASE_URL$path")
             echo "$path -> $code"
             test "$code" = "200"
           done
