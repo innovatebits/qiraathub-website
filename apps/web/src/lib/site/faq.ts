@@ -46,7 +46,7 @@ export const faqItems: readonly FaqItem[] = [
     id: "translations",
     question: "Which translation, transliteration and study resources are shown?",
     answer:
-      "The reader shows the Saheeh International English translation and an English transliteration beside the Arabic text, with optional tafsir and word-by-word glosses. Sources and credits are listed on the About page. You can hide translation and transliteration in Reading settings.",
+      "The reader shows the Saheeh International English translation and an English transliteration beside the Arabic text, with optional tafsir and word-by-word glosses. Sources and credits are listed on the Sources & Attributions page. You can hide translation and transliteration in Reading settings.",
     requires: ["translations"],
   },
   {

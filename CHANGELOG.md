@@ -9,6 +9,22 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Sources & Attributions page (Refs #116, ADR-018): new public page at
+`/about/sources-and-attributions` (gated by the parent `pageAbout` flag)
+crediting every shipped resource family — Arabic text/script, all
+catalogue translation/transliteration/tafsir editions plus the reader's
+bundled companion editions, word-by-word, Surah/Juz metadata and header
+artwork, per-reciter audio via AlQuran Cloud, and the Figtree/Barlow
+fonts with their SIL Open Font License 1.1 notices. Entries come from a
+typed public catalogue (`lib/site/attributions.ts`) that projects only
+name, creator where recorded, language, source project and source link;
+internal rights-review metadata is never rendered (guard-tested,
+including a negative test), and no licence is named except where a
+bundled notice establishes one. Linked from the footer, About credits
+and the Quran index, and included in the sitemap via the footer nav.
+Attribution is not rights clearance; #9/#74/#94 remain independent. No
+version bump, and no new feature flag, rights or migration changes.
+
 Docs alignment to the 2026-12-13 direction change (Refs #64, #65, #93,
 #111): product-scope, PRODUCT_ROADMAP and MVP_SCOPE now describe the
 guest-first Quran.com-parity reader on QUL data; the learning-first scope
