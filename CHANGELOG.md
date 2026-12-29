@@ -9,6 +9,17 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Lighthouse CI + performance budgets (Refs #39): version-controlled
+mobile (homepage, Quran index, Surah reader, Sources & Attributions) and
+desktop (homepage) Lighthouse configs in `apps/web/lighthouserc*.cjs`
+with median-of-3 ratchet budgets derived from a measured 2026-12-30
+baseline (`docs/PERFORMANCE_BUDGETS.md`), a documented
+`bun run test:lighthouse` local command, and `@lhci/cli` as a dev
+dependency. The CI job itself lands via the owner's `ci.yml` paste after
+this merges (workflow files cannot be pushed through the connector); the
+same paste makes the dependency audit step blocking. No version bump, and
+no flag, rights or migration changes.
+
 Fix-forward for the Sources & Attributions merge (Refs #116): the
 reader-flag e2e credits test asserted every About credits link is
 `https://`, which the new internal `/about/sources-and-attributions`

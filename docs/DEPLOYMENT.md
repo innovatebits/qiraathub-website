@@ -75,8 +75,12 @@ Exact steps are in the owner checklist at the end of this document.
 
 1. **Workflow files.** `codeql.yml` and production-only `deploy.yml`
    are on `main` and live (CD proven by Deploy #39, 2026-12-29). An
-   updated `ci.yml` making `bun audit` blocking still needs owner
-   paste via the GitHub web UI (integration cannot write workflows).
+   updated `ci.yml` adding the Lighthouse job (#39,
+   `docs/PERFORMANCE_BUDGETS.md`) and making `bun audit` blocking is
+   prepared with the #39 PR and still needs owner paste via the GitHub
+   web UI **after that PR merges** (integration cannot write workflows;
+   pasting first would run Lighthouse without its config). Until the
+   paste lands and a run passes, neither gate is live.
 2. **No staging (owner decision 2026-12-28, ADR-023 amended).** There
    is deliberately no staging Worker or staging Supabase project.
 3. ~~GitHub `production` environment/secrets and `deploy.yml` paste~~
