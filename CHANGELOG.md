@@ -9,11 +9,21 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Production-only CD live (Refs #103): Deploy #39 on `a8ec5d8`
+(2026-12-29) passed verify, `supabase db push --remote` hosted
+migrations, production Worker deploy and smoke checks (`/`, `/quran`,
+`/surah/1`, `/sign-in`, `/api/health`, all 200; smoke curl sends a
+`QiraatHub-Smoke` User-Agent after Cloudflare returned 403 to the
+default curl agent). No staging (owner decision 2026-12-28). Rollback
+rehearsal, Workers Builds deploy-ownership confirmation and Supabase
+"Deploy to production" disablement confirmation remain open. No
+version bump or feature-flag/rights/migration-file changes in this
+docs update.
+
 Production-only CD decision (Refs #103): owner decided no staging
 (2026-12-28); ADR-023 amended, DEPLOYMENT.md/README updated, paste-ready
 production-only `deploy.yml` prepared (verify → production approval →
-migrate + deploy + smoke). CD is **not live** until the owner pastes the
-workflow and creates the `production` environment/secrets. No version
+migrate + deploy + smoke). CD went live 2026-12-29 (Deploy #39, see above). No version
 bump, no feature-flag/rights/migration-file changes.
 
 Hosted Supabase migration-history baseline completed 2026-12-28
@@ -21,7 +31,7 @@ Hosted Supabase migration-history baseline completed 2026-12-28
 hosted, bootstrap 9 repaired as applied, remaining 9 pushed after
 backup/dry-run, `migration list --remote` shows all 18 local = remote.
 Docs/status only in this change; no version bump, and no feature-flag,
-rights or migration-file changes. CD remains owner-pending (see production-only decision above), and
+rights or migration-file changes. CD later went live (Deploy #39), and
 disabling Supabase "Deploy to production" is not yet confirmed.
 
 Repository visibility (Refs #40): About description, homepage and 20

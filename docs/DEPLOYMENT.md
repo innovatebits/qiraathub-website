@@ -56,8 +56,11 @@ repository**. The owner must confirm it in the Cloudflare dashboard
 (Workers & Pages → `qiraathub-website` → Settings → Builds: production
 branch, build command, deploy command, non-production branch builds) and
 record the result here. Until then, do not claim PR preview URLs or
-merge-to-production deploys exist. Production deployment that is known to
-work is manual: `bun run cf:deploy` from a checkout of the intended commit.
+merge-to-production deploys exist. Production deployment is owned by
+the CD workflow below (live since Deploy #39, 2026-12-29); manual
+`bun run cf:deploy` is the fallback only. Confirming Workers Builds
+does not also deploy production remains owner-pending — until then
+treat a double deploy on merge as possible.
 
 ### Branch protection
 
@@ -65,31 +68,33 @@ work is manual: `bun run cf:deploy` from a checkout of the intended commit.
 write-access account other than the PR author (observed on PR #242). Keep
 it that way; the CD design below assumes it.
 
-## Owner-pending (prepared, not live)
+## Owner-pending
 
 The following are prepared and ready, but each needs an owner account action.
 Exact steps are in the owner checklist at the end of this document.
 
-1. **Workflow files.** `codeql.yml` (CodeQL `javascript-typescript` +
-   `actions`, `security-extended`, PR/push/weekly), `deploy.yml` (CD, see
-   below), and an updated `ci.yml` (explicit format/coverage/migration-date
-   steps, `bun audit`, Node 22 action bumps) must be pasted via the GitHub
-   web UI because the integration cannot write workflow files. Until
-   `codeql.yml` is on `main`, there is **no CodeQL gate**; until
-   `deploy.yml` is on `main` and its secrets exist, there is **no CD**.
+1. **Workflow files.** `codeql.yml` and production-only `deploy.yml`
+   are on `main` and live (CD proven by Deploy #39, 2026-12-29). An
+   updated `ci.yml` making `bun audit` blocking still needs owner
+   paste via the GitHub web UI (integration cannot write workflows).
 2. **No staging (owner decision 2026-12-28, ADR-023 amended).** There
    is deliberately no staging Worker or staging Supabase project.
-3. **GitHub `production` environment and secrets** (names in the
-   checklist; values are owner-only and never committed), plus pasting
-   the prepared production-only `deploy.yml`.
+3. ~~GitHub `production` environment/secrets and `deploy.yml` paste~~
+   done 2026-12-29; Deploy #39 green end to end.
 4. **Secret scanning** (and push protection) enablement in repository
    settings. For a public repository secret scanning is available; it is a
    settings toggle the integration cannot set.
-5. **Workers Builds confirmation** (above) and, once CD exists, deciding
-   whether Workers Builds or the CD workflow owns production deploys —
-   exactly one of them must, or they will race.
+5. **Workers Builds confirmation** (above): CD owns production
+   deploys; confirm Workers Builds is build/preview only so they
+   cannot race. Still unconfirmed.
 
-## CD design (ADR-023 amended 2026-12-28: production-only, no staging)
+## CD (live since 2026-12-29; ADR-023 amended: production-only, no staging)
+
+First green run: [Deploy #39](https://github.com/innovatebits/qiraathub-website/actions/runs/52566145857)
+on `a8ec5d8` — verify, hosted migrations (`supabase db push --remote`;
+`--remote` is required, the CLI defaults to the local stack), Worker
+deploy and smoke all passed. Every merge/push to `main` triggers
+Deploy, so merging is a production deploy decision.
 
 `deploy.yml` on merge to `main` (and manual dispatch):
 
@@ -97,9 +102,14 @@ Exact steps are in the owner checklist at the end of this document.
    commit (the workflow re-runs them; it does not trust a stale PR run).
 2. `production`: requires **manual approval** in the GitHub `production`
    environment. On approval: `supabase db push --dry-run`, then apply
-   hosted migrations to production, deploy the production Worker, run
-   smoke checks against `https://qiraathub.app` (home, `/quran`,
-   `/quran/1`, `/sign-in`, `/api/health`).
+   hosted migrations to production (`db push --remote`), deploy the
+   production Worker, run smoke checks against `https://qiraathub.app`
+   (`/`, `/quran`, `/surah/1`, `/sign-in`, `/api/health`, expecting
+   200). Smoke curl sends User-Agent
+   `Mozilla/5.0 (compatible; QiraatHub-Smoke/1.0)` — Cloudflare
+   returned 403 to the default curl agent on the first deployed run;
+   if 403 recurs, add a WAF skip rule for that User-Agent rather than
+   weakening the check.
 
 **Accepted risk:** with no pre-production environment, the first run of
 a migration/Worker combination is production. Mitigations are the full
@@ -240,8 +250,15 @@ schema while you do this.
 ### Rehearsal
 
 Rollback is **not yet rehearsed** (release gate G16). With no staging,
-rehearse on production with a no-op version: deploy, roll back via the
-dashboard, time it, and record date/result in the release checklist.
+rehearse on production with the current known-good version (exact
+owner steps prepared 2026-12-29): note current Worker version ID and
+the previous version, roll back one version in the dashboard, verify
+`/`, `/surah/1`, `/api/health` return 200, then roll forward to the
+current version (or re-run Deploy on `main`), verify again, and
+record date, versions, duration and result here and in the release
+checklist. Do this in a quiet window; guest reader must stay up
+throughout — if any check fails after rollback, roll forward
+immediately.
 
 ## Release and tagging procedure
 
