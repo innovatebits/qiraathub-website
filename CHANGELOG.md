@@ -9,6 +9,20 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Auth/RLS audit hardening (Refs #10): full personal-data inventory and
+access-control matrix refreshed in `docs/SECURITY_ACCESS_CONTROL.md`
+(reading history, learning plans, `record_reading`, service-role-only
+contact RPC, retention purge). Migration
+`20261229000000_auth_rls_audit_hardening.sql` forces RLS on
+`contact_reports`, revokes PUBLIC table privileges there, and revokes
+application-role EXECUTE on the three trigger functions (two were still
+PUBLIC-executable; direct calls only errored). New pgTAP suite
+`supabase/tests/auth-rls-audit.test.sql` pins catalogue invariants
+(forced RLS on every public table, no anon/PUBLIC grants, function
+EXECUTE allowlists, definer search paths) and the remaining matrix rows.
+No P0/P1 finding; no flag, workflow or version change. The migration
+applies to hosted production on merge + Deploy approval.
+
 Corpus integrity validation extension (Refs #13): `bun run
 validate:quran-data` now also validates companion/metadata alignment
 read-only — bundled companions and all 49 shipped translation, 4
