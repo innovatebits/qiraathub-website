@@ -8,12 +8,13 @@ on:
   # Reused by deploy.yml so CD verifies the exact commit with the same gates.
   workflow_call:
     inputs:
-      # Lighthouse runs on direct push/PR runs (this default) and is
-      # skipped under Deploy's verify call, which passes false explicitly,
-      # so the production gate does not pay Lighthouse time/flake twice
-      # for a commit push CI already gated. (Verified 2026-12-30: the
-      # workflow_call default also applies on direct push runs, so the
-      # default must be true and Deploy must opt out.)
+      # Lighthouse runs on direct push/PR runs and is skipped under
+      # Deploy's verify call, which passes false explicitly, so the
+      # production gate does not pay Lighthouse time/flake twice for a
+      # commit push CI already gated. (Verified 2026-12-30: on direct
+      # runs the inputs context is empty, and '' == false under loose
+      # equality, so the job condition compares the formatted string:
+      # '' != 'false' runs, explicit false skips.)
       run_lighthouse:
         description: Run the Lighthouse job (direct CI runs only)
         type: boolean
@@ -166,7 +167,7 @@ jobs:
     # Performance budgets (#39, docs/PERFORMANCE_BUDGETS.md). Separate job
     # so it runs in parallel with checks; skipped under Deploy's reusable
     # verify call (see run_lighthouse input above).
-    if: ${{ inputs.run_lighthouse != false }}
+    if: ${{ format('{0}', inputs.run_lighthouse) != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
