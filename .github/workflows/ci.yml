@@ -8,14 +8,16 @@ on:
   # Reused by deploy.yml so CD verifies the exact commit with the same gates.
   workflow_call:
     inputs:
-      # Lighthouse runs on direct push/PR runs (no inputs context, so the
-      # job condition below is true) and is skipped under Deploy's verify
-      # call (this default applies), so the production gate does not pay
-      # Lighthouse time/flake twice for a commit push CI already gated.
+      # Lighthouse runs on direct push/PR runs (this default) and is
+      # skipped under Deploy's verify call, which passes false explicitly,
+      # so the production gate does not pay Lighthouse time/flake twice
+      # for a commit push CI already gated. (Verified 2026-12-30: the
+      # workflow_call default also applies on direct push runs, so the
+      # default must be true and Deploy must opt out.)
       run_lighthouse:
         description: Run the Lighthouse job (direct CI runs only)
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
