@@ -58,7 +58,8 @@
     "load:check": "node scripts/load-check.mjs",
     "check:database-types": "node scripts/check-database-types.mjs",
     "db:types": "supabase gen types typescript --local > packages/database/src/database.types.ts",
-    "check:lib-structure": "node scripts/check-lib-structure.mjs"
+    "check:lib-structure": "node scripts/check-lib-structure.mjs",
+    "test:lighthouse": "bun run --cwd apps/web test:lighthouse"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

@@ -178,3 +178,6 @@ supabase/snippets/
 
 # Local, unreviewed third-party downloads (rights unconfirmed)
 .staging/
+
+# Lighthouse CI reports (uploaded as CI artifacts)
+.lighthouseci/
