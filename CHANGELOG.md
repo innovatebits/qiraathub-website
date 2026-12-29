@@ -9,6 +9,13 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Fixed the new #10 pgTAP definer-search-path assertion: Postgres stores
+`SET search_path = ''` in `proconfig` as `search_path=""`, so the test
+now accepts the stored form. Test-only; the four SECURITY DEFINER
+functions already pin an empty search path in their migrations. The
+rls CI failure on main `1e93d5c` blocked Deploy #50 at verify, so the
+#10 migration has not reached hosted production yet.
+
 Auth/RLS audit hardening (Refs #10): full personal-data inventory and
 access-control matrix refreshed in `docs/SECURITY_ACCESS_CONTROL.md`
 (reading history, learning plans, `record_reading`, service-role-only
