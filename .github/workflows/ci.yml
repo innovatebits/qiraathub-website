@@ -7,6 +7,15 @@ on:
     branches: [main]
   # Reused by deploy.yml so CD verifies the exact commit with the same gates.
   workflow_call:
+    inputs:
+      # Lighthouse runs on direct push/PR runs (no inputs context, so the
+      # job condition below is true) and is skipped under Deploy's verify
+      # call (this default applies), so the production gate does not pay
+      # Lighthouse time/flake twice for a commit push CI already gated.
+      run_lighthouse:
+        description: Run the Lighthouse job (direct CI runs only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,10 +60,9 @@ jobs:
         run: bunx turbo run lint
 
       # Transitive-vulnerability check compensating for Dependabot not
-      # reading bun.lock. Non-blocking until the first clean run on GitHub;
-      # then remove continue-on-error to make it a gate (docs/DEPLOYMENT.md).
+      # reading bun.lock. Blocking gate (#39): a known vulnerability in
+      # the locked tree fails checks, including Deploy verify.
       - name: Dependency audit
-        continue-on-error: true
         run: bun audit
 
       - name: Unit tests with coverage floors
@@ -151,3 +159,51 @@ jobs:
       - name: Stop local Supabase
         if: always()
         run: supabase stop --no-backup
+
+  lighthouse:
+    # Performance budgets (#39, docs/PERFORMANCE_BUDGETS.md). Separate job
+    # so it runs in parallel with checks; skipped under Deploy's reusable
+    # verify call (see run_lighthouse input above).
+    if: ${{ inputs.run_lighthouse != false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright browser
+        run: bunx playwright install --with-deps chromium
+
+      - name: Build (production, guest profile)
+        env:
+          NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ""
+        run: bun run build
+
+      - name: Locate Chromium for Lighthouse
+        run: echo "CHROME_PATH=$(find "$HOME/.cache/ms-playwright" -type f -name chrome -path '*chrome-linux*' | head -n 1)" >> "$GITHUB_ENV"
+
+      - name: Lighthouse CI (mobile + desktop budgets)
+        env:
+          NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ""
+        run: bun run test:lighthouse
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lighthouse-reports
+          path: apps/web/.lighthouseci
+          retention-days: 14
+          if-no-files-found: ignore
