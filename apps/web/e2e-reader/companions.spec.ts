@@ -60,13 +60,23 @@ test("the sources list names both editions with a link to the catalogue record",
     await expect(credits.getByText(name, { exact: true })).toBeVisible();
   }
 
-  const links = credits.getByRole("link");
-  expect(await links.count()).toBeGreaterThanOrEqual(3);
-  for (const href of await links.evaluateAll((nodes) =>
+  // External catalogue/credit links open in a new tab and must all be https.
+  // The internal Sources & Attributions directory link (#116) is relative by
+  // design and asserted separately below — it is not a catalogue record.
+  const externalLinks = credits.locator('a[target="_blank"]');
+  expect(await externalLinks.count()).toBeGreaterThanOrEqual(3);
+  for (const href of await externalLinks.evaluateAll((nodes) =>
     nodes.map((node) => node.getAttribute("href")),
   )) {
     expect(href).toMatch(/^https:\/\//u);
   }
+
+  await expect(
+    credits.getByRole("link", {
+      name: "Sources & Attributions",
+      exact: true,
+    }),
+  ).toHaveAttribute("href", "/about/sources-and-attributions");
 
   // The translation's own catalogue record is linked directly, not only the catalogue home page.
   await expect(

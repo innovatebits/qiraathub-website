@@ -9,6 +9,13 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Fix-forward for the Sources & Attributions merge (Refs #116): the
+reader-flag e2e credits test asserted every About credits link is
+`https://`, which the new internal `/about/sources-and-attributions`
+link correctly is not. The assertion is now scoped to the external
+catalogue/credit links, with the internal directory link asserted
+separately by exact href. Test-only; no product change.
+
 Sources & Attributions page (Refs #116, ADR-018): new public page at
 `/about/sources-and-attributions` (gated by the parent `pageAbout` flag)
 crediting every shipped resource family — Arabic text/script, all
