@@ -9,6 +9,15 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Docs alignment to the 2026-12-13 direction change (Refs #64, #65, #93,
+#111): product-scope, PRODUCT_ROADMAP and MVP_SCOPE now describe the
+guest-first Quran.com-parity reader on QUL data; the learning-first scope
+(ADR-007) is recorded as retired, learning issues closed as not planned,
+MVP ticket set is foundations + reader only, and MVP exit is a
+release-readiness decision with v1.0.0 reserved. The MVP scope guard test
+was updated to match. No version bump, and no feature-flag, rights or
+migration changes.
+
 Production-only CD live (Refs #103): Deploy #39 on `a8ec5d8`
 (2026-12-29) passed verify, `supabase db push --remote` hosted
 migrations, production Worker deploy and smoke checks (`/`, `/quran`,

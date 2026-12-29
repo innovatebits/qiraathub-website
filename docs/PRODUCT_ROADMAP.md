@@ -1,7 +1,7 @@
 # QiraatHub Product Roadmap
 
-**Last reviewed:** 2026-12-05  
-**Primary identity:** Learning-first Quran reading and learning  
+**Last reviewed:** 2026-12-29  
+**Primary identity:** Guest-first Quran reader (Quran.com-parity on QUL data)  
 **Qira'at:** Future specialist exploration; not a launch pillar  
 **Roadmap owner:** Product owner
 
@@ -9,9 +9,18 @@ This document is the product-level roadmap source of truth. GitHub issue #64 is 
 
 ## 1. Product direction
 
-QiraatHub helps people move from Arabic-script foundations toward reading the Quran with confidence and understanding. Experienced readers can go directly to the Quran reader. Learning onboarding is optional, skippable and changeable.
+**Direction update (2026-12-13, recorded 2026-12-29):** QiraatHub is a
+Quran.com-parity reader on QUL data. The learning-first scope (ADR-007) is
+retired; the learning-first issues were closed as not planned. Existing
+learning surfaces in code are supporting features, not a product pillar, and
+an educator-reviewed beginner pathway is not a commitment unless the owner
+reopens it with a new ADR. Guest-first reading, ADR-022 all-on enablement
+(enabled is not Ready for release) and recorded, largely unreviewed content
+rights are unchanged.
 
-The roadmap is learning-first, not a commitment to copy every capability in Quran.com, Tarteel, Tanzil, Alislam or QuranCentral. The product must retain a reliable Quran reader and add a coherent, educator-reviewed beginner pathway. QiraatHub is not a developer-tools product: public APIs/SDKs, developer portals, API marketplaces, developer consoles and developer sample apps are explicitly out of scope. Third-party APIs may be consumed internally when appropriate.
+QiraatHub lets anyone read, search, listen to and understand the Quran without an account, with optional account-backed bookmarks, notes and progress.
+
+The roadmap is reader-first: parity of reading experience, not a commitment to copy every capability in Quran.com, Tarteel, Tanzil, Alislam or QuranCentral, and no code, copy or assets are copied from them. QiraatHub is not a developer-tools product: public APIs/SDKs, developer portals, API marketplaces, developer consoles and developer sample apps are explicitly out of scope. Third-party APIs may be consumed internally when appropriate.
 
 Qira'at is future specialist exploration only. Reciter selection/audio playback is not Qira'at education. Memorization, Hifz/SM-2, AI recitation grading, automated Tajweed assessment, broad LMS/classroom, social networking, prayer times, Qibla, adhkar, hadith, subscriptions and ads are not committed initial scope.
 
@@ -40,7 +49,7 @@ The README and implementation roadmap describe substantial existing functionalit
 
 ## 3. Release milestone and product phases
 
-The first actual GitHub release milestone is **MVP**, defined in issue #93 and recorded in [MVP_SCOPE.md](MVP_SCOPE.md). MVP is a release slice drawn from the foundations, reader and beginner-learning workstreams—not a synonym for all of Phase 0 or Phase 1, and not the same thing as a phase epic. The selected child tickets are associated with the repository's `MVP` milestone while retaining their phase parent links.
+The first actual GitHub release milestone is **MVP**, defined in issue #93 and recorded in [MVP_SCOPE.md](MVP_SCOPE.md). MVP is a release slice drawn from the foundations and reader workstreams—not a synonym for all of Phase 0 or Phase 1, and not the same thing as a phase epic. The selected child tickets are associated with the repository's `MVP` milestone while retaining their phase parent links.
 
 The phase epics below are long-term workstreams, not separate release milestones. Phase numbering is a sequence, not a calendar promise. Do not create phase-specific GitHub Milestones unless the product owner later chooses that release model.
 
@@ -51,11 +60,10 @@ The repository's first GitHub release milestone is **MVP**. Its scope and releas
 MVP draws a deliberately limited set of deliverables from:
 - Phase 0 foundations (#65): only the trust, security, accessibility and operational controls required for a safe first release.
 - Phase 1 reader (#66): essential guest-first Quran reading, navigation, selected translations, core search/audio and dependable PWA behavior.
-- Phase 3 learning (#68): a small, validated and educator-approved beginner learning slice.
 
 Phase 2 and Phase 4 capabilities enter MVP only when explicitly selected in #93; advanced study, synchronized progress and deeper extensions are not assumed. #73 completed the required current-state audit in [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) before new implementation tickets are created.
 
-**MVP promise:** a visitor can read the Quran without signing in, and a beginner can start a small educator-reviewed Arabic foundation pathway and progress toward Quran reading. Existing readers can bypass learning onboarding.
+**MVP promise:** a visitor can read, search, listen to and understand the Quran without signing in, with optional account-backed bookmarks, notes and progress. The site is already live in production; MVP exit is a release-readiness decision (#93), with v1.0.0 reserved for it.
 
 **MVP non-goals:** developer-facing tools or products (public APIs/SDKs, developer portal, API marketplace, developer console, sample developer apps), specialist Qira'at education, page-accurate 604-page Mushaf rendering, advanced Hifz/SM-2, AI recitation/Tajweed grading, broad LMS/classroom, social features and unrelated Islamic utilities.
 
@@ -125,55 +133,15 @@ New issues:
 
 **Exit gate:** each capability has a user need, source, rights status, subject-matter review and explicit guest/account behavior. Quran text, translation, transliteration, gloss and tafsir are clearly distinguished. Language choice is user-controlled.
 
-### Phase 3 — Learning discovery and beginner Arabic foundations
-**Epic:** #68  
-**Outcome:** A research-backed, educator-reviewed beginner path from Arabic foundations toward Quran reading.
+### Phases 3-5 — Retired learning workstreams
 
-Existing issues:
-- #18 — learning-first product discovery.
-- #19 — beginner Arabic-to-Quran pathway.
-- #60 — learner personas and measurable outcomes.
-- #61 — curriculum and terminology map.
-- #62 — practice prototypes and validation.
-- #35/#77 — accessibility, child safety and privacy.
-
-New issues:
-- #82 — lesson content production and educator approval workflow.
-- #83 — beginner learning functional requirements and implementation breakdown.
-- #85 — implement the approved beginner lesson and practice interactions (Phase 3 implementation; explicitly selected for MVP by #93).
-
-**Learning progression hypothesis:** letter recognition; letter forms/joining; harakat; additional marks; sounding out; word reading; transition to selected Quranic examples; guided reading. Qualified educators must validate sequence, terminology, pronunciation and examples.
-
-**Exit gate:** research and curriculum are approved; prototypes are tested; lesson schema, rights, reviewer sign-off and correction process are ready; implementation tickets are small and traceable.
-
-### Phase 4 — Guided practice, learning continuity and personalization
-**Epic:** #69  
-**Outcome:** Learners can practice and retain useful progress without requiring an account.
-
-Existing issues:
-- #10 — RLS.
-- #11 — offline/sync.
-- #63 — local versus synchronized learning progress.
-- #18/#19 — learning requirements.
-- #35/#39 — accessibility and test coverage.
-
-New issues:
-- #85 belongs to Phase 3 (#68), not Phase 4; it is the MVP beginner-learning implementation selected in #93.
-- #86 — optional guest/local learning progress.
-- #87 — optional account synchronization, only if justified by #63.
-- #88 — verify bookmarks, notes, preferences and personal-data lifecycle.
-
-**Exit gate:** practice reflects approved curriculum and validated prototypes; guest access works; local data behavior is transparent; sync is optional, owner-scoped and tested for account switching, deletion and offline conflicts.
-
-### Phase 5 — Deeper study and validated learning extensions
-**Epic:** #70  
-**Outcome:** Evidence-based decisions about what to add after the beginner pathway is established.
-
-New issues:
-- #89 — research whether memorization/revision is justified.
-- #90 — evaluate advanced study capabilities and prioritize a focused backlog.
-
-**Exit gate:** each extension has a proceed/defer/reject decision, rationale, specialist review, rights/privacy assessment and ADR where needed. No Hifz/SM-2, AI recitation grading, automated Tajweed assessment, LMS or social feature is assumed.
+Epics #68, #69 and #70 and their child issues (#18, #19, #60-#63, #82, #83,
+#85-#87, #89, #90) were closed as not planned on 2026-12-13 when the
+learning-first scope was retired. They are not active phases and must not be
+cited as dependencies. Personal continuity that exists in code (bookmarks,
+notes, reading progress, learning plans) is governed by #88 and ADR-029, not
+by a learning phase. Phase numbering is retained so existing references do
+not break.
 
 ### Phase 6 — Operations, community and sustainability
 **Epic:** #71  
@@ -192,7 +160,7 @@ New issue:
 
 ### Future exploration — Specialist Qira'at
 **Epic:** #72  
-**Outcome:** A specialist discovery report only when the core learning experience is established and there is a demonstrated need and qualified capacity.
+**Outcome:** A specialist discovery report only when there is a demonstrated need and qualified capacity.
 
 No launch date or implementation commitment. Any future scope needs precise terminology, qualified specialist review, content provenance/rights, user research and a separate ADR.
 
@@ -222,8 +190,8 @@ These apply to every phase and must not be treated as a one-time checklist:
 | #13 Quran corpus integrity | 0 / 1 | Canonical content release gate |
 | #14 Search and recitation | 1 / 2 | Reader quality, not Qira'at curriculum |
 | #17 Locale-aware setup | 1 / 2 | User choice overrides locale suggestion |
-| #18 Learning experience | 3 / 4 / 5 | Learning-first discovery; memorization deferred |
-| #19 Beginner pathway | 3 / 4 | Curriculum and validated pathway |
+| #18 Learning experience | Closed | Not planned (2026-12-13 direction change) |
+| #19 Beginner pathway | Closed | Not planned (2026-12-13 direction change) |
 | #20 Phased delivery/configuration | Governance | Links and controls the whole roadmap |
 | #35 Accessibility | All phases | Cross-cutting |
 | #36 Monitoring/uptime | 0 / 6 | Production operations |
@@ -241,7 +209,6 @@ Issue #73 must verify each item against current main, then assign a status and i
 - Translation catalogue, translation reading mode, transliteration and language fallback.
 - Arabic, translation and transliteration search; audio controls and alignment.
 - Study Mode, ayah context, word-level interaction, vocabulary, tafsir and comparison.
-- Beginner learning onboarding, lessons, practice, progression and educator review.
 - Local progress, account sync, bookmarks, notes, preferences, export and deletion.
 - PWA install/update, offline states and resource-specific cache behavior.
 - Feature flag coverage, disabled route/server behavior and protected core reader.
@@ -255,10 +222,8 @@ Issue #73 must verify each item against current main, then assign a status and i
 2. Resolve Phase 0 release blockers for any capability intended for production.
 3. Validate reader capabilities in Phase 1; do not wait for the deferred 604-page Mushaf investigation.
 4. Define and clear language/study resources in Phase 2.
-5. Complete learner research, educator-approved curriculum and prototypes in Phase 3.
-6. Only then begin Phase 4 practice and progress implementation.
-7. Evaluate Phase 5 extensions only after learning outcomes are validated.
-8. Run Phase 6 operating processes continuously; do not treat volunteer or sponsorship pages as proof of an operating programme.
+5. Phases 3-5 learning workstreams are retired (closed not planned, 2026-12-13); do not sequence work behind them.
+6. Run Phase 6 operating processes continuously; do not treat volunteer or sponsorship pages as proof of an operating programme.
 
 Phases can overlap when dependencies allow, but downstream implementation tickets remain blocked until their upstream approval criteria are met.
 
@@ -282,7 +247,7 @@ The MVP GitHub Milestone is the first release milestone. On 2026-12-06 the exist
 
 ## 10. Explicit product exclusion: developer tools
 
-QiraatHub is a learner-facing Quran reading and learning product, not a developer platform. Do not create product roadmap tickets for a public Quran API, API key management, SDKs, developer portal, API marketplace, developer console, API documentation site as a product, developer sample applications or third-party developer onboarding. Internal API consumption/integration may be used as an implementation detail, subject to rights, reliability, privacy and cost review. Reconsider this boundary only through an explicit product decision and ADR.
+QiraatHub is a reader-facing Quran product, not a developer platform. Do not create product roadmap tickets for a public Quran API, API key management, SDKs, developer portal, API marketplace, developer console, API documentation site as a product, developer sample applications or third-party developer onboarding. Internal API consumption/integration may be used as an implementation detail, subject to rights, reliability, privacy and cost review. Reconsider this boundary only through an explicit product decision and ADR.
 
 
 ## 11. Feature readiness and milestone release control
@@ -317,13 +282,12 @@ The target is one typed public brand identity source for display name, short/PWA
 
 The master issue #64 is the top-level index. The following corrections are deliberate and must remain consistent across GitHub issues, this document and the phase epics:
 
-- **#85 belongs to Phase 3 (#68)** because it implements the approved beginner lesson/practice slice. It is explicitly selected for MVP by #93. It is not a Phase 4 child.
+- **#85 and the other learning issues are closed not planned** (2026-12-13 direction change) and are not in MVP.
 - **#95 belongs to Phase 0 (#65)** and is an MVP foundation prerequisite for central public identity and domain renameability.
 - **#96 belongs to Phase 1 (#66)** as the reader appearance/preferences enhancement. It is not automatically an MVP deliverable; only the minimum reader settings required by the MVP scope may be included if explicitly selected in #93.
 - **#97 (guest-accessible prayer times)** and **#98 (Islamic calendar, occasions and Ramadan)** are post-MVP candidates. They are not assigned to Phases 0–6 and are excluded from MVP. Any future phase placement requires an explicit product decision, parent relationship, scope review and #94 release-readiness approval.
 - **#12 (604-page Mushaf fidelity)** remains deferred and is not a dependency for the MVP reader.
-- **#86/#87** remain Phase 4 optional local/synchronized learning progress, outside MVP by default.
-- **#89/#90** remain Phase 5 discovery/evaluation only; no implementation is authorized without a proceed decision.
+- **#86/#87/#89/#90** are closed not planned with the retired learning workstreams.
 
 ### Post-MVP candidate register
 
@@ -332,10 +296,10 @@ The master issue #64 is the top-level index. The following corrections are delib
 | #97 | Guest-accessible prayer times | Post-MVP; no sign-in; independent flag; ₹0 mandatory incremental launch cost; no precise location persistence/server dependency |
 | #98 | Islamic calendar, occasions and Ramadan | Post-MVP; guest-accessible; regional/date-convention distinctions and qualified content review required |
 | #12 | Page-accurate 604-page Mushaf fidelity | Deferred investigation; not an MVP prerequisite |
-| #86 | Guest/local learning progress | Phase 4; optional; not MVP by default |
-| #87 | Synchronized learning progress | Phase 4; optional; not MVP |
-| #89 | Memorization/revision research | Phase 5 discovery only |
-| #90 | Advanced study evaluation | Phase 5 discovery only |
+| #86 | Guest/local learning progress | Closed not planned |
+| #87 | Synchronized learning progress | Closed not planned |
+| #89 | Memorization/revision research | Closed not planned |
+| #90 | Advanced study evaluation | Closed not planned |
 | #72 | Specialist Qira'at | Future exploration only |
 
 Do not place prayer times or calendar into an existing phase merely because they are Islamic utilities. Keep their independent post-MVP decisions visible until the product owner explicitly approves a phase and release boundary.
@@ -352,13 +316,13 @@ The following cross-cutting work was added after the initial phase inventory. Gi
 - #107 — AdSense assessment; Phase 6/post-MVP only and excluded from MVP.
 - #108 — Just-in-time browser permissions and privacy controls (Phase 0 cross-cutting; #74 release gate).
 - #109 — Branded error pages and graceful recovery (public-site shell #40; quality #35/#39).
-- #110 — Guest-first homepage redesign and learning discovery presentation (#40; coordinate #18/#19; no implied MVP scope expansion).
+- #110 — Guest-first homepage redesign (closed; no implied MVP scope expansion).
 - #111 — Repository-wide code, issue, documentation, ADR and decision-log reconciliation.
 - #112 — Safe defaults for optional feature flags and rights-gated capabilities (#20/#73/#94).
 
 ### Current source-audit caveats
 
-- The homepage still needs the learning-path, visitor-state and resource-discovery work tracked by #110. Its quick-recitation panel appears when the `audio` flag is enabled (ADR-022); rights status is recorded, not a runtime gate.
+- The homepage quick-recitation panel appears when the `audio` flag is enabled (ADR-022); rights status is recorded, not a runtime gate.
 - Optional capability flags are enabled in code per ADR-022 (39 of 42 `true`; social OAuth `false`); content rights are recorded honestly and are not a runtime gate. #112 documents the audit; do not equate an enabled flag with release readiness.
 - Owner-selected account-enabled launch methods are email/password, email OTP and magic link. Social OAuth providers require separate approval/configuration and are not implicitly part of MVP.
 - Browser permission and custom error requirements are tracked by #108/#109; issue creation is not proof of implementation.

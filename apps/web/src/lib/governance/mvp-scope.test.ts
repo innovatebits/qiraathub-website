@@ -6,8 +6,8 @@ const REPO_ROOT = path.resolve(__dirname, "../../../../..");
 const MVP_SCOPE_PATH = path.join(REPO_ROOT, "docs/MVP_SCOPE.md");
 
 const SCOPE_ISSUES = [
-  9, 10, 11, 13, 14, 17, 18, 19, 35, 36, 39, 40, 60, 61, 62, 73, 74, 75, 76, 77,
-  78, 79, 81, 82, 83, 84, 85, 92, 93, 94, 95, 109, 110, 111, 112, 126,
+  9, 10, 11, 13, 14, 17, 35, 36, 39, 40, 73, 74, 75, 76, 78, 79, 81, 84, 92,
+  93, 94, 95, 109, 110, 111, 112, 126,
 ];
 
 const ACCEPTANCE_CRITERIA = Array.from(
@@ -88,6 +88,14 @@ describe("MVP scope record (#93)", () => {
   it("keeps post-MVP and non-goal issues out of the MVP set", () => {
     for (const nonGoal of [
       "#12",
+      "#18",
+      "#19",
+      "#60",
+      "#61",
+      "#62",
+      "#82",
+      "#83",
+      "#85",
       "#58",
       "#59",
       "#63",
