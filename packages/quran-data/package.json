@@ -13,6 +13,7 @@
     "./study": "./src/study.ts",
     "./study-import": "./src/study-import.ts",
     "./structure-reference": "./src/structure-reference.ts",
+    "./corpus-validation": "./src/corpus-validation.ts",
     "./editorial": "./src/editorial.ts",
     "./glyph": "./src/glyph.ts",
     "./verse-resources": "./src/verse-resources.ts",
