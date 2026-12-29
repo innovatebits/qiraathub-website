@@ -83,7 +83,13 @@ select is(
        'delete_my_account', 'record_reading',
        'submit_contact_report', 'purge_closed_contact_reports'
      )
-     and not coalesce(proconfig, '{}') @> array['search_path=']),
+     -- Postgres stores SET search_path = '' in proconfig as
+     -- 'search_path=""' (quoted empty), not 'search_path='.
+     and not exists (
+       select 1
+       from unnest(coalesce(proconfig, '{}')) as cfg
+       where cfg in ('search_path=', 'search_path=""')
+     )),
   0,
   'every SECURITY DEFINER function pins an empty search_path'
 );
