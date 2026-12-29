@@ -121,7 +121,11 @@ export default function AboutPage() {
         <p className="mt-3 text-[15px] leading-7 text-[var(--muted)]">
           We are grateful to the people and projects whose work this site builds on. The list follows what is
           switched on today. Each work remains under its own terms; crediting it here is attribution, not a claim
-          about its licence.
+          about its licence. The full directory is on the{" "}
+          <Link className="underline" href="/about/sources-and-attributions">
+            Sources &amp; Attributions
+          </Link>{" "}
+          page.
         </p>
         <ul className="mt-5 space-y-4">
           {credits.map((credit) => (

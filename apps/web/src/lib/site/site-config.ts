@@ -44,6 +44,7 @@ export const accountNav: readonly NavLink[] = [
 export const footerNav: readonly NavLink[] = [
   ...legalNav,
   { label: "About", href: "/about", anyOf: ["pageAbout"] },
+  { label: "Sources & Attributions", href: "/about/sources-and-attributions", anyOf: ["pageAbout"] },
   { label: "FAQ", href: "/faq", anyOf: ["pageFaq"] },
   { label: "Help", href: "/help", anyOf: ["pageHelp"] },
   { label: "Contact", href: "/contact", anyOf: ["pageContact"] },
