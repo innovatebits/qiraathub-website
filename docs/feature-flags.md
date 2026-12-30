@@ -62,9 +62,9 @@ The account-enabled launch methods are email/password, email OTP, magic link and
 | `pageChangelog`      | Changelog page                      | Build-time page flag; enabled under ADR-022, but the changelog data is empty so the page returns 404 until real entries exist.                                                             |
 | `announcementBanner` | Site-wide announcement banner       | Also requires a current announcement in `apps/web/src/lib/site/announcement-config.ts`.                               |
 | `homeLearningPaths` | Homepage learning section and action | Also requires an approved learning destination in `apps/web/src/lib/site/home-content.ts`; hidden while no reviewed journey exists (#61, #82, #85, #94). |
-| `homeResourceDiscovery` | Homepage translation/transliteration discovery | Also requires effective `translations` or `transliteration` availability and recorded source credit. |
-| `homePersonalization` | Homepage account prompt            | Also requires an enabled sign-in method, `accountProfile`, and at least one enabled account feature; guest reading is never gated. |
-| `homeTrustContent`  | Homepage approach/trust section     | Copy must remain factual about what is currently available.                                                     |
+| `homeResourceDiscovery` | Homepage translation/transliteration discovery | **No consumer in the current home shell** (recorded 2026-12-30, #94/#112): disabling it hides nothing today. Pinned by `flag-consumers.test.ts`; wiring or removal owned by #94/#110. |
+| `homePersonalization` | Homepage account prompt            | **No consumer in the current home shell** (recorded 2026-12-30, #94/#112): disabling it hides nothing today. Pinned by `flag-consumers.test.ts`; wiring or removal owned by #94/#110. |
+| `homeTrustContent`  | Homepage approach/trust section     | **No consumer in the current home shell** (recorded 2026-12-30, #94/#112): disabling it hides nothing today. Pinned by `flag-consumers.test.ts`; wiring or removal owned by #94/#110. |
 | `analytics`           | Cookieless Cloudflare Web Analytics | Also requires a valid public `NEXT_PUBLIC_CF_ANALYTICS_TOKEN`; privacy opt-outs remain honored.                  |
 
 Legal pages, the Arabic Quran reader, Arabic text, and surah/juz navigation are protected capabilities and are not feature flags. Disabling every optional flag must not remove guest access to the core reader.

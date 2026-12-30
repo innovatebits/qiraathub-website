@@ -9,6 +9,17 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Readiness evidence (#94, #112): feature-readiness record updated with the
+2026-12-30 queue evidence (#116/#39/#13/#10/#78/#11/#79/#35 shipped; no
+capability promoted to Ready for release). Flag-safety audit found
+`homeResourceDiscovery`, `homePersonalization` and `homeTrustContent` have
+no consumer in the current home shell, so disabling them would hide
+nothing; new `flag-consumers.test.ts` pins that set exactly (wiring or
+removal owned by #94/#110, no flag values flipped). Stale e2e titles
+implying runtime rights gating reworded to flag-off wording (reader
+matrix G3 closed). No flag, workflow, migration, version or content
+change.
+
 Accessibility (#35): axe scans now include WCAG 2.2 AA tags in every e2e
 project; the live-shell (reader-v2) scan adds sign-in, about, Sources &
 Attributions, no-match search and privacy, plus skip-link keyboard,
