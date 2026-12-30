@@ -9,6 +9,17 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Reader acceptance matrix re-audited against main `982a5d1` (Refs #78):
+`docs/READER_ACCEPTANCE_MATRIX.md` refreshed from the stale 2026-12-13
+audit to ADR-022 all-on truth (30 capability rows with route, guest/auth,
+flag default, data/rights, accessibility/offline, test evidence, status
+and owning issue; 13 guest journeys with negative states; gap list linked
+to owning issues, proposed child issues not filed). New
+`e2e/reader-navigation.spec.ts` covers previous/next surah navigation
+including the 1/114 boundaries and out-of-range ayah anchors. No reader,
+flag, workflow, migration, version or Quran content change; attribution
+remains provenance, not rights clearance (#9).
+
 Fixed the new #10 pgTAP definer-search-path assertion: Postgres stores
 `SET search_path = ''` in `proconfig` as `search_path=""`, so the test
 now accepts the stored form. Test-only; the four SECURITY DEFINER
