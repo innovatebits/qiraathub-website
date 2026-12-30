@@ -1,7 +1,7 @@
 # Offline reading and personal-data synchronization: verified behavior (issue #11)
 
-Status: **inventory plus first browser tests (phases 0 and 1).** Sections 1 to 4 record what the code does, read from the
-source on 2026-12-08. Section 5 lists what the Chromium end-to-end suite (`bun run test:e2e:offline`) checks. Offline is
+Status: **re-audited 2026-12-30 against main `0a0ac64` for issues #11 and #79** (inventory first written 2026-12-08;
+sync phases 2-4, ADR-019 and ADR-029 since). Section 6 records the PWA install/update lifecycle and platform matrix. Section 5 lists what the Chromium end-to-end suite (`bun run test:e2e:offline`) checks. Offline is
 simulated with the browser context's offline switch in Chromium only; real network loss, other browsers and storage
 eviction are not validated. Gaps and undecided policy are listed explicitly at the end.
 Companion documents: `docs/architecture.md` (summary), `docs/SECURITY_ACCESS_CONTROL.md` (F1, F2),
@@ -21,7 +21,7 @@ otherwise as `?offline=false`.
 
 | Resource class | Offline on | Offline off or unavailable |
 |---|---|---|
-| Precache (`/offline.html`, `/icons/icon.svg`, `/manifest.webmanifest`, `/quran`, `/surah/1`) | Cached at install with `cache.addAll` | Not cached |
+| Precache (`/offline.html`, `/icons/icon.svg`, `/manifest.webmanifest`, `/quran`, `/surah/1`) | Cached at install, best-effort per URL (2026-12-30: was atomic `cache.addAll`, so one failed fetch failed the whole install) | Not cached |
 | Public reader pages (navigation to `/quran`, `/surah/<n>`) | Network first. A response is cached only if it is OK, has header `X-Qiraathub-Cache: public`, no `private`/`no-store` and no `Set-Cookie`. On network failure: cached copy, else `/offline.html` | Not intercepted |
 | Other navigations (account, sign-in, anything not a public reader path) | Network only. On failure: `/offline.html`. **Never cached** | Not intercepted |
 | Static assets (`/_next/static/`, `/quran-data/`, `/icons/`, `/manifest.webmanifest`) | Cache first. Stored if OK, not `private`/`no-store`, no `Set-Cookie`. **Not revalidated once cached** | Not intercepted |
@@ -183,3 +183,48 @@ by `sync-contract.test.ts` against the shared operation schema. Adding a synced
 entity type requires the simplicity review ADR-029 defines.
 
 `reading_days` (written through `record_reading()`) and `learning_plan_enrollments` are **not** part of the offline outbox. Reading activity is batched in the browser and sent while online; if a send fails it is dropped, and the guest reader and signed-in reading are never blocked by it. Enrolment changes are plain server actions. Both tables are removed with the account (`ON DELETE CASCADE`).
+
+## 6. PWA installation, updates and platform matrix (issue #79, audited 2026-12-30)
+
+Manifest (`apps/web/src/app/manifest.ts`): name/short name/description, stable `id`, `start_url`/`scope` `/`,
+`display: standalone`, theme `#123d32` / background `#f7f6ef`, icons 192 + 512 PNG (`any`), 512 maskable, SVG.
+Layout adds `appleWebApp` (capable, title) and an apple-touch icon. No screenshots or shortcuts (optional; not
+claimed). Installability is covered by `e2e-offline/offline.spec.ts` ("manifest is complete enough to install and
+its icons load", Chromium). There is **no custom install prompt**: installation uses the browser's own UI only,
+so nothing intrusive can block reading.
+
+Update lifecycle: the worker calls `skipWaiting` + `clients.claim`, so a new worker activates without waiting for
+every tab to close, and the open page is **not** reloaded (reading position is kept). Cache name carries the
+release version (`?v=` from `APP_VERSION`); activation deletes previous `qiraathub-*`/`muslim-ayat-*` caches and
+leaves unrelated caches alone (unit + e2e tested). Known limit: the cache version only changes on a version
+bump, so between releases same-name cache-first entries (fonts, icons, manifest) can be stale until eviction;
+hashed `/_next/static/` assets, network-first reader pages and stale-while-revalidate content JSON are not
+affected. A long-lived installed app now also checks for a worker update when it returns to the foreground
+(throttled to hourly, `PwaRegistrar.tsx`, 2026-12-30), instead of relying only on navigation/daily checks.
+A failed precache entry no longer fails installation (best-effort per URL, 2026-12-30); a missing
+`/offline.html` degrades to a built-in minimal offline page, never to a blank navigation.
+
+| Platform | Install | Offline behaviour | Evidence |
+|---|---|---|---|
+| Desktop Chromium (Chrome/Edge) | Browser install UI; standalone window | Full SW cache + IndexedDB sync as documented | Automated: Playwright Chromium (`test:e2e:offline`, 11 tests) + unit suites |
+| Android Chrome | Browser install prompt / Add to Home screen; maskable icon | Same SW model; storage eviction under pressure is possible and untested | **Manual only** — `docs/development/offline-manual-verification.md`, not yet run on a real device |
+| iOS/iPadOS Safari | No install prompt; Share → Add to Home Screen (apple-touch icon + `appleWebApp` metadata) | SW + Cache Storage supported with tighter storage limits/eviction; no background sync | **Manual only**, as above; do not promise prompt or background behaviour |
+| Firefox / other | No Chromium install flow | SW supported; reader must not depend on install | Not tested; online reader is flag/SW-independent by design |
+| No service-worker support / JS disabled | Not installable | Online reader works; no offline cache; sign-out form fallback leaves local data (F1) | Flag-off e2e (`e2e/home.spec.ts`); JS-disabled path documented, untested |
+
+Criteria status (#79): manifest/icons/start/scope/display/theme validated (automated); install UX browser-native
+and non-blocking (by construction); update activation keeps reading context (no reload; foreground update check
+added); offline cold/repeat launch and reconnect tested in Chromium; cache migration + quota failure handled
+(unit: quota put failure, precache failure, eviction cap; e2e: cache-clear recovery); private/rights-restricted
+resources excluded (two independent guards, e2e + unit incl. the 2026-12-30 SWR private/no-store fix); offline
+flag off leaves the online reader functional (e2e); guest reader independent of Supabase (e2e). **Remaining
+manual/owner:** real install + update + eviction on Android Chrome and iOS Safari, recorded in the manual
+checklist; supported-browser sign-off for #94. Nothing here claims tested behaviour on devices not yet run.
+
+Criteria status (#11, unchecked items): cache refresh/version migration — handled as above with the
+version-bump-only caveat; quota/eviction — handled without breaking online reading (unit), real eviction manual;
+sign-out/switch/expiry/deletion — F1 partly remediated, remainder (keep-queued choice, expiry/revocation/other
+tab or device, JS-disabled, other devices after deletion, offline sign-out impossible) stays with #11/#88 and is
+a policy decision, not silently changed here; idempotent retries + conflict/tombstone determinism — covered by
+pgTAP + unit suites named in section 4 (tombstone retention/compaction still undecided, ADR-019); flag-off —
+tested, stored data not erased; no sensitive data in logs — no new logging added, sync payloads never cached.

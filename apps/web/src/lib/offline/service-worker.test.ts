@@ -166,7 +166,7 @@ describe("public reader service worker", () => {
 
   it("names the cache from the ?v= release version and deletes the previous release cache on activation", async () => {
     const listeners = new Map<string, (event: unknown) => void>();
-    const cache = { addAll: vi.fn().mockResolvedValue(undefined) };
+    const cache = { add: vi.fn().mockResolvedValue(undefined) };
     const caches = {
       delete: vi.fn().mockResolvedValue(true),
       keys: vi
@@ -193,7 +193,7 @@ describe("public reader service worker", () => {
     });
     await installPromise;
     expect(caches.open).toHaveBeenCalledWith("qiraathub-public-0.4.0");
-    expect(cache.addAll).toHaveBeenCalledWith([
+    expect(cache.add.mock.calls.map(([url]) => url)).toEqual([
       "/offline.html",
       "/icons/icon.svg",
       "/manifest.webmanifest",
@@ -210,5 +210,60 @@ describe("public reader service worker", () => {
     expect(caches.delete).toHaveBeenCalledTimes(1);
     expect(caches.delete).toHaveBeenCalledWith("qiraathub-public-v3");
     expect(self.clients.claim).toHaveBeenCalled();
+  });
+
+  it("still installs when one precache fetch fails (no atomic addAll)", async () => {
+    const listeners = new Map<string, (event: unknown) => void>();
+    const cache = {
+      add: vi.fn().mockImplementation((url: string) =>
+        url === "/surah/1" ? Promise.reject(new Error("quota")) : Promise.resolve(undefined),
+      ),
+    };
+    const caches = { delete: vi.fn(), keys: vi.fn().mockResolvedValue([]), match: vi.fn(), open: vi.fn().mockResolvedValue(cache) };
+    const self = {
+      addEventListener: (type: string, listener: (event: unknown) => void) => listeners.set(type, listener),
+      clients: { claim: vi.fn() },
+      location: { href: "https://example.test/sw.js?offline=true&v=0.4.0", origin: "https://example.test" },
+      skipWaiting: vi.fn().mockResolvedValue(undefined),
+    };
+    runInNewContext(serviceWorkerSource, { caches, Promise, Response, self, URL });
+    let installPromise: Promise<void> | undefined;
+    (listeners.get("install") as ((event: { waitUntil: (p: Promise<void>) => void }) => void) | undefined)?.({
+      waitUntil: (p) => (installPromise = p),
+    });
+    await expect(installPromise).resolves.toBeUndefined();
+    expect(cache.add).toHaveBeenCalledTimes(5);
+    expect(self.skipWaiting).toHaveBeenCalled();
+  });
+
+  it("does not store a private/no-store response from the stale-while-revalidate refresh", async () => {
+    const listeners = new Map<string, (event: unknown) => void>();
+    const cache = {
+      delete: vi.fn().mockResolvedValue(true),
+      keys: vi.fn().mockResolvedValue([]),
+      match: vi.fn().mockResolvedValue(new Response("stale translation")),
+      put: vi.fn().mockResolvedValue(undefined),
+    };
+    const caches = { delete: vi.fn(), keys: vi.fn().mockResolvedValue([]), match: vi.fn(), open: vi.fn().mockResolvedValue(cache) };
+    const fetch = vi
+      .fn()
+      .mockResolvedValue(new Response("private", { headers: { "Cache-Control": "private, no-store" } }));
+    const self = {
+      addEventListener: (type: string, listener: (event: unknown) => void) => listeners.set(type, listener),
+      clients: { claim: vi.fn() },
+      location: { href: "https://example.test/sw.js?offline=true", origin: "https://example.test" },
+      skipWaiting: vi.fn(),
+    };
+    runInNewContext(serviceWorkerSource, { caches, fetch, Promise, Response, self, URL });
+    let responsePromise: Promise<Response> | undefined;
+    let background: Promise<unknown> | undefined;
+    (listeners.get("fetch") as ((event: unknown) => void) | undefined)?.({
+      request: { method: "GET", mode: "cors", url: "https://example.test/translations/en.json" },
+      respondWith: (p: Promise<Response>) => (responsePromise = p),
+      waitUntil: (p: Promise<unknown>) => (background = p),
+    });
+    expect(await (await responsePromise!).text()).toBe("stale translation");
+    await background;
+    expect(cache.put).not.toHaveBeenCalled();
   });
 });
