@@ -9,6 +9,10 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Dependency audit fix: transitive `minimatch` bumped 11.0.19 → 11.0.31
+in `bun.lock`, clearing GHSA-p9q2-3w37-w9wr (moderate) that failed the
+blocking `bun audit` gate on main after PR #286.
+
 Reader acceptance matrix re-audited against main `982a5d1` (Refs #78):
 `docs/READER_ACCEPTANCE_MATRIX.md` refreshed from the stale 2026-12-13
 audit to ADR-022 all-on truth (30 capability rows with route, guest/auth,
