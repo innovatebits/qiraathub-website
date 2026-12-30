@@ -9,6 +9,16 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Accessibility (#35): axe scans now include WCAG 2.2 AA tags in every e2e
+project; the live-shell (reader-v2) scan adds sign-in, about, Sources &
+Attributions, no-match search and privacy, plus skip-link keyboard,
+single-h1/landmark, Arabic lang/dir, 320px reflow and reduced-motion
+checks. Fixed: sign-in unconfigured/all-methods-disabled states had no
+`h1`. Manual keyboard/screen-reader/RTL/zoom checklist added at
+`docs/development/accessibility-manual-verification.md` (not yet run;
+automated scans are not a conformance claim). No flag, workflow,
+migration, version or content change.
+
 Offline/PWA validation (#11, #79): service-worker precache is now
 best-effort per URL (one failed fetch no longer fails the whole install),
 the stale-while-revalidate content refresh now applies the same

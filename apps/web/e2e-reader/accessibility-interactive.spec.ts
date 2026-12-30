@@ -9,7 +9,7 @@ import { expect, test, type Page } from "@playwright/test";
  */
 async function expectNoViolations(page: Page) {
   const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
   const summary = results.violations.map((violation) => ({
     rule: violation.id,

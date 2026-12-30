@@ -76,7 +76,7 @@ test("sources and attributions page has no detectable WCAG A/AA violations", asy
   const { default: AxeBuilder } = await import("@axe-core/playwright");
   await page.goto("/about/sources-and-attributions");
   await page.waitForLoadState("networkidle");
-  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(results.violations.map((violation) => violation.id)).toEqual([]);
   // This harness enables page flags only, so companion families follow their own flags.
   await expect(page.getByRole("heading", { name: "Arabic Quran text and script" })).toBeVisible();
