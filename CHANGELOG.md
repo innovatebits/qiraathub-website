@@ -9,6 +9,16 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Offline/PWA validation (#11, #79): service-worker precache is now
+best-effort per URL (one failed fetch no longer fails the whole install),
+the stale-while-revalidate content refresh now applies the same
+private/no-store/Set-Cookie guard as the first store, and a long-lived
+installed app checks for a worker update when it returns to the
+foreground (hourly throttle, no page reload). `docs/OFFLINE_AND_SYNC.md`
+re-audited with the PWA platform/lifecycle matrix and criteria status;
+real-device install/update/eviction remains manual. No synced-entity,
+flag, workflow, migration, version or content change.
+
 Dependency audit fix: transitive `minimatch` bumped 11.0.19 → 11.0.31
 in `bun.lock`, clearing GHSA-p9q2-3w37-w9wr (moderate) that failed the
 blocking `bun audit` gate on main after PR #286.

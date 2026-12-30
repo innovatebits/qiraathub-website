@@ -40,6 +40,11 @@ function canCachePublicReaderResponse(response) {
   );
 }
 
+function canCachePublicAssetResponse(response) {
+  const cacheControl = response.headers.get("Cache-Control") ?? "";
+  return response.ok && !/private|no-store/i.test(cacheControl) && !response.headers.has("Set-Cookie");
+}
+
 async function putInBoundedCache(cache, request, response) {
   await cache.put(request, response.clone());
   const cachedRequests = await cache.keys();
@@ -64,8 +69,16 @@ async function fetchAndCachePublicPage(request) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    (OFFLINE_ENABLED ? caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)) : Promise.resolve())
-      .then(() => self.skipWaiting()),
+    (OFFLINE_ENABLED
+      ? caches
+          .open(CACHE_NAME)
+          // Best-effort per URL, not cache.addAll: addAll is atomic, so one
+          // failed precache fetch (quota, a transient 5xx) would fail the
+          // whole install and leave the reader with no worker at all. A
+          // missing entry degrades to the network/offline fallback instead.
+          .then((cache) => Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(url))))
+      : Promise.resolve()
+    ).then(() => self.skipWaiting()),
   );
 });
 
@@ -140,7 +153,7 @@ self.addEventListener("fetch", (event) => {
         event.waitUntil(
           fetch(request)
             .then(async (fresh) => {
-              if (fresh.ok && !fresh.headers.has("Set-Cookie")) {
+              if (canCachePublicAssetResponse(fresh)) {
                 await putInBoundedCache(cache, request, fresh);
               }
             })
@@ -153,13 +166,7 @@ self.addEventListener("fetch", (event) => {
     }
 
     const response = await fetch(request);
-    const cacheControl = response.headers.get("Cache-Control") ?? "";
-    if (
-      (isPublicStaticAsset || isPublicContent) &&
-      response.ok &&
-      !/private|no-store/i.test(cacheControl) &&
-      !response.headers.has("Set-Cookie")
-    ) {
+    if ((isPublicStaticAsset || isPublicContent) && canCachePublicAssetResponse(response)) {
       try {
         await putInBoundedCache(cache, request, response);
       } catch {
