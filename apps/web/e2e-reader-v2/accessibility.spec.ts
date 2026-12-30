@@ -18,6 +18,11 @@ const pages: Array<[string, string]> = [
   ["search", "/search?q=Merciful"],
   ["settings", "/settings"],
   ["404 page", "/nonexistent-page-reader-v2"],
+  ["sign-in", "/sign-in"],
+  ["about", "/about"],
+  ["sources and attributions", "/about/sources-and-attributions"],
+  ["search with no matches", "/search?q=zzzznope"],
+  ["privacy", "/privacy"],
 ];
 
 /**
@@ -74,3 +79,55 @@ for (const [name, path] of [
     expect(summary, JSON.stringify(summary, null, 2)).toEqual([]);
   });
 }
+
+test("skip link is first tab stop and moves focus to main content", async ({ page }) => {
+  await page.goto("/");
+  await settle(page);
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main-content$/);
+  await expect(page.locator("#main-content")).toBeVisible();
+});
+
+test("key routes expose exactly one h1 and a main landmark", async ({ page }) => {
+  for (const path of ["/", "/quran", "/surah/1", "/about/sources-and-attributions", "/sign-in"]) {
+    await page.goto(path);
+    await settle(page);
+    await expect(page.locator("h1"), path).toHaveCount(1);
+    await expect(page.locator("main#main-content"), path).toHaveCount(1);
+  }
+});
+
+test("Arabic ayah text carries lang=ar and dir=rtl", async ({ page }) => {
+  await page.goto("/surah/1");
+  await settle(page);
+  const arabic = page.locator('main [lang="ar"][dir="rtl"]:visible').first();
+  await expect(arabic).toBeVisible();
+  expect((await arabic.textContent())?.trim().length).toBeGreaterThan(0);
+});
+
+test("no horizontal overflow at 320px reflow width", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ["/", "/quran", "/about/sources-and-attributions"]) {
+    await page.goto(path);
+    await settle(page);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+});
+
+test("reduced-motion preference is honoured and page stays usable", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await settle(page);
+  expect(
+    await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches),
+  ).toBe(true);
+  const summary = await scan(page);
+  expect(summary, JSON.stringify(summary, null, 2)).toEqual([]);
+});

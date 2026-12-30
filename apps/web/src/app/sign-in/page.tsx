@@ -60,7 +60,10 @@ export default async function SignInPage({
         {noticeMessage ? <p className="auth-banner" role="status">{noticeMessage}</p> : null}
 
         {!configured ? (
-          <p className="auth-banner auth-banner--warn" role="status">Sign-in is not available right now. Please try again later.</p>
+          <>
+            <h1 className="auth-card__title">Sign in</h1>
+            <p className="auth-banner auth-banner--warn" role="status">Sign-in is not available right now. Please try again later.</p>
+          </>
         ) : params.notice === "magic-link-sent" ? (
           <section className="auth-card panel" aria-labelledby="auth-check-title">
             <h1 className="auth-card__title" id="auth-check-title">Check your email</h1>
@@ -81,7 +84,10 @@ export default async function SignInPage({
         ) : anyMethod ? (
           <SignInCard methods={methods} providers={providers.map(({ id, name }) => ({ id, name }))} />
         ) : (
-          <p className="auth-banner" role="status">All sign-in methods are disabled. Quran reading remains available without an account.</p>
+          <>
+            <h1 className="auth-card__title">Sign in</h1>
+            <p className="auth-banner" role="status">All sign-in methods are disabled. Quran reading remains available without an account.</p>
+          </>
         )}
       </div>
     </main>
