@@ -65,7 +65,7 @@ test("home page reflows at narrow mobile width and keeps keyboard focus visible"
   expect(focusState.outlineStyle).not.toBe("none");
 });
 
-test("home page hides recitation until its flag and rights are cleared", async ({ page }) => {
+test("home page hides recitation while the audio flag is off", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("region", { name: "Ayah recitation" })).toHaveCount(0);
   await expect(page.getByText("Recitation is not available right now.")).toHaveCount(0);
@@ -154,7 +154,7 @@ test("account routes keep signed-out personal data private", async ({ page }) =>
   await expect(page.getByText(/Sign-in is not available right now|All sign-in methods are disabled/)).toBeVisible();
 });
 
-test("blocks direct Surah-header requests while their rights are unknown", async ({ page }) => {
+test("blocks direct Surah-header requests while the surahHeaders flag is off", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(
       "qiraathub-reader-preferences-v1",
@@ -174,14 +174,14 @@ test("blocks direct Surah-header requests while their rights are unknown", async
   expect(response.status()).toBe(404);
 });
 
-test("does not expose recitation controls while audio rights are unknown", async ({ page }) => {
+test("does not expose recitation controls while the audio flag is off", async ({ page }) => {
   await page.goto("/surah/2");
   await expect(page.getByRole("region", { name: "Ayah recitation" })).toHaveCount(0);
   await expect(page.getByLabel("Reciter")).toHaveCount(0);
   await expect(page.locator("audio")).toHaveCount(0);
 });
 
-test("keeps rights-unknown study text out of the reader and study API", async ({ page }) => {
+test("keeps study text out of the reader and study API while study flags are off", async ({ page }) => {
   await page.goto("/surah/2");
   await expect(page.getByRole("button", { name: /Tafsir and word-by-word study/ })).toHaveCount(0);
   const response = await page.request.get("/api/study/2/181");
@@ -236,7 +236,7 @@ test("guest Arabic reading remains available while offline and personal features
   await expect(page.getByRole("heading", { name: "Al-Baqarah" })).toBeVisible();
 });
 
-test("does not register or cache the public shell while offline rights are unresolved", async ({ page }) => {
+test("does not register or cache the public shell while the offline flag is off", async ({ page }) => {
   await page.goto("/");
   const appWorkerRegistered = await page.evaluate(async () => {
     const registrations = await navigator.serviceWorker.getRegistrations();

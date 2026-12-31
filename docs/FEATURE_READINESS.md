@@ -155,7 +155,7 @@ The reader shell, Arabic text, surah navigation and juz navigation must remain a
 
 For every flag that can be enabled, the same pull request or a linked prerequisite must prove:
 
-- [ ] The default is `false` when unset, empty or unrecognized.
+- [ ] The live value matches ADR-022 and is snapshot-pinned; unset/empty/unrecognized test overrides fall back safely (`parseFlag`).
 - [ ] The feature is genuinely available when the flag is enabled and applicable dependencies are satisfied.
 - [ ] The feature is unavailable when the flag is disabled, including direct route/API access.
 - [ ] Dependency failure keeps the feature unavailable even when the flag is `true`; source provenance and credit remain recorded separately.
@@ -163,7 +163,7 @@ For every flag that can be enabled, the same pull request or a linked prerequisi
 - [ ] Authentication flags are tested per method/provider; one disabled method does not disable another.
 - [ ] Server and data boundaries are tested separately from the rendered UI where applicable.
 
-Current baseline coverage includes `features.test.ts`, `feature-availability.test.ts`, the study API route test, the offline-availability route test and `capability-matrix.test.ts`. New flags must add equivalent evidence rather than relying on these examples.
+Current baseline coverage includes `features.test.ts`, `feature-availability.test.ts`, `flag-consumers.test.ts` (every flag is read by application code except the recorded unconsumed set), the study API route test, the offline-availability route test and `capability-matrix.test.ts`. New flags must add equivalent evidence rather than relying on these examples.
 
 ### Evidence log: reader flags (#78)
 
@@ -182,6 +182,35 @@ The same reader-area run also turns `SEARCH` and `AUDIO` on (`e2e-reader/search-
 ### Evidence log: offline lifecycle (#79)
 
 `bun run test:e2e:offline` (Chromium, context offline switch) now also checks: the manifest is complete and its icons load; cleared caches (simulated eviction) still give the offline page, and reading recovers once online; and only public reader pages and static assets are cached, never other pages or non-GET requests. The eviction test found a gap: with `offline.html` also gone the worker answered with nothing and the browser showed its own error page. `public/sw.js` now falls back to a built-in offline page. Manual install and update checks (I1 to I4) were added to `docs/development/offline-manual-verification.md`. **Not Ready for release:** the manual checks (real network loss, real devices, other browsers, install, update) have not been run, and the owner's lifecycle sign-off is outstanding.
+
+
+### Evidence log: readiness queue (#94/#112, 2026-12-30)
+
+Shipped to production since the 2026-12-19 record above (main `de0b98f`,
+Deploy #56): Sources & Attributions page (#116, attribution is not rights
+clearance), Lighthouse budgets + blocking dependency audit (#39; the audit
+gate caught and forced a fix for a newly published minimatch advisory),
+corpus integrity validation (#13; canonical comparison still gated),
+auth/RLS audit + hosted migration (#10; Layer 2 hosted verification still
+owed), reader acceptance matrix (#78; 21/30 capabilities verified, gaps
+G1-G10 owned), offline/PWA hardening (#11/#79; real-device checks owed),
+and WCAG 2.2 axe expansion (#35; manual keyboard/screen-reader/RTL
+checklist not yet run). None of this promotes any capability to
+**Ready for release**: rights review (#9), manual accessibility evidence,
+hosted auth verification, monitoring (#36), edge verification (#92) and
+backup/restore (#75) remain open, and the #74/#93 decisions are not taken.
+
+Flag-safety audit (#112) at this revision: 39 of 42 flags `true`, social
+OAuth off, values snapshot-pinned; protected capabilities are not flags;
+server boundaries re-check flags (study/search/verse-resources APIs, auth
+actions, page routes); flags are availability, not authorization (RLS
+unchanged). One defect class found and recorded, not silently fixed by
+flipping values: `homeResourceDiscovery`, `homePersonalization` and
+`homeTrustContent` have **no consumer** in the current home shell, so
+disabling them would hide nothing. `flag-consumers.test.ts` pins that set
+exactly; wiring them to real sections or removing them is owned by
+#94/#110. Stale e2e titles implying runtime rights gating were reworded
+to flag-off wording (reader matrix gap G3 closed).
 
 ---
 
