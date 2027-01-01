@@ -20,7 +20,9 @@ test("shows every reading preference to a guest and says they stay on this devic
   await expect(page.getByRole("radio", { name: /Mushaf-style page/ })).not.toBeChecked();
   await expect(page.getByLabel("Translation", { exact: true })).toHaveValue("saheeh-international");
   await expect(page.getByLabel("Show English transliteration")).toBeChecked();
-  await expect(page.getByLabel("Arabic text size")).toHaveValue("comfortable");
+  await expect(page.getByRole("button", { name: "Increase Arabic font size" })).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Match device" })).toBeChecked();
+  await expect(page.getByRole("button", { name: "Reset to defaults" })).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: "save automatically in this browser" })).toBeVisible();
 });
 
@@ -31,9 +33,19 @@ test("reading settings button on a surah page opens the settings drawer", async 
 });
 
 test("a text size choice is stored on the device, applied to the reader and kept after a reload", async ({ page }) => {
+  await page.goto("/surah/1");
+  const beforeSize = await page
+    .locator(".surah-reader__arabic")
+    .first()
+    .evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
+
   await page.goto("/settings");
-  await page.getByLabel("Arabic text size").selectOption("large");
-  expect((await storedPreferences(page)).arabicFontSize).toBe("large");
+  await page.getByRole("button", { name: "Increase Arabic font size" }).click();
+  await page.getByRole("button", { name: "Increase Arabic font size" }).click();
+  const display = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("qiraathub-reader-display-v1") ?? "null"),
+  );
+  expect(display.arabicScale).toBe(6);
 
   await page.goto("/surah/1");
   const largeSize = await page
@@ -46,7 +58,17 @@ test("a text size choice is stored on the device, applied to the reader and kept
     .first()
     .evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
   expect(reloadedSize).toBe(largeSize);
-  expect(largeSize).toBeGreaterThan(24);
+  // Two steps up from the default scale must be visibly larger, not merely above a floor.
+  expect(largeSize).toBeGreaterThan(beforeSize);
+});
+
+test("the colour theme choice applies immediately and is kept after a reload", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByRole("radio", { name: "Dark" }).check();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
 });
 
 test("Mushaf layout switches the reader mode, and switching back restores the continuous list", async ({ page }) => {
@@ -91,7 +113,9 @@ for (const [name, stored] of [
     await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [KEY, stored] as const);
     await page.goto("/settings");
     await expect(page.getByRole("radio", { name: /Continuous/ })).toBeChecked();
-    await expect(page.getByLabel("Arabic text size")).toHaveValue("comfortable");
+    await expect(page.getByRole("button", { name: "Increase Arabic font size" })).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Match device" })).toBeChecked();
+  await expect(page.getByRole("button", { name: "Reset to defaults" })).toBeVisible();
     await page.goto("/surah/1");
     await expect(page.locator(".surah-reader__arabic").first()).not.toBeEmpty();
   });
@@ -111,7 +135,7 @@ test("with no Supabase configured the settings page makes no account request", a
     if (/supabase|\/rest\/v1\/|\/auth\/v1\//u.test(request.url())) accountRequests.push(request.url());
   });
   await page.goto("/settings");
-  await page.getByLabel("Arabic text size").selectOption("large");
+  await page.getByRole("button", { name: "Increase Arabic font size" }).click();
   await page.waitForLoadState("networkidle");
   expect(accountRequests).toEqual([]);
 });
