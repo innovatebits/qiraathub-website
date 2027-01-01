@@ -7,7 +7,17 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## [Unreleased]
+## [1.0.0] - 2027-01-01
+
+MVP exit declared (#93, owner decision 2027-01-01): version 1.0.0 with
+the nine named #74 gate exceptions carried forward — monitoring/uptime
+(#36), edge WAF/rate-limit verification (#92), backup/restore drill
+(#75), manual accessibility/device/PWA checklists, auth Layer 2 hosted
+verification (#10), rights-evidence path (attribution is not clearance),
+secret scanning/deploy ownership, rollback-rehearsal recording, and the
+three unconsumed home flags (#94/#110). No capability is promoted to
+Ready for release by this declaration, and content rights are not
+cleared. Includes the queue shipped since 0.5.9 below.
 
 Dependency audit fix: transitive `glob` (via `@opennextjs/cloudflare`,
 whose `^14.0.6` range blocks the patched release) forced to `^15.0.14`

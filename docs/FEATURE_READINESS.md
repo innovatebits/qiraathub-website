@@ -198,7 +198,10 @@ and WCAG 2.2 axe expansion (#35; manual keyboard/screen-reader/RTL
 checklist not yet run). None of this promotes any capability to
 **Ready for release**: rights review (#9), manual accessibility evidence,
 hosted auth verification, monitoring (#36), edge verification (#92) and
-backup/restore (#75) remain open, and the #74/#93 decisions are not taken.
+backup/restore (#75) remain open. Update 2027-01-01: #74 signed off
+with nine named exceptions and #93 MVP exit declared as v1.0.0 with
+those exceptions carried forward; still no capability is Ready for
+release and content rights are not cleared.
 
 Flag-safety audit (#112) at this revision: 39 of 42 flags `true`, social
 OAuth off, values snapshot-pinned; protected capabilities are not flags;

@@ -63,7 +63,7 @@ MVP draws a deliberately limited set of deliverables from:
 
 Phase 2 and Phase 4 capabilities enter MVP only when explicitly selected in #93; advanced study, synchronized progress and deeper extensions are not assumed. #73 completed the required current-state audit in [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) before new implementation tickets are created.
 
-**MVP promise:** a visitor can read, search, listen to and understand the Quran without signing in, with optional account-backed bookmarks, notes and progress. The site is already live in production; MVP exit is a release-readiness decision (#93), with v1.0.0 reserved for it.
+**MVP promise:** a visitor can read, search, listen to and understand the Quran without signing in, with optional account-backed bookmarks, notes and progress. **MVP exit declared 2027-01-01 as v1.0.0 (#93, owner decision), with the nine named #74 gate exceptions carried forward; no capability promoted to Ready for release, content rights not cleared.**
 
 **MVP non-goals:** developer-facing tools or products (public APIs/SDKs, developer portal, API marketplace, developer console, sample developer apps), specialist Qira'at education, page-accurate 604-page Mushaf rendering, advanced Hifz/SM-2, AI recitation/Tajweed grading, broad LMS/classroom, social features and unrelated Islamic utilities.
 
