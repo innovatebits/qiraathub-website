@@ -27,8 +27,13 @@ MVP is drawn from two workstreams:
   language/understanding coverage from Phase 2 (#67).
 
 It is **not** completion of those phases, and it is not every P0 issue. The
-site is already live in production (v0.5.9, production-only CD), so MVP exit
-is a release-readiness decision, with v1.0.0 reserved for it.
+site is already live in production (production-only CD). **MVP exit
+declared 2027-01-01 as v1.0.0 (#93, owner decision), with the nine named
+#74 gate exceptions carried forward** (monitoring #36, edge verification
+#92, backup/restore #75, manual accessibility/device checklists, auth
+Layer 2, rights-evidence path, secret scanning/deploy ownership,
+rollback recording, unconsumed home flags). No capability is thereby
+promoted to Ready for release, and content rights are not cleared.
 
 ---
 

@@ -4,4 +4,4 @@
  * Used for the health endpoint, error-tracking release tags, and the
  * service-worker cache version.
  */
-export const APP_VERSION = "0.5.9";
+export const APP_VERSION = "1.0.0";
