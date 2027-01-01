@@ -2,21 +2,39 @@
 
 import Link from "next/link";
 import type { FeatureFlags } from "@/lib/features/features";
-import {
-  useReaderPreferences,
-  type ReaderPreferences,
-} from "@/components/quran/ReaderPreferences";
+import { useReaderPreferences } from "@/components/quran/ReaderPreferences";
+import { SizeStepper } from "@/components/site/settings-drawer/controls";
+import { TranslationSelect } from "@/components/site/settings-drawer/selects";
+import type { DrawerTranslation } from "@/components/site/settings-drawer/types";
+import { resetDisplay, updateDisplay, useReaderDisplay } from "@/lib/reader/reader-display";
+import { setThemePreference, THEME_PREFERENCES, type ThemePreference } from "@/lib/site/theme";
+import { useThemePreference } from "@/lib/site/use-theme";
 
-export function ReaderSettings({ features }: { features: FeatureFlags }) {
+const THEME_LABEL: Record<ThemePreference, string> = {
+  light: "Light",
+  dark: "Dark",
+  system: "Match device",
+};
+
+export function ReaderSettings({
+  features,
+  translations = [],
+}: {
+  features: FeatureFlags;
+  translations?: readonly DrawerTranslation[];
+}) {
   const {
     preferences,
     updatePreference,
+    resetPreferences,
     isAuthenticated,
     syncStatus,
     showSignInPrompt,
     requestPreferenceSync,
     dismissSignInPrompt,
   } = useReaderPreferences();
+  const display = useReaderDisplay();
+  const theme = useThemePreference();
 
   const syncStatusMessage = {
     checking: "Checking your account…",
@@ -72,26 +90,21 @@ export function ReaderSettings({ features }: { features: FeatureFlags }) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         {features.translations ? (
-        <label className="panel p-5">
-          <span className="block text-sm font-semibold text-[var(--green)]">Translation</span>
-          <select
-            aria-label="Translation"
-            className="mt-3 w-full field px-3 py-2.5 text-sm"
-            onChange={(event) =>
-              updatePreference(
-                "translationId",
-                event.currentTarget.value as ReaderPreferences["translationId"],
-              )
-            }
-            value={preferences.translationId}
+        <div className="panel p-5">
+          <label
+            className="block text-sm font-semibold text-[var(--green)]"
+            htmlFor="settings-translation"
           >
-            <option value="saheeh-international">Saheeh International</option>
-            <option value="none">Arabic only</option>
-          </select>
+            Translation
+          </label>
+          <div className="mt-3">
+            <TranslationSelect id="settings-translation" translations={translations} />
+          </div>
           <span className="mt-2 block text-xs leading-5 text-[var(--muted)]">
-            More attributed translations may be offered in future releases.
+            The same catalogue as the reader settings drawer. Downloaded translations stay on
+            this device; Saheeh International and Arabic only sync with your account.
           </span>
-        </label>
+        </div>
         ) : null}
 
         {features.transliteration ? (
@@ -114,27 +127,57 @@ export function ReaderSettings({ features }: { features: FeatureFlags }) {
         ) : null}
       </div>
 
-      <label className="block max-w-sm panel p-5">
-        <span className="block text-sm font-semibold text-[var(--green)]">Arabic text size</span>
-        <select
-          className="mt-3 w-full field px-3 py-2.5 text-sm"
-          onChange={(event) =>
-            updatePreference(
-              "arabicFontSize",
-              event.currentTarget.value as ReaderPreferences["arabicFontSize"],
-            )
-          }
-          value={preferences.arabicFontSize}
-        >
-          <option value="comfortable">Comfortable</option>
-          <option value="large">Large</option>
-        </select>
-      </label>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="panel p-5">
+          <span className="block text-sm font-semibold text-[var(--green)]">Arabic text size</span>
+          <SizeStepper
+            label="Arabic"
+            onChange={(next) => updateDisplay({ arabicScale: next })}
+            value={display.arabicScale}
+          />
+          <span className="mt-2 block text-xs leading-5 text-[var(--muted)]">
+            Ten steps, applied to the reader immediately and saved on this device — the same
+            control as the reader settings drawer.
+          </span>
+        </div>
+
+        <fieldset className="panel p-5">
+          <legend className="px-2 text-sm font-semibold text-[var(--green)]">Colour theme</legend>
+          <div className="mt-2 space-y-2">
+            {THEME_PREFERENCES.map((option) => (
+              <label className="flex items-center gap-3 text-sm" key={option}>
+                <input
+                  checked={theme === option}
+                  name="colour-theme"
+                  onChange={() => setThemePreference(option)}
+                  type="radio"
+                  value={option}
+                />
+                <span>{THEME_LABEL[option]}</span>
+              </label>
+            ))}
+          </div>
+          <span className="mt-2 block text-xs leading-5 text-[var(--muted)]">
+            Saved on this device and applied immediately.
+          </span>
+        </fieldset>
+      </div>
 
       <div>
         <p className="text-sm text-[var(--muted)]" role="status">
           {syncStatusMessage}
         </p>
+        <button
+          className="button-secondary mt-3"
+          onClick={() => {
+            resetPreferences();
+            resetDisplay();
+            setThemePreference("system");
+          }}
+          type="button"
+        >
+          Reset to defaults
+        </button>
         {!isAuthenticated ? (
           <button
             className="button-secondary mt-3 disabled:opacity-50"

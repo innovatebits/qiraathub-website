@@ -9,6 +9,15 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Reading preferences (#96): /settings now reuses the reader drawer's live
+controls — full translation catalogue, the ten-step Arabic size stepper,
+light/dark/match-device theme and reset-to-defaults. It previously offered
+a two-step Arabic size select writing a synced field nothing consumed, so
+the control changed nothing visible; that legacy field stays in the schema
+and DB constraint for compatibility but is no longer offered. Audit in
+docs/READING_PREFERENCES_AUDIT.md. Sepia, presets, spacing and script/font
+choices remain gated as documented there; canonical text unchanged.
+
 Search quality (#14): Arabic search now indexes an alef-stripped matching
 variant alongside the exact form, so the standard full-alef spelling finds
 ayahs whose Uthmani text omits that alef (previously a pinned known gap:
