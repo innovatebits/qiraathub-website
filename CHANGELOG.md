@@ -7,6 +7,15 @@ All notable changes to QiraatHub are recorded here, following
 (`bun run check:version`) fails on drift. Release and tagging steps are in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## [Unreleased]
+
+Guest locale setup (#17): deterministic browser-language translation
+suggestion (pure resolver, explicit saved choice always wins, English
+fallback, then Arabic-only; country/geolocation never used or stored)
+with a non-blocking first-visit prompt shown only when no preference is
+saved and never after dismissal. Gated by the translations flag. Rights
+status unchanged (attribution is not clearance).
+
 ## [1.0.0] - 2027-01-01
 
 MVP exit declared (#93, owner decision 2027-01-01): version 1.0.0 with

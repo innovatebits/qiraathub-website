@@ -5,6 +5,7 @@ import { AnnouncementBanner } from "@/components/site/AnnouncementBanner";
 import { Analytics } from "@/components/analytics/Analytics";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
 import { ReaderPreferencesProvider } from "@/components/quran/ReaderPreferences";
+import { GuestLocalePrompt } from "@/components/quran/GuestLocalePrompt";
 import { BackToTop } from "@/components/site/BackToTop";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           </a>
           {activeAnnouncement ? <AnnouncementBanner announcement={activeAnnouncement} /> : null}
           <SiteHeader />
+          {featureFlags.translations ? <GuestLocalePrompt /> : null}
           {children}
           <SiteFooter />
           <BackToTop />
