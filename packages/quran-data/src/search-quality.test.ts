@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { searchQuran } from "./reader";
+import { normalizeSearch as normalizeForTest } from "./search-normalize";
 
 /**
  * A fixed query set for the search quality review (#14). Each row says which ayah a reader would expect to find for
@@ -53,11 +54,27 @@ describe("search query set (#14)", () => {
     expect(searchQuran("الله", 20, all).map((r) => `${r.surahNumber}:${r.ayahNumber}`)).toEqual(first);
   });
 
-  it("KNOWN GAP: a standard spelling that adds an alef the Uthmani text writes as a dagger alef finds nothing", () => {
-    // The text has "العلمين" (dagger alef, removed as a mark); a reader typing the usual "العالمين" gets no result.
-    // Pinned so a change to normalization is noticed and the reviewer decides; do not "fix" this by editing the test.
-    expect(searchQuran("العالمين", 10, all)).toEqual([]);
-    expect(searchQuran("العلمين", 10, all).length).toBeGreaterThan(0);
+  it("matches both spellings where Uthmani text omits the full alef (#14)", () => {
+    // 1:2 writes the word without a full alef. The standard full-alef spelling and the
+    // alef-less spelling must both find it; matching variants never change displayed text.
+    for (const query of ["العالمين", "العلمين", "ٱلْعَـٰلَمِينَ"]) {
+      const refs = searchQuran(query, 10, all).map((r) => `${r.surahNumber}:${r.ayahNumber}`);
+      expect(refs[0], query).toBe("1:2");
+    }
+    // The Basmalah spelling without the alef still finds 1:1 near the top (55:1 is the
+    // single word itself, so it correctly ranks first), and the expanded spelling finds it too.
+    expect(searchQuran("الرحمن", 10, all).slice(0, 2)).toContainEqual(
+      expect.objectContaining({ surahNumber: 1, ayahNumber: 1 }),
+    );
+    expect(searchQuran("الرحمان", 10, all).length).toBeGreaterThan(0);
+    const [first] = searchQuran("العالمين", 1, all);
+    expect(first?.textUthmani).toBe("الحمد لله رب العلمين");
+  });
+
+  it("ranks exact alef matches above alef-stripped matches", () => {
+    const refs = searchQuran("قال", 10, all);
+    expect(refs.length).toBeGreaterThan(0);
+    expect(normalizeForTest(refs[0]?.textUthmani ?? "")).toContain("قال");
   });
 
   it("never returns an ayah twice", () => {

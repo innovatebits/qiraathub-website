@@ -9,6 +9,13 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Search quality (#14): Arabic search now indexes an alef-stripped matching
+variant alongside the exact form, so the standard full-alef spelling finds
+ayahs whose Uthmani text omits that alef (previously a pinned known gap:
+the last word of 1:2). Alef-stripped matches rank below exact matches.
+Matching-only; canonical and displayed text unchanged. Both the shard
+store and legacy in-bundle search share the rule.
+
 Guest locale setup (#17): deterministic browser-language translation
 suggestion (pure resolver, explicit saved choice always wins, English
 fallback, then Arabic-only; country/geolocation never used or stored)
