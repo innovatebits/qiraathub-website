@@ -9,6 +9,14 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Dependency audit fix: transitive `glob` (via `@opennextjs/cloudflare`,
+whose `^14.0.6` range blocks the patched release) forced to `^15.0.14`
+via root `overrides`, resolving `glob@15.0.21` and clearing
+GHSA-ph72-6qx5-m2gq (moderate) and GHSA-w4g8-mp59-hhc3 (low). Lockfile
+also drops `minipass`/`lru-cache` (no longer needed by glob 15) and
+bumps `path-scurry` 3.0.3 -> 4.1.8. No code, flag, workflow, migration,
+version or content change.
+
 Readiness evidence (#94, #112): feature-readiness record updated with the
 2026-12-30 queue evidence (#116/#39/#13/#10/#78/#11/#79/#35 shipped; no
 capability promoted to Ready for release). Flag-safety audit found
