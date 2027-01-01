@@ -10,7 +10,7 @@ import {
   type QuranWordByWordMetadata,
 } from "./index";
 import type { QuranReaderAyah, QuranReaderSurah, QuranSearchResult } from "./reader";
-import { normalizeSearch, scoreSearchField } from "./search-normalize";
+import { normalizeSearch, normalizeSearchVariants, scoreSearchField, scoreSearchVariants } from "./search-normalize";
 import {
   SEARCH_ASSET_PATH,
   TRANSLATION_ID,
@@ -41,7 +41,7 @@ const isSurahNumber = (value: number) => Number.isInteger(value) && value >= 1 &
 
 interface SearchEntry {
   result: QuranSearchResult;
-  fields: [string, string, string];
+  fields: [string[], string, string];
   position: number;
 }
 
@@ -159,7 +159,7 @@ export function createQuranStore(read: ShardReader) {
           translation,
           transliteration,
         },
-        fields: [normalizeSearch(textUthmani), normalizeSearch(translation ?? ""), normalizeSearch(transliteration ?? "")],
+        fields: [normalizeSearchVariants(textUthmani), normalizeSearch(translation ?? ""), normalizeSearch(transliteration ?? "")],
         position,
       }),
     );
@@ -198,7 +198,7 @@ export function createQuranStore(read: ShardReader) {
 
     for (const entry of await getSearchIndex()) {
       const score = Math.max(
-        scoreSearchField(entry.fields[0], normalizedQuery, queryTokens),
+        scoreSearchVariants(entry.fields[0], normalizedQuery, queryTokens),
         searchTranslations ? scoreSearchField(entry.fields[1], normalizedQuery, queryTokens) : 0,
         searchTransliteration ? scoreSearchField(entry.fields[2], normalizedQuery, queryTokens) : 0,
       );

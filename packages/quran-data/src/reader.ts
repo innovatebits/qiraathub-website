@@ -8,7 +8,7 @@ import wordByWordMetadataJson from "./data/word-by-word-source.json";
 import { QURAN_AUDIO_RECITERS, QURAN_AUDIO_SOURCE } from "./audio";
 import { lazy } from "./lazy";
 import { getSurahDetails, getSurahIndex, getSurahSummary, type QuranSurahDetails, type QuranSurahSummary } from "./catalog";
-import { normalizeSearch, scoreSearchField } from "./search-normalize";
+import { normalizeSearch, normalizeSearchVariants, scoreSearchField, scoreSearchVariants } from "./search-normalize";
 import { getJuzResource } from "./juz";
 import {
   QuranRightsReviewSchema,
@@ -160,7 +160,7 @@ export function getSurah(
 
 interface QuranSearchIndexEntry {
   result: QuranSearchResult;
-  searchableFields: [string, string, string];
+  searchableFields: [string[], string, string];
   position: number;
 }
 
@@ -192,7 +192,7 @@ function buildSearchIndex(): QuranSearchIndexEntry[] {
           transliteration: transliterationText,
         },
         searchableFields: [
-          normalizeSearch(ayah.textUthmani),
+          normalizeSearchVariants(ayah.textUthmani),
           normalizeSearch(translationText ?? ""),
           normalizeSearch(transliterationText ?? ""),
         ],
@@ -231,7 +231,7 @@ export function searchQuran(
 
   for (const entry of getSearchIndex()) {
     const score = Math.max(
-      scoreSearchField(entry.searchableFields[0], normalizedQuery, queryTokens),
+      scoreSearchVariants(entry.searchableFields[0], normalizedQuery, queryTokens),
       searchTranslations
         ? scoreSearchField(entry.searchableFields[1], normalizedQuery, queryTokens)
         : 0,
