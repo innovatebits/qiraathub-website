@@ -10,6 +10,7 @@ import { getAccountIdentityLabel } from "@/lib/auth/account-identity";
 import { getFeatureAvailability } from "@/lib/features/feature-availability";
 import type { AccountGate } from "@/lib/auth/account-gate";
 import { hasEnabledAuthMethod } from "@/lib/features/features";
+import { interfaceLocaleOptions } from "@/lib/site/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const errorMessages: Record<string, string> = {
-  profile: "Your profile could not be saved. Use a language code such as en or ar.",
+  profile: "Your profile could not be saved. Please choose an interface language and try again.",
   "feature-disabled": "That feature is not available right now.",
   invalid: "That request could not be completed. Please try again.",
 };
@@ -79,16 +80,27 @@ export default async function ProfilePage({
               <h2 className="account-section__title" id="profile-prefs">Edit details</h2>
               <form action={updateProfileAction} className="panel account-card">
                 <div className="auth-field">
-                  <label htmlFor="preferred-language">Preferred language</label>
-                  <input
-                    autoComplete="language"
+                  <label htmlFor="preferred-language">Interface language</label>
+                  <select
                     defaultValue={personalData.profile?.preferred_language ?? "en"}
                     id="preferred-language"
-                    maxLength={35}
                     name="preferredLanguage"
-                    pattern="[A-Za-z]{2}(-[A-Za-z0-9]{2,8})*"
                     required
-                  />
+                  >
+                    {interfaceLocaleOptions(personalData.profile?.preferred_language).map(
+                      (option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                  <span className="account-muted">
+                    The interface is currently available in English only; a saved language that
+                    is not yet available is kept and takes effect when its translation and
+                    review are complete. Your Quran translation is chosen separately in reading
+                    settings.
+                  </span>
                 </div>
                 <button className="button-primary mt-4" type="submit">Save changes</button>
               </form>
