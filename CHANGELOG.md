@@ -9,6 +9,15 @@ All notable changes to QiraatHub are recorded here, following
 
 ## [Unreleased]
 
+Language/locale (#81/#84): the profile language field is now an interface
+language select listing only supported locales (English today), instead of
+free text that accepted any tag while nothing consumed it. A saved
+unsupported choice is preserved and labelled not yet available, never
+silently replaced; Quran translation remains a separate reader choice.
+Root layout lang/dir now come from the i18n foundation. Audit and
+supported matrix in docs/LANGUAGE_AND_LOCALE_AUDIT.md; no locale is
+advertised before its strings and QA are complete, rights unchanged.
+
 Reading preferences (#96): /settings now reuses the reader drawer's live
 controls — full translation catalogue, the ten-step Arabic size stepper,
 light/dark/match-device theme and reset-to-defaults. It previously offered

@@ -15,6 +15,7 @@ import { featureFlags } from "@/lib/features/features";
 import { THEME_INIT_SCRIPT } from "@/lib/site/theme";
 import { defaultOpenGraph } from "@/lib/site/seo";
 import { siteConfig, siteUrl } from "@/lib/site/site-config";
+import { DEFAULT_INTERFACE_LOCALE, interfaceDirection } from "@/lib/site/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -51,7 +52,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const activeAnnouncement = featureFlags.announcementBanner ? getActiveAnnouncement(announcement) : null;
   return (
-    <html data-ui="quran" lang={siteConfig.locale} suppressHydrationWarning>
+    <html data-ui="quran" dir={interfaceDirection(DEFAULT_INTERFACE_LOCALE)} lang={DEFAULT_INTERFACE_LOCALE} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

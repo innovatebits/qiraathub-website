@@ -13,6 +13,35 @@ export const SUPPORTED_INTERFACE_LOCALES = ["en"] as const;
 export type InterfaceLocale = (typeof SUPPORTED_INTERFACE_LOCALES)[number];
 export const DEFAULT_INTERFACE_LOCALE: InterfaceLocale = "en";
 
+/** Native-name labels for the selector (#84); only supported locales appear. */
+export const INTERFACE_LOCALE_LABELS: Record<InterfaceLocale, string> = { en: "English" };
+
+export interface InterfaceLocaleOption {
+  value: string;
+  label: string;
+  /** False for a saved choice whose UI strings/QA are not complete yet. */
+  available: boolean;
+}
+
+/**
+ * Selector options: every supported locale, plus the user's saved choice
+ * when it is not supported yet. The saved value is preserved and labelled
+ * unavailable — never silently replaced (#84/ADR-016); the interface stays
+ * on the default until that locale's strings and QA are complete.
+ */
+export function interfaceLocaleOptions(saved?: string | null): InterfaceLocaleOption[] {
+  const options = SUPPORTED_INTERFACE_LOCALES.map((locale) => ({
+    value: locale as string,
+    label: INTERFACE_LOCALE_LABELS[locale],
+    available: true,
+  }));
+  const trimmed = saved?.trim();
+  if (trimmed && !matchSupported(trimmed)) {
+    options.push({ value: trimmed, label: `${trimmed} (not yet available)`, available: false });
+  }
+  return options;
+}
+
 const RTL_LOCALES = new Set(["ar", "fa", "ur", "ps", "sd", "dv"]);
 
 export function interfaceDirection(locale: string): "ltr" | "rtl" {
